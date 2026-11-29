@@ -1,0 +1,22 @@
+unit_id = "8ddbea9da41ed15f30684e95a339d9ea"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+For most purposes, it is simpler to think of the shared memory as an
+array, i.e., a map from memory locations to memory store operation
+slices, where each memory location is mapped to a one-byte slice of the
+most recent memory store operation to that location. However, this
+abstraction is not detailed enough to properly handle the `sc`
+instruction. The RVWMO <<ax-atom, Atomicity Axiom>> allows store operations from the same hart as the
+`sc` to intervene between the store operation of the `sc` and the store
+operations the paired `lr` read from. To allow such store operations to
+intervene, and forbid others, the array abstraction must be extended to
+record more information. Here, we use a list as it is very simple, but a
+more efficient and scalable implementations should probably use
+something better.
+===='''
+zh = '''
+'''

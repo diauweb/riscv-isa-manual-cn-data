@@ -1,0 +1,15 @@
+unit_id = "8aebe443f351bb9814574a39ce5d6461"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+For an instruction instance _i_ of a non-AMO load
+instruction or an AMO instruction in the context of the <<do_amo, Satisfy, commit and propagate operations of an AMO>> transition,
+any memory load operation _mlo_ in
+_i.mem_loads_ that has unsatisfied slices, can be
+satisfied from memory if all the conditions of <<sat_by_forwarding, Satisfy memory load operation by forwarding from unpropagated stores>> are satisfied. Action:
+let _msoss_ be the memory store operation slices from memory
+covering the unsatisfied slices of _mlo_, and apply the
+action of <<sat_by_forwarding, Satisfy memory load operation by forwarding from unpropagated stores>>.'''
+zh = '''
+'''

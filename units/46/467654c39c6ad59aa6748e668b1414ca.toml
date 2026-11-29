@@ -1,0 +1,32 @@
+unit_id = "467654c39c6ad59aa6748e668b1414ca"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+The timer facility is defined to use wall-clock time rather than a cycle
+counter to support modern processors that run with a highly variable
+clock frequency to save energy through dynamic voltage and frequency
+scaling.
+
+Accurate real-time clocks (RTCs) are relatively expensive to provide
+(requiring a crystal or MEMS oscillator) and have to run even when the
+rest of system is powered down, and so there is usually only one in a
+system located in a different frequency/voltage domain from the
+processors. Hence, the RTC must be shared by all the harts in a system
+and accesses to the RTC will potentially incur the penalty of a
+voltage-level-shifter and clock-domain crossing. It is thus more natural
+to expose `mtime` as a memory-mapped register than as a CSR.
+
+Without the ext:sstc[] extension, lower privilege levels do not have their own
+`timecmp` registers.
+Instead, machine-mode software can implement any number of virtual
+timers on a hart by multiplexing the next timer interrupt into the
+`mtimecmp` register.
+
+Simple fixed-frequency systems can use a single clock for both cycle
+counting and wall-clock time.
+===='''
+zh = '''
+'''

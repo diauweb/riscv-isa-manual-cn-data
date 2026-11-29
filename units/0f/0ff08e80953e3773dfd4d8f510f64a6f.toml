@@ -1,0 +1,17 @@
+unit_id = "0ff08e80953e3773dfd4d8f510f64a6f"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+(((compressed, CIW)))
+[#norm:c-addi4spn_op]#insn:c.addi4spn[] (add immediate to stack pointer, non-destructive)
+is a CIW-format instruction that adds a _zero_-extended
+non-zero immediate, scaled by 4, to the stack pointer, `x2`, and writes
+the result to `rd′`. This instruction is used to generate
+pointers to stack-allocated variables, and expands to
+insn:addi[rd′,x2,nzuimm].#
+[#norm:c-addi4spn_rsv]#insn:c.addi4spn[] is valid only when
+_nzuimm_≠0; the code points with _nzuimm_=0 are
+reserved.#'''
+zh = '''
+'''

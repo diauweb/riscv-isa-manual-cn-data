@@ -1,0 +1,16 @@
+unit_id = "3ee63c965b429cf742c38de9de97f63b"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Informally, each bit of a register read should be satisfied from a
+register write by the most recent (in program order) instruction
+instance that can write that bit (or from the hart’s initial register
+state if there is no such write). Hence, it is essential to know the
+register write footprint of each instruction instance, which we
+calculate when the instruction instance is created (see the action of <<fetch, Fetch instruction>>
+below). We ensure in the pseudocode that each instruction does at most
+one register write to each register bit, and also that it does not try
+to read a register value it just wrote.'''
+zh = '''
+'''

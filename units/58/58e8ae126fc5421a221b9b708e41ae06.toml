@@ -1,0 +1,21 @@
+unit_id = "58e8ae126fc5421a221b9b708e41ae06"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+Notice that if condition
+<<commit_stores, 8>> is satisfied
+the conditions
+<<commit_stores, 9>> and
+<<commit_stores, 10>> are also
+satisfied, or will be satisfied after taking some eager transitions.
+Hence, requiring them does not strengthen the model. By requiring them,
+we guarantee that previous memory access instructions have taken enough
+transitions to make their memory operations visible for the condition
+check of <<prop_store, Propagate store operation>>, which is the next transition the instruction will take,
+making that condition simpler.
+===='''
+zh = '''
+'''
