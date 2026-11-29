@@ -1,0 +1,35 @@
+unit_id = "4bbd3b4a0f7efb1cb05ef461c29b3908"
+kind = "list"
+translatable = true
+status = "untranslated"
+en = '''
+- <<svbare,**Svbare**>> The `satp` mode Bare must be supported.
+
+- <<sv39,**Sv39**>> Page-Based 39-bit Virtual-Memory System.
+
+- <<svade,**Svade**>> Page-fault exceptions are raised when a page is accessed
+  when A bit is clear, or written when D bit is clear.
+
+- <<ssccptr,**Ssccptr**>> Main memory regions with both the cacheability and
+  coherence PMAs must support hardware page-table reads.
+
+- <<sstvecd,**Sstvecd**>> `stvec.MODE` must be capable of holding the value 0
+  (Direct).  When `stvec.MODE=Direct`, `stvec.BASE` must be capable of holding
+  any valid four-byte-aligned address.
+
+- <<sstvala,**Sstvala**>> `stval` must be written with the faulting virtual
+  address for load, store, and instruction page-fault, access-fault, and
+  misaligned exceptions, and for breakpoint exceptions that are defined to write
+  an address to stval, other than those caused by execution of the `EBREAK` or
+  `C.EBREAK` instructions.
+  For virtual-instruction and illegal-instruction exceptions, `stval` must be
+  written with the faulting instruction.
+
+- <<sscounterenw,**Sscounterenw**>> For any hpmcounter that is not read-only
+  zero, the corresponding bit in scounteren must be writable.
+
+- extlink:svpbmt[] Page-Based Memory Types
+
+- extlink:svinval[] Fine-Grained Address-Translation Cache Invalidation.'''
+zh = '''
+'''
