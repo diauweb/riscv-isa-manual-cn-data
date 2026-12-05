@@ -1,7 +1,7 @@
 unit_id = "467654c39c6ad59aa6748e668b1414ca"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -29,4 +29,13 @@ Simple fixed-frequency systems can use a single clock for both cycle
 counting and wall-clock time.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+定时器设施定义为使用挂钟时间而不是周期计数器，以支持通过动态电压和频率调节来节约能耗、以高度可变时钟频率运行的现代处理器。
+
+提供精确的实时时钟（RTC）相对昂贵（需要晶体或 MEMS 振荡器），且必须在系统其余部分断电时仍运行，因此系统中通常只有一个 RTC，其位于与处理器不同的频率/电压域。因此，RTC 必须由系统中所有硬件线程共享，对 RTC 的访问可能招致电平转换器和时钟域交叉的代价。因此，将 `mtime` 暴露为内存映射寄存器比暴露为 CSR 更为自然。
+
+没有 ext:sstc[] 扩展时，较低特权级没有自己的 `timecmp` 寄存器。相反，机器模式软件可通过将下一个定时器中断复用到 `mtimecmp` 寄存器中，在一个硬件线程上实现任意数量的虚拟定时器。
+
+简单的固定频率系统可使用单个时钟同时进行周期计数和挂钟计时。
+===='''

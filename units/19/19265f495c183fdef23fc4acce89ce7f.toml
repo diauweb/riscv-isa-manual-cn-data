@@ -1,7 +1,7 @@
 unit_id = "19265f495c183fdef23fc4acce89ce7f"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:vslide1down-vx_op_details]#The insn:vslide1down[] instruction places the `x` register argument at
 location csr:vl[]-1 in the destination vector register, provided that
@@ -11,4 +11,4 @@ If XLEN < SEW, the value is sign-extended to SEW bits.  If
 XLEN > SEW, the least-significant bits are copied over and the high
 XLEN-SEW bits are ignored.#'''
 zh = '''
-'''
+[#norm:vslide1down-vx_op_details]#insn:vslide1down[] 指令将 `x` 寄存器参数放置到目标向量寄存器中的位置 csr:vl[]-1，前提是元素 csr:vl[]-1 活跃；否则目标元素更新遵循当前掩码未知/未扰动策略。如果 XLEN < SEW，则该值符号扩展到 SEW 位。如果 XLEN > SEW，则复制最低位，忽略高 XLEN-SEW 位。#'''

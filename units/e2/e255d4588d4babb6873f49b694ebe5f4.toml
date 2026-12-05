@@ -1,7 +1,7 @@
 unit_id = "e255d4588d4babb6873f49b694ebe5f4"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 .Encoding of `stvec` MODE field.
 [%autowidth,float="center",align="center",cols=">,^,<",options="header",]
@@ -17,4 +17,16 @@ Asynchronous interrupts set `pc` to BASE+4{times}cause. +
 _Reserved_
 |==='''
 zh = '''
-'''
+.`stvec` MODE 字段的编码
+[%autowidth,float="center",align="center",cols=">,^,<",options="header",]
+|===
+|值 |名称 |说明
+|0 +
+1 +
+{ge}2
+|Direct +
+Vectored
+|所有陷阱将 `pc` 设置为 BASE。 +
+异步中断将 `pc` 设置为 BASE+4{times}cause。 +
+_保留_
+|==='''

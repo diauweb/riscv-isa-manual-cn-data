@@ -1,7 +1,7 @@
 unit_id = "8ddbea9da41ed15f30684e95a339d9ea"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -19,4 +19,7 @@ more efficient and scalable implementations should probably use
 something better.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+对于大多数用途，将共享内存视为数组（即，从内存位置到内存存储操作分片的映射，其中每个内存位置映射到对该位置的最新内存存储操作的 1 字节分片）更为简单。然而，这种抽象不够详细，无法正确处理 `sc` 指令。RVWMO <<ax-atom, 原子性公理>> 允许来自与 `sc` 同一硬件线程的存储操作在 `sc` 的存储操作与配对 `lr` 所读取的存储操作之间插入。为允许此类存储操作插入并禁止其他存储操作插入，必须扩展数组抽象以记录更多信息。这里，我们使用列表，因为它非常简单，但更高效且可扩展的实现可能宜使用更好的结构。
+===='''

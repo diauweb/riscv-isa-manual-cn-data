@@ -1,7 +1,7 @@
 unit_id = "0ff08e80953e3773dfd4d8f510f64a6f"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 (((compressed, CIW)))
 [#norm:c-addi4spn_op]#insn:c.addi4spn[] (add immediate to stack pointer, non-destructive)
@@ -14,4 +14,6 @@ insn:addi[rd′,x2,nzuimm].#
 _nzuimm_≠0; the code points with _nzuimm_=0 are
 reserved.#'''
 zh = '''
-'''
+(((compressed, CIW)))
+[#norm:c-addi4spn_op]##insn:c.addi4spn[]（加立即数到栈指针，非破坏性）是 CIW 格式指令，它将按 4 缩放的__零__扩展非零立即数加到栈指针 `x2` 上，并将结果写入 `rd′`。此指令用于生成指向栈分配变量的指针，并展开为 insn:addi[rd′,x2,nzuimm]。#
+[#norm:c-addi4spn_rsv]##insn:c.addi4spn[] 仅在 _nzuimm_≠0 时有效；_nzuimm_=0 的编码点保留。##'''

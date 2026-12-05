@@ -1,7 +1,7 @@
 unit_id = "207394ea99e722e1d7279f08ef65121f"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -34,4 +34,13 @@ ABI could dedicate a general-purpose register to point to a library
 elsewhere in the address space.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+insn:jal[] 使用 `pc` 相对寻址。insn:jalr[] 使用寄存器间接寻址。在 RV32I 中，insn:lui[] 后接 insn:jalr[] 可跳转到任何对齐的 32 位绝对地址。insn:jalr[] 立即数保存目标地址的低 12 位。对于位置无关代码，insn:auipc[] 后接 insn:jalr[] 对相对于 insn:auipc[] 指令地址的位移采用相同的拆分，从而允许跳转到任何对齐的 32 位 `pc` 相对地址。
+
+注意，与条件分支指令不同，insn:jalr[] 指令不将 12 位立即数视为 2 字节的倍数。这在硬件中避免了一种额外的立即数格式。在实践中，大多数 insn:jalr[] 的使用要么立即数为零，要么与 insn:lui[] 或 insn:auipc[] 配对，因此范围的轻微缩减并不显著。
+
+在计算 insn:jalr[] 目标地址时清除最低有效位既可略微简化硬件，也允许使用函数指针的低位存储辅助信息。尽管在这种情况下可能略微损失错误检查，但在实践中，跳转到错误指令地址通常会迅速产生异常。
+
+当基址 _rs1_=`x0` 时，insn:jalr[] 可用于实现从地址空间中任意位置到最低 2{nbsp}KiB 或最高 2{nbsp}KiB 地址区域的单指令子程序调用，这可用于实现对小型运行时库的快速调用。或者，ABI 可专用一个通用寄存器指向地址空间其他位置的库。
+===='''

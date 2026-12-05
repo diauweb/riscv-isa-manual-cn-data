@@ -1,7 +1,7 @@
 unit_id = "8ede1eff1e2f09b07fdad90110b6130d"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -12,4 +12,9 @@ to check for field-write side effects of insn:csrrs[] or insn:csrrc[].
 Defining CSRs with side effects on field writes is not recommended.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+截至本文撰写时，没有标准 CSR 在字段写入上具有副作用。对于这些 CSR，实现不必检查 __rs1__ 中的掩码值，以检查 insn:csrrs[] 或 insn:csrrc[] 的字段写入副作用。
+
+不宜定义在字段写入上具有副作用的 CSR。
+===='''

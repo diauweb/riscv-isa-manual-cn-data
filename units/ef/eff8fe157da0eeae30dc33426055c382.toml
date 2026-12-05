@@ -1,7 +1,7 @@
 unit_id = "eff8fe157da0eeae30dc33426055c382"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [circle]
 * <<complete_loads, Complete load operations>>: At this point all the memory load operations of the instruction have
@@ -10,4 +10,5 @@ executing. A load instruction can be subject to being restarted until
 the <<finish, Finish instruction>> transition. But, under some conditions, the model might treat a load
 instruction as non-restartable even before it is finished (e.g. see <<prop_store, Propagate store operation>>).'''
 zh = '''
-'''
+[circle]
+* <<complete_loads, 完成加载操作>>：此时该指令的所有内存加载操作均已完全满足，指令伪代码可继续执行。加载指令在到达 <<finish, 完成指令>> 迁移之前可受到重启的影响。但在某些条件下，模型可能在加载指令完成之前将其视为不可重启（例如，见 <<prop_store, 传播存储操作>>）。'''

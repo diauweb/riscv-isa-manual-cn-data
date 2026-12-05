@@ -1,7 +1,7 @@
 unit_id = "9035240cbd6703d55be91afcf8b5a0cf"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -16,4 +16,7 @@ this would increase the size of the user context, especially for
 implementations with a richer set of counters.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+在某些应用中，能够在同一时刻读取多个计数器很重要。在多任务环境下运行时，用户线程在尝试读取计数器时可能遭遇上下文切换。用户线程可在读取其他计数器之前和之后各读取一次实时计数器，如果经过的时间异常长则重试。我们曾考虑添加输出锁存器以允许用户线程原子地对计数器值进行快照，但这会增大用户上下文的大小，尤其是在具有更丰富计数器集合的实现中。
+===='''

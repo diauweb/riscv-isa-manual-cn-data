@@ -1,7 +1,7 @@
 unit_id = "4435cbe267f94876ecf9b83506e013eb"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -56,4 +56,43 @@ masked va >= x, any vd
 ----
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+insn:vmsge.vx[] 和 insn:vmsgeu.vx[] 有可能以非正交方式编码在 insn:vmslt[] 和 insn:vmsltu[] 的未使用 OPIVI 变体中。然而，它们会成为 OPIVI 中仅有使用标量 `x` 寄存器的指令。或者，也可使用另外两种 funct6 编码，但这些编码的操作数格式（写掩码寄存器）将不同于同一组 8 种 funct6 编码中的其他编码。
+
+当已知比较的 SEW 位操作数因此恰好减 1 且不发生下溢时，可通过将 `x` 的值减 1 并使用 insn:vmsgt.vx[] 和 insn:vmsgtu.vx[] 指令来合成 insn:vmsge.vx[] 和 insn:vmsgeu.vx[] 操作。该操作数是 `x` 的最低 SEW 位；当 XLEN < SEW 时，则是符号扩展后的 `x`，即使对 insn:vmsgtu.vx[] 也是如此。
+
+----
+合成 vmsge{u}.vx 指令的序列
+
+va >= x，满足上述条件
+
+   addi t0, x, -1; vmsgt{u}.vx vd, va, t0, vm
+----
+
+上述序列通常是最有效的实现，但在 `x` 的范围未知的情况下，可提供汇编伪指令。
+
+----
+未掩码 va >= x
+
+  伪指令：vmsge{u}.vx vd, va, x
+  展开：vmslt{u}.vx vd, va, x; vmnand.mm vd, vd, vd
+
+受掩码 va >= x，vd != v0
+
+  伪指令：vmsge{u}.vx vd, va, x, v0.t
+  展开：vmslt{u}.vx vd, va, x, v0.t; vmxor.mm vd, vd, v0
+
+受掩码 va >= x，vd == v0
+
+  伪指令：vmsge{u}.vx vd, va, x, v0.t, vt
+  展开：vmslt{u}.vx vt, va, x;  vmandn.mm vd, vd, vt
+
+受掩码 va >= x，任意 vd
+
+  伪指令：vmsge{u}.vx vd, va, x, v0.t, vt
+  展开：vmslt{u}.vx vt, va, x;  vmandn.mm vt, v0, vt;  vmandn.mm vd, vd, v0;  vmor.mm vd, vt, vd
+
+  伪指令的 vt 参数必须命名一个临时向量寄存器，该寄存器不得与 vd 或 v0 相同，并且将被该伪指令破坏
+----
+===='''

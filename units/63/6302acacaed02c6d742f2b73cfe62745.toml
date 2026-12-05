@@ -1,7 +1,7 @@
 unit_id = "6302acacaed02c6d742f2b73cfe62745"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 To help implement multiprocessor synchronization, the AMOs optionally
 provide release consistency semantics. [#norm:amo_release_consistency]#If the _aq_ bit is set, then no
@@ -14,4 +14,4 @@ cannot be reordered with earlier or later memory operations from the
 same hart. These ordering constraints apply only to accesses in the
 AMO's address domain (memory or I/O).#'''
 zh = '''
-'''
+为帮助实现多处理器同步，AMO 可选地提供释放一致性语义。[#norm:amo_release_consistency]##若置位 _aq_ 位，则不能观察到该 RISC-V 硬件线程中较晚的内存操作发生在该 AMO 之前。反之，若置位 _rl_ 位，则其他 RISC-V 硬件线程不会观察到该 AMO 发生在该 RISC-V 硬件线程中先于该 AMO 的内存访问之前。在该 AMO 上同时置位 _aq_ 和 _rl_ 位使该序列顺序一致，意味着它不能与来自同一硬件线程的较早或较晚内存操作重排序。这些排序约束仅适用于 AMO 地址域（内存或 I/O）中的访问。##'''

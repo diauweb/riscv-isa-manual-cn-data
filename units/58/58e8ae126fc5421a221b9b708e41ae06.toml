@@ -1,7 +1,7 @@
 unit_id = "58e8ae126fc5421a221b9b708e41ae06"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -18,4 +18,7 @@ check of <<prop_store, Propagate store operation>>, which is the next transition
 making that condition simpler.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+注意，若条件 <<commit_stores, 8>> 得到满足，则条件 <<commit_stores, 9>> 和 <<commit_stores, 10>> 也得到满足，或在采用某些急切迁移后得到满足。因此，要求这些条件不会增强模型。通过要求它们，我们保证先前的访存指令已采用足够的迁移，使其内存操作对于 <<prop_store, 传播存储操作>> 的条件检查可见，而这是该指令接下来将采用的迁移，从而使该条件更简单。
+===='''

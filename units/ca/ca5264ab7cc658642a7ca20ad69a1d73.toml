@@ -1,7 +1,7 @@
 unit_id = "ca5264ab7cc658642a7ca20ad69a1d73"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 For RV32 only, if the ext:d[] extension is implemented, the insn:fmvh.x.d[] instruction
 moves bits 63:32 of floating-point register _rs1_ into
@@ -9,4 +9,4 @@ integer register _rd_, ignoring the upper FLEN-64 bits of _rs1_.
 It is encoded in the OP-FP major opcode with
 _funct3_=0, _rs2_=1, and _funct7_=1110001.'''
 zh = '''
-'''
+仅对于 RV32，若实现了 ext:d[] 扩展，insn:fmvh.x.d[] 指令将浮点寄存器 _rs1_ 的位 63:32 移动到整数寄存器 _rd_，忽略 _rs1_ 的高 FLEN-64 位。它在 OP-FP 主操作码中编码，_funct3_=0、_rs2_=1 且 _funct7_=1110001。'''

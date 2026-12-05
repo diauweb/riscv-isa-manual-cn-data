@@ -1,7 +1,7 @@
 unit_id = "8602b191f5b1ccfa0af189ab37c680d3"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -21,4 +21,9 @@ required for addition and shifts to
 ensure reasonable performance for 32-bit values.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+标准 RV64 调用约定 cite:[riscv-elf-psabi] 将 32 位标量整数参数和返回值（包括无符号类型的参数和返回值）符号扩展至 64 位。
+采用符号扩展表示后，无符号 32 位整数与有符号 32 位整数之间的转换是空操作，从有符号 32 位整数到有符号 64 位整数的转换也是空操作。当两个操作数都经过符号扩展时，64 位 insn:sltu[] 和无符号分支比较能正确排序无符号 32 位整数。类似地，对 32 位符号扩展整数执行现有的 64 位宽逻辑操作会保持符号扩展性质。
+insn:addw[]、insn:addiw[]、insn:subw[]、insn:sllw[]、insn:slliw[]、insn:srlw[]、insn:srliw[]、insn:sraw[] 和 insn:sraiw[] 指令是加法和移位所需的，以确保 32 位值具有合理的性能。
+===='''

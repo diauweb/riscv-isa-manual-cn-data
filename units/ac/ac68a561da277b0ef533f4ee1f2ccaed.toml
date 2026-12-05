@@ -1,7 +1,7 @@
 unit_id = "ac68a561da277b0ef533f4ee1f2ccaed"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Software may delegate Guest-page-fault traps from M-mode
 to HS-mode using csr:medeleg[], but cannot delegate them to other privilege
@@ -12,4 +12,4 @@ shifted right by qty:2[bits]. CSR csr:mtinst[] or csr:htinst[] may also be writt
 with information about the faulting instruction or other reason for the
 access, as explained in <<tinst-vals>>.'''
 zh = '''
-'''
+软件可使用 csr:medeleg[] 将客户机页错误陷阱从 M 模式委托给 HS 模式，但不能将其委托给其他特权模式。发生客户机页错误时，CSR csr:mtval[] 或 csr:stval[] 按常规写入引发故障的客户机虚拟地址，CSR csr:mtval2[] 或 csr:htval[] 被写入零或引发故障的客户机物理地址右移 qty:2[bits] 后的值。CSR csr:mtinst[] 或 csr:htinst[] 也可能被写入有关引发故障的指令或访问其他原因的信息，如 <<tinst-vals>> 所解释。'''

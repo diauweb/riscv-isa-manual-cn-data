@@ -1,7 +1,7 @@
 unit_id = "90b5eb98edde230a44bbf3fdd5f6d772"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -11,4 +11,7 @@ again, or taking <<sat_from_mem, Satisfy memory load operation from memory>>. <<
 unsatisfied slices of the memory load operation.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+注意，<<sat_by_forwarding, 通过从尚未传播的存储转发来满足内存加载操作>> 可能使该内存加载操作的一些分片仍未满足，这些分片将不得不通过再次采用该迁移，或采用 <<sat_from_mem, 从内存满足内存加载操作>> 来得到满足。另一方面，<<sat_from_mem, 从内存满足内存加载操作>> 将始终满足该内存加载操作的所有未满足分片。
+===='''

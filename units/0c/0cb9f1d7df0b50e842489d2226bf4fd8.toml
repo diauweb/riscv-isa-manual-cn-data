@@ -1,7 +1,7 @@
 unit_id = "0cb9f1d7df0b50e842489d2226bf4fd8"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [%autowidth]
 [%header,cols="4,4,4,4"]
@@ -15,4 +15,14 @@ en = '''
 | SM3     | insn:vsm3*[]  | 32 | csr:vl[]/4
 |==='''
 zh = '''
-'''
+[%autowidth]
+[%header,cols="4,4,4,4"]
+|===
+| 算法
+| 指令
+| SEW
+| LMUL
+
+| SHA-512 | insn:vsha2*[] | 64 | csr:vl[]/2
+| SM3     | insn:vsm3*[]  | 32 | csr:vl[]/4
+|==='''

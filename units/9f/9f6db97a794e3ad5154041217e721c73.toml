@@ -1,7 +1,7 @@
 unit_id = "9f6db97a794e3ad5154041217e721c73"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -12,4 +12,7 @@ that constant in an integer register before branching, which can increase
 register pressure and potentially cause register spills and reloads.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+现有条件分支指令（如 insn:beq[] 和 insn:bne[]）比较两个整数寄存器。当分支与常量比较时，软件原本必须先将该常量放入整数寄存器，然后再执行分支，这可能增加寄存器压力，并可能导致寄存器溢出和重新加载。
+===='''
