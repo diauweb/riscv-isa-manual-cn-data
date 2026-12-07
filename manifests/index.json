@@ -1,7 +1,7 @@
 {
   "upstream_repo": "https://github.com/riscv/riscv-isa-manual",
   "baseline_cutoff": "2024-04-01",
-  "last_synced_sha": "ee057b3f0de9ceb7c2b744d25becdc1da895bc4c",
+  "last_synced_sha": "b5c67aeee77d1b7c2f5c31c5205f137c72863ade",
   "known_tags": {
     "20240411": "6ee57d8997021aaa8025e208164763fe12e03c19",
     "20250508": "584390d9d872835b1bc45ab9ea946b56db3ad485",
@@ -267,6 +267,7 @@
     "riscv-isa-release-4e3a60b-2025-01-29": "4e3a60b0843b4985ff18b0d02343a69c97021f64",
     "riscv-isa-release-4e52c69-2025-06-02": "a6421f5968f0e3b9cfce517186740bd39787bd4a",
     "riscv-isa-release-4e54026-2025-11-19": "4e540263db8ae3a27d132a1752cc0fad222facd8",
+    "riscv-isa-release-4e79be8-2026-12-07": "4e79be8d584ffbd38dc8d848e043f3e1c19440e9",
     "riscv-isa-release-4ebfcf0-2026-04-03": "4ebfcf0743d58399914aa10f7ae1796c83abdc90",
     "riscv-isa-release-4eeb192-2026-07-25": "4eeb192c79a47bc10747cb5ca36ab199fa1eb8b1",
     "riscv-isa-release-4f277ff-2025-01-17": "4f277ff8ea8c0fc9394dfccd1da0ace34b1aef68",
@@ -549,6 +550,7 @@
     "riscv-isa-release-a579cbd-2025-06-10": "aa2c0f932fe7d4c180c9f139beb6bab9486f2dab",
     "riscv-isa-release-a5be4cf-2026-09-02": "a5be4cfb5aa9d4d325e43e066ce4aa0713b4a5c7",
     "riscv-isa-release-a5d2296-2026-11-05": "a5d22968c0015e8b8092546919de4dc1d8249ba9",
+    "riscv-isa-release-a61772d-2026-12-07": "a61772d1ceca0aec911043829d9a0473d6de3b06",
     "riscv-isa-release-a6421f5-2025-06-02": "a6421f5968f0e3b9cfce517186740bd39787bd4a",
     "riscv-isa-release-a67e4b2-2025-09-09": "a67e4b28d166cb3f78bb1bc8ad0c03c53b8d34fa",
     "riscv-isa-release-a6ecaa1-2024-04-24": "a6ecaa1e18f831de28c0c3afaeed224bb742e174",
@@ -594,6 +596,7 @@
     "riscv-isa-release-b52aa90-2024-03-20": "b11c1f6ff8d34f256e5211922f54db0fc59793ed",
     "riscv-isa-release-b5a4f6d-2025-07-03": "b5a4f6d75b59261c5c95665ac72b5e4f544af457",
     "riscv-isa-release-b5aa38c-2025-01-17": "b5aa38c058dc88b46eec85c6260236dbdfe77cd3",
+    "riscv-isa-release-b5c67ae-2026-12-07": "b5c67aeee77d1b7c2f5c31c5205f137c72863ade",
     "riscv-isa-release-b5faaa5-2026-02-11": "b5faaa553f8d0ccaf2cebf74acdecc4d133d1175",
     "riscv-isa-release-b60694b-2026-06-02": "b60694bbfcc362fe89d007028513b087f955656b",
     "riscv-isa-release-b62fe14-2025-12-27": "b62fe1479ba1356c9d8c0df5370e71f0891ab558",
@@ -20122,6 +20125,65 @@
       "ratified_tag": null,
       "draft_tags": [
         "riscv-isa-release-ee057b3-2026-12-04"
+      ],
+      "diff": {
+        "added": 0,
+        "modified": 0,
+        "moved": 0,
+        "deleted": 0,
+        "touched_chapters": []
+      }
+    },
+    {
+      "sha": "4e79be8d584ffbd38dc8d848e043f3e1c19440e9",
+      "parent_sha": "ee057b3f0de9ceb7c2b744d25becdc1da895bc4c",
+      "is_baseline": false,
+      "date": "2026-12-06T20:10:39-08:00",
+      "title": "Hypervisor: fix stale mstatus figures, a wrong reference and two lists (#3578)",
+      "ratified_tag": null,
+      "draft_tags": [
+        "riscv-isa-release-4e79be8-2026-12-07"
+      ],
+      "diff": {
+        "added": 2,
+        "modified": 5,
+        "moved": 0,
+        "deleted": 2,
+        "touched_chapters": [
+          "priv/hypervisor",
+          "priv/priv-csrs"
+        ]
+      }
+    },
+    {
+      "sha": "a61772d1ceca0aec911043829d9a0473d6de3b06",
+      "parent_sha": "4e79be8d584ffbd38dc8d848e043f3e1c19440e9",
+      "is_baseline": false,
+      "date": "2026-12-07T04:22:29Z",
+      "title": "Remove usage of `stem` from Zabha (#3614)",
+      "ratified_tag": null,
+      "draft_tags": [
+        "riscv-isa-release-a61772d-2026-12-07"
+      ],
+      "diff": {
+        "added": 0,
+        "modified": 1,
+        "moved": 0,
+        "deleted": 0,
+        "touched_chapters": [
+          "unpriv/za"
+        ]
+      }
+    },
+    {
+      "sha": "b5c67aeee77d1b7c2f5c31c5205f137c72863ade",
+      "parent_sha": "a61772d1ceca0aec911043829d9a0473d6de3b06",
+      "is_baseline": false,
+      "date": "2026-12-07T04:43:32Z",
+      "title": "Remove `src/images/.gitignore` (#3615)",
+      "ratified_tag": null,
+      "draft_tags": [
+        "riscv-isa-release-b5c67ae-2026-12-07"
       ],
       "diff": {
         "added": 0,
