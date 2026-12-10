@@ -1,0 +1,20 @@
+unit_id = "58c0c6d76702978dbfc8f70abe5d9399"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+A double trap typically arises during a sensitive phase in trap handling
+operations -- when an exception or interrupt occurs while the trap handler (the
+component responsible for managing these events) is in a non-reentrant state.
+This non-reentrancy usually occurs in the early phase of trap handling, wherein
+the trap handler has not yet preserved the necessary state to handle and resume
+from the trap. The occurrence of a trap during this phase can lead to an
+overwrite of critical state information, resulting in the loss of data needed to
+recover from the initial trap. The trap that caused this critical error
+condition is henceforth called the _unexpected trap_. Trap handlers are designed
+to neither enable interrupts nor cause exceptions during this phase of handling.
+However, managing Hardware-Error exceptions, which may occur unpredictably,
+presents significant challenges in trap handler implementation due to the
+potential risk of a double trap.'''
+zh = '''
+'''

@@ -1,0 +1,33 @@
+unit_id = "5ae23407930e4464b069e81843904f38"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+By allowing wake-up when interrupts are disabled, an alternate entry
+point to an interrupt handler can be called that does not require saving
+the current context, as the current context can be saved or discarded
+before the WFI is executed.
+
+As implementations are free to implement WFI as a NOP, software must
+explicitly check for any relevant pending but disabled interrupts in the
+code following a WFI, and should loop back to the WFI if no suitable
+interrupt was detected. The `mip` or `sip` registers can be interrogated
+to determine the presence of any interrupt in machine or supervisor mode
+respectively.
+
+The operation of WFI is unaffected by the delegation register settings.
+
+WFI is defined so that an implementation can trap into a higher
+privilege mode, either immediately on encountering the WFI or after some
+interval to initiate a machine-mode transition to a lower power state,
+for example.
+
+***
+
+The same "`wait-for-event`" template might be used for possible future
+extensions that wait on memory locations changing, or message arrival.
+===='''
+zh = '''
+'''
