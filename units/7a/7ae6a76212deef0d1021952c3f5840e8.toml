@@ -1,0 +1,32 @@
+unit_id = "7ae6a76212deef0d1021952c3f5840e8"
+kind = "list"
+translatable = true
+status = "untranslated"
+en = '''
+* The inclusion of all ratified extensions through March 2024.
+* Transliterated the document from LaTeX into AsciiDoc.
+* Defined the csr:misa[v] field to reflect that the ext:v[] extension has been
+implemented.
+* Defined the RV32-only csr:medelegh[] and csr:hedelegh[] CSRs.
+* Defined the misaligned atomicity granule PMA, superseding the proposed ext:zam[]
+  extension.
+* Allocated interrupt 13 for ext:sscofpmf[] csr::[lcofi] interrupt.
+* Defined hardware error and software check exception codes.
+* Specified synchronization requirements when changing the csr::[pbmte] fields
+in csr:menvcfg[] and csr:henvcfg[].
+* Incorporated Svade and Svadu extension specifications.
+* Clarified that "`platform- or custom-use`" interrupts are actually
+"`platform-use interrupts`", where the platform can choose to make some custom.
+* Clarified semantics of explicit accesses to CSRs wider than XLEN bits.
+* Clarified that MXLEN{ge}SXLEN.
+* Clarified that insn:wfi[] is not a HINT instruction.
+* Clarified that VS-stage page-table accesses set G-stage A/D bits.
+* Clarified ordering rules when PBMT=IO is used on main-memory regions.
+* Clarified ordering rules for hardware A/D bit updates.
+* Clarified that, for a given exception cause, `__x__tval` might sometimes
+be set to a nonzero value but sometimes not.
+* Clarified exception behavior of unimplemented or inaccessible CSRs.
+* Clarified that Svpbmt allows implementations to override additional PMAs.
+* Exposed count-overflow interrupts to VS-mode.'''
+zh = '''
+'''
