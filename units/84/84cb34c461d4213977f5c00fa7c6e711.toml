@@ -1,0 +1,22 @@
+unit_id = "84cb34c461d4213977f5c00fa7c6e711"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+.Control Transfer Record Metadata Register Field Definitions
+[%unbreakable]
+[width="100%",cols="15%,75%,10%",options="header",]
+|===
+|Field |Description |Access
+|[[norm:ctrdata_type_acc]]TYPE[3:0] a|
+[#norm:ctrdata_type]#Identifies the type of the control flow transfer recorded in the entry, using the encodings listed in xref:norm:ctr_ttype_enc[xrefstyle=short].  Implementations that do not support this field will report 0.#
+|WARL
+
+|[[norm:ctrdata_ccv_acc]]CCV |[#norm:ctrdata_ccv]#Cycle Count Valid.# See <<Cycle Counting>>. |WARL
+
+|[[norm:ctrdata_cc_acc]]CC[15:0] |[#norm:ctrdata_cc]#Cycle Count, composed of the Cycle Count Exponent (CCE, in
+CC[15:12]) and Cycle Count Mantissa (CCM, in CC[11:0]).# See
+<<Cycle Counting>>. |WARL
+|==='''
+zh = '''
+'''

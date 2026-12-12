@@ -1,0 +1,51 @@
+unit_id = "af6075cc4d09530bcc7d39259b61a7d1"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+.Machine Control Transfer Records Control Register Field Definitions
+[%unbreakable]
+[width="100%",cols="20%,80%",options="header",]
+|===
+|Field |Description
+|M, S, U |[#norm:mctrctl_mode_op]#Enable transfer recording in the selected privileged mode(s).#
+
+|RASEMU |[#norm:mctrctl_rasemu_op]#Enables RAS (Return Address Stack) Emulation Mode.#  See <<RAS (Return Address Stack) Emulation Mode>>.
+
+|MTE |[#norm:mctrctl_mte_op]#Enables recording of traps to M-mode when M=0.#  See <<External Traps>>.
+
+|STE |[#norm:mctrctl_ste_op]#Enables recording of traps to S-mode when S=0.#  See <<External Traps>>.
+
+|BPFRZ |[#norm:mctrctl_bpfrz_op]#Set `sctrstatus`.FROZEN on a breakpoint exception that traps to M-mode or S-mode.# See <<Freeze>>.
+
+|LCOFIFRZ |[#norm:mctrctl_lcofifrz_op]#Set `sctrstatus`.FROZEN on local-counter-overflow interrupt (LCOFI) that traps to M-mode or S-mode.# See <<Freeze>>.
+
+|EXCINH |[#norm:mctrctl_excinh_op]#Inhibit recording of exceptions.#  See <<Transfer Type Filtering>>.
+
+|INTRINH |[#norm:mctrctl_intrinh_op]#Inhibit recording of interrupts.#  See <<Transfer Type Filtering>>.
+
+|TRETINH |[#norm:mctrctl_tretinh_op]#Inhibit recording of trap returns.#  See <<Transfer Type Filtering>>.
+
+|NTBREN |[#norm:mctrctl_ntbren_op]#Enable recording of not-taken branches.#  See <<Transfer Type Filtering>>.
+
+|TKBRINH |[#norm:mctrctl_tkbrinh_op]#Inhibit recording of taken branches.#  See <<Transfer Type Filtering>>.
+
+|INDCALLINH |[#norm:mctrctl_indcallinh_op]#Inhibit recording of indirect calls.#  See <<Transfer Type Filtering>>.
+
+|DIRCALLINH |[#norm:mctrctl_dircallinh_op]#Inhibit recording of direct calls.#  See <<Transfer Type Filtering>>.
+
+|INDJMPINH |[#norm:mctrctl_indjmpinh_op]#Inhibit recording of indirect jumps (without linkage).#  See <<Transfer Type Filtering>>.
+
+|DIRJMPINH |[#norm:mctrctl_dirjmpinh_op]#Inhibit recording of direct jumps (without linkage).#  See <<Transfer Type Filtering>>.
+
+|CORSWAPINH |[#norm:mctrctl_corswapinh_op]#Inhibit recording of co-routine swaps.#  See <<Transfer Type Filtering>>.
+
+|RETINH |[#norm:mctrctl_retinh_op]#Inhibit recording of function returns.#  See <<Transfer Type Filtering>>.
+
+|INDLJMPINH |[#norm:mctrctl_indljmpinh_op]#Inhibit recording of other indirect jumps (with linkage).#  See <<Transfer Type Filtering>>.
+
+|DIRLJMPINH |[#norm:mctrctl_dirljmpinh_op]#Inhibit recording of other direct jumps (with linkage).#  See <<Transfer Type Filtering>>.
+|Custom[3:0] | [#norm:mctrctl_custom_op]#WARL bits designated for custom use.  The value 0 must correspond to standard behavior.#  See <<Custom Extensions>>.
+|==='''
+zh = '''
+'''

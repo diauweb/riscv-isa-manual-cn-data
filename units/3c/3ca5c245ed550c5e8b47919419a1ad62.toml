@@ -1,0 +1,19 @@
+unit_id = "3ca5c245ed550c5e8b47919419a1ad62"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+.Virtual Supervisor Control Transfer Records Control Register Field Definitions
+[%unbreakable]
+[width="100%",cols="20%,80%",options="header",]
+|===
+|Field |Description
+|S |[#norm:vsctrctl_s_op]#Enable transfer recording in VS-mode.#
+|U |[#norm:vsctrctl_u_op]#Enable transfer recording in VU-mode.#
+|STE |[#norm:vsctrctl_ste_op]#Enables recording of traps to VS-mode when S=0.#  See <<External Traps>>.
+|BPFRZ |[#norm:vsctrctl_bpfrz_op]#Set `sctrstatus`.FROZEN on a breakpoint exception that traps to VS-mode.# See <<Freeze>>.
+|LCOFIFRZ |[#norm:vsctrctl_lcofifrz_op]#Set `sctrstatus`.FROZEN on local-counter-overflow interrupt (LCOFI) that traps to VS-mode.# See <<Freeze>>.
+2+|[#norm:vsctrctl_other_fields]#Other field definitions match those of `sctrctl`.  The optional fields implemented in `vsctrctl` should match those implemented in `sctrctl`.#
+|==='''
+zh = '''
+'''
