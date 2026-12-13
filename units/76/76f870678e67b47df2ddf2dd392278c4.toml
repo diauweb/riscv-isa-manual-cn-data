@@ -1,7 +1,7 @@
 unit_id = "76f870678e67b47df2ddf2dd392278c4"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = """
 [NOTE]
 ====
@@ -16,5 +16,12 @@ are then multiplexed into the machine-level interrupt sources.
 The non-maskable interrupt is not made visible via the csr:mip[] register as
 its presence is implicitly known when executing the NMI trap handler.
 ===="""
-zh = '''
+zh = """
+[NOTE]
+====
+机器级中断寄存器处理少量根中断源，为简单起见，这些中断源采用固定的服务优先级；独立的外部中断控制器则可对数量多得多的中断实现更复杂的优先级划分方案，再将这些中断复用到机器级中断源。
+
 '''
+
+不可屏蔽中断不通过 csr:mip[] 寄存器呈现，因为执行 NMI 陷阱处理程序时，自然已知该中断存在。
+===="""

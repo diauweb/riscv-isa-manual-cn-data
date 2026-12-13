@@ -1,7 +1,7 @@
 unit_id = "39ee2566f25651f6ad4c9901a90cc6c2"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mstatus_tw_warl]#The TW (Timeout Wait) bit is a *WARL* field that supports intercepting the WFI
 instruction (see <<wfi>>).#
@@ -17,4 +17,7 @@ TW=1, even if there are pending globally-disabled interrupts when the
 instruction is executed.#
 [#norm:mstatus_tw_acc]#TW is read-only 0 when there are no modes less privileged than M.#'''
 zh = '''
-'''
+[#norm:mstatus_tw_warl]##TW（Timeout Wait）位是 **WARL** 字段，支持拦截 WFI 指令（见 <<wfi>>）。##
+[#norm:mstatus_tw_op]##TW=0 时，若未因其他原因受阻，WFI 指令可在比 M 模式特权更低的模式下执行。TW=1 时，若在任一比 M 模式特权更低的模式下执行 WFI，且该指令未在实现特定的有界时限内完成，则该 WFI 指令会引发非法指令异常。##
+[#norm:mstatus_tw_always_illegal]##当 TW=1 时，实现可使 WFI 在比 M 模式特权更低的模式下总是引发非法指令异常，即使执行该指令时存在已全局禁用但仍待处理的中断。##
+[#norm:mstatus_tw_acc]##不存在比 M 模式特权更低的模式时，TW 只读为 0。##'''

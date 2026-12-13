@@ -1,7 +1,7 @@
 unit_id = "2ebb49c8b8ecc6ae101636de71bcbd38"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -15,4 +15,9 @@ VMIDMAX-1:VMIDLEN of the value held in _rs2_.
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+当 __rs2__≠`x0` 时，_rs2_ 中所保存值的 XLEN-1:VMIDMAX 位保留供未来标准使用。在标准扩展定义其用途之前，软件宜将这些位清零，当前实现也宜将其忽略。此外，若 VMIDLEN < VMIDMAX，实现应忽略 _rs2_ 中所保存值的 VMIDMAX-1:VMIDLEN 位。
+
+[NOTE]
+===='''

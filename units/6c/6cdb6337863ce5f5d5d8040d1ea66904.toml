@@ -1,7 +1,7 @@
 unit_id = "6cdb6337863ce5f5d5d8040d1ea66904"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -225,4 +225,194 @@ instructions HFENCE.VVMA or HINVAL.VVMA.
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+若更改了给定 VMID 对应的 `hgatp`.MODE，则应执行 _rs1_=`x0`（且 _rs2_ 设为 `x0` 或该 VMID）的 HFENCE.GVMA，以对后续客户机地址转换和此次 MODE 更改进行排序，即使旧 MODE 或新 MODE 为 Bare 也不例外。
+
+当 V=1 时，尝试执行 HFENCE.VVMA 或 HFENCE.GVMA 会引发虚拟指令异常，而在 U 模式下尝试执行这些指令会引发非法指令异常。当 `mstatus`.TVM=1 时，在 HS 模式下尝试执行 HFENCE.GVMA 也会引发非法指令异常。
+
+=== 机器级 CSR
+
+虚拟机监控器扩展扩充或修改机器 CSR `mstatus`、`mstatush`、`mideleg`、`mip` 和 `mie`，并新增 CSR `mtval2` 和 `mtinst`。
+
+==== 机器状态寄存器（`mstatus` 和 `mstatush`）
+
+虚拟机监控器扩展向机器级 `mstatus` 或 `mstatush` CSR 新增 MPV 和 GVA 字段，并修改若干现有 `mstatus` 字段的行为。<<hypervisor-mstatus>> 给出了实现虚拟机监控器扩展且 MXLEN=64 时修改后的 `mstatus` 寄存器。当 MXLEN=32 时，虚拟机监控器扩展将 MPV 和 GVA 新增至 `mstatush`，而非 `mstatus`。<<hypervisor-mstatush>> 给出了实现虚拟机监控器扩展且 MXLEN=32 时的 `mstatush` 寄存器。
+
+[[hypervisor-mstatus]]
+.实现虚拟机监控器扩展时 RV64 的机器状态寄存器（`mstatus`）
+[bytefield]
+----
+(defattrs :plain [:plain {:font-family "M+ 1p Fallback" :font-size 24}])
+(def row-height 40 )
+(def row-header-fn nil)
+(def left-margin 30)
+(def right-margin 30)
+(def boxes-per-row 32)
+
+(draw-box "63" {:span 3 :borders {}})
+(draw-box "62" {:span 4 :text-anchor "start" :borders {}})
+(draw-box "40" {:span 4 :text-anchor "end" :borders {}})
+(draw-box "39" {:span 3 :borders {}})
+(draw-box "38" {:span 3 :borders {}})
+(draw-box "37" {:span 3 :borders {}})
+(draw-box "36" {:span 3 :borders {}})
+(draw-box "35" {:span 2 :borders {}})
+(draw-box "34" {:span 2 :borders {}})
+(draw-box "33" {:span 2 :borders {}})
+(draw-box "32" {:span 2 :borders {}})
+(draw-box nil {:borders {}})
+
+(draw-box "SD" {:span 3})
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 8})
+(draw-box "MPV" {:span 3})
+(draw-box "GVA" {:span 3})
+(draw-box "MBE" {:span 3})
+(draw-box "SBE" {:span 3})
+(draw-box "SXL[1:0]" {:span 4})
+(draw-box "UXL[1:0]" {:span 4})
+(draw-box nil {:borders {:top :border-unrelated :bottom :border-unrelated}})
+
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "23" {:span 8 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "2" {:span 4 :borders {}})
+(draw-box "2" {:span 4 :borders {}})
+(draw-box nil {:borders {}})
+
+(draw-box nil {:span 32 :borders {}})
+
+(draw-box nil {:borders {}})
+(draw-box "31" {:span 3 :text-align "start" :borders {}})
+(draw-box "23" {:span 3 :text-align "end" :borders {}})
+(draw-box "22" {:span 3 :borders {}})
+(draw-box "21" {:span 3 :borders {}})
+(draw-box "20" {:span 3 :borders {}})
+(draw-box "19" {:span 3 :borders {}})
+(draw-box "18" {:span 3 :borders {}})
+(draw-box "17" {:span 3 :borders {}})
+(draw-box "16" {:span 2 :borders {}})
+(draw-box "15" {:borders {}})
+(draw-box "14" {:span 2 :borders {}})
+(draw-box "13" {:borders {}})
+(draw-box nil {:borders {}})
+
+(draw-box nil {:borders {:top :border-unrelated :bottom :border-unrelated}})
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 6})
+(draw-box "TSR" {:span 3})
+(draw-box "TW" {:span 3})
+(draw-box "TVM" {:span 3})
+(draw-box "MXR" {:span 3})
+(draw-box "SUM" {:span 3})
+(draw-box "MPRV" {:span 3})
+(draw-box "XS[1:0]" {:span 3})
+(draw-box "FS[1:0]" {:span 3})
+(draw-box nil {:borders {:top :border-unrelated :bottom :border-unrelated}})
+
+(draw-box nil {:borders {}})
+(draw-box "9" {:span 6 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "2" {:span 3 :borders {}})
+(draw-box "2" {:span 3 :borders {}})
+(draw-box nil {:borders {}})
+
+(draw-box nil {:span 32 :borders {}})
+
+(draw-box nil {:borders {}})
+(draw-box "12" {:borders {}})
+(draw-box nil {:borders {}})
+(draw-box "11" {:borders {}})
+(draw-box "10" {:borders {}})
+(draw-box nil {:borders {}})
+(draw-box "9" {:borders {}})
+(draw-box "8" {:span 2 :borders {}})
+(draw-box "7" {:span 3 :borders {}})
+(draw-box "6" {:span 2 :borders {}})
+(draw-box "5" {:span 3 :borders {}})
+(draw-box "4" {:span 3 :borders {}})
+(draw-box "3" {:span 3 :borders {}})
+(draw-box "2" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "0" {:span 3 :borders {}})
+
+(draw-box nil {:borders {:top :border-unrelated :bottom :border-unrelated}})
+(draw-box "MPP[1:0]" {:span 3})
+(draw-box "VS[1:0]" {:span 3})
+(draw-box "SPP" {:span 2})
+(draw-box "MPIE" {:span 3})
+(draw-box "UBE" {:span 2})
+(draw-box "SPIE" {:span 3})
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 3})
+(draw-box "MIE" {:span 3})
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 3})
+(draw-box "SIE" {:span 3})
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 3})
+
+(draw-box nil {:borders {}})
+(draw-box "2" {:span 3 :borders {}})
+(draw-box "2" {:span 3 :borders {}})
+(draw-box "1" {:span 2 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 2 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+
+----
+
+[[hypervisor-mstatush]]
+.实现虚拟机监控器扩展时 RV32 的附加机器状态寄存器（`mstatush`）。RV32 的 `mstatus` 格式保持不变
+[bytefield]
+----
+(defattrs :plain [:plain {:font-family "M+ 1p Fallback" :font-size 24}])
+(def row-height 40 )
+(def row-header-fn nil)
+(def left-margin 30)
+(def right-margin 30)
+(def boxes-per-row 32)
+
+(draw-box "31" {:span 8 :text-anchor "start" :borders {}})
+(draw-box "8" {:span 8 :text-anchor "end" :borders {}})
+(draw-box "7" {:span 3 :borders {}})
+(draw-box "6" {:span 3 :borders {}})
+(draw-box "5" {:span 3 :borders {}})
+(draw-box "4" {:span 3 :borders {}})
+(draw-box "3" {:span 2 :text-anchor "start" :borders {}})
+(draw-box "0" {:span 2 :text-anchor "end" :borders {}})
+
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 16})
+(draw-box "MPV" {:span 3})
+(draw-box "GVA" {:span 3})
+(draw-box "MBE" {:span 3})
+(draw-box "SBE" {:span 3})
+(draw-box (text "WPRI" {:font-weight "bold" :font-size 24}) {:span 4})
+
+(draw-box "24" {:span 16 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "4" {:span 4 :borders {}})
+----
+
+每当发生陷入并进入 M 模式时，实现都会写入 MPV 位（机器先前虚拟化模式）。与 MPP 字段设为发生陷入时的（名义）特权模式类似，MPV 位设为发生陷入时虚拟化模式 V 的值。执行 MRET 指令时，将虚拟化模式 V 设为 MPV，除非 MPP=3，此时 V 保持为 0。
+
+每当发生陷入并进入 M 模式时，实现都会写入 GVA 字段（客户机虚拟地址）。对于任何向 `mtval` 写入客户机虚拟地址的陷阱（断点、地址非对齐、访问错误、页错误或客户机页错误），GVA 均置为 1。对于进入 M 模式的任何其他陷阱，GVA 均置为 0。
+
+`mstatus` 的 TSR 和 TVM 字段仅影响 HS 模式下的执行，不影响 VS 模式下的执行。TW 字段影响除 M 模式外所有模式下的执行。
+
+设置 TVM=1 会阻止 HS 模式访问 `hgatp` 或执行 HFENCE.GVMA 或 HINVAL.GVMA，但不影响对 `vsatp` 的访问，也不影响 HFENCE.VVMA 或 HINVAL.VVMA 指令。
+
+[NOTE]
+===='''

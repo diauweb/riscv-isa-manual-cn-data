@@ -1,7 +1,7 @@
 unit_id = "30e069fcf9ccf89a284059128796dc9e"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Some HINT instructions are encoded as integer computational instructions that
 overwrite their destination register with its current value, e.g.,
@@ -11,4 +11,5 @@ destination register not all equal to bit XLEN-1, it is implementation-defined
 whether bits MXLEN..XLEN of the destination register are unchanged or are
 overwritten with copies of bit XLEN-1.'''
 zh = '''
-'''
+某些 HINT 指令编码为整数运算指令，用目标寄存器的当前值覆写该寄存器，例如 `c.addi x8, 0`。
+当 XLEN < MXLEN 且目标寄存器的 MXLEN..XLEN 位不全都与第 XLEN-1 位相同时，执行此类 HINT 后，目标寄存器的 MXLEN..XLEN 位是保持不变，还是全部改写为第 XLEN-1 位的值，由实现定义。'''

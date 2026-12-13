@@ -1,7 +1,7 @@
 unit_id = "77e0e8ca359bcd2de558e90aef9179e0"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 When an extension's status is set to Off, any instruction that attempts
 to read or write the corresponding state will cause an
@@ -12,4 +12,4 @@ but matches the last value stored on a context swap. When the status is
 Dirty, the corresponding state has potentially been modified since the
 last context save.'''
 zh = '''
-'''
+扩展的状态设置为 Off 时，任何试图读写相应状态的指令都会引发非法指令异常。状态为 Initial 时，相应状态宜为初始常量值。状态为 Clean 时，相应状态可能与初始值不同，但与最近一次上下文切换时存储的值一致。状态为 Dirty 时，自上次上下文保存以来，相应状态可能已发生修改。'''

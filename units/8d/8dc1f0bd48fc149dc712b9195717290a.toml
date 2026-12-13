@@ -1,7 +1,7 @@
 unit_id = "8dc1f0bd48fc149dc712b9195717290a"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mip_seip_mie_seie_op]#If supervisor mode is implemented, bits csr:mip[seip] and csr:mie[seie] are
 the interrupt-pending and interrupt-enable bits for supervisor-level external interrupts.#
@@ -18,4 +18,7 @@ controller#, but [#norm:mip_seip_wrcsr]#the signal from the interrupt controller
 calculate the value written to csr::[seip]. Only the software-writable csr::[seip] bit
 participates in the read-modify-write sequence of a insn:csrrs[] or insn:csrrc[] instruction.#'''
 zh = '''
-'''
+[#norm:mip_seip_mie_seie_op]##若实现监管模式，csr:mip[seip] 和 csr:mie[seie] 位分别是监管级外部中断的中断待处理位和中断使能位。##
+[#norm:mip_seip_acc]##csr::[seip] 在 csr:mip[] 中可写##，M 模式软件可写入该位，以向 S 模式指示有外部中断待处理。此外，平台级中断控制器可产生监管级外部中断。
+[#norm:intr_sei_op]##监管级外部中断的待处理状态由软件可写的 csr::[seip] 位与来自外部中断控制器的信号的逻辑或决定。##
+[#norm:mip_seip_rdcsr]##使用 CSR 指令读取 csr:mip[] 时，目标寄存器 __rd__ 中返回的 csr::[seip] 位值，是软件可写位与来自中断控制器的中断信号的逻辑或##，但[#norm:mip_seip_wrcsr]##计算写入 csr::[seip] 的值时，不使用来自中断控制器的信号。只有软件可写的 csr::[seip] 位参与 insn:csrrs[] 或 insn:csrrc[] 指令的读-改-写序列。##'''

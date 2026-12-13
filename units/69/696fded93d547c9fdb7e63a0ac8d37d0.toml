@@ -1,7 +1,7 @@
 unit_id = "696fded93d547c9fdb7e63a0ac8d37d0"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 A synchronous trap that has been delegated to HS-mode (using `medeleg`)
 is further delegated to VS-mode if V=1 before the trap and the
@@ -12,4 +12,4 @@ specifically to be writable or zero, as enumerated in
 instruction address-misaligned exceptions, must be writable if
 IALIGN=32.'''
 zh = '''
-'''
+陷入前 V=1 且 `hedeleg` 的相应位已置位时，已（使用 `medeleg`）委托给 HS 模式的同步陷阱会进一步委托给 VS 模式。`hedeleg` 的每一位均应为可写或只读零。`hedeleg` 的许多位应按要求为可写或零，具体枚举见 <<hedeleg-bits>>。若 IALIGN=32，对应指令地址非对齐异常的位 0 应可写。'''

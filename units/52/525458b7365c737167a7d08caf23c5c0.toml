@@ -1,7 +1,7 @@
 unit_id = "525458b7365c737167a7d08caf23c5c0"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 If supervisor mode is implemented, bits `mip`.SEIP and `mie`.SEIE are
 the interrupt-pending and interrupt-enable bits for supervisor-level
@@ -19,4 +19,4 @@ calculate the value written to SEIP. Only the software-writable SEIP bit
 participates in the read-modify-write sequence of a CSRRS or CSRRC
 instruction.'''
 zh = '''
-'''
+若实现监管模式，`mip`.SEIP 和 `mie`.SEIE 位分别是监管级外部中断的中断待处理位和中断使能位。SEIP 在 `mip` 中可写，M 模式软件可写入该位，以向 S 模式指示有外部中断待处理。此外，平台级中断控制器可产生监管级外部中断。监管级外部中断的待处理状态由软件可写的 SEIP 位与来自外部中断控制器的信号的逻辑或决定。使用 CSR 指令读取 `mip` 时，`rd` 目标寄存器中返回的 SEIP 位值，是软件可写位与来自中断控制器的中断信号的逻辑或，但计算写入 SEIP 的值时，不使用来自中断控制器的信号。只有软件可写的 SEIP 位参与 CSRRS 或 CSRRC 指令的读-改-写序列。'''

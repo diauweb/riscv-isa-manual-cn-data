@@ -1,7 +1,7 @@
 unit_id = "c2ec37d62c8112f1d23ad6ee05dd4283"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Traps never transition from a more-privileged mode to a less-privileged
 mode. For example, if M-mode has delegated illegal-instruction
@@ -12,4 +12,4 @@ example, if M-mode has delegated illegal-instruction exceptions to
 S-mode, and S-mode software later executes an illegal instruction, the
 trap is taken in S-mode.'''
 zh = '''
-'''
+陷阱绝不会从较高特权模式转移到较低特权模式。例如，若 M 模式已将非法指令异常委派给 S 模式，随后 M 模式软件执行了一条非法指令，则陷阱在 M 模式中处理，而不会委派给 S 模式。相比之下，陷阱可在同一特权级内处理。沿用同一示例，若 M 模式已将非法指令异常委派给 S 模式，随后 S 模式软件执行了一条非法指令，则陷阱在 S 模式中处理。'''

@@ -1,7 +1,7 @@
 unit_id = "2a5b0f62cc81d8b57f810189e0c65795"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 To be forward-compatible with future revisions of this standard,
 software that interprets a nonzero value from `mtinst` or `htinst` must
@@ -14,4 +14,4 @@ instruction; rather, software must also confirm that bits 63:32 of
 64-bit `mtinst` that are nonzero in bits 63:32 yet may coincidentally
 have in bits 31:0 the same bit patterns as standard RV64 instructions.'''
 zh = '''
-'''
+为了与本标准的后续版本保持前向兼容，解释 `mtinst` 或 `htinst` 中非零值的软件应全面验证该值符合上述情况之一。例如，对于 RV64，仅发现 `mtinst` 的位 6:0 为 `0000011` 且位 14:12 为 `010`，并不足以判定第一种情况适用且触发陷阱的指令是标准 LW 指令；软件还应确认 `mtinst` 的位 63:32 全部为 0。未来的标准可能会为 64 位 `mtinst` 定义新的值，这些值的位 63:32 非零，但位 31:0 的位模式可能恰好与标准 RV64 指令相同。'''

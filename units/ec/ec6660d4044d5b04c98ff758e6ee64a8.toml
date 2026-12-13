@@ -1,7 +1,7 @@
 unit_id = "ec6660d4044d5b04c98ff758e6ee64a8"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -10,4 +10,9 @@ The csr:instret[] definition above is intended to ensure that the counter increm
 In cases where an instruction is emulated by software running in a privilege mode that is inhibited in csr:minstretcfg[], the emulation routine must emulate the csr:instret[] increment.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+上述 csr:instret[] 定义旨在确保计数器以可预测的方式递增。例如，假设 csr:minstretcfg[] 的配置使除 U 模式外的所有模式均禁止计数。即使用户模式下的一条加载指令发生页错误或其他异常，它也应当只使计数器递增一次。按照此定义，该加载指令出错的那次执行不会使计数器递增（因为它不退休），处理程序中的指令也不会使其递增（因为它们在禁止计数的模式下执行），其中包括 xRET（可以认为它在未禁止计数的模式下退休，但它源自禁止计数的模式）。只有当该加载指令重新执行并退休后，才会使 csr:instret[] 递增。
+
+若指令由运行在某个特权模式下的软件模拟，且 csr:minstretcfg[] 禁止在该特权模式下计数，则模拟例程应模拟 csr:instret[] 的递增。
+===='''

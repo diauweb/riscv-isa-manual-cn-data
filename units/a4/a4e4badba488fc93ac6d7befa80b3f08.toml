@@ -1,7 +1,7 @@
 unit_id = "a4e4badba488fc93ac6d7befa80b3f08"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -12,4 +12,7 @@ zero, so as to enable emulation of the F extension for both S-mode and
 U-mode via invisible traps into M-mode.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+对于实现了 S 模式但未实现 F 扩展的实现，可以将 FS 字段设为只读 0，也可以不这样做。其中一些实现会选择__不__将 FS 字段设为只读 0，以便通过对软件不可见的方式陷入 M 模式，为 S 模式和 U 模式模拟 F 扩展。
+===='''

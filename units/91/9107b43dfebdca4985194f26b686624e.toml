@@ -1,7 +1,7 @@
 unit_id = "9107b43dfebdca4985194f26b686624e"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 * [#norm:ssccfg_illegal_sireg_cde0]#attempts to access any `sireg*` when `menvcfg`.CDE = 0;#
 * [#norm:ssccfg_illegal_sireg3_6]#attempts to access `sireg3` or `sireg6`;#
@@ -10,4 +10,7 @@ en = '''
 selected by `siselect` is not delegated to S-mode (the corresponding bit
 in `mcounteren` = 0).#'''
 zh = '''
-'''
+* [#norm:ssccfg_illegal_sireg_cde0]##`menvcfg`.CDE = 0 时尝试访问任何 `sireg*`##；
+* [#norm:ssccfg_illegal_sireg3_6]##尝试访问 `sireg3` 或 `sireg6`##；
+* [#norm:ssccfg_illegal_sireg4_5_xlen64]##XLEN = 64 时尝试访问 `sireg4` 或 `sireg5`##；
+* [#norm:ssccfg_illegal_sireg_not_delegated]##`siselect` = 0x41 时，或 `siselect` 选择的计数器未委派给 S 模式（`mcounteren` 中的相应位 = 0）时，尝试访问 `sireg*`##。'''

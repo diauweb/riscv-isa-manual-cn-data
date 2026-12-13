@@ -1,7 +1,7 @@
 unit_id = "775d79d518b5d93b62a74b16f08e67cb"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -15,4 +15,9 @@ of the standard calling convention, and so user-mode software cannot
 know when it is safe to disable the floating-point unit.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+许多协处理器扩展仅在有限的上下文中使用，因此软件可在使用完毕后安全地取消配置甚至禁用相应部件。这降低了具有大量状态的协处理器的上下文切换开销。
+
+我们将浮点状态与其他扩展状态分开处理，因为存在浮点部件时，浮点寄存器是标准调用约定的一部分，所以用户模式软件无法确定何时禁用浮点部件是安全的。
+===='''

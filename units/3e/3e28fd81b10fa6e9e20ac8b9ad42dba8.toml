@@ -1,7 +1,7 @@
 unit_id = "3e28fd81b10fa6e9e20ac8b9ad42dba8"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -250,4 +250,237 @@ It expands to `sd rs2', offset(rs1')`.
 
 Included in: <<zclsd>>'''
 zh = '''
-'''
+====
+
+[[zclsd, Zclsd]]
+=== 压缩加载/存储对指令（Zclsd）
+
+Zclsd 依赖 Zilsd 和 Zca。其编码与 Zcf 重叠，因此与 Zcf 不兼容。
+
+Zclsd 新增以下 RV32 专用指令：
+
+[%header,cols="^1,^1,4,8"]
+|===
+|RV32
+|RV64
+|助记符
+|指令
+
+|是
+|否
+|c.ldsp rd, offset(sp)
+|<<#insns-cldsp>>
+
+|是
+|否
+|c.sdsp rs2, offset(sp)
+|<<#insns-csdsp>>
+
+|是
+|否
+|c.ld rd', offset(rs1')
+|<<#insns-cld>>
+
+|是
+|否
+|c.sd rs2', offset(rs1')
+|<<#insns-csd>>
+
+|===
+
+=== 使用 x0 作为操作数
+
+目的寄存器为 `x0` 的 LD 指令按与其他加载指令相同的方式处理，但会完全丢弃结果，且不写入 x1。
+对于 C.LDSP，以 `x0` 为目的寄存器的编码保留。
+
+若将 `x0` 用作 SD 或 C.SDSP 的 `src`，则整个 64 位操作数为零——即不访问寄存器 `x1`。
+
+C.LD 和 C.SD 指令只能使用 `x8-15`。
+
+=== 异常处理
+
+就 RVWMO 和异常处理而言，LD 和 SD 指令被视为非对齐加载和存储，并附加一项约束：有效地址为 4 的倍数的 LD 或 SD 指令会产生两个 4 字节内存操作。
+
+NOTE: 此定义允许 LD 和 SD 指令恰好产生一次内存访问，无论其对齐情况如何。
+若将有效地址按 4 字节对齐的指令分解为两个 32 位操作，则不约束这些操作的执行顺序，并保证每个操作都是原子操作。
+这些分解后的序列可中断。
+后续操作可能发生异常，使同一指令中先前操作的效果可见。
+
+NOTE: 除上述 4 字节约束外，软件不应当对这些指令可能产生的访问次数或顺序作任何假设。
+例如，若存储操作被中断，则从中断处理程序返回后，该操作可能会重写相同的字节。
+
+<<<
+
+=== 指令
+[#insns-ld,reftext="将双字加载到寄存器对，32 位编码"]
+==== ld
+
+概要::
+将双字加载到偶/奇寄存器对，32 位编码
+
+助记符::
+ld rd, offset(rs1)
+
+编码（RV32）::
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 7,  name: 0x3,    attr: ['LOAD'], type: 8},
+  {bits: 5,  name: 'rd', attr: ['dest, dest[0]=0'], type: 2},
+  {bits: 3,  name: 0x3, attr: ['width=D'], type: 8},
+  {bits: 5,  name: 'rs1', attr: ['base'], type: 4},
+  {bits: 12, name: 'imm[11:0]', attr: ['offset[11:0]'], type: 3},
+]}
+....
+
+描述::
+将 64 位值加载到寄存器 `rd` 和 `rd+1` 中。
+有效地址通过将寄存器 rs1 的值与符号扩展后的 12 位偏移量相加获得。
+
+包含于：<<zilsd>>
+
+<<<
+
+[#insns-sd,reftext="存储寄存器对中的双字，32 位编码"]
+==== sd
+
+概要::
+存储偶/奇寄存器对中的双字，32 位编码
+
+助记符::
+sd rs2, offset(rs1)
+
+编码（RV32）::
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 7,  name: 0x23,   attr: ['STORE'], type: 8},
+  {bits: 5,  name: 'imm[4:0]', attr: ['offset[4:0]'], type: 3},
+  {bits: 3,  name: 0x3, attr: ['width=D'], type: 8},
+  {bits: 5,  name: 'rs1', attr: ['base'], type: 4},
+  {bits: 5,  name: 'rs2', attr: ['src, src[0]=0'], type: 4},
+  {bits: 7,  name: 'imm[11:5]', attr: ['offset[11:5]'], type: 3},
+]}
+....
+
+描述::
+存储寄存器 `rs2` 和 `rs2+1` 中的 64 位值。
+有效地址通过将寄存器 rs1 的值与符号扩展后的 12 位偏移量相加获得。
+
+包含于：<<zilsd>>
+
+<<<
+
+[#insns-cldsp,reftext="基于栈指针将双字加载到寄存器对，16 位编码"]
+==== c.ldsp
+
+概要::
+基于栈指针将双字加载到偶/奇寄存器对，16 位编码
+
+助记符::
+c.ldsp rd, offset(sp)
+
+编码（RV32）::
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 2, name: 0x2,      type: 8, attr: ['C2']},
+  {bits: 5, name: 'imm',    type: 3, attr: ['offset[4:3|8:6]']},
+  {bits: 5, name: 'rd',     type: 2, attr: ['dest≠0, dest[0]=0']},
+  {bits: 1, name: 'imm',    type: 3, attr: ['offset[5]']},
+  {bits: 3, name: 0x3,      type: 8, attr: ['C.LDSP']},
+], config: {bits: 16}}
+....
+
+描述::
+将以栈指针为基准的相对地址处的 64 位值加载到寄存器 `rd'` 和 `rd'+1` 中。其有效地址的计算方法是：将零扩展后的偏移量乘以 8，再与栈指针 `x2` 相加。该指令展开为 `ld rd, offset(x2)`。C.LDSP 仅当 __rd__&#x2260;x0 时有效；__rd__=x0 的编码点保留。
+
+包含于：<<zclsd>>
+
+<<<
+
+[#insns-csdsp,reftext="基于栈指针存储寄存器对中的双字，16 位编码"]
+==== c.sdsp
+
+概要::
+基于栈指针存储偶/奇寄存器对中的双字，16 位编码
+
+助记符::
+c.sdsp rs2, offset(sp)
+
+编码（RV32）::
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 2, name: 0x2,      type: 8, attr: ['C2']},
+  {bits: 5, name: 'rs2',    type: 4, attr: ['src, src[0]=0']},
+  {bits: 6, name: 'imm',    type: 3, attr: ['offset[5:3|8:6]']},
+  {bits: 3, name: 0x7,      type: 8, attr: ['C.SDSP']},
+], config: {bits: 16}}
+....
+
+描述::
+将寄存器 `rs2'` 和 `rs2'+1` 中的 64 位值存储到以栈指针为基准的相对地址处。其有效地址的计算方法是：将__零__扩展后的偏移量乘以 8，再与栈指针 `x2` 相加。该指令展开为 `sd rs2, offset(x2)`。
+
+包含于：<<zclsd>>
+
+<<<
+
+[#insns-cld,reftext="将双字加载到寄存器对，16 位编码"]
+==== c.ld
+
+概要::
+将双字加载到偶/奇寄存器对，16 位编码
+
+助记符::
+c.ld rd', offset(rs1')
+
+编码（RV32）::
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 2, name: 0x0,       type: 8, attr: ['C0']},
+  {bits: 3, name: 'rd`',     type: 2, attr: ['dest, dest[0]=0']},
+  {bits: 2, name: 'imm',     type: 3, attr: ['offset[7:6]']},
+  {bits: 3, name: 'rs1`',    type: 4, attr: ['base']},
+  {bits: 3, name: 'imm',     type: 3, attr: ['offset[5:3]']},
+  {bits: 3, name: 0x3,       type: 8, attr: ['C.LD']},
+], config: {bits: 16}}
+....
+
+描述::
+将 64 位值加载到寄存器 `rd'` 和 `rd'+1` 中。
+其有效地址的计算方法是：将零扩展后的偏移量乘以 8，再与寄存器 rs1' 中的基地址相加。
+
+包含于：<<zclsd>>
+
+<<<
+
+[#insns-csd,reftext="存储寄存器对中的双字，16 位编码"]
+==== c.sd
+
+概要::
+存储偶/奇寄存器对中的双字，16 位编码
+
+助记符::
+c.sd rs2', offset(rs1')
+
+编码（RV32）::
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 2, name: 0x0,      type: 8, attr: ['C0']},
+  {bits: 3, name: 'rs2`',   type: 4, attr: ['src, src[0]=0']},
+  {bits: 2, name: 'imm',    type: 3, attr: ['offset[7:6]']},
+  {bits: 3, name: 'rs1`',   type: 4, attr: ['base']},
+  {bits: 3, name: 'imm',    type: 3, attr: ['offset[5:3]']},
+  {bits: 3, name: 0x7,      type: 8, attr: ['C.SD']},
+], config: {bits: 16}}
+....
+
+描述::
+存储寄存器 `rs2'` 和 `rs2'+1` 中的 64 位值。
+其有效地址的计算方法是：将零扩展后的偏移量乘以 8，再与寄存器 rs1' 中的基地址相加。
+该指令展开为 `sd rs2', offset(rs1')`。
+
+包含于：<<zclsd>>'''

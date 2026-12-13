@@ -1,7 +1,7 @@
 unit_id = "b75a2adc781915bf54c5e7c8a1b4729c"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -17,4 +17,9 @@ addresses are treated as though the current XLEN were set to MPP’s XLEN,
 following the rules in <<xlen-control>>.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+设计 MPRV 和 MXR 机制旨在提高 M 模式例程的效率，这些例程用于模拟硬件未提供的功能，例如非对齐加载和存储。MPRV 使软件无须执行地址转换。MXR 则允许从标记为仅可执行的页加载指令字。
+
+当前特权模式与 MPP 指定的特权模式可能采用不同的 XLEN 设置。MPRV=1 时，按照 <<xlen-control>> 中的规则，处理加载和存储的内存地址时如同当前 XLEN 已设为 MPP 的 XLEN。
+===='''

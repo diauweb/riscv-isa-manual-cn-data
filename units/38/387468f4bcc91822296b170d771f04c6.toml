@@ -1,7 +1,7 @@
 unit_id = "387468f4bcc91822296b170d771f04c6"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:sscsrind_csrs_access_control]#If extension Smstateen is implemented together with Smcsrind, bit 60 of
 state-enable register `mstateen0` controls access to `siselect`, `sireg*`,
@@ -12,4 +12,4 @@ not affect the accessibility of any state when in M-mode, only in less
 privileged modes. For more explanation, see the documentation for
 extension Smstateen in <<smstateen>>.'''
 zh = '''
-'''
+[#norm:sscsrind_csrs_access_control]##若 Smstateen 扩展与 Smcsrind 一同实现，状态使能寄存器 `mstateen0` 的位 60 控制对 `siselect`、`sireg*`、`vsiselect` 和 `vsireg*` 的访问。当 `mstateen0`[60]=0 时，在特权低于 M 模式的模式下尝试访问这些 CSR 之一，会触发非法指令异常。##与往常一样，状态使能 CSR 不影响 M 模式下任何状态的可访问性，只影响较低特权模式下的可访问性。有关更多说明，见 <<smstateen>> 中关于 Smstateen 扩展的文档。'''

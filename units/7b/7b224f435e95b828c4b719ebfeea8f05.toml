@@ -1,7 +1,7 @@
 unit_id = "7b224f435e95b828c4b719ebfeea8f05"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The base machine-level architecture supports only unresumable
 non-maskable interrupts (UNMIs), where the NMI jumps to a handler in
@@ -10,4 +10,4 @@ values. If the hart had been executing machine-mode code in a trap
 handler, the previous values in `mepc` and `mcause` would not be
 recoverable and so execution is not generally resumable.'''
 zh = '''
-'''
+基础机器级架构仅支持不可恢复不可屏蔽中断（UNMI）。发生 NMI 时，会跳转到机器模式下的处理程序，并覆盖 `mepc` 和 `mcause` 寄存器的当前值。若硬件线程此前正在陷阱处理程序中执行机器模式代码，则无法恢复 `mepc` 和 `mcause` 中原来的值，因此通常不能恢复执行。'''

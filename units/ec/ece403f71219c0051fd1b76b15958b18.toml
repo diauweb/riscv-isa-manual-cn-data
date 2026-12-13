@@ -1,7 +1,7 @@
 unit_id = "ece403f71219c0051fd1b76b15958b18"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -70,4 +70,37 @@ supervisor level.)
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+当 V=0 时，使用不支持的 MODE 值写入 `vsatp` 时，要么像 `satp` 一样忽略该写入，要么按通常方式将 `vsatp` 的字段视为 **WARL** 字段。然而，当 V=1 时，若使用不支持的 MODE 值写入 `satp`，则__会__忽略该写入，且不会实际写入 `vsatp`。
+
+当 V=0 时，`vsatp` 不直接影响机器行为，除非使用虚拟机加载/存储（HLV、HLVX 或 HSV）或 `mstatus` 寄存器中的 MPRV 特性来执行加载或存储，并__视同__ V=1。
+
+=== 虚拟机监控器指令
+
+虚拟机监控器扩展新增了虚拟机加载和存储指令，以及 2 条特权屏障指令。
+
+==== 虚拟机监控器的虚拟机加载与存储指令
+
+//hypv-virt-load-and-store.edn
+
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 7, name: 'opcode',    type: 3, attr: ['7','SYSTEM', 'SYSTEM', 'SYSTEM']},
+  {bits: 5, name: 'rd',  type: 5, attr: ['5','dest', 'dest', '0']},
+  {bits: 3, name: 'funct3',    type: 5, attr: ['3','PRIVM', 'PRIVM', 'PRIVM']},
+  {bits: 5, name: 'rs1',    type: 4, attr: ['5','addr', 'addr', 'addr']},
+  {bits: 5, name: 'rs2',    type: 4, attr: ['5','[U]', 'HLVX', 'src']},
+  {bits: 7, name: 'funct7',        type: 5, attr: ['7','HLV.width', 'HLVX.HU/WU', 'HSV.width']},
+], config: {bits: 32}}
+....
+
+虚拟机监控器的虚拟机加载和存储指令仅在 M 模式或 HS 模式下有效，或在 `hstatus`.HU=1 时的 U 模式下有效。每条指令均按 V=1 的情形执行一次显式访存，即采用适用于 VS 模式或 VU 模式访存的地址转换与保护机制以及字节序。`hstatus` 的 SPVP 字段控制此次访问的特权级。SPVP=0 时，显式访存按处于 VU 模式的情形执行；SPVP=1 时，则按处于 VS 模式的情形执行。与通常 V=1 时一样，采用两阶段地址转换，并忽略 HS 级 `sstatus`.SUM。HS 级 `sstatus`.MXR 使仅可执行页在两个地址转换阶段（VS 阶段和 G 阶段）均可读取，而 `vsstatus`.MXR 仅影响第一个转换阶段（VS 阶段）。
+
+RV32I 或 RV64I 的每条加载指令 LB、LBU、LH、LHU、LW、LWU 和 LD，均有对应的虚拟机加载指令：HLV.B、HLV.BU、HLV.H、HLV.HU、HLV.W、HLV.WU 和 HLV.D。RV32I 或 RV64I 的每条存储指令 SB、SH、SW 和 SD，均有对应的虚拟机存储指令：HSV.B、HSV.H、HSV.W 和 HSV.D。当然，HLV.WU、HLV.D 和 HSV.D 指令在 RV32 中无效。
+
+HLVX.HU 和 HLVX.WU 指令分别与 HLV.HU 和 HLV.WU 相同，区别在于地址转换期间以__执行__权限代替__读取__权限。也就是说，两个地址转换阶段均要求所读取的内存具有执行权限，但不要求读取权限。对于地址转换得到的监管级物理地址，监管级物理内存属性应同时授予__执行__和__读取__权限。（__监管级物理内存属性__是机器的物理内存属性经物理内存保护 <<pmp>> 针对监管级修改后所得的属性。）
+
+[NOTE]
+===='''

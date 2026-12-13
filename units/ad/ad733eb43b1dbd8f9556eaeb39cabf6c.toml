@@ -1,7 +1,7 @@
 unit_id = "ad733eb43b1dbd8f9556eaeb39cabf6c"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Delegated interrupts result in the interrupt being masked at the
 delegator privilege level. For example, if the supervisor timer
@@ -10,4 +10,4 @@ will not be taken when executing in M-mode. By contrast, if `mideleg`[5]
 is clear, STIs can be taken in any mode and regardless of current mode
 will transfer control to M-mode.'''
 zh = '''
-'''
+委派中断后，委派方特权级会屏蔽该中断。例如，若通过设置 `mideleg`[5] 将监管定时器中断（STI）委派给 S 模式，则在 M 模式下执行时不会触发 STI。反之，若 `mideleg`[5] 清零，则可在任何模式下触发 STI，且无论当前模式如何，都会将控制权转交给 M 模式。'''

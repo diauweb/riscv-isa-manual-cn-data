@@ -1,7 +1,7 @@
 unit_id = "51dd3ed3666a8c295a67572daebdefb7"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The VSXL field controls the effective XLEN for VS-mode (known as
 VSXLEN), which may differ from the XLEN for HS-mode (HSXLEN). When
@@ -11,4 +11,4 @@ shown in <<misabase>>. In particular, an
 implementation may make VSXL be a read-only field whose value always
 ensures that VSXLEN=HSXLEN.'''
 zh = '''
-'''
+VSXL 字段控制 VS 模式的有效 XLEN（称为 VSXLEN），其值可能不同于 HS 模式的 XLEN（HSXLEN）。HSXLEN=32 时，VSXL 字段不存在，且 VSXLEN=32。HSXLEN=64 时，VSXL 是 *WARL* 字段，其编码与 `misa` 的 MXL 字段相同，如 <<misabase>> 所示。具体而言，实现可将 VSXL 设为只读字段，其值始终确保 VSXLEN=HSXLEN。'''

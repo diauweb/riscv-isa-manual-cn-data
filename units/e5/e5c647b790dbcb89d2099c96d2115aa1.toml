@@ -1,7 +1,7 @@
 unit_id = "e5c647b790dbcb89d2099c96d2115aa1"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -14,4 +14,7 @@ SFENCE.VMA is necessary, beyond what would ordinarily be required for a
 world switch.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+只有在刻意构造的场景中，同一内存管理数据结构才会同时按小端序和大端序加以解释。实践中，运行时仅在世界切换时更改 SBE，此时无论旧的还是新的内存管理数据结构，都不会以另一种字节序重新解释。在这种情况下，除世界切换通常所需的指令外，无须额外执行 SFENCE.VMA。
+===='''

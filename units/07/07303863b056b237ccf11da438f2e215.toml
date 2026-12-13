@@ -1,7 +1,7 @@
 unit_id = "07303863b056b237ccf11da438f2e215"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -10,4 +10,7 @@ loads to the memory-mapped `mtime` register, or emulate this
 functionality on behalf of less-privileged modes in M-mode software.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+实现能将读取 `time` 和 `timeh` CSR 的操作转换为对内存映射寄存器 `mtime` 的加载，也能由 M 模式软件代表较低特权模式模拟此功能。
+===='''

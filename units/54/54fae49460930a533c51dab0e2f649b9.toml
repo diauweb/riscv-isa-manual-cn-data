@@ -1,7 +1,7 @@
 unit_id = "54fae49460930a533c51dab0e2f649b9"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -12,4 +12,7 @@ their context to be saved and restored to service asynchronous
 interrupts, unless the interrupt results in a user-level context swap.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+在任何合理的使用场景中，用户级与监管级之间的上下文切换次数应当远多于切换到其他特权级的上下文切换次数。请注意，协处理器处理异步中断时，通常无须保存和恢复其上下文，除非该中断导致用户级上下文切换。
+===='''

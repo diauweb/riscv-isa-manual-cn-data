@@ -1,7 +1,7 @@
 unit_id = "0e6a6b39e6cd84a89f22e6d2f3c2cc9b"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -54,4 +54,27 @@ for an illegal-instruction trap.
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+具体而言，以下情况会引发虚拟指令异常：
+
+* 在 VS 模式下，当 `hcounteren` 中的对应位为 0 且 `mcounteren` 中的同一位为 1 时，尝试访问非高半部计数器 CSR；
+* 在 VS 模式下，若 XLEN=32，当 `hcounteren` 中的对应位为 0 且 `mcounteren` 中的同一位为 1 时，尝试访问高半部计数器 CSR；
+* 在 VU 模式下，当 `hcounteren` 或 `scounteren` 中的对应位为 0，且 `mcounteren` 中的同一位为 1 时，尝试访问非高半部计数器 CSR；
+* 在 VU 模式下，若 XLEN=32，当 `hcounteren` 或 `scounteren` 中的对应位为 0，且 `mcounteren` 中的同一位为 1 时，尝试访问高半部计数器 CSR；
+* 在 VS 模式或 VU 模式下，尝试执行虚拟机监控器指令（HLV、HLVX、HSV 或 HFENCE）；
+* 在 VS 模式或 VU 模式下，假定 `mstatus`.TVM=0，若同样的访问（读/写）在 HS 模式下会得到允许，则尝试访问已实现的非高半部虚拟机监控器 CSR 或 VS CSR；
+* 在 VS 模式或 VU 模式下，若 XLEN=32，假定 `mstatus`.TVM=0，且对该 CSR 对应的低半部 CSR 的同样访问（读/写）在 HS 模式下会得到允许，则尝试访问已实现的高半部虚拟机监控器 CSR 或高半部 VS CSR；
+* 在 VU 模式下，当 `mstatus`.TW=0 时尝试执行 WFI，或尝试执行监管指令（SRET 或 SFENCE）；
+* 在 VU 模式下，假定 `mstatus`.TVM=0，若同样的访问（读/写）在 HS 模式下会得到允许，则尝试访问已实现的非高半部监管 CSR；
+* 在 VU 模式下，若 XLEN=32，假定 `mstatus`.TVM=0，且对该 CSR 对应的低半部 CSR 的同样访问在 HS 模式下会得到允许，则尝试访问已实现的高半部监管 CSR；
+* 在 VS 模式下，当 `hstatus`.VTW=1 且 `mstatus`.TW=0 时，尝试执行 WFI，但该指令在由实现确定的有界时间内完成的情况除外；
+* 在 VS 模式下，当 `hstatus`.VTSR=1 时，尝试执行 SRET；
+* 在 VS 模式下，当 `hstatus`.VTVM=1 时，尝试执行 SFENCE.VMA 或 SINVAL.VMA 指令，或访问 `satp`。
+
+RISC-V 特权架构的其他扩展可增加 V=1 时引发虚拟指令异常的情形。
+
+发生虚拟指令陷阱时，`mtval` 或 `stval` 的写入方式与非法指令陷阱相同。
+
+[NOTE]
+===='''

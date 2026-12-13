@@ -1,7 +1,7 @@
 unit_id = "243f195bf273e945d583697fdf0c0060"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mstatus_fs_imprecise]#Implementations may choose to track the dirtiness of the floating-point
 register state imprecisely by reporting the state to be dirty even when
@@ -14,4 +14,5 @@ On other implementations,
 are Off and Dirty, and an attempt to set FS to Initial or Clean causes
 it to be set to Dirty.#'''
 zh = '''
-'''
+[#norm:mstatus_fs_imprecise]##实现可选择不精确地跟踪浮点寄存器状态是否为脏，即使该状态未发生修改，也将其报告为脏。在某些实现上，一些不修改浮点状态的指令可能会使状态从 Initial 或 Clean 转变为 Dirty。##
+在另一些实现上，[#norm:mstatus_fs_no_dirty_track]##可能完全不跟踪状态是否为脏，此时 FS 的有效状态为 Off 和 Dirty；尝试将 FS 设置为 Initial 或 Clean，会使其转而成为 Dirty。##'''

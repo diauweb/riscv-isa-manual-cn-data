@@ -1,7 +1,7 @@
 unit_id = "14cda151687d46252701e15479fc5d8e"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 These conditions for an interrupt trap to occur must be evaluated in a
 bounded amount of time from when an interrupt becomes, or ceases to be,
@@ -10,4 +10,4 @@ execution of an __x__RET instruction or an explicit write to a CSR on
 which these interrupt trap conditions expressly depend (including `mip`,
 `mie`, `mstatus`, and `mideleg`).'''
 zh = '''
-'''
+自中断在 `mip` 中开始或停止处于待处理状态之时起，应在有界时间内判定这些中断陷阱条件，并且还应在执行 __x__RET 指令后，或显式写入这些中断陷阱条件明确依赖的 CSR（包括 `mip`、`mie`、`mstatus` 和 `mideleg`）后，立即进行判定。'''

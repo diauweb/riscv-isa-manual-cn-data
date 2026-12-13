@@ -1,7 +1,7 @@
 unit_id = "74b5f2d9c31115802b45614a6b3e1617"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -11,4 +11,7 @@ reason to require they return zero in those cases, as the `misa`
 register indicates whether they exist.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+在 1.9.1 版及更早版本中，对于仅有 M 模式，或具有 M/U 模式但无 N 的硬件线程，这些寄存器存在，但硬连线为 0。在这些情况下，没有理由要求它们返回 0，因为 `misa` 寄存器会指示它们是否存在。
+===='''

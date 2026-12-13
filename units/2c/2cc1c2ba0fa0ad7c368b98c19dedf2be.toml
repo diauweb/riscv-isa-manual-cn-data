@@ -1,7 +1,7 @@
 unit_id = "2cc1c2ba0fa0ad7c368b98c19dedf2be"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 .Synchronous exception priority when the hypervisor extension is implemented.
 [%autowidth,float="center",align="center",cols="<,>,<",options="header"]
@@ -42,4 +42,41 @@ or access fault
 &#160;&#160;&#160;Load/store/AMO address misaligned
 |==='''
 zh = '''
-'''
+.实现虚拟机监控器扩展时的同步异常优先级
+[%autowidth,float="center",align="center",cols="<,>,<",options="header"]
+|===
+|优先级 |异常代码 |描述
+|__最高__ |3 |指令地址断点
+
+| .>|12, 20, 1 |指令地址转换期间： +
+&#160;&#160;&#160;首次遇到的页错误、客户机页错误或访问
+故障
+
+| .>|1 |使用指令物理地址时： +
+&#160;&#160;&#160;指令访问故障
+
+| |2 +
+22 +
+0 +
+8, 9, 10, 11 +
+3 +
+3|非法指令 +
+虚拟指令 +
+指令地址非对齐 +
+环境调用 +
+环境断点 +
+&#160;&#160;&#160;加载/存储/AMO 地址断点
+
+| .>|4,6 |可选： +
+&#160;&#160;&#160;加载/存储/AMO 地址非对齐
+
+| .>|13, 15, 21, 23, 5, 7 |显式访存的地址转换期间： +
+&#160;&#160;&#160;首次遇到的页错误、客户机页错误
+或访问故障
+
+| .>|5, 7 |使用显式访存的物理地址时： +
+&#160;&#160;&#160;加载/存储/AMO 访问故障
+
+.>|__最低__ .>|4, 6 |若未按更高优先级处理： +
+&#160;&#160;&#160;加载/存储/AMO 地址非对齐
+|==='''

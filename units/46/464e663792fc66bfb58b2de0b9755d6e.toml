@@ -1,7 +1,7 @@
 unit_id = "464e663792fc66bfb58b2de0b9755d6e"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 * [#norm:zicfiss_m_menvcfg_sse]#If the privilege mode is less than M and csr:menvcfg[sse] is 0, an
   illegal-instruction exception is raised.#
@@ -13,4 +13,8 @@ en = '''
   a virtual-instruction exception is raised.#
 * [#norm:zicfiss_sse_access]#Otherwise, the access is allowed.#'''
 zh = '''
-'''
+* [#norm:zicfiss_m_menvcfg_sse]##若当前特权级低于 M 且 csr:menvcfg[sse] 为 0，则引发非法指令异常。##
+* [#norm:zicfiss_u_senvcfg_sse]##否则，若处于 U 模式且 csr:senvcfg[sse] 为 0，则引发非法指令异常。##
+* [#norm:zicfiss_vs_henvcfg_sse]##否则，若处于 VS 模式且 csr:henvcfg[sse] 为 0，则引发虚拟指令异常。##
+* [#norm:zicfiss_vu_senvcfg_sse]##否则，若处于 VU 模式且 csr:senvcfg[sse] 为 0，则引发虚拟指令异常。##
+* [#norm:zicfiss_sse_access]##否则，允许此次访问。##'''

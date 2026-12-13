@@ -1,7 +1,7 @@
 unit_id = "b414629d24939e7b8f62a507b9ae0760"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The `cycle`, `instret`, and `hpmcountern` CSRs are read-only shadows of
 `mcycle`, `minstret`, and `mhpmcounter n`, respectively. The `time` CSR
@@ -12,4 +12,4 @@ respectively. When XLEN=32, the `timeh` CSR is a read-only shadow of the
 upper 32 bits of the memory-mapped `mtime` register, while `time`
 shadows only the lower 32 bits of `mtime`.'''
 zh = '''
-'''
+`cycle`、`instret` 和 `hpmcountern` CSR 分别是 `mcycle`、`minstret` 和 `mhpmcounter n` 的只读映像。`time` CSR 是内存映射寄存器 `mtime` 的只读映像。同理，当 XLEN=32 时，`cycleh`、`instreth` 和 `hpmcounternh` CSR 分别是 `mcycleh`、`minstreth` 和 `mhpmcounternh` 的只读映像。当 XLEN=32 时，`timeh` CSR 是内存映射寄存器 `mtime` 高 32 位的只读映像，而 `time` 仅映像 `mtime` 的低 32 位。'''

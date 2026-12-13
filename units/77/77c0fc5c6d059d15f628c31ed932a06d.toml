@@ -1,7 +1,7 @@
 unit_id = "77c0fc5c6d059d15f628c31ed932a06d"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -20,4 +20,11 @@ identifier (VMID).
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+`mstatus`.TVM 和 `hstatus`.VTVM 均不会使 HFENCE.VVMA 发生陷入。
+
+HFENCE.GVMA 仅在 `mstatus`.TVM=0 时的 HS 模式下有效，或在 M 模式下有效（与 `mstatus`.TVM 无关）。执行 HFENCE.GVMA 指令可保证，当前硬件线程已经可见的所有先前存储操作，均排在该硬件线程为 HFENCE.GVMA 之后的指令进行 G 阶段地址转换而执行的全部隐式读取之前。若操作数 __rs1__≠`x0`，则其指定一个右移 2 位的客户机物理地址；若操作数 __rs2__≠`x0`，则其指定一个虚拟机标识符（VMID）。
+
+[NOTE]
+===='''

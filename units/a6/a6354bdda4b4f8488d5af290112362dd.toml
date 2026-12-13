@@ -1,11 +1,12 @@
 unit_id = "a6354bdda4b4f8488d5af290112362dd"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mstatus_uxl_acc_mxlen64]#When MXLEN=64, if U-mode is not supported, then UXL is read-only zero.
 Otherwise, it is a *WARL* field that encodes the current value of UXLEN.#
 In particular, [#norm:mstatus_uxl_rdonly_mxlen64]#an implementation may make UXL be a read-only field whose
 value always ensures that UXLEN=MXLEN or UXLEN=SXLEN.#'''
 zh = '''
-'''
+[#norm:mstatus_uxl_acc_mxlen64]##MXLEN=64 时，若不支持 U 模式，则 UXL 只读为 0。否则，该字段为 **WARL** 字段，对 UXLEN 的当前值进行编码。##
+具体而言，[#norm:mstatus_uxl_rdonly_mxlen64]##实现可使 UXL 成为只读字段，其值始终保证 UXLEN=MXLEN 或 UXLEN=SXLEN。##'''

@@ -1,7 +1,7 @@
 unit_id = "0883f91c06ad65fb98f04d158942143c"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 NOTE: The current set of standard vector extensions do not vary
 supported element width with LMUL.  Some future extensions may support
@@ -14,4 +14,4 @@ csr:vtype[] to see if the configuration is supported, and an alternate
 code path should be provided if it is not. Alternatively, a profile
 can mandate the minimum SEW at each LMUL setting.'''
 zh = '''
-'''
+NOTE: 当前这组标准向量扩展不随 LMUL 改变支持的元素宽度。某些未来扩展可能仅在使用 LMUL 组合多个向量寄存器中的位时才支持更大的 SEW。在这种情况下，建议依赖较大 SEW 的软件尝试使用最大的 LMUL，从而使用最少的向量寄存器组，以增加能运行该代码的实现数量。设置 csr:vtype[] 后，需检查 csr:vtype[] 中的 csr::[vill] 位，以确定是否支持该配置；若不支持，则需提供备用代码路径。或者，配置集可规定每种 LMUL 设置下的最小 SEW。'''

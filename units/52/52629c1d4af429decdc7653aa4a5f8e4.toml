@@ -1,7 +1,7 @@
 unit_id = "52629c1d4af429decdc7653aa4a5f8e4"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 It is not unusual that hypervisors must emulate the instructions that
 raise virtual-instruction exceptions, to support nested hypervisors or
@@ -12,4 +12,4 @@ being conditionally delegated (by software) to HS-level. Consequently,
 virtual-instruction traps are expected typically to be handled faster
 than illegal-instruction traps.'''
 zh = '''
-'''
+虚拟机监控器常常需要模拟会引发虚拟指令异常的指令，以支持嵌套虚拟机监控器或满足其他需求。通常，机器级会直接将虚拟指令陷阱委托给 HS 级；而非法指令陷阱则可能先在 M 模式下处理，再由软件根据条件委托给 HS 级。因此，虚拟指令陷阱的处理通常有望快于非法指令陷阱。'''

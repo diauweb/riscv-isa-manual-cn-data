@@ -1,7 +1,7 @@
 unit_id = "c1f1b385d9b7771daaaceb2590b7193a"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 When a trap is delegated to S-mode, the `scause` register is written
 with the trap cause; the `sepc` register is written with the virtual
@@ -13,4 +13,4 @@ time of the trap; and the SIE field of `mstatus` is cleared. The
 `mcause`, `mepc`, and `mtval` registers and the MPP and MPIE fields of
 `mstatus` are not written.'''
 zh = '''
-'''
+当陷阱委派给 S 模式时，将陷阱原因写入 `scause` 寄存器；将触发陷阱的指令的虚拟地址写入 `sepc` 寄存器；将特定于异常的数据写入 `stval` 寄存器；将陷阱发生时的当前特权模式写入 `mstatus` 的 SPP 字段；将陷阱发生时 SIE 字段的值写入 `mstatus` 的 SPIE 字段；并将 `mstatus` 的 SIE 字段清零。不写入 `mcause`、`mepc` 和 `mtval` 寄存器以及 `mstatus` 的 MPP 和 MPIE 字段。'''

@@ -1,7 +1,7 @@
 unit_id = "0328e3ee3bb15acb839dcec032773084"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 A _transformation_ of the trapping instruction is written instead of
 simply a copy of the original instruction in order to minimize the
@@ -10,4 +10,4 @@ needed to emulate the instruction. An implementation may at any time
 reduce its effort by substituting zero in place of the transformed
 instruction.'''
 zh = '''
-'''
+为最大限度减轻硬件负担，同时仍向陷阱处理程序提供模拟该指令所需的信息，写入的是对触发陷阱的指令进行__转换__后得到的指令，而非原指令的简单副本。实现可随时用 0 代替转换后的指令，以减少自身工作量。'''

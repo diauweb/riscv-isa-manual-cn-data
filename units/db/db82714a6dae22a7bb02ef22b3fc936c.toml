@@ -1,7 +1,7 @@
 unit_id = "db82714a6dae22a7bb02ef22b3fc936c"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The `mip` register is an MXLEN-bit read/write register containing
 information on pending interrupts, while `mie` is the corresponding
@@ -11,4 +11,4 @@ Interrupt cause number _i_ (as reported in CSR `mcause`,
 `mie`. Bits 15:0 are allocated to standard interrupt causes only, while
 bits 16 and above are designated for platform use.'''
 zh = '''
-'''
+`mip` 寄存器是一个 MXLEN 位读/写寄存器，包含待处理中断的信息，而 `mie` 是相应的 MXLEN 位读/写寄存器，包含中断使能位。中断原因编号 __i__（如 CSR `mcause` 所报告，见 <<mcause>>）与 `mip` 和 `mie` 中的位 __i__ 对应。位 15:0 仅分配给标准中断原因，而位 16 及更高位指定供平台使用。'''

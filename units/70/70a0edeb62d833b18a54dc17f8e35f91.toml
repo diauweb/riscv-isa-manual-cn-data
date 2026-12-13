@@ -1,7 +1,7 @@
 unit_id = "70a0edeb62d833b18a54dc17f8e35f91"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 .Encoding of FS[1:0], VS[1:0], and XS[1:0] status fields
 [%autowidth,float="center",align="center",cols=">,<,<",options="header",]
@@ -21,4 +21,20 @@ None dirty, some clean +
 Some dirty
 |==='''
 zh = '''
-'''
+.FS[1:0]、VS[1:0] 和 XS[1:0] 状态字段的编码
+[%autowidth,float="center",align="center",cols=">,<,<",options="header",]
+|===
+|状态 |FS 和 VS 的含义 |XS 的含义
+|0 +
+1 +
+2 +
+3
+|Off（关闭） +
+Initial（初始） +
+Clean（干净） +
+Dirty（脏）
+|全部关闭 +
+无脏状态或干净状态，部分开启 +
+无脏状态，部分干净 +
+部分为脏状态
+|==='''

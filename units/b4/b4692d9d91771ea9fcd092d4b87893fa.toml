@@ -1,7 +1,7 @@
 unit_id = "b4692d9d91771ea9fcd092d4b87893fa"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Bits `mip`.MSIP and `mie`.MSIE are the interrupt-pending and
 interrupt-enable bits for machine-level software interrupts. MSIP is
@@ -13,4 +13,4 @@ if a platform standard supports the delivery of machine-level
 interprocessor interrupts through external interrupts (MEI) instead,
 then `mip`.MSIP and `mie`.MSIE may both be read-only zeros.'''
 zh = '''
-'''
+`mip`.MSIP 和 `mie`.MSIE 分别是机器级软件中断的中断待处理位和中断使能位。MSIP 在 `mip` 中为只读，并通过访问内存映射控制寄存器来写入，这些寄存器由远程硬件线程用于提供机器级处理器间中断。硬件线程可使用同一内存映射控制寄存器写入自己的 MSIP 位。若系统仅含单个硬件线程，或平台标准支持改为通过外部中断（MEI）传递机器级处理器间中断，则 `mip`.MSIP 和 `mie`.MSIE 均可为只读 0。'''

@@ -1,7 +1,7 @@
 unit_id = "f3357ebadf38780e48813890ac23d7a8"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -56,4 +56,37 @@ at the time HFENCE.VVMA executed. If operand __rs1__≠`x0`, it specifies a sing
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+尽管 LWU 和 HLV.WU 在 RV32 中无效，HLVX.WU 却有效。（对于 RV32，HLVX.WU 可视为 HLV.W 的变体，因为对 32 位值无须考虑符号扩展。）
+
+当 V=1 时，尝试执行虚拟机加载/存储指令（HLV、HLVX 或 HSV）会引发虚拟指令异常。当 `hstatus`.HU=0 时，在 U 模式下尝试执行上述任一指令会引发非法指令异常。
+
+[[hfence.vma]]
+==== 虚拟机监控器内存管理屏障指令
+
+//hypv-mm-fence.edn
+
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 7, name: 'opcode',    type: 3, attr: ['7', 'SYSTEM', 'SYSTEM']},
+  {bits: 5, name: 'rd',  type: 5, attr: ['5','0', '0']},
+  {bits: 3, name: 'funct3',    type: 5, attr: ['3','PRIV', 'PRIV']},
+  {bits: 5, name: 'rs1',    type: 4, attr: ['5','vaddr', 'gaddr']},
+  {bits: 5, name: 'rs2',    type: 4, attr: ['5','asid', 'vmid']},
+  {bits: 7, name: 'funct7',        type: 5, attr: ['7','HFENCE.VVMA', 'HFENCE.GVMA']},
+], config: {bits: 32}}
+....
+
+虚拟机监控器内存管理屏障指令 HFENCE.VVMA 和 HFENCE.GVMA 的功能与 SFENCE.VMA（<<sfence.vma>>）类似，但分别作用于 CSR `vsatp` 控制的 VS 级内存管理数据结构（HFENCE.VVMA），或 CSR `hgatp` 控制的客户机物理内存管理数据结构（HFENCE.GVMA）。SFENCE.VMA 指令仅适用于当前 `satp` 控制的内存管理数据结构（V=0 时为 HS 级 `satp`，V=1 时为 `vsatp`）。
+
+HFENCE.VVMA 仅在 M 模式或 HS 模式下有效。其效果与暂时进入 VS 模式并执行 SFENCE.VMA 大致相同。执行 HFENCE.VVMA 可保证：当前硬件线程已经可见的所有先前存储操作，均排在该硬件线程的全部相关隐式读取之前。这些隐式读取用于为符合以下条件的指令进行 VS 阶段地址转换：
+
+* 位于 HFENCE.VVMA 之后，并且
+* 执行时 `hgatp`.VMID 的设置与执行 HFENCE.VVMA 时相同。
+
+若 `hgatp`.VMID 与执行 HFENCE.VVMA 时不同，则无须对这些隐式读取排序。若操作数 __rs1__≠`x0`，则其指定一个客户机虚拟地址；若操作数 __rs2__≠`x0`，则其指定一个客户机地址空间标识符（ASID）。
+
+[NOTE]
+===='''

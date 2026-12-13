@@ -1,7 +1,7 @@
 unit_id = "1cd5960f9efac119fb77cbee496efb82"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 In harts with S-mode, the `medeleg` and `mideleg` registers must
 exist, and setting a bit in `medeleg` or `mideleg` will delegate the
@@ -9,4 +9,4 @@ corresponding trap, when occurring in S-mode or U-mode, to the S-mode
 trap handler. In harts without S-mode, the `medeleg` and `mideleg`
 registers should not exist.'''
 zh = '''
-'''
+在具有 S 模式的硬件线程中，应存在 `medeleg` 和 `mideleg` 寄存器，且将 `medeleg` 或 `mideleg` 中的某位置位后，当相应陷阱在 S 模式或 U 模式中发生时，会将其委派给 S 模式陷阱处理程序。在没有 S 模式的硬件线程中，不宜存在 `medeleg` 和 `mideleg` 寄存器。'''

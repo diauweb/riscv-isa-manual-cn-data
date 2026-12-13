@@ -1,7 +1,7 @@
 unit_id = "c6e560b79ad5947ba12a7f475b910008"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The SPV bit (Supervisor Previous Virtualization mode) is written by the
 implementation whenever a trap is taken into HS-mode. Just as the SPP
@@ -10,4 +10,4 @@ the trap, the SPV bit in `hstatus` is set to the value of the
 virtualization mode V at the time of the trap. When an SRET instruction
 is executed when V=0, V is set to SPV.'''
 zh = '''
-'''
+每当陷入 HS 模式时，实现都会写入 SPV 位（监管先前虚拟化模式）。正如实现将 `sstatus` 中的 SPP 位设置为陷入时的（名义）特权模式一样，实现也会将 `hstatus` 中的 SPV 位设置为陷入时虚拟化模式 V 的值。V=0 时执行 SRET 指令会将 V 设置为 SPV。'''

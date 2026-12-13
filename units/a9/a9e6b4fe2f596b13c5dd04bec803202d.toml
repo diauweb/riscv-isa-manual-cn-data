@@ -1,7 +1,7 @@
 unit_id = "a9e6b4fe2f596b13c5dd04bec803202d"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 * in VS-mode, attempts to access a non-high-half counter CSR when the
 corresponding bit in `hcounteren` is 0 and the same bit in `mcounteren`
@@ -39,4 +39,16 @@ implementation-specific, bounded time;
 * in VS-mode, attempts to execute an SFENCE.VMA or SINVAL.VMA
 instruction or to access `satp`, when `hstatus`.VTVM=1.'''
 zh = '''
-'''
+* 在 VS 模式，当 `hcounteren` 中的相应位为 0 且 `mcounteren` 中的同一位为 1 时，试图访问非高半部计数器 CSR；
+* 在 VS 模式，若 XLEN=32，当 `hcounteren` 中的相应位为 0 且 `mcounteren` 中的同一位为 1 时，试图访问高半部计数器 CSR；
+* 在 VU 模式，当 `hcounteren` 或 `scounteren` 中的相应位为 0，且 `mcounteren` 中的同一位为 1 时，试图访问非高半部计数器 CSR；
+* 在 VU 模式，若 XLEN=32，当 `hcounteren` 或 `scounteren` 中的相应位为 0，且 `mcounteren` 中的同一位为 1 时，试图访问高半部计数器 CSR；
+* 在 VS 模式或 VU 模式，试图执行虚拟机监控器指令（HLV、HLVX、HSV 或 HFENCE）；
+* 在 VS 模式或 VU 模式，试图访问已实现的非高半部虚拟机监控器 CSR 或 VS CSR，且假定 `mstatus`.TVM=0 时，HS 模式允许同样的访问（读/写）；
+* 在 VS 模式或 VU 模式，若 XLEN=32，试图访问已实现的高半部虚拟机监控器 CSR 或高半部 VS CSR，且假定 `mstatus`.TVM=0 时，HS 模式允许对其对应的低半部 CSR 进行同样的访问（读/写）；
+* 在 VU 模式，当 `mstatus`.TW=0 时，试图执行 WFI，或试图执行监管指令（SRET 或 SFENCE）；
+* 在 VU 模式，试图访问已实现的非高半部监管 CSR，且假定 `mstatus`.TVM=0 时，HS 模式允许同样的访问（读/写）；
+* 在 VU 模式，若 XLEN=32，试图访问已实现的高半部监管 CSR，且假定 `mstatus`.TVM=0 时，HS 模式允许对其对应的低半部 CSR 进行同样的访问；
+* 在 VS 模式，当 `hstatus`.VTW=1 且 `mstatus`.TW=0 时，试图执行 WFI，除非该指令能在实现特定的有界时间内完成；
+* 在 VS 模式，当 `hstatus`.VTSR=1 时，试图执行 SRET；以及
+* 在 VS 模式，当 `hstatus`.VTVM=1 时，试图执行 SFENCE.VMA 或 SINVAL.VMA 指令，或访问 `satp`。'''

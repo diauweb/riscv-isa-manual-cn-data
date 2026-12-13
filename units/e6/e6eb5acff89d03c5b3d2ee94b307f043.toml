@@ -1,7 +1,7 @@
 unit_id = "e6eb5acff89d03c5b3d2ee94b307f043"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mnstatus_mnpp_op]#The `mnstatus` CSR holds a two-bit field, MNPP, which on entry to the
 RNMI trap handler holds the privilege mode of the interrupted context,
@@ -11,4 +11,4 @@ field, MNPV, which on entry to the RNMI trap handler holds the virtualization
 mode of the interrupted context, encoded in the same manner as
 `mstatus`.MPV.#'''
 zh = '''
-'''
+[#norm:mnstatus_mnpp_op]##`mnstatus` CSR 包含一个 2 位字段 MNPP，进入 RNMI 陷阱处理程序时，该字段保存被中断上下文的特权模式，其编码方式与 `mstatus`.MPP 相同##。[#norm:mnstatus_mnpv_op]##若还实现了 H 扩展，`mnstatus` 还包含一个 1 位字段 MNPV，进入 RNMI 陷阱处理程序时，该字段保存被中断上下文的虚拟化模式，其编码方式与 `mstatus`.MPV 相同##。'''

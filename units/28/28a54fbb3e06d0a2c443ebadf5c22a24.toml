@@ -1,7 +1,7 @@
 unit_id = "28a54fbb3e06d0a2c443ebadf5c22a24"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -135,4 +135,109 @@ semantics if `aq=1` and release semantics if `rl=1`.
 [NOTE]
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+栈的一种常见操作是展开，以支持 `setjmp`/`longjmp`、C++ 异常处理等构造。使用影子栈的程序除了展开用于存储数据的栈外，还应展开影子栈。展开函数应确认不会意外展开到影子栈边界之外。影子栈预期在两端均使用保护页限定边界。栈的保护页是拥有该栈的进程无法访问的页。为检测展开是否越过影子栈边界，可按每次最多 4 KiB 的步长展开，并测试 `ssp` 是否仍指向影子栈页，还是已随展开进入保护页。以下示例说明如何使用影子栈指令展开影子栈。本示例假定 `setjmp` 函数自身不向影子栈压入数据（作为叶函数，它不必这样做）。
+
+[source,c]
+----
+setjmp() {
+    :
+    :
+    // 读取影子栈指针并保存到 jmp_buf
+    asm("ssrdp %0" : "=r"(cur_ssp):);
+    jmp_buf->saved_ssp = cur_ssp;
+    :
+    :
+}
+longjmp() {
+    :
+    // 读取当前影子栈指针并
+    // 计算要展开的调用帧数量
+    asm("ssrdp %0" : "=r"(cur_ssp):);
+    // 若后向边 CFI 未激活，则跳过展开
+    asm("beqz %0, back_cfi_not_active" : "=r"(cur_ssp):);
+    // 在循环中展开各帧
+    while ( jmp_buf->saved_ssp > cur_ssp ) {
+        // 每次最多前进 4K，以避免
+        // 展开到影子栈边界之外
+        cur_ssp = ( (jmp_buf->saved_ssp - cur_ssp) >= 4096 ) ?
+                  (cur_ssp + 4096) : jmp_buf->saved_ssp;
+        asm("csrw ssp, %0" : :  "r" (cur_ssp));
+        // 测试是否已展开到影子栈边界之外
+        asm("sspush x5");
+        asm("sspopchk x5");
+    }
+back_cfi_not_active:
+    :
+}
+----
+
+<<<
+
+[[SSAMOSWAP]]
+==== 从影子栈位置进行原子交换
+
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits:  7, name: 'opcode', attr:'AMO'},
+  {bits:  5, name: 'rd', attr:'dest'},
+  {bits:  3, name: 'funct3', attr:['010', '011']},
+  {bits:  5, name: 'rs1', attr:'addr'},
+  {bits:  5, name: 'rs2', attr:'src'},
+  {bits:  1, name: 'rl'},
+  {bits:  1, name: 'aq'},
+  {bits:  5, name: '01001', attr:['SSAMOSWAP.W', 'SSAMOSWAP.D']},
+], config:{lanes: 1, hspace:1024}}
+....
+
+对于 RV32，`SSAMOSWAP.W` 从 `rs1` 所存地址对应的影子栈位置原子加载 32 位数据值，将加载的值放入寄存器 `rd`，并将 `rs2` 中保存的 32 位值存储到 `rs1` 中的原始地址。`SSAMOSWAP.D`（仅 RV64）与 `SSAMOSWAP.W` 类似，但操作的是 64 位数据值。
+
+.RV32 的 `SSAMOSWAP.W` 和 `SSAMOSWAP.D`（仅 RV64）的操作
+[listing]
+----
+  if privilege_mode != M && menvcfg.SSE == 0
+      raise illegal-instruction exception
+  else if S-mode not implemented
+      raise illegal-instruction exception
+  else if privilege_mode == U && senvcfg.SSE == 0
+      raise illegal-instruction exception
+  else if privilege_mode == VS && henvcfg.SSE == 0
+      raise virtual-instruction  exception
+  else if privilege_mode == VU && senvcfg.SSE == 0
+      raise virtual-instruction  exception
+  else
+      X(rd) = mem[X(rs1)]
+      mem[X(rs1)] = X(rs2)
+  endif
+----
+
+对于 RV64，`SSAMOSWAP.W` 从 `rs1` 所存地址对应的影子栈位置原子加载 32 位数据值，对加载的值进行符号扩展后放入 `rd`，并将 `rs2` 中所存值的低 32 位存储到 `rs1` 中的原始地址。
+
+.RV64 下 `SSAMOSWAP.W` 的操作
+[listing]
+----
+  if privilege_mode != M && menvcfg.SSE == 0
+      raise illegal-instruction exception
+  else if S-mode not implemented
+      raise illegal-instruction exception
+  else if privilege_mode == U && senvcfg.SSE == 0
+      raise illegal-instruction exception
+  else if privilege_mode == VS && henvcfg.SSE == 0
+      raise virtual-instruction  exception
+  else if privilege_mode == VU && senvcfg.SSE == 0
+      raise virtual-instruction  exception
+  else
+      temp[31:0] = mem[X(rs1)]
+      X(rd) = SignExtend(temp[31:0])
+      mem[X(rs1)] = X(rs2)[31:0]
+  endif
+----
+
+与 A 扩展中的 AMO 一样，`SSAMOSWAP.W/D` 要求 `rs1` 中保存的地址按操作数大小自然对齐（即__双字__按 8 字节对齐，__字__按 4 字节对齐）。若地址未自然对齐，则适用的异常处理方式也相同。
+
+与 A 扩展中的 AMO 一样，`SSAMOSWAP.W/D` 可通过 `aq` 和 `rl` 位选择提供释放一致性语义，以帮助实现多处理器同步。若 `aq=1`，`SSAMOSWAP.W/D` 操作具有获取语义；若 `rl=1`，则具有释放语义。
+
+[NOTE]
+===='''

@@ -1,7 +1,7 @@
 unit_id = "a71feb124637f031c0249867718ad91e"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The encoding of the MODE field is shown in
 <<mtvec-mode>>. When MODE=Direct, all traps into
@@ -13,4 +13,4 @@ times the interrupt cause number. For example, a machine-mode timer
 interrupt (see <<mcauses>>) causes the `pc`
 to be set to BASE+`0x1c`.'''
 zh = '''
-'''
+MODE 字段的编码见 <<mtvec-mode>>。当 MODE=Direct 时，所有进入机器模式的陷阱均将 `pc` 设置为 BASE 字段中的地址。当 MODE=Vectored 时，所有进入机器模式的同步异常均将 `pc` 设置为 BASE 字段中的地址，而中断则将 `pc` 设置为 BASE 字段中的地址加上 4 倍中断原因编号所得的地址。例如，机器模式定时器中断（见 <<mcauses>>）会将 `pc` 设置为 BASE+`0x1c`。'''

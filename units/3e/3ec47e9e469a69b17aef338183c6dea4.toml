@@ -1,7 +1,7 @@
 unit_id = "3ec47e9e469a69b17aef338183c6dea4"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 In such cases, the `ELP` prior to the trap, the previous `ELP`, must be
 preserved by the trap delivery such that it can be restored on a return from the
@@ -13,4 +13,4 @@ the previous `ELP` state on traps to VS-mode, a csr::[spelp] bit is defined in t
 csr:vsstatus[] (VS-modes version of csr:sstatus[]).# [#norm:dcsr_pelp_op]#To store the previous `ELP` state on
 transition to Debug Mode, a csr::[pelp] bit is defined in the csr:dcsr[] register.#'''
 zh = '''
-'''
+在此类情况下，陷阱交付过程应保存陷入前的 `ELP`（即先前的 `ELP`），以便从陷阱返回时恢复该状态。[#norm:cfi_mstatus_mpelp_op]##为在陷阱交付至 M 模式时保存先前的 `ELP` 状态，csr:mstatus[] CSR 中提供了 csr::[mpelp] 位。##[#norm:cfi_mstatus_spelp_op]##为在陷阱交付至 S/HS 模式时保存先前的 `ELP` 状态，csr:mstatus[] CSR 中提供了 csr::[spelp] 位。##[#norm:cfi_sstatus_spelp_op]##可通过 csr:sstatus[] CSR 访问 `mstatus` 中的 csr::[spelp] 位。##[#norm:vsstatus_spelp_op2]##为在陷阱交付至 VS 模式时保存先前的 `ELP` 状态，csr:vsstatus[]（csr:sstatus[] 的 VS 模式版本）中定义了 csr::[spelp] 位。##[#norm:dcsr_pelp_op]##为在进入调试模式时保存先前的 `ELP` 状态，csr:dcsr[] 寄存器中定义了 csr::[pelp] 位。##'''

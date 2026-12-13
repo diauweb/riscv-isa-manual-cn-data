@@ -1,7 +1,7 @@
 unit_id = "44e0535f65a990fc9ee4754a9e977b9e"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:trap_def_m_mode]#By default, all traps at any privilege level are handled in machine
 mode#, though a machine-mode handler can redirect traps back to the
@@ -13,4 +13,6 @@ be processed directly by a lower privilege level.#
 [#norm:mideleg_sz_acc]#The machine interrupt delegation (csr:mideleg[]) register is an MXLEN-bit
 read/write register.#'''
 zh = '''
-'''
+[#norm:trap_def_m_mode]##默认情况下，在任何特权级发生的陷阱均在机器模式下处理##，但机器模式处理程序可使用 insn:mret[] 指令将陷阱重定向回相应特权级（<<otherpriv>>）。为提高性能，[#norm:medeleg_mideleg_per_bit_rw]##实现可在 csr:medeleg[] 和 csr:mideleg[] 中提供独立的读/写位，以指示特定异常和中断应由较低特权级直接处理。##
+[#norm:medeleg_sz_acc]##机器异常委派寄存器（csr:medeleg[]）是一个 64 位读/写寄存器。##
+[#norm:mideleg_sz_acc]##机器中断委派寄存器（csr:mideleg[]）是一个 MXLEN 位读/写寄存器。##'''

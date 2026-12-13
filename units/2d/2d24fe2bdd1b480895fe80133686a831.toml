@@ -1,7 +1,7 @@
 unit_id = "2d24fe2bdd1b480895fe80133686a831"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -14,4 +14,9 @@ Trapping `satp` accesses and the SFENCE.VMA and SINVAL.VMA instructions
 provides the hooks necessary to lazily populate shadow page tables.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+TVM 机制允许客户机操作系统在 S 模式下执行，而不是采用传统方式在 U 模式下对其进行虚拟化，从而提高虚拟化效率。这种方法使对大多数 S 模式 CSR 的访问无须再陷入。
+
+使 `satp` 访问以及 SFENCE.VMA 和 SINVAL.VMA 指令陷入，可提供延迟填充影子页表所需的钩子。
+===='''

@@ -1,7 +1,7 @@
 unit_id = "e8cd371127b14ac758dfa2c37d4abce7"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The encoding of the MODE field is shown in <<norm:mtvec_mode_enc>>.
 [#norm:mtvec_mode_direct_op]#When MODE=Direct, all traps into
@@ -12,4 +12,7 @@ cause the `pc` to be set to the address in the BASE field plus four
 times the interrupt cause number.#
 For example, a machine-mode timer interrupt (see <<norm:mcause_exccode_enc_img>>) causes the `pc` to be set to BASE+`0x1c`.'''
 zh = '''
-'''
+MODE 字段的编码见 <<norm:mtvec_mode_enc>>。
+[#norm:mtvec_mode_direct_op]##当 MODE=Direct 时，所有进入机器模式的陷阱均将 `pc` 设置为 BASE 字段中的地址。##
+[#norm:mtvec_mode_vectored_op]##当 MODE=Vectored 时，所有进入机器模式的同步异常均将 `pc` 设置为 BASE 字段中的地址，而中断则将 `pc` 设置为 BASE 字段中的地址加上 4 倍中断原因编号所得的地址。##
+例如，机器模式定时器中断（见 <<norm:mcause_exccode_enc_img>>）会将 `pc` 设置为 BASE+`0x1c`。'''

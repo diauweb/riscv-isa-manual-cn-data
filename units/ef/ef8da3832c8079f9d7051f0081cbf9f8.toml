@@ -1,7 +1,7 @@
 unit_id = "ef8da3832c8079f9d7051f0081cbf9f8"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mstatus_sbe_implicit]#For _implicit_ accesses to supervisor-level memory management data
 structures, such as page tables, endianness is always controlled by SBE.#
@@ -10,4 +10,5 @@ data structures, if any such data structures remain in use across a
 change to SBE, M-mode software must follow such a change to SBE by
 executing an SFENCE.VMA instruction with _rs1_=`x0` and _rs2_=`x0`.#'''
 zh = '''
-'''
+[#norm:mstatus_sbe_implicit]##对于页表等监管级内存管理数据结构的__隐式__访问，其字节序始终由 SBE 控制。##
+[#norm:mstatus_sbe_change_fence]##由于更改 SBE 会改变实现对这些数据结构的解释，若此类数据结构在 SBE 更改前后仍在使用，M 模式软件应在更改 SBE 后执行一条 __rs1__=`x0` 且 __rs2__=`x0` 的 SFENCE.VMA 指令。##'''

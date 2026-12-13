@@ -1,7 +1,7 @@
 unit_id = "846023494e1be715f0ba00c69360137c"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 ====
 
@@ -144,4 +144,114 @@ particular trap.
 [NOTE]
 ===='''
 zh = '''
-'''
+====
+
+<<<
+
+[[HSyncExcPrio]]
+.实现虚拟机监控器扩展时的同步异常优先级
+[%autowidth,float="center",align="center",cols="<,>,<",options="header"]
+|===
+|优先级 |异常代码 |描述
+|__最高__ |3 |指令地址断点
+
+| .>|12, 20, 1 |指令地址转换期间： +
+&#160;&#160;&#160;首次遇到的页错误、客户机页错误或访问错误
+
+| .>|1 |获得指令的物理地址后： +
+&#160;&#160;&#160;指令访问错误
+
+| |2 +
+22 +
+0 +
+8, 9, 10, 11 +
+3 +
+3|非法指令 +
+虚拟指令 +
+指令地址非对齐 +
+环境调用 +
+环境断点 +
+&#160;&#160;&#160;加载/存储/AMO 地址断点
+
+| .>|4,6 |可选： +
+&#160;&#160;&#160;加载/存储/AMO 地址非对齐
+
+| .>|13, 15, 21, 23, 5, 7 |显式访存的地址转换期间： +
+&#160;&#160;&#160;首次遇到的页错误、客户机页错误或访问错误
+
+| .>|5, 7 |获得显式访存的物理地址后： +
+&#160;&#160;&#160;加载/存储/AMO 访问错误
+
+.>|__最低__ .>|4, 6 |若未采用更高优先级： +
+&#160;&#160;&#160;加载/存储/AMO 地址非对齐
+|===
+
+若一条指令可能引发多个同步异常，则按 <<HSyncExcPrio>> 中从高到低的优先级顺序，确定响应哪个异常，并在 `mcause` 或 `scause` 中报告该异常。
+
+==== 进入陷阱
+
+在 HS 模式或 U 模式下发生陷阱时，会进入 M 模式；若该陷阱由 `medeleg` 或 `mideleg` 委托，则进入 HS 模式。在 VS 模式或 VU 模式下发生陷阱时，会进入 M 模式；若该陷阱由 `medeleg` 或 `mideleg` 委托，则进入 HS 模式；若再由 `hedeleg` 或 `hideleg` 委托，则进入 VS 模式。
+
+陷入 M 模式时，虚拟化模式 V 设为 0，并按 <<h-mpp>> 设置 `mstatus`（或 `mstatush`）中的 MPV 和 MPP 字段。进入 M 模式的陷阱还会写入 `mstatus`/`mstatush` 中的 GVA、MPIE 和 MIE 字段，并写入 CSR `mepc`、`mcause`、`mtval`、`mtval2` 和 `mtinst`。
+
+[[h-mpp]]
+.陷入 M 模式后 `mstatus`/`mstatush` 中 MPV 和 MPP 字段的值。从陷阱返回时，若 MPP=3，则忽略 MPV
+[%autowidth,float="center",align="center",cols="<,^,^",options="header"]
+|===
+|先前模式 |MPV |MPP
+|U 模式 +
+HS 模式 +
+M 模式|0 +
+0 +
+0|0 +
+1 +
+3
+|VU 模式 +
+VS 模式|1 +
+1|0 +
+1
+|===
+
+陷入 HS 模式时，虚拟化模式 V 设为 0，并按 <<h-spp>> 设置 `hstatus`.SPV 和 `sstatus`.SPP。若陷阱发生前 V 为 1，则将 `hstatus` 中的 SPVP 字段设置为与 `sstatus`.SPP 相同；否则，SPVP 保持不变。进入 HS 模式的陷阱还会写入 `hstatus` 中的 GVA 字段、`sstatus` 中的 SPIE 和 SIE 字段，以及 CSR `sepc`、`scause`、`stval`、`htval` 和 `htinst`。
+
+[[h-spp]]
+.陷入 HS 模式后 `hstatus` 的 SPV 字段和 `sstatus` 的 SPP 字段的值
+[%autowidth,float="center",align="center",cols="<,^,^",options="header"]
+|===
+|先前模式 |SPV |SPP
+|U 模式 +
+HS 模式 + |0 +
+0 |0 +
+1
+|VU 模式 +
+VS 模式|1 +
+1 |0 +
+1
+|===
+
+陷入 VS 模式时，按 <<h-vspp>> 设置 `vsstatus`.SPP。寄存器 `hstatus` 和 HS 级 `sstatus` 保持不变，虚拟化模式 V 保持为 1。进入 VS 模式的陷阱还会写入 `vsstatus` 中的 SPIE 和 SIE 字段，并写入 CSR `vsepc`、`vscause` 和 `vstval`。
+
+[[h-vspp]]
+.陷入 VS 模式后 `vsstatus` 的 SPP 字段的值
+[%autowidth,float="center",align="center",cols="<,^",options="header"]
+|===
+|先前模式 |SPP
+|VU 模式 +
+VS 模式 |0 +
+1
+|===
+
+[[tinst-vals]]
+==== `mtinst` 或 `htinst` 的转换后指令或伪指令
+
+每当陷入 M 模式或 HS 模式时，都会自动将下列值之一写入相应的陷阱指令 CSR，即 `mtinst` 或 `htinst`：
+
+* 0；
+* 对触发陷阱的指令进行转换后得到的指令；
+* 自定义值（仅当触发陷阱的指令为非标准指令时才允许使用）；或
+* 特殊伪指令。
+
+除需要伪指令值的情况（后文说明）外，写入 `mtinst` 或 `htinst` 的值始终可为 0，表示硬件未在该寄存器中针对此次特定陷阱提供任何信息。
+
+[NOTE]
+===='''

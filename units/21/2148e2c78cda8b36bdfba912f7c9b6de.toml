@@ -1,7 +1,7 @@
 unit_id = "2148e2c78cda8b36bdfba912f7c9b6de"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -20,4 +20,13 @@ itself only enqueues a task to a task queue then returns. The bulk of
 the interrupt servicing is performed later, with RNMIs enabled.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+通常，只有复位序列会显式将 NMIE 位置位。
+
+***
+
+NMIE 位可置位并不足以支持 RNMI 嵌套。若要直接支持此特性，就需要允许软件清零 NMIE 位，而这种设计选择会违背不可屏蔽性的概念。
+
+希望将下一次响应 RNMI 前的延迟降至最低的软件，可采用上半部/下半部模型：RNMI 处理程序本身仅将任务排入任务队列，随后返回。大部分中断服务随后再执行，此时 RNMI 已使能。
+===='''

@@ -1,7 +1,7 @@
 unit_id = "49db586c1c5865795ab792a7003a799d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mstatus_fs_vs_warl]#The FS[1:0] and VS[1:0] *WARL* fields#
 and the XS[1:0] read-only field are used
@@ -22,4 +22,8 @@ state save or restore is required. If a save or restore is required,
 additional instructions and CSRs are typically required to effect and
 optimize the process.'''
 zh = '''
-'''
+[#norm:mstatus_fs_vs_warl]##FS[1:0] 和 VS[1:0] **WARL** 字段##以及 XS[1:0] 只读字段，分别用于设置和跟踪浮点单元及任何其他用户模式扩展的当前状态，以降低上下文保存和恢复的开销。
+[#norm:mstatus_fs_op]##FS 字段对浮点单元的状态进行编码，浮点单元的状态包括浮点寄存器 `f0`–`f31` 以及 CSR `fcsr`、`frm` 和 `fflags`。##
+[#norm:mstatus_vs_op]##VS 字段对向量扩展的状态进行编码，向量扩展的状态包括向量寄存器 `v0`–`v31` 以及 CSR `vcsr`、`vxrm`、`vxsat`、`vstart`、`vl`、`vtype` 和 `vlenb`。##
+[#norm:mstatus_xs_op1]##XS 字段对其他用户模式扩展及其关联状态的状况进行编码。##
+上下文切换例程可检查这些字段，快速确定是否需要保存或恢复状态。若需要保存或恢复，通常还需要额外的指令和 CSR 来执行并优化该过程。'''

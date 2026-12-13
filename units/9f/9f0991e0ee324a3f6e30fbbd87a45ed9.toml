@@ -1,7 +1,7 @@
 unit_id = "9f0991e0ee324a3f6e30fbbd87a45ed9"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 In decoding the contents of `mtinst` or `htinst`, once software has
 determined that the register contains the encoding of a standard basic
@@ -12,4 +12,4 @@ are zeros. The knowledge that the register’s value is the encoding of a
 basic load/store is sufficient to prove that the trapping instruction is
 of the same kind.'''
 zh = '''
-'''
+软件在对 `mtinst` 或 `htinst` 的内容译码时，一旦确定寄存器包含标准基本加载指令（LB、LBU、LH、LHU、LW、LWU、LD、FLW、FLD、FLQ 或 FLH）或基本存储指令（SB、SH、SW、SD、FSW、FSD、FSQ 或 FSH）的编码，就无须再确认立即数偏移字段（31:25，以及 24:20 或 11:7）是否全为 0。只要知道寄存器值是基本加载/存储指令的编码，便足以证明触发陷阱的指令属于同一类型。'''

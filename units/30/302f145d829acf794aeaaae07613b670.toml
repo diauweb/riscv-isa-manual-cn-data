@@ -1,7 +1,7 @@
 unit_id = "302f145d829acf794aeaaae07613b670"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:mnstatus_wfi]#For the purposes of the WFI instruction, NMIE is a global
 interrupt enable, meaning that the setting of NMIE does not affect which
@@ -10,4 +10,4 @@ Furthermore, RNMIs are always considered to be locally enabled; hence, WFI is
 required to resume execution if an RNMI becomes pending when NMIE=0,
 or to take the interrupt if an RNMI becomes pending when NMIE=1.#'''
 zh = '''
-'''
+[#norm:mnstatus_wfi]##对于 WFI 指令而言，NMIE 是全局中断使能，这意味着 NMIE 的设置不影响本地使能哪些中断。此外，RNMI 始终视为已在本地使能；因此，当 NMIE=0 时，若有 RNMI 变为待处理，WFI 应恢复执行；当 NMIE=1 时，若有 RNMI 变为待处理，WFI 应响应中断##。'''
