@@ -1,0 +1,3119 @@
+{
+  "csr_details": {
+    "abstractauto": {
+      "description": "This register is optional. Including it allows more efficient burst accesses. A debugger can detect whether it is supported by setting bits and reading them back. If this register is implemented then bits corresponding to implemented progbuf and data registers must be writable. Other bits must be hard-wired to 0. If this register is written while an abstract command is executing then the write is ignored and {abstractcs-cmderr} becomes 1 (busy) once the command completes (busy becomes 0).",
+      "fields": [
+        {
+          "description": "When a bit in this field is 1, read or write accesses to the corresponding `progbuf` word cause the DM to act as if the current value in {dm-command} was written there again after the access to `progbuf` completes.",
+          "location_rv32": "31-16",
+          "location_rv64": "31-16",
+          "name": "autoexecprogbuf",
+          "reset_value": "0",
+          "type": "WARL"
+        },
+        {
+          "location_rv32": "15-12",
+          "location_rv64": "15-12",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "When a bit in this field is 1, read or write accesses to the corresponding `data` word cause the DM to act as if the current value in {dm-command} was written there again after the access to `data` completes.",
+          "location_rv32": "11-0",
+          "location_rv64": "11-0",
+          "name": "autoexecdata",
+          "reset_value": "0",
+          "type": "WARL"
+        }
+      ],
+      "id": "abstractauto",
+      "name": "abstractauto"
+    },
+    "abstractcs": {
+      "description": "Writing this register while an abstract command is executing causes {abstractcs-cmderr} to become 1 (busy) once the command completes ({abstractcs-busy} becomes 0). [NOTE] ==== {abstractcs-datacount} must be at least 1 to support RV32 harts, 2 to support RV64 harts, or 4 to support RV128 harts. ====",
+      "fields": [
+        {
+          "location_rv32": "31-29",
+          "location_rv64": "31-29",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "Size of the Program Buffer, in 32-bit words. Valid sizes are 0 - 16.",
+          "location_rv32": "28-24",
+          "location_rv64": "28-24",
+          "name": "progbufsize",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "23-13",
+          "location_rv64": "23-13",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "This bit is set as soon as {dm-command} is written, and is not cleared until that command has completed.",
+          "location_rv32": "12",
+          "location_rv64": "12",
+          "name": "busy",
+          "reset_value": "0",
+          "type": "RO",
+          "values": [
+            {
+              "description": "There is no abstract command currently being executed.",
+              "name": "ready",
+              "value": "0"
+            },
+            {
+              "description": "An abstract command is currently being executed.",
+              "name": "busy",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "This optional bit controls whether program buffer and abstract memory accesses are performed with the exact and full set of permission checks that apply based on the current architectural state of the hart performing the access, or with a relaxed set of permission checks (e.g. PMP restrictions are ignored). The details of the latter are implementation-specific.",
+          "location_rv32": "11",
+          "location_rv64": "11",
+          "name": "relaxedpriv",
+          "reset_value": "Preset",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "Full permission checks apply.",
+              "name": "full checks",
+              "value": "0"
+            },
+            {
+              "description": "Relaxed permission checks apply.",
+              "name": "relaxed checks",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "Gets set if an abstract command fails. The bits in this field remain set until they are cleared by writing 1 to them. No abstract command is started until the value is reset to 0. This field only contains a valid value if {abstractcs-busy} is 0.",
+          "location_rv32": "10-8",
+          "location_rv64": "10-8",
+          "name": "cmderr",
+          "reset_value": "0",
+          "type": "R/W1C",
+          "values": [
+            {
+              "description": "No error.",
+              "name": "none",
+              "value": "0"
+            },
+            {
+              "description": "An abstract command was executing while {dm-command}, {dm-abstractcs}, or {dm-abstractauto} was written, or when one of the `data` or `progbuf` registers was read or written. This status is only written if {abstractcs-cmderr} contains 0.",
+              "name": "busy",
+              "value": "1"
+            },
+            {
+              "description": "The command in {dm-command} is not supported. It may be supported with different options set, but it will not be supported at a later time when the hart or system state are different.",
+              "name": "not supported",
+              "value": "2"
+            },
+            {
+              "description": "An exception occurred while executing the command (e.g. while executing the Program Buffer).",
+              "name": "exception",
+              "value": "3"
+            },
+            {
+              "description": "The abstract command couldn't execute because the hart wasn't in the required state (running/halted), or unavailable.",
+              "name": "halt/resume",
+              "value": "4"
+            },
+            {
+              "description": "The abstract command failed due to a bus error (e.g. alignment, access size, or timeout).",
+              "name": "bus",
+              "value": "5"
+            },
+            {
+              "description": "Reserved for future use.",
+              "name": "reserved",
+              "value": "6"
+            },
+            {
+              "description": "The command failed for another reason.",
+              "name": "other",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "location_rv32": "7-4",
+          "location_rv64": "7-4",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "Number of `data` registers that are implemented as part of the abstract command interface. Valid sizes are 1 -- 12.",
+          "location_rv32": "3-0",
+          "location_rv64": "3-0",
+          "name": "datacount",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "abstractcs",
+      "name": "abstractcs"
+    },
+    "authdata": {
+      "description": "This register serves as a 32-bit serial port to/from the authentication module. When {dmstatus-authbusy} is clear, the debugger can communicate with the authentication module by reading or writing this register. There is no separate mechanism to signal overflow/underflow.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "authdata",
+      "name": "authdata"
+    },
+    "command": {
+      "description": "Writes to this register cause the corresponding abstract command to be executed. Writing this register while an abstract command is executing causes {abstractcs-cmderr} to become 1 (busy) once the command completes (busy becomes 0). If {abstractcs-cmderr} is non-zero, writes to this register are ignored. [NOTE] ==== {abstractcs-cmderr} inhibits starting a new command to accommodate debuggers that, for performance reasons, send several commands to be executed in a row without checking {abstractcs-cmderr} in between. They can safely do so and check {abstractcs-cmderr} at the end without worrying that one command failed but then a later command (which might have depended on the previous one succeeding) passed. ====",
+      "fields": [
+        {
+          "description": "The type determines the overall functionality of this abstract command.",
+          "location_rv32": "31-24",
+          "location_rv64": "31-24",
+          "name": "cmdtype",
+          "reset_value": "0",
+          "type": "WARZ"
+        },
+        {
+          "description": "This field is interpreted in a command-specific manner, described for each abstract command.",
+          "location_rv32": "23-0",
+          "location_rv64": "23-0",
+          "name": "control",
+          "reset_value": "0",
+          "type": "WARZ"
+        }
+      ],
+      "id": "command",
+      "name": "command"
+    },
+    "confstrptr0": {
+      "description": "When {dmstatus-confstrptrvalid} is set, reading this register returns bits 31:0 of the configuration structure pointer. Reading the other `confstrptr` registers returns the upper bits of the address. When system bus access is implemented, this must be an address that can be used with the System Bus Access module. Otherwise, this must be an address that can be used to access the configuration structure from the hart with ID 0. If {dmstatus-confstrptrvalid} is 0, then the `confstrptr` registers hold identifier information which is not further specified in this document. The configuration structure itself is a data structure of the same format as the data structure pointed to by `mconfigptr` as described in the Privileged Spec.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "addr",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "confstrptr0",
+      "name": "confstrptr0"
+    },
+    "confstrptr1": {
+      "description": "When {dmstatus-confstrptrvalid} is set, reading this register returns bits 63:32 of the configuration structure pointer. See {dm-confstrptr0} for more details.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "addr",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "confstrptr1",
+      "name": "confstrptr1"
+    },
+    "confstrptr2": {
+      "description": "When {dmstatus-confstrptrvalid} is set, reading this register returns bits 95:64 of the configuration structure pointer. See {dm-confstrptr0} for more details.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "addr",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "confstrptr2",
+      "name": "confstrptr2"
+    },
+    "confstrptr3": {
+      "description": "When {dmstatus-confstrptrvalid} is set, reading this register returns bits 127:96 of the configuration structure pointer. See {dm-confstrptr0} for more details.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "addr",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "confstrptr3",
+      "name": "confstrptr3"
+    },
+    "custom": {
+      "description": "This optional register may be used for non-standard features. Future version of the debug spec will not use this address.",
+      "fields": [],
+      "id": "custom",
+      "name": "custom"
+    },
+    "custom0": {
+      "description": "The optional {dm-custom0} through {dm-custom15} registers may be used for non-standard features. Future versions of the debug spec will not use these addresses.",
+      "fields": [],
+      "id": "custom0",
+      "name": "custom0"
+    },
+    "custom1": {
+      "description": "Custom Features 1",
+      "fields": [],
+      "id": "custom1",
+      "name": "custom1"
+    },
+    "custom10": {
+      "description": "Custom Features 10",
+      "fields": [],
+      "id": "custom10",
+      "name": "custom10"
+    },
+    "custom11": {
+      "description": "Custom Features 11",
+      "fields": [],
+      "id": "custom11",
+      "name": "custom11"
+    },
+    "custom12": {
+      "description": "Custom Features 12",
+      "fields": [],
+      "id": "custom12",
+      "name": "custom12"
+    },
+    "custom13": {
+      "description": "Custom Features 13",
+      "fields": [],
+      "id": "custom13",
+      "name": "custom13"
+    },
+    "custom14": {
+      "description": "Custom Features 14",
+      "fields": [],
+      "id": "custom14",
+      "name": "custom14"
+    },
+    "custom15": {
+      "description": "Custom Features 15",
+      "fields": [],
+      "id": "custom15",
+      "name": "custom15"
+    },
+    "custom2": {
+      "description": "Custom Features 2",
+      "fields": [],
+      "id": "custom2",
+      "name": "custom2"
+    },
+    "custom3": {
+      "description": "Custom Features 3",
+      "fields": [],
+      "id": "custom3",
+      "name": "custom3"
+    },
+    "custom4": {
+      "description": "Custom Features 4",
+      "fields": [],
+      "id": "custom4",
+      "name": "custom4"
+    },
+    "custom5": {
+      "description": "Custom Features 5",
+      "fields": [],
+      "id": "custom5",
+      "name": "custom5"
+    },
+    "custom6": {
+      "description": "Custom Features 6",
+      "fields": [],
+      "id": "custom6",
+      "name": "custom6"
+    },
+    "custom7": {
+      "description": "Custom Features 7",
+      "fields": [],
+      "id": "custom7",
+      "name": "custom7"
+    },
+    "custom8": {
+      "description": "Custom Features 8",
+      "fields": [],
+      "id": "custom8",
+      "name": "custom8"
+    },
+    "custom9": {
+      "description": "Custom Features 9",
+      "fields": [],
+      "id": "custom9",
+      "name": "custom9"
+    },
+    "data0": {
+      "description": "{dm-data0} through {dm-data11} are registers that may be read or changed by abstract commands. {abstractcs-datacount} indicates how many of them are implemented, starting at {dm-data0}, counting up. &lt;&lt;tab:datareg&gt;&gt; shows how abstract commands use these registers. Accessing these registers while an abstract command is executing causes {abstractcs-cmderr} to be set to 1 (busy) if it is 0. Attempts to write them while {abstractcs-busy} is set does not change their value. The values in these registers might not be preserved after an abstract command is executed. The only guarantees on their contents are the ones offered by the command in question. If the command fails, no assumptions can be made about the contents of these registers.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "data0",
+      "name": "data0"
+    },
+    "data1": {
+      "description": "Abstract Data 1",
+      "fields": [],
+      "id": "data1",
+      "name": "data1"
+    },
+    "data10": {
+      "description": "Abstract Data 10",
+      "fields": [],
+      "id": "data10",
+      "name": "data10"
+    },
+    "data11": {
+      "description": "Abstract Data 11",
+      "fields": [],
+      "id": "data11",
+      "name": "data11"
+    },
+    "data2": {
+      "description": "Abstract Data 2",
+      "fields": [],
+      "id": "data2",
+      "name": "data2"
+    },
+    "data3": {
+      "description": "Abstract Data 3",
+      "fields": [],
+      "id": "data3",
+      "name": "data3"
+    },
+    "data4": {
+      "description": "Abstract Data 4",
+      "fields": [],
+      "id": "data4",
+      "name": "data4"
+    },
+    "data5": {
+      "description": "Abstract Data 5",
+      "fields": [],
+      "id": "data5",
+      "name": "data5"
+    },
+    "data6": {
+      "description": "Abstract Data 6",
+      "fields": [],
+      "id": "data6",
+      "name": "data6"
+    },
+    "data7": {
+      "description": "Abstract Data 7",
+      "fields": [],
+      "id": "data7",
+      "name": "data7"
+    },
+    "data8": {
+      "description": "Abstract Data 8",
+      "fields": [],
+      "id": "data8",
+      "name": "data8"
+    },
+    "data9": {
+      "description": "Abstract Data 9",
+      "fields": [],
+      "id": "data9",
+      "name": "data9"
+    },
+    "dcsr": {
+      "description": "Upon entry into Debug Mode, {dcsr-v} and {dcsr-prv} are updated with the privilege level the hart was previously in, and {dcsr-cause} is updated with the reason for Debug Mode entry. Other than these fields and {dcsr-nmip}, the other fields of {csr-dcsr} are only writable by the external debugger. &lt;&lt;tab:dcsrcausepriority&gt;&gt; shows the priorities of reasons for entering Debug Mode. Implementations should implement priorities as shown in the table. For compatibility with old versions of this spec, resethaltreq and haltreq are allowed to be at different positions than shown as long as: . resethaltreq is higher priority than haltreq . the relative order of the other four causes is maintained [[tab:dcsrcausepriority]] .Priority of reasons for entering Debug Mode from highest to lowest. [%autowidth,align=\"center\",float=\"center\",cols=\"^,^\",options=\"header\"] |=== | {dcsr-cause} encoding | Cause | 5 | resethaltreq | 6 | halt group | 3 | haltreq | 2 | trigger (See &lt;&lt;tab:priority&gt;&gt; for detailed priority) | 1 | ebreak | 4 | step |=== [NOTE] ==== Note that mcontrol/mcontrol6 triggers which fire after the instruction which hit the trigger are considered to be high priority causes on the subsequent instruction. Therefore, an execute trigger with timing=after on an ebreak instruction is lower priority than the ebreak itself because the trigger will fire after the ebreak instruction. For the same reason, if a single instruction is stepped with both icount and {dcsr-step} then the {dcsr-step} has priority. See &lt;&lt;tab:priority&gt;&gt; for the relative priorities of triggers with respect to the ebreak instruction. Most multi-hart implementations will probably hardwire {dcsr-stoptime} to 0, as the implementation can get complicated and the benefit is small. ====",
+      "fields": [
+        {
+          "location_rv32": "31-28",
+          "location_rv64": "31-28",
+          "name": "debugver",
+          "reset_value": "Preset",
+          "type": "RO",
+          "values": [
+            {
+              "description": "There is no debug support.",
+              "name": "none",
+              "value": "0"
+            },
+            {
+              "description": "Debug support exists as it is described in this document.",
+              "name": "1.0",
+              "value": "4"
+            },
+            {
+              "description": "There is debug support, but it does not conform to any available version of this spec.",
+              "name": "custom",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "location_rv32": "27",
+          "location_rv64": "27",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "When {dcsr-cause} is 7, this optional field contains the value of a more specific halt reason than \"other.\" Otherwise it contains 0. All other values are reserved for future versions of this spec, or for use by other RISC-V extensions.",
+          "location_rv32": "26-24",
+          "location_rv64": "26-24",
+          "name": "extcause",
+          "reset_value": "0",
+          "type": "RO",
+          "values": [
+            {
+              "description": "The hart entered a critical error state, as defined in the ((Smdbltrp)) extension.",
+              "name": "critical error",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "location_rv32": "23-20",
+          "location_rv64": "23-20",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "This bit is part of ((Smdbltrp)) and only exists when that extension is implemented. [NOTE] ==== When {dcsr-cetrig} is 1, resuming from Debug Mode following an entry due to a critical error will result in an immediate re-entry into Debug Mode due to the critical error. The debugger may resume with {dcsr-cetrig} set to 0 to allow the platform defined actions on critical-error signal to occur. Other possible actions include initiating a hart or platform reset using the Debug Module reset control. ====",
+          "location_rv32": "19",
+          "location_rv64": "19",
+          "name": "cetrig",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "A hart in a critical error state does not enter Debug Mode but instead asserts the critical-error signal to the platform.",
+              "name": "disabled",
+              "value": "0"
+            },
+            {
+              "description": "A hart in a critical error state enters Debug Mode instead of asserting the critical-error signal to the platform. Upon such entry into Debug Mode, the cause field is set to 7, and the extcause field is set to 0, indicating a critical error triggered the Debug Mode entry. This cause has the highest priority among all reasons for entering Debug Mode. Resuming from Debug Mode following an entry from the critical error state returns the hart to the critical error state.",
+              "name": "enabled",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "This bit is part of ((Zicfilp)) and only exists when that extension is implemented.",
+          "location_rv32": "18",
+          "location_rv64": "18",
+          "name": "pelp",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "No landing pad instruction expected.",
+              "name": "NO_LP_EXPECTED",
+              "value": "0"
+            },
+            {
+              "description": "A landing pad instruction is expected.",
+              "name": "LP_EXPECTED",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "This bit is hardwired to 0 if the hart does not support virtualization mode.",
+          "location_rv32": "17",
+          "location_rv64": "17",
+          "name": "ebreakvs",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "`ebreak` instructions in VS-mode behave as described in the Privileged Spec.",
+              "name": "exception",
+              "value": "0"
+            },
+            {
+              "description": "`ebreak` instructions in VS-mode enter Debug Mode.",
+              "name": "debug mode",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "This bit is hardwired to 0 if the hart does not support virtualization mode.",
+          "location_rv32": "16",
+          "location_rv64": "16",
+          "name": "ebreakvu",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "`ebreak` instructions in VU-mode behave as described in the Privileged Spec.",
+              "name": "exception",
+              "value": "0"
+            },
+            {
+              "description": "`ebreak` instructions in VU-mode enter Debug Mode.",
+              "name": "debug mode",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "location_rv32": "15",
+          "location_rv64": "15",
+          "name": "ebreakm",
+          "reset_value": "0",
+          "type": "RW",
+          "values": [
+            {
+              "description": "`ebreak` instructions in M-mode behave as described in the Privileged Spec.",
+              "name": "exception",
+              "value": "0"
+            },
+            {
+              "description": "`ebreak` instructions in M-mode enter Debug Mode.",
+              "name": "debug mode",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "location_rv32": "14",
+          "location_rv64": "14",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "This bit is hardwired to 0 if the hart does not support S-mode.",
+          "location_rv32": "13",
+          "location_rv64": "13",
+          "name": "ebreaks",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "`ebreak` instructions in S-mode behave as described in the Privileged Spec.",
+              "name": "exception",
+              "value": "0"
+            },
+            {
+              "description": "`ebreak` instructions in S-mode enter Debug Mode.",
+              "name": "debug mode",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "This bit is hardwired to 0 if the hart does not support U-mode.",
+          "location_rv32": "12",
+          "location_rv64": "12",
+          "name": "ebreaku",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "`ebreak` instructions in U-mode behave as described in the Privileged Spec.",
+              "name": "exception",
+              "value": "0"
+            },
+            {
+              "description": "`ebreak` instructions in U-mode enter Debug Mode.",
+              "name": "debug mode",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "Implementations may hard wire this bit to 0. In that case interrupt behavior can be emulated by the debugger. The debugger must not change the value of this bit while the hart is running.",
+          "location_rv32": "11",
+          "location_rv64": "11",
+          "name": "stepie",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "Interrupts (including NMI) are disabled during single stepping with {dcsr-step} set. This value should be supported.",
+              "name": "interrupts disabled",
+              "value": "0"
+            },
+            {
+              "description": "Interrupts (including NMI) are enabled during single stepping with {dcsr-step} set.",
+              "name": "interrupts enabled",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "An implementation may hardwire this bit to 0 or 1.",
+          "location_rv32": "10",
+          "location_rv64": "10",
+          "name": "stopcount",
+          "reset_value": "Preset",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "Increment counters as usual.",
+              "name": "normal",
+              "value": "0"
+            },
+            {
+              "description": "Don't increment any hart-local counters while in Debug Mode or on `ebreak` instructions that cause entry into Debug Mode. These counters include the `instret` CSR. On single-hart cores `cycle` should be stopped, but on multi-hart cores it must keep incrementing.",
+              "name": "freeze",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "An implementation may hardwire this bit to 0 or 1.",
+          "location_rv32": "9",
+          "location_rv64": "9",
+          "name": "stoptime",
+          "reset_value": "Preset",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "`time` continues to reflect `mtime`.",
+              "name": "normal",
+              "value": "0"
+            },
+            {
+              "description": "`time` is frozen at the time that Debug Mode was entered. When leaving Debug Mode, `time` will reflect the latest value of `mtime` again. While all harts have {dcsr-stoptime}=1 and are in Debug Mode, `mtime` is allowed to stop incrementing.",
+              "name": "freeze",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "Explains why Debug Mode was entered. When there are multiple reasons to enter Debug Mode in a single cycle, hardware should set {dcsr-cause} to the cause with the highest priority. See &lt;&lt;tab:dcsrcausepriority&gt;&gt; for priorities.",
+          "location_rv32": "8-6",
+          "location_rv64": "8-6",
+          "name": "cause",
+          "reset_value": "0",
+          "type": "RO",
+          "values": [
+            {
+              "description": "An `ebreak` instruction was executed.",
+              "name": "ebreak",
+              "value": "1"
+            },
+            {
+              "description": "A Trigger Module trigger fired with action=1.",
+              "name": "trigger",
+              "value": "2"
+            },
+            {
+              "description": "The debugger requested entry to Debug Mode using {dmcontrol-haltreq}.",
+              "name": "haltreq",
+              "value": "3"
+            },
+            {
+              "description": "The hart single stepped because {dcsr-step} was set.",
+              "name": "step",
+              "value": "4"
+            },
+            {
+              "description": "The hart halted directly out of reset due to {resethaltreq} It is also acceptable to report 3 when this happens.",
+              "name": "resethaltreq",
+              "value": "5"
+            },
+            {
+              "description": "The hart halted because it's part of a halt group. Harts may report 3 for this cause instead.",
+              "name": "group",
+              "value": "6"
+            },
+            {
+              "description": "The hart halted for a reason other than the ones mentioned above. {dcsr-extcause} may contain a more specific reason.",
+              "name": "other",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "description": "Extends the prv field with the virtualization mode the hart was operating in when Debug Mode was entered. The encoding is described in &lt;&lt;tab:privmode&gt;&gt;. A debugger can change this value to change the hart's virtualization mode when exiting Debug Mode. This bit is hardwired to 0 on harts that do not support virtualization mode.",
+          "location_rv32": "5",
+          "location_rv64": "5",
+          "name": "v",
+          "reset_value": "0",
+          "type": "WARL"
+        },
+        {
+          "description": "Implementing this bit is optional. It may be tied to either 0 or 1.",
+          "location_rv32": "4",
+          "location_rv64": "4",
+          "name": "mprven",
+          "reset_value": "Preset",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "`mprv` in `mstatus` is ignored in Debug Mode.",
+              "name": "disabled",
+              "value": "0"
+            },
+            {
+              "description": "`mprv` in `mstatus` takes effect in Debug Mode.",
+              "name": "enabled",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "When set, there is a Non-Maskable-Interrupt (NMI) pending for the hart. Since an NMI can indicate a hardware error condition, reliable debugging may no longer be possible once this bit becomes set. This is implementation-dependent.",
+          "location_rv32": "3",
+          "location_rv64": "3",
+          "name": "nmip",
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "When set and not in Debug Mode, the hart will only execute a single instruction and then enter Debug Mode. See xref:stepbit[] for details. The debugger must not change the value of this bit while the hart is running.",
+          "location_rv32": "2",
+          "location_rv64": "2",
+          "name": "step",
+          "reset_value": "0",
+          "type": "RW"
+        },
+        {
+          "description": "Contains the privilege mode the hart was operating in when Debug Mode was entered. The encoding is described in &lt;&lt;tab:privmode&gt;&gt;. A debugger can change this value to change the hart's privilege mode when exiting Debug Mode. Not all privilege modes are supported on all harts. If the encoding written is not supported or the debugger is not allowed to change to it, the hart may change to any supported privilege mode.",
+          "location_rv32": "1-0",
+          "location_rv64": "1-0",
+          "name": "prv",
+          "reset_value": "3",
+          "type": "WARL"
+        }
+      ],
+      "id": "dcsr",
+      "name": "dcsr"
+    },
+    "dmcontrol": {
+      "description": "This register controls the overall Debug Module as well as the currently selected harts, as defined in {dmcontrol-hasel}. [[hartsel]] (((hartsel))) Throughout this document we refer to {hartsel}, which is {dmcontrol-hartselhi} combined with {dmcontrol-hartsello}. While the spec allows for 20 {hartsel} bits, an implementation may choose to implement fewer than that. The actual width of {hartsel} is called `HARTSELLEN`. It must be at least 0 and at most 20. A debugger should discover `HARTSELLEN` by writing all ones to {hartsel} (assuming the maximum size) and reading back the value to see which bits were actually set. Debuggers must not change {hartsel} while an abstract command is executing. Hardware should enforce this by ignoring changes to {hartsel} while {abstractcs-busy} is set. [NOTE] ==== There are separate {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq} bits so that it is possible to write {dm-dmcontrol} without changing the halt-on-reset request bit for each selected hart, when not all selected harts have the same configuration. ==== On any given write, a debugger may only write 1 to at most one of the following bits: {dmcontrol-resumereq}, {dmcontrol-hartreset}, {dmcontrol-ackhavereset}, {dmcontrol-setresethaltreq}, and {dmcontrol-clrresethaltreq}. The others must be written 0. [[resethaltreq]] (((resethaltreq))) {resethaltreq} is an optional internal bit of per-hart state that cannot be read, but can be written with {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq}. [[keepalive]] (((keepalive))) {keepalive} is an optional internal bit of per-hart state. When it is set, it suggests that the hardware should attempt to keep the hart available for the debugger, e.g. by keeping it from entering a low-power state once powered on. Even if the bit is implemented, hardware might not be able to keep a hart available. The bit is written through {dmcontrol-setkeepalive} and {dmcontrol-clrkeepalive}. For forward compatibility, {dmstatus-version} will always be readable when bit 1 ({dmcontrol-ndmreset}) is 0 and bit 0 ({dmcontrol-dmactive}) is 1.",
+      "fields": [
+        {
+          "description": "Writing 0 clears the halt request bit for all currently selected harts. This may cancel outstanding halt requests for those harts. Writing 1 sets the halt request bit for all currently selected harts. Running harts will halt whenever their halt request bit is set. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. Writes to this bit should be ignored while an abstract command is executing.",
+          "location_rv32": "31",
+          "location_rv64": "31",
+          "name": "haltreq",
+          "reset_value": "-",
+          "type": "WARZ"
+        },
+        {
+          "description": "Writing 1 causes the currently selected harts to resume once, if they are halted when the write occurs. It also clears the resume ack bit for those harts. {dmcontrol-resumereq} is ignored if {dmcontrol-haltreq} is set. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. Writes to this bit should be ignored while an abstract command is executing.",
+          "location_rv32": "30",
+          "location_rv64": "30",
+          "name": "resumereq",
+          "reset_value": "-",
+          "type": "W1"
+        },
+        {
+          "description": "This optional field writes the reset bit for all the currently selected harts. To perform a reset the debugger writes 1, and then writes 0 to deassert the reset signal. While this bit is 1, the debugger must not change which harts are selected. If this feature is not implemented, the bit always stays 0, so after writing 1 the debugger can read the register back to see if the feature is supported. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.",
+          "location_rv32": "29",
+          "location_rv64": "29",
+          "name": "hartreset",
+          "reset_value": "0",
+          "type": "WARL"
+        },
+        {
+          "description": "Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. Writes to this bit should be ignored while an abstract command is executing.",
+          "location_rv32": "28",
+          "location_rv64": "28",
+          "name": "ackhavereset",
+          "reset_value": "-",
+          "type": "W1",
+          "values": [
+            {
+              "description": "No effect.",
+              "name": "nop",
+              "value": "0"
+            },
+            {
+              "description": "Clears `havereset` for any selected harts.",
+              "name": "ack",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.",
+          "location_rv32": "27",
+          "location_rv64": "27",
+          "name": "ackunavail",
+          "reset_value": "-",
+          "type": "W1",
+          "values": [
+            {
+              "description": "No effect.",
+              "name": "nop",
+              "value": "0"
+            },
+            {
+              "description": "Clears `unavail` for any selected harts that are currently available.",
+              "name": "ack",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "Selects the definition of currently selected harts. An implementation which does not implement the hart array mask register must tie this field to 0. A debugger which wishes to use the hart array mask register feature should set this bit and read back to see if the functionality is supported.",
+          "location_rv32": "26",
+          "location_rv64": "26",
+          "name": "hasel",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "There is a single currently selected hart, that is selected by {hartsel}.",
+              "name": "single",
+              "value": "0"
+            },
+            {
+              "description": "There may be multiple currently selected harts -- the hart selected by {hartsel}, plus those selected by the hart array mask register.",
+              "name": "multiple",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "The low 10 bits of {hartsel}: the DM-specific index of the hart to select. This hart is always part of the currently selected harts.",
+          "location_rv32": "25-16",
+          "location_rv64": "25-16",
+          "name": "hartsello",
+          "reset_value": "0",
+          "type": "WARL"
+        },
+        {
+          "description": "The high 10 bits of {hartsel}: the DM-specific index of the hart to select. This hart is always part of the currently selected harts.",
+          "location_rv32": "15-6",
+          "location_rv64": "15-6",
+          "name": "hartselhi",
+          "reset_value": "0",
+          "type": "WARL"
+        },
+        {
+          "description": "This optional field sets {keepalive} for all currently selected harts, unless {dmcontrol-clrkeepalive} is simultaneously set to 1. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.",
+          "location_rv32": "5",
+          "location_rv64": "5",
+          "name": "setkeepalive",
+          "reset_value": "-",
+          "type": "W1"
+        },
+        {
+          "description": "This optional field clears {keepalive} for all currently selected harts. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.",
+          "location_rv32": "4",
+          "location_rv64": "4",
+          "name": "clrkeepalive",
+          "reset_value": "-",
+          "type": "W1"
+        },
+        {
+          "description": "This optional field writes the halt-on-reset request bit for all currently selected harts, unless {dmcontrol-clrresethaltreq} is simultaneously set to 1. When set to 1, each selected hart will halt upon the next deassertion of its reset. The halt-on-reset request bit is not automatically cleared. The debugger must write to {dmcontrol-clrresethaltreq} to clear it. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. If {dmstatus-hasresethaltreq} is 0, this field is not implemented. Writes to this bit should be ignored while an abstract command is executing.",
+          "location_rv32": "3",
+          "location_rv64": "3",
+          "name": "setresethaltreq",
+          "reset_value": "-",
+          "type": "W1"
+        },
+        {
+          "description": "This optional field clears the halt-on-reset request bit for all currently selected harts. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. Writes to this bit should be ignored while an abstract command is executing.",
+          "location_rv32": "2",
+          "location_rv64": "2",
+          "name": "clrresethaltreq",
+          "reset_value": "-",
+          "type": "W1"
+        },
+        {
+          "description": "This bit controls the reset signal from the DM to the rest of the hardware platform. The signal should reset every part of the hardware platform, including every hart, except for the DM and any logic required to access the DM. To perform a hardware platform reset the debugger writes 1, and then writes 0 to deassert the reset.",
+          "location_rv32": "1",
+          "location_rv64": "1",
+          "name": "ndmreset",
+          "reset_value": "0",
+          "type": "RW"
+        },
+        {
+          "description": "This bit serves as a reset signal for the Debug Module itself. After changing the value of this bit, the debugger must poll {dm-dmcontrol} until {dmcontrol-dmactive} has taken the requested value before performing any action that assumes the requested {dmcontrol-dmactive} state change has completed. Hardware may take an arbitrarily long time to complete activation or deactivation and will indicate completion by setting {dmcontrol-dmactive} to the requested value. During this time, the DM may ignore any register writes. No other mechanism should exist that may result in resetting the Debug Module after power up. To place the Debug Module into a known state, a debugger should write 0 to {dmcontrol-dmactive}, poll until {dmcontrol-dmactive} is observed 0, write 1 to {dmcontrol-dmactive}, and poll until {dmcontrol-dmactive} is observed 1. Implementations may pay attention to this bit to further aid debugging, for example by preventing the Debug Module from being power gated while debugging is active.",
+          "location_rv32": "0",
+          "location_rv64": "0",
+          "name": "dmactive",
+          "reset_value": "0",
+          "type": "RW",
+          "values": [
+            {
+              "description": "The module's state, including authentication mechanism, takes its reset values (the {dmcontrol-dmactive} bit is the only bit which can be written to something other than its reset value). Any accesses to the module may fail. Specifically, {dmstatus-version} might not return correct data. When this value is written, the DM may ignore any other bits written to {dmcontrol} in the same write.",
+              "name": "inactive",
+              "value": "0"
+            },
+            {
+              "description": "The module functions normally.",
+              "name": "active",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "id": "dmcontrol",
+      "name": "dmcontrol"
+    },
+    "dmcs2": {
+      "description": "This register contains DM control and status bits that didn't easily fit in {dm-dmcontrol} and {dm-dmstatus}. All are optional. If halt groups are not implemented, then {dmcs2-group} will always be 0 when {dmcs2-grouptype} is 0. If resume groups are not implemented, then {dmcs2-grouptype} will remain 0 even after 1 is written there. The DM external triggers available to add to halt groups may be the same as or distinct from the DM external triggers available to add to resume groups.",
+      "fields": [
+        {
+          "location_rv32": "31-12",
+          "location_rv64": "31-12",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "11",
+          "location_rv64": "11",
+          "name": "grouptype",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "The remaining fields in this register configure halt groups.",
+              "name": "halt",
+              "value": "0"
+            },
+            {
+              "description": "The remaining fields in this register configure resume groups.",
+              "name": "resume",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "This field contains the currently selected DM external trigger. If a non-existent trigger value is written here, the hardware will change it to a valid one or 0 if no DM external triggers exist.",
+          "location_rv32": "10-7",
+          "location_rv64": "10-7",
+          "name": "dmexttrigger",
+          "reset_value": "0",
+          "type": "WARL"
+        },
+        {
+          "description": "When {dmcs2-hgselect} is 0, contains the group of the hart specified by {hartsel}. When {dmcs2-hgselect} is 1, contains the group of the DM external trigger selected by {dmcs2-dmexttrigger}. The value written to this field is ignored unless {dmcs2-hgwrite} is also written 1. Group numbers are contiguous starting at 0, with the highest number being implementation-dependent, and possibly different between different group types. Debuggers should read back this field after writing to confirm they are using a hart group that is supported. If groups aren't implemented, then this entire field is 0.",
+          "location_rv32": "6-2",
+          "location_rv64": "6-2",
+          "name": "group",
+          "reset_value": "preset",
+          "type": "WARL"
+        },
+        {
+          "description": "When 1 is written and {dmcs2-hgselect} is 0, for every selected hart the DM will change its group to the value written to {dmcs2-group}, if the hardware supports that group for that hart. Implementations may also change the group of a minimal set of unselected harts in the same way, if that is necessary due to a hardware limitation. When 1 is written and {dmcs2-hgselect} is 1, the DM will change the group of the DM external trigger selected by {dmcs2-dmexttrigger} to the value written to {dmcs2-group}, if the hardware supports that group for that trigger. Writing 0 has no effect.",
+          "location_rv32": "1",
+          "location_rv64": "1",
+          "name": "hgwrite",
+          "reset_value": "-",
+          "type": "W1"
+        },
+        {
+          "description": "If there are no DM external triggers, this field must be tied to 0.",
+          "location_rv32": "0",
+          "location_rv64": "0",
+          "name": "hgselect",
+          "reset_value": "0",
+          "type": "WARL",
+          "values": [
+            {
+              "description": "Operate on harts.",
+              "name": "harts",
+              "value": "0"
+            },
+            {
+              "description": "Operate on DM external triggers.",
+              "name": "triggers",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "id": "dmcs2",
+      "name": "dmcs2"
+    },
+    "dmstatus": {
+      "description": "This register reports status for the overall Debug Module as well as the currently selected harts, as defined in {dmcontrol-hasel}. Its address will not change in the future, because it contains {dmstatus-version}.",
+      "fields": [
+        {
+          "location_rv32": "31-25",
+          "location_rv64": "31-25",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "24",
+          "location_rv64": "24",
+          "name": "ndmresetpending",
+          "reset_value": "-",
+          "type": "RO",
+          "values": [
+            {
+              "description": "Unimplemented, or {dmcontrol-ndmreset} is zero and no ndmreset is currently in progress.",
+              "name": "false",
+              "value": "0"
+            },
+            {
+              "description": "{dmcontrol-ndmreset} is currently nonzero, or there is an ndmreset in progress.",
+              "name": "true",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "location_rv32": "23",
+          "location_rv64": "23",
+          "name": "stickyunavail",
+          "reset_value": "Preset",
+          "type": "RO",
+          "values": [
+            {
+              "description": "The per-hart `unavail` bits reflect the current state of the hart.",
+              "name": "current",
+              "value": "0"
+            },
+            {
+              "description": "The per-hart `unavail` bits are sticky. Once they are set, they will not clear until the debugger acknowledges them using {dmcontrol-ackunavail}.",
+              "name": "sticky",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "If 1, then there is an implicit `ebreak` instruction at the non-existent word immediately after the Program Buffer. This saves the debugger from having to write the `ebreak` itself, and allows the Program Buffer to be one word smaller. This must be 1 when {abstractcs-progbufsize} is 1.",
+          "location_rv32": "22",
+          "location_rv64": "22",
+          "name": "impebreak",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "21-20",
+          "location_rv64": "21-20",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when all currently selected harts have been reset and reset has not been acknowledged for any of them.",
+          "location_rv32": "19",
+          "location_rv64": "19",
+          "name": "allhavereset",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when at least one currently selected hart has been reset and reset has not been acknowledged for that hart.",
+          "location_rv32": "18",
+          "location_rv64": "18",
+          "name": "anyhavereset",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when all currently selected harts have their ((resume ack bit)) set.",
+          "location_rv32": "17",
+          "location_rv64": "17",
+          "name": "allresumeack",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when any currently selected hart has its ((resume ack bit)) set.",
+          "location_rv32": "16",
+          "location_rv64": "16",
+          "name": "anyresumeack",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when all currently selected harts do not exist in this hardware platform.",
+          "location_rv32": "15",
+          "location_rv64": "15",
+          "name": "allnonexistent",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when any currently selected hart does not exist in this hardware platform.",
+          "location_rv32": "14",
+          "location_rv64": "14",
+          "name": "anynonexistent",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when all currently selected harts are unavailable, or (if {dmstatus-stickyunavail} is 1) were unavailable without that being acknowledged.",
+          "location_rv32": "13",
+          "location_rv64": "13",
+          "name": "allunavail",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when any currently selected hart is unavailable, or (if {dmstatus-stickyunavail} is 1) was unavailable without that being acknowledged.",
+          "location_rv32": "12",
+          "location_rv64": "12",
+          "name": "anyunavail",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when all currently selected harts are running.",
+          "location_rv32": "11",
+          "location_rv64": "11",
+          "name": "allrunning",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when any currently selected hart is running.",
+          "location_rv32": "10",
+          "location_rv64": "10",
+          "name": "anyrunning",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when all currently selected harts are halted.",
+          "location_rv32": "9",
+          "location_rv64": "9",
+          "name": "allhalted",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "This field is 1 when any currently selected hart is halted.",
+          "location_rv32": "8",
+          "location_rv64": "8",
+          "name": "anyhalted",
+          "reset_value": "-",
+          "type": "RO"
+        },
+        {
+          "description": "On components that don't implement authentication, this bit must be preset as 1.",
+          "location_rv32": "7",
+          "location_rv64": "7",
+          "name": "authenticated",
+          "reset_value": "Preset",
+          "type": "RO",
+          "values": [
+            {
+              "description": "Authentication is required before using the DM.",
+              "name": "false",
+              "value": "0"
+            },
+            {
+              "description": "The authentication check has passed.",
+              "name": "true",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "{dmstatus-authbusy} only becomes set in immediate response to an access to {dm-authdata}.",
+          "location_rv32": "6",
+          "location_rv64": "6",
+          "name": "authbusy",
+          "reset_value": "0",
+          "type": "RO",
+          "values": [
+            {
+              "description": "The authentication module is ready to process the next read/write to {dm-authdata}.",
+              "name": "ready",
+              "value": "0"
+            },
+            {
+              "description": "The authentication module is busy. Accessing {dm-authdata} results in unspecified behavior.",
+              "name": "busy",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "1 if this Debug Module supports halt-on-reset functionality controllable by the {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq} bits. 0 otherwise.",
+          "location_rv32": "5",
+          "location_rv64": "5",
+          "name": "hasresethaltreq",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "4",
+          "location_rv64": "4",
+          "name": "confstrptrvalid",
+          "reset_value": "Preset",
+          "type": "RO",
+          "values": [
+            {
+              "description": "{dm-confstrptr0}--{dm-confstrptr3} hold information which is not relevant to the configuration structure.",
+              "name": "invalid",
+              "value": "0"
+            },
+            {
+              "description": "{dm-confstrptr0}--{dm-confstrptr3} hold the address of the configuration structure.",
+              "name": "valid",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "location_rv32": "3-0",
+          "location_rv64": "3-0",
+          "name": "version",
+          "reset_value": "3",
+          "type": "RO",
+          "values": [
+            {
+              "description": "There is no Debug Module present.",
+              "name": "none",
+              "value": "0"
+            },
+            {
+              "description": "There is a Debug Module and it conforms to version 0.11 of this specification.",
+              "name": "0.11",
+              "value": "1"
+            },
+            {
+              "description": "There is a Debug Module and it conforms to version 0.13 of this specification.",
+              "name": "0.13",
+              "value": "2"
+            },
+            {
+              "description": "There is a Debug Module and it conforms to version 1.0 of this specification.",
+              "name": "1.0",
+              "value": "3"
+            },
+            {
+              "description": "There is a Debug Module but it does not conform to any available version of this spec.",
+              "name": "custom",
+              "value": "15"
+            }
+          ]
+        }
+      ],
+      "id": "dmstatus",
+      "name": "dmstatus"
+    },
+    "dpc": {
+      "description": "Upon entry to debug mode, {csr-dpc} is updated with the virtual address of the next instruction to be executed. The behavior is described in more detail in &lt;&lt;tab:dpc&gt;&gt;. [[tab:dpc]] .Virtual address in DPC. [%autowidth,align=\"center\",float=\"center\",cols=\"&gt;,^\",options=\"header\"] |=== | Cause | Virtual Address in DPC | `ebreak` | Address of the `ebreak` instruction | single step | Address of the instruction that would be executed next if no debugging was going on. Ie. `pc` + 4 for 32-bit instructions that don't change program flow, the destination PC on taken jumps/branches, etc. | trigger module | The address of the next instruction to be executed at the time that debug mode was entered. If the trigger is {csr-mcontrol} and {mcontrol-timing} is 0 or if the trigger is {csr-mcontrol6} and `hit1` is 0, this corresponds to the address of the instruction which caused the trigger to fire. | halt request | Address of the next instruction to be executed at the time that debug mode was entered. |=== Executing the Program Buffer may cause the value of {csr-dpc} to become UNSPECIFIED. If that is the case, it must be possible to read/write {csr-dpc} using an abstract command with {accessregister-postexec} not set. The debugger must attempt to save {csr-dpc} between halting and executing a Program Buffer, and then restore {csr-dpc} before leaving Debug Mode. [NOTE] ==== Allowing {csr-dpc} to become UNSPECIFIED upon Program Buffer execution allows for direct implementations that don't have a separate PC register, and do need to use the PC when executing the Program Buffer. ==== If the Access Register abstract command supports reading {csr-dpc} while the hart is running, then the value read should be the address of a recently executed instruction. If the Access Register abstract command supports writing {csr-dpc} while the hart is running, then the executing program should jump to the written address shortly after the write occurs. The writability of {csr-dpc} follows the same rules as `mepc` as defined in the Privileged Spec. In particular, {csr-dpc} must be able to hold all valid virtual addresses and the writability of the low bits depends on IALIGN. When resuming, the hart's PC is updated to the virtual address stored in {csr-dpc}. A debugger may write {csr-dpc} to change where the hart resumes.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "63-0",
+          "name": "dpc",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "dpc",
+      "name": "dpc"
+    },
+    "dscratch0": {
+      "description": "Optional scratch register that can be used by implementations that need it. A debugger must not write to this register unless {dm-hartinfo} explicitly mentions it (the Debug Module may use this register internally).",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "63-0",
+          "name": "dscratch0",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "dscratch0",
+      "name": "dscratch0"
+    },
+    "dscratch1": {
+      "description": "Optional scratch register that can be used by implementations that need it. A debugger must not write to this register unless {dm-hartinfo} explicitly mentions it (the Debug Module may use this register internally).",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "63-0",
+          "name": "dscratch1",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "dscratch1",
+      "name": "dscratch1"
+    },
+    "haltsum0": {
+      "description": "Each bit in this read-only register indicates whether one specific hart is halted or not. Unavailable/nonexistent harts are not considered to be halted. This register might not be present if fewer than 2 harts are connected to this DM. The LSB reflects the halt status of hart {hartsel[19:5],5'h0}, and the MSB reflects halt status of hart {hartsel[19:5],5'h1f}.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "haltsum0",
+          "reset_value": "0",
+          "type": "RO"
+        }
+      ],
+      "id": "haltsum0",
+      "name": "haltsum0"
+    },
+    "haltsum1": {
+      "description": "Each bit in this read-only register indicates whether any of a group of harts is halted or not. Unavailable/nonexistent harts are not considered to be halted. This register might not be present if fewer than 33 harts are connected to this DM. The LSB reflects the halt status of harts {hartsel[19:10],10'h0} through {hartsel[19:10],10'h1f}. The MSB reflects the halt status of harts {hartsel[19:10],10'h3e0} through {hartsel[19:10],10'h3ff}.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "haltsum1",
+          "reset_value": "0",
+          "type": "RO"
+        }
+      ],
+      "id": "haltsum1",
+      "name": "haltsum1"
+    },
+    "haltsum2": {
+      "description": "Each bit in this read-only register indicates whether any of a group of harts is halted or not. Unavailable/nonexistent harts are not considered to be halted. This register might not be present if fewer than 1025 harts are connected to this DM. The LSB reflects the halt status of harts {hartsel[19:15],15'h0} through {hartsel[19:15],15'h3ff}. The MSB reflects the halt status of harts {hartsel[19:15],15'h7c00} through {hartsel[19:15],15'h7fff}.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "haltsum2",
+          "reset_value": "0",
+          "type": "RO"
+        }
+      ],
+      "id": "haltsum2",
+      "name": "haltsum2"
+    },
+    "haltsum3": {
+      "description": "Each bit in this read-only register indicates whether any of a group of harts is halted or not. Unavailable/nonexistent harts are not considered to be halted. This register might not be present if fewer than 32769 harts are connected to this DM. The LSB reflects the halt status of harts 20'h0 through 20'h7fff. The MSB reflects the halt status of harts 20'hf8000 through 20'hfffff.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "haltsum3",
+          "reset_value": "0",
+          "type": "RO"
+        }
+      ],
+      "id": "haltsum3",
+      "name": "haltsum3"
+    },
+    "hartinfo": {
+      "description": "This register gives information about the hart currently selected by {hartsel}. This register is optional. If it is not present it should read all-zero. If this register is included, the debugger can do more with the Program Buffer by writing programs which explicitly access the `data` and/or `dscratch` registers.",
+      "fields": [
+        {
+          "location_rv32": "31-24",
+          "location_rv64": "31-24",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "Number of `dscratch` registers available for the debugger to use during program buffer execution, starting from {csr-dscratch0}. The debugger can make no assumptions about the contents of these registers between commands.",
+          "location_rv32": "23-20",
+          "location_rv64": "23-20",
+          "name": "nscratch",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "19-17",
+          "location_rv64": "19-17",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "location_rv32": "16",
+          "location_rv64": "16",
+          "name": "dataaccess",
+          "reset_value": "Preset",
+          "type": "RO",
+          "values": [
+            {
+              "description": "The `data` registers are shadowed in the hart by CSRs. Each CSR is DXLEN bits in size, and corresponds to a single argument, per <<tab:datareg>>.",
+              "name": "csr",
+              "value": "0"
+            },
+            {
+              "description": "The `data` registers are shadowed in the hart's memory map. Each register takes up 4 bytes in the memory map.",
+              "name": "memory",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "description": "If {hartinfo-dataaccess} is 0: Number of CSRs dedicated to shadowing the `data` registers. If {hartinfo-dataaccess} is 1: Number of 32-bit words in the memory map dedicated to shadowing the `data` registers. Since there are at most 12 `data` registers, the value in this register must be 12 or smaller.",
+          "location_rv32": "15-12",
+          "location_rv64": "15-12",
+          "name": "datasize",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "description": "If {hartinfo-dataaccess} is 0: The number of the first CSR dedicated to shadowing the `data` registers. If {hartinfo-dataaccess} is 1: Address of RAM where the data registers are shadowed. This address is sign extended giving a range of -2048 to 2047, easily addressed with a load or store using `x0` as the address register.",
+          "location_rv32": "11-0",
+          "location_rv64": "11-0",
+          "name": "dataaddr",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "hartinfo",
+      "name": "hartinfo"
+    },
+    "hawindow": {
+      "description": "This register provides R/W access to a 32-bit portion of the hart array mask register (see xref:hartarraymask[]). The position of the window is determined by {dm-hawindowsel}. I.e. bit 0 refers to hart {dm-hawindowsel} latexmath:[$* 32$], while bit 31 refers to hart {dm-hawindowsel} latexmath:[$* 32 + 31$]. Since some bits in the hart array mask register may be constant 0, some bits in this register may be constant 0, depending on the current value of {dm-hawindowsel}.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "maskdata",
+          "reset_value": "0",
+          "type": "WARL"
+        }
+      ],
+      "id": "hawindow",
+      "name": "hawindow"
+    },
+    "hawindowsel": {
+      "description": "This register selects which of the 32-bit portion of the hart array mask register (see xref:hartarraymask[]) is accessible in {dm-hawindow}.",
+      "fields": [
+        {
+          "location_rv32": "31-15",
+          "location_rv64": "31-15",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "The high bits of this field may be tied to 0, depending on how large the array mask register is. E.g. on a hardware platform with 48 harts only bit 0 of this field may actually be writable.",
+          "location_rv32": "14-0",
+          "location_rv64": "14-0",
+          "name": "hawindowsel",
+          "reset_value": "0",
+          "type": "WARL"
+        }
+      ],
+      "id": "hawindowsel",
+      "name": "hawindowsel"
+    },
+    "nextdm": {
+      "description": "If there is more than one DM accessible on this DMI, this register contains the base address of the next one in the chain, or 0 if this is the last one in the chain.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "addr",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "nextdm",
+      "name": "nextdm"
+    },
+    "progbuf0": {
+      "description": "{dm-progbuf0} through {dm-progbuf15} must provide write access to the optional program buffer. It may also be possible for the debugger to read from the program buffer through these registers. If reading is not supported, then all reads return 0. {abstractcs-progbufsize} indicates how many `progbuf` registers are implemented starting at {dm-progbuf0}, counting up. Accessing these registers while an abstract command is executing causes {abstractcs-cmderr} to be set to 1 (busy) if it is 0. Attempts to write them while {abstractcs-busy} is set does not change their value.",
+      "fields": [
+        {
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "progbuf0",
+      "name": "progbuf0"
+    },
+    "progbuf1": {
+      "description": "Program Buffer 1",
+      "fields": [],
+      "id": "progbuf1",
+      "name": "progbuf1"
+    },
+    "progbuf10": {
+      "description": "Program Buffer 10",
+      "fields": [],
+      "id": "progbuf10",
+      "name": "progbuf10"
+    },
+    "progbuf11": {
+      "description": "Program Buffer 11",
+      "fields": [],
+      "id": "progbuf11",
+      "name": "progbuf11"
+    },
+    "progbuf12": {
+      "description": "Program Buffer 12",
+      "fields": [],
+      "id": "progbuf12",
+      "name": "progbuf12"
+    },
+    "progbuf13": {
+      "description": "Program Buffer 13",
+      "fields": [],
+      "id": "progbuf13",
+      "name": "progbuf13"
+    },
+    "progbuf14": {
+      "description": "Program Buffer 14",
+      "fields": [],
+      "id": "progbuf14",
+      "name": "progbuf14"
+    },
+    "progbuf15": {
+      "description": "Program Buffer 15",
+      "fields": [],
+      "id": "progbuf15",
+      "name": "progbuf15"
+    },
+    "progbuf2": {
+      "description": "Program Buffer 2",
+      "fields": [],
+      "id": "progbuf2",
+      "name": "progbuf2"
+    },
+    "progbuf3": {
+      "description": "Program Buffer 3",
+      "fields": [],
+      "id": "progbuf3",
+      "name": "progbuf3"
+    },
+    "progbuf4": {
+      "description": "Program Buffer 4",
+      "fields": [],
+      "id": "progbuf4",
+      "name": "progbuf4"
+    },
+    "progbuf5": {
+      "description": "Program Buffer 5",
+      "fields": [],
+      "id": "progbuf5",
+      "name": "progbuf5"
+    },
+    "progbuf6": {
+      "description": "Program Buffer 6",
+      "fields": [],
+      "id": "progbuf6",
+      "name": "progbuf6"
+    },
+    "progbuf7": {
+      "description": "Program Buffer 7",
+      "fields": [],
+      "id": "progbuf7",
+      "name": "progbuf7"
+    },
+    "progbuf8": {
+      "description": "Program Buffer 8",
+      "fields": [],
+      "id": "progbuf8",
+      "name": "progbuf8"
+    },
+    "progbuf9": {
+      "description": "Program Buffer 9",
+      "fields": [],
+      "id": "progbuf9",
+      "name": "progbuf9"
+    },
+    "sbaddress0": {
+      "description": "If {sbcs-sbasize} is 0, then this register is not present. When the system bus manager is busy, writes to this register will set {sbcs-sbbusyerror} and don't do anything else. If {sbcs-sberror} is 0, {sbcs-sbbusyerror} is 0, and {sbcs-sbreadonaddr} is set then writes to this register start the following: . Set {sbcs-sbbusy}. . Perform a bus read from the new value of `sbaddress`. . If the read succeeded and {sbcs-sbautoincrement} is set, increment `sbaddress`. . Clear {sbcs-sbbusy}.",
+      "fields": [
+        {
+          "description": "Accesses bits 31:0 of the physical address in `sbaddress`.",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "address",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbaddress0",
+      "name": "sbaddress0"
+    },
+    "sbaddress1": {
+      "description": "If {sbcs-sbasize} is less than 33, then this register is not present. When the system bus manager is busy, writes to this register will set {sbcs-sbbusyerror} and don't do anything else.",
+      "fields": [
+        {
+          "description": "Accesses bits 63:32 of the physical address in `sbaddress` (if the system address bus is that wide).",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "address",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbaddress1",
+      "name": "sbaddress1"
+    },
+    "sbaddress2": {
+      "description": "If {sbcs-sbasize} is less than 65, then this register is not present. When the system bus manager is busy, writes to this register will set {sbcs-sbbusyerror} and don't do anything else.",
+      "fields": [
+        {
+          "description": "Accesses bits 95:64 of the physical address in `sbaddress` (if the system address bus is that wide).",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "address",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbaddress2",
+      "name": "sbaddress2"
+    },
+    "sbaddress3": {
+      "description": "If {sbcs-sbasize} is less than 97, then this register is not present. When the system bus manager is busy, writes to this register will set {sbcs-sbbusyerror} and don't do anything else.",
+      "fields": [
+        {
+          "description": "Accesses bits 127:96 of the physical address in `sbaddress` (if the system address bus is that wide).",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "address",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbaddress3",
+      "name": "sbaddress3"
+    },
+    "sbcs": {
+      "description": "System Bus Access Control and Status",
+      "fields": [
+        {
+          "description": "Other values are reserved for future versions.",
+          "location_rv32": "31-29",
+          "location_rv64": "31-29",
+          "name": "sbversion",
+          "reset_value": "1",
+          "type": "RO",
+          "values": [
+            {
+              "description": "The System Bus interface conforms to mainline drafts of this spec older than 1 January, 2018.",
+              "name": "legacy",
+              "value": "0"
+            },
+            {
+              "description": "The System Bus interface conforms to this version of the spec.",
+              "name": "1.0",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "location_rv32": "28-23",
+          "location_rv64": "28-23",
+          "name": "0",
+          "reserved": true,
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "Set when the debugger attempts to read data while a read is in progress, or when the debugger initiates a new access while one is already in progress (while {sbcs-sbbusy} is set). It remains set until it's explicitly cleared by the debugger. While this field is set, no more system bus accesses can be initiated by the Debug Module.",
+          "location_rv32": "22",
+          "location_rv64": "22",
+          "name": "sbbusyerror",
+          "reset_value": "0",
+          "type": "R/W1C"
+        },
+        {
+          "description": "When 1, indicates the system bus manager is busy. (Whether the system bus itself is busy is related, but not the same thing.) This bit goes high immediately when a read or write is requested for any reason, and does not go low until the access is fully completed. Writes to {dm-sbcs} while {sbcs-sbbusy} is high result in undefined behavior. A debugger must not write to {dm-sbcs} until it reads {sbcs-sbbusy} as 0.",
+          "location_rv32": "21",
+          "location_rv64": "21",
+          "name": "sbbusy",
+          "reset_value": "0",
+          "type": "RO"
+        },
+        {
+          "description": "When 1, every write to {dm-sbaddress0} automatically triggers a system bus read at the new address.",
+          "location_rv32": "20",
+          "location_rv64": "20",
+          "name": "sbreadonaddr",
+          "reset_value": "0",
+          "type": "RW"
+        },
+        {
+          "description": "Select the access size to use for system bus accesses. If {sbcs-sbaccess} has an unsupported value when the DM starts a bus access, the access is not performed and {sbcs-sberror} is set to 4.",
+          "location_rv32": "19-17",
+          "location_rv64": "19-17",
+          "name": "sbaccess",
+          "reset_value": "2",
+          "type": "RW",
+          "values": [
+            {
+              "description": "8-bit",
+              "name": "8bit",
+              "value": "0"
+            },
+            {
+              "description": "16-bit",
+              "name": "16bit",
+              "value": "1"
+            },
+            {
+              "description": "32-bit",
+              "name": "32bit",
+              "value": "2"
+            },
+            {
+              "description": "64-bit",
+              "name": "64bit",
+              "value": "3"
+            },
+            {
+              "description": "128-bit",
+              "name": "128bit",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "description": "When 1, `sbaddress` is incremented by the access size (in bytes) selected in {sbcs-sbaccess} after every system bus access.",
+          "location_rv32": "16",
+          "location_rv64": "16",
+          "name": "sbautoincrement",
+          "reset_value": "0",
+          "type": "RW"
+        },
+        {
+          "description": "When 1, every read from {dm-sbdata0} automatically triggers a system bus read at the (possibly auto-incremented) address.",
+          "location_rv32": "15",
+          "location_rv64": "15",
+          "name": "sbreadondata",
+          "reset_value": "0",
+          "type": "RW"
+        },
+        {
+          "description": "When the Debug Module's system bus manager encounters an error, this field gets set. The bits in this field remain set until they are cleared by writing 1 to them. While this field is non-zero, no more system bus accesses can be initiated by the Debug Module. An implementation may report ``Other'' (7) for any error condition.",
+          "location_rv32": "14-12",
+          "location_rv64": "14-12",
+          "name": "sberror",
+          "reset_value": "0",
+          "type": "R/W1C",
+          "values": [
+            {
+              "description": "There was no bus error.",
+              "name": "none",
+              "value": "0"
+            },
+            {
+              "description": "There was a timeout.",
+              "name": "timeout",
+              "value": "1"
+            },
+            {
+              "description": "A bad address was accessed.",
+              "name": "address",
+              "value": "2"
+            },
+            {
+              "description": "There was an alignment error.",
+              "name": "alignment",
+              "value": "3"
+            },
+            {
+              "description": "An access of unsupported size was requested.",
+              "name": "size",
+              "value": "4"
+            },
+            {
+              "description": "Other.",
+              "name": "other",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "description": "Width of system bus addresses in bits. (0 indicates there is no bus access support.)",
+          "location_rv32": "11-5",
+          "location_rv64": "11-5",
+          "name": "sbasize",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "description": "1 when 128-bit system bus accesses are supported.",
+          "location_rv32": "4",
+          "location_rv64": "4",
+          "name": "sbaccess128",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "description": "1 when 64-bit system bus accesses are supported.",
+          "location_rv32": "3",
+          "location_rv64": "3",
+          "name": "sbaccess64",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "description": "1 when 32-bit system bus accesses are supported.",
+          "location_rv32": "2",
+          "location_rv64": "2",
+          "name": "sbaccess32",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "description": "1 when 16-bit system bus accesses are supported.",
+          "location_rv32": "1",
+          "location_rv64": "1",
+          "name": "sbaccess16",
+          "reset_value": "Preset",
+          "type": "RO"
+        },
+        {
+          "description": "1 when 8-bit system bus accesses are supported.",
+          "location_rv32": "0",
+          "location_rv64": "0",
+          "name": "sbaccess8",
+          "reset_value": "Preset",
+          "type": "RO"
+        }
+      ],
+      "id": "sbcs",
+      "name": "sbcs"
+    },
+    "sbdata0": {
+      "description": "If all of the `sbaccess` bits in {dm-sbcs} are 0, then this register is not present. Any successful system bus read updates `sbdata`. If the width of the read access is less than the width of `sbdata`, the contents of the remaining high bits may take on any value. If either {sbcs-sberror} or {sbcs-sbbusyerror} isn't 0 then accesses do nothing. If the bus manager is busy then accesses set {sbcs-sbbusyerror}, and don't do anything else. Writes to this register start the following: . Set {sbcs-sbbusy}. . Perform a bus write of the new value of `sbdata` to `sbaddress`. . If the write succeeded and {sbcs-sbautoincrement} is set, increment `sbaddress`. . Clear {sbcs-sbbusy}. Reads from this register start the following: . \"Return\" the data. . Set {sbcs-sbbusy}. . If {sbcs-sbreadondata} is set: // TODO: This doesn't work right, but it does work in asiidoclive .. Perform a system bus read from the address contained in `sbaddress`, placing the result in `sbdata`. .. If {sbcs-sbautoincrement} is set and the read was successful, increment `sbaddress`. . Clear {sbcs-sbbusy}. Only {dm-sbdata0} has this behavior. The other `sbdata` registers have no side effects. On systems that have buses wider than 32 bits, a debugger should access {dm-sbdata0} after accessing the other `sbdata` registers.",
+      "fields": [
+        {
+          "description": "Accesses bits 31:0 of `sbdata`.",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbdata0",
+      "name": "sbdata0"
+    },
+    "sbdata1": {
+      "description": "If {sbcs-sbaccess64} and {sbcs-sbaccess128} are 0, then this register is not present. If the bus manager is busy then accesses set {sbcs-sbbusyerror}, and don't do anything else.",
+      "fields": [
+        {
+          "description": "Accesses bits 63:32 of `sbdata` (if the system bus is that wide).",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbdata1",
+      "name": "sbdata1"
+    },
+    "sbdata2": {
+      "description": "This register only exists if {sbcs-sbaccess128} is 1. If the bus manager is busy then accesses set {sbcs-sbbusyerror}, and don't do anything else.",
+      "fields": [
+        {
+          "description": "Accesses bits 95:64 of `sbdata` (if the system bus is that wide).",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbdata2",
+      "name": "sbdata2"
+    },
+    "sbdata3": {
+      "description": "This register only exists if {sbcs-sbaccess128} is 1. If the bus manager is busy then accesses set {sbcs-sbbusyerror}, and don't do anything else.",
+      "fields": [
+        {
+          "description": "Accesses bits 127:96 of `sbdata` (if the system bus is that wide).",
+          "location_rv32": "31-0",
+          "location_rv64": "31-0",
+          "name": "data",
+          "reset_value": "0",
+          "type": "RW"
+        }
+      ],
+      "id": "sbdata3",
+      "name": "sbdata3"
+    }
+  },
+  "csrs": [
+    {
+      "address": 1968,
+      "address_hex": "0x7b0",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 21,
+      "id": "dcsr",
+      "kind": "debug_core",
+      "length": 32,
+      "long_name": "Debug Control and Status",
+      "name": "dcsr",
+      "priv_mode": "D",
+      "writable": true
+    },
+    {
+      "address": 1969,
+      "address_hex": "0x7b1",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "dpc",
+      "kind": "debug_core",
+      "length": "DXLEN",
+      "long_name": "Debug PC",
+      "name": "dpc",
+      "priv_mode": "D",
+      "writable": true
+    },
+    {
+      "address": 1970,
+      "address_hex": "0x7b2",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "dscratch0",
+      "kind": "debug_core",
+      "length": "DXLEN",
+      "long_name": "Debug Scratch Register 0",
+      "name": "dscratch0",
+      "priv_mode": "D",
+      "writable": true
+    },
+    {
+      "address": 1971,
+      "address_hex": "0x7b3",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "dscratch1",
+      "kind": "debug_core",
+      "length": "DXLEN",
+      "long_name": "Debug Scratch Register 1",
+      "name": "dscratch1",
+      "priv_mode": "D",
+      "writable": true
+    },
+    {
+      "address": 4,
+      "address_hex": "0x04",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "data0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 0",
+      "name": "data0",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 5,
+      "address_hex": "0x05",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 1",
+      "name": "data1",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 6,
+      "address_hex": "0x06",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 2",
+      "name": "data2",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 7,
+      "address_hex": "0x07",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 3",
+      "name": "data3",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 8,
+      "address_hex": "0x08",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data4",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 4",
+      "name": "data4",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 9,
+      "address_hex": "0x09",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data5",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 5",
+      "name": "data5",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 10,
+      "address_hex": "0x0a",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data6",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 6",
+      "name": "data6",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 11,
+      "address_hex": "0x0b",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data7",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 7",
+      "name": "data7",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 12,
+      "address_hex": "0x0c",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data8",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 8",
+      "name": "data8",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 13,
+      "address_hex": "0x0d",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data9",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 9",
+      "name": "data9",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 14,
+      "address_hex": "0x0e",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data10",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 10",
+      "name": "data10",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 15,
+      "address_hex": "0x0f",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "data11",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Data 11",
+      "name": "data11",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 16,
+      "address_hex": "0x10",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 14,
+      "id": "dmcontrol",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Debug Module Control",
+      "name": "dmcontrol",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 17,
+      "address_hex": "0x11",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 22,
+      "id": "dmstatus",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Debug Module Status",
+      "name": "dmstatus",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 18,
+      "address_hex": "0x12",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 6,
+      "id": "hartinfo",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Hart Info",
+      "name": "hartinfo",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 19,
+      "address_hex": "0x13",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "haltsum1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Halt Summary 1",
+      "name": "haltsum1",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 20,
+      "address_hex": "0x14",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 2,
+      "id": "hawindowsel",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Hart Array Window Select",
+      "name": "hawindowsel",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 21,
+      "address_hex": "0x15",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "hawindow",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Hart Array Window",
+      "name": "hawindow",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 22,
+      "address_hex": "0x16",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 8,
+      "id": "abstractcs",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Control and Status",
+      "name": "abstractcs",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 23,
+      "address_hex": "0x17",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 2,
+      "id": "command",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Command",
+      "name": "command",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 24,
+      "address_hex": "0x18",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 3,
+      "id": "abstractauto",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Abstract Command Autoexec",
+      "name": "abstractauto",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 25,
+      "address_hex": "0x19",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "confstrptr0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Configuration Structure Pointer 0",
+      "name": "confstrptr0",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 26,
+      "address_hex": "0x1a",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "confstrptr1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Configuration Structure Pointer 1",
+      "name": "confstrptr1",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 27,
+      "address_hex": "0x1b",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "confstrptr2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Configuration Structure Pointer 2",
+      "name": "confstrptr2",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 28,
+      "address_hex": "0x1c",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "confstrptr3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Configuration Structure Pointer 3",
+      "name": "confstrptr3",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 29,
+      "address_hex": "0x1d",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "nextdm",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Next Debug Module",
+      "name": "nextdm",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 31,
+      "address_hex": "0x1f",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features",
+      "name": "custom",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 32,
+      "address_hex": "0x20",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "progbuf0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 0",
+      "name": "progbuf0",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 33,
+      "address_hex": "0x21",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 1",
+      "name": "progbuf1",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 34,
+      "address_hex": "0x22",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 2",
+      "name": "progbuf2",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 35,
+      "address_hex": "0x23",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 3",
+      "name": "progbuf3",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 36,
+      "address_hex": "0x24",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf4",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 4",
+      "name": "progbuf4",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 37,
+      "address_hex": "0x25",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf5",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 5",
+      "name": "progbuf5",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 38,
+      "address_hex": "0x26",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf6",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 6",
+      "name": "progbuf6",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 39,
+      "address_hex": "0x27",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf7",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 7",
+      "name": "progbuf7",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 40,
+      "address_hex": "0x28",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf8",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 8",
+      "name": "progbuf8",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 41,
+      "address_hex": "0x29",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf9",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 9",
+      "name": "progbuf9",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 42,
+      "address_hex": "0x2a",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf10",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 10",
+      "name": "progbuf10",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 43,
+      "address_hex": "0x2b",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf11",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 11",
+      "name": "progbuf11",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 44,
+      "address_hex": "0x2c",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf12",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 12",
+      "name": "progbuf12",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 45,
+      "address_hex": "0x2d",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf13",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 13",
+      "name": "progbuf13",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 46,
+      "address_hex": "0x2e",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf14",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 14",
+      "name": "progbuf14",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 47,
+      "address_hex": "0x2f",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "progbuf15",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Program Buffer 15",
+      "name": "progbuf15",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 48,
+      "address_hex": "0x30",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "authdata",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Authentication Data",
+      "name": "authdata",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 50,
+      "address_hex": "0x32",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 6,
+      "id": "dmcs2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Debug Module Control and Status 2",
+      "name": "dmcs2",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 52,
+      "address_hex": "0x34",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "haltsum2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Halt Summary 2",
+      "name": "haltsum2",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 53,
+      "address_hex": "0x35",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "haltsum3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Halt Summary 3",
+      "name": "haltsum3",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 55,
+      "address_hex": "0x37",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbaddress3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Address 127:96",
+      "name": "sbaddress3",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 56,
+      "address_hex": "0x38",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 15,
+      "id": "sbcs",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Access Control and Status",
+      "name": "sbcs",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 57,
+      "address_hex": "0x39",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbaddress0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Address 31:0",
+      "name": "sbaddress0",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 58,
+      "address_hex": "0x3a",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbaddress1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Address 63:32",
+      "name": "sbaddress1",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 59,
+      "address_hex": "0x3b",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbaddress2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Address 95:64",
+      "name": "sbaddress2",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 60,
+      "address_hex": "0x3c",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbdata0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Data 31:0",
+      "name": "sbdata0",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 61,
+      "address_hex": "0x3d",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbdata1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Data 63:32",
+      "name": "sbdata1",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 62,
+      "address_hex": "0x3e",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbdata2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Data 95:64",
+      "name": "sbdata2",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 63,
+      "address_hex": "0x3f",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "sbdata3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "System Bus Data 127:96",
+      "name": "sbdata3",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 64,
+      "address_hex": "0x40",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 1,
+      "id": "haltsum0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Halt Summary 0",
+      "name": "haltsum0",
+      "priv_mode": "DM",
+      "writable": false
+    },
+    {
+      "address": 112,
+      "address_hex": "0x70",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom0",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 0",
+      "name": "custom0",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 113,
+      "address_hex": "0x71",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom1",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 1",
+      "name": "custom1",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 114,
+      "address_hex": "0x72",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom2",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 2",
+      "name": "custom2",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 115,
+      "address_hex": "0x73",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom3",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 3",
+      "name": "custom3",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 116,
+      "address_hex": "0x74",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom4",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 4",
+      "name": "custom4",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 117,
+      "address_hex": "0x75",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom5",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 5",
+      "name": "custom5",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 118,
+      "address_hex": "0x76",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom6",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 6",
+      "name": "custom6",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 119,
+      "address_hex": "0x77",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom7",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 7",
+      "name": "custom7",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 120,
+      "address_hex": "0x78",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom8",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 8",
+      "name": "custom8",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 121,
+      "address_hex": "0x79",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom9",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 9",
+      "name": "custom9",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 122,
+      "address_hex": "0x7a",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom10",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 10",
+      "name": "custom10",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 123,
+      "address_hex": "0x7b",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom11",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 11",
+      "name": "custom11",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 124,
+      "address_hex": "0x7c",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom12",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 12",
+      "name": "custom12",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 125,
+      "address_hex": "0x7d",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom13",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 13",
+      "name": "custom13",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 126,
+      "address_hex": "0x7e",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom14",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 14",
+      "name": "custom14",
+      "priv_mode": "DM",
+      "writable": true
+    },
+    {
+      "address": 127,
+      "address_hex": "0x7f",
+      "exts": [
+        "Sdext"
+      ],
+      "field_count": 0,
+      "id": "custom15",
+      "kind": "debug_dm",
+      "length": 32,
+      "long_name": "Custom Features 15",
+      "name": "custom15",
+      "priv_mode": "DM",
+      "writable": true
+    }
+  ],
+  "version": 1
+}
