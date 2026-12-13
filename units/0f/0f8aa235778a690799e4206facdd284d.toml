@@ -1,0 +1,21 @@
+unit_id = "0f8aa235778a690799e4206facdd284d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+.Software Hint
+[NOTE, caption="SW"]
+===============================================================
+Calculating the absolute value of a signed integer can be performed
+using the following sequence: insn:neg[rD,rS] followed by insn:max[rD,rS,rD].
+When using this common sequence, it is suggested that they
+are scheduled with no intervening instructions so that
+implementations that are so optimized can fuse them together.
+==============================================================='''
+zh = '''
+.软件提示
+[NOTE, caption="SW"]
+===============================================================
+可使用以下指令序列计算有符号整数的绝对值：先执行 insn:neg[rD,rS]，再执行 insn:max[rD,rS,rD]。
+使用此常用序列时，建议在调度时不在两条指令之间插入其他指令，以便采用相应优化的实现能够将其融合。
+==============================================================='''

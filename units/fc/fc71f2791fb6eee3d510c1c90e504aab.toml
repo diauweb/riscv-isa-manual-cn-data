@@ -1,0 +1,18 @@
+unit_id = "fc71f2791fb6eee3d510c1c90e504aab"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The two mandatory tests can be built with minimal circuitry.
+Full histograms are not required, only simple counter registers:
+repetition count, window count, and sample count.
+Repetition count is reset every time the output sample value
+changes; if the count reaches a certain cutoff limit, a noise alarm
+(`BIST`) or failure (`DEAD`) is signaled. The window counter is
+used to save every W'th output (typically `W` in { 512, 1024 }).
+The frequency of this reference sample in the following window is
+counted; cutoff values are defined in the standard. We see that the
+structure of the mandatory tests is such that, if well implemented,
+no information is carried beyond a limit of `W` samples.'''
+zh = '''
+这两项强制测试可用极少的电路实现。无需完整直方图，只需简单的计数寄存器：重复计数、窗口计数和样本计数。每当输出样本值发生变化时，重复计数都会复位；若该计数达到某个截止限值，则发出噪声警报（`BIST`）或故障（`DEAD`）信号。窗口计数器用于保存每第 W 个输出（通常 `W` 取自 { 512, 1024 }）。统计该参考样本在随后窗口中出现的次数；截止值由标准规定。可见，强制测试的结构决定了，只要实现得当，信息保留范围就不会超过 `W` 个样本。'''

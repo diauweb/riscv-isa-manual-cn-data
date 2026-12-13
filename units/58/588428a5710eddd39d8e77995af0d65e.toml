@@ -1,0 +1,31 @@
+unit_id = "588428a5710eddd39d8e77995af0d65e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The set of guest external interrupts received and handled at one
+physical hart may differ from those received at other harts. Guest
+external interrupt number _i_ at one physical hart is typically expected
+not to be the same as guest external interrupt _i_ at any other hart.
+For any one physical hart, the maximum number of virtual harts that may
+directly receive guest external interrupts is limited by GEILEN. The
+maximum this number can be for any implementation is 31 for RV32 and 63
+for RV64, per physical hart.
+
+A hypervisor is always free to _emulate_ devices for any number of
+virtual harts without being limited by GEILEN. Only direct pass-through
+(direct assignment) of interrupts is affected by the GEILEN limit, and
+the limit is on the number of virtual harts receiving such interrupts,
+not the number of distinct interrupts received. The number of distinct
+interrupts a single virtual hart may receive is determined by the
+interrupt controller.
+===='''
+zh = '''
+[NOTE]
+====
+一个物理硬件线程接收和处理的客户机外部中断集合可能与其他硬件线程接收的集合不同。一个物理硬件线程上的客户机外部中断编号 __i__ 通常预期与其他任何硬件线程上的客户机外部中断 __i__ 并不相同。对于任一物理硬件线程，可直接接收客户机外部中断的虚拟硬件线程最大数量受 GEILEN 限制。在任何实现中，该数量的最大值为：RV32 下每个物理硬件线程 31 个，RV64 下每个物理硬件线程 63 个。
+
+虚拟机监控器始终可为任意数量的虚拟硬件线程__模拟__设备，不受 GEILEN 限制。只有中断的直接直通（直接分配）受 GEILEN 限制，且该限制针对接收此类中断的虚拟硬件线程数量，而非接收的不同中断数量。单个虚拟硬件线程可接收的不同中断数量由中断控制器确定。
+===='''

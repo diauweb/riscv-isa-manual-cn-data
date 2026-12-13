@@ -1,0 +1,23 @@
+unit_id = "28c5ad145bf6eb0748ee242d2e1eac9e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[TIP]
+====
+In some applications, it is important to be able to read multiple
+counters at the same instant in time. When run under a multitasking
+environment, a user thread can suffer a context switch while attempting
+to read the counters. One solution is for the user thread to read the
+real-time counter before and after reading the other counters to
+determine if a context switch occurred in the middle of the sequence, in
+which case the reads can be retried. We considered adding output latches
+to allow a user thread to snapshot the counter values atomically, but
+this would increase the size of the user context, especially for
+implementations with a richer set of counters.
+===='''
+zh = '''
+[TIP]
+====
+在某些应用中，能够在同一时刻读取多个计数器非常重要。在多任务环境中运行时，用户线程在尝试读取计数器时可能发生上下文切换。一种解决方法是，用户线程在读取其他计数器前后分别读取实时计数器，以确定序列执行期间是否发生上下文切换；若发生，则可重试读取。我们曾考虑添加输出锁存器，使用户线程能以原子方式捕获计数器值的快照，但这会增大用户上下文，尤其是对于计数器更丰富的实现。
+===='''

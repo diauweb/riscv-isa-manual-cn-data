@@ -1,0 +1,12 @@
+unit_id = "8fdea9423600d11b0f2035da03b91482"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+First, the debugger should restore any registers that it has
+overwritten. Then it can let the selected harts run by setting {dmcontrol-resumereq}. Once {dmstatus-allresumeack} is
+set, the debugger knows the selected harts have resumed. Harts might
+halt very quickly after resuming (e.g. by hitting a software breakpoint)
+so the debugger cannot use {dmstatus-allhalted}/{dmstatus-anyhalted} to check whether the hart resumed.'''
+zh = '''
+首先，调试器宜恢复其覆盖写入的所有寄存器。然后可通过置位 {dmcontrol-resumereq}，使选中的硬件线程恢复运行。{dmstatus-allresumeack} 置位后，调试器即可确认选中的硬件线程已恢复运行。硬件线程恢复运行后可能很快再次暂停（例如遇到软件断点），因此调试器不能使用 {dmstatus-allhalted}/{dmstatus-anyhalted} 检查硬件线程是否已恢复运行。'''

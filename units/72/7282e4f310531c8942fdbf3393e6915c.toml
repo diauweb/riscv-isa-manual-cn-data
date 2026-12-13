@@ -1,0 +1,8 @@
+unit_id = "7282e4f310531c8942fdbf3393e6915c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Trace encoder must implement a most significant bit detection (skipping identical 1-s or 0-s in addition to skipping identical 0-s as for any other variable size field) while sending F-ADDR/U-ADDR field. Trace decoders must do it in reverse order, which means that a sign extension (if needed) must be done after collecting the last MDO bit in an F-ADDR/U-ADDR field. Calculation of full address (as defined in <<Address Compression,Address Compression>> chapter above) must be done after sign extension of U-ADDR field.'''
+zh = '''
+跟踪编码器在发送 F-ADDR/U-ADDR 字段时，应实现最高有效位检测（除像其他可变长度字段一样跳过相同的 0 外，还可跳过相同的 1 或 0）。跟踪解码器应按相反顺序处理，也就是说，在收集到 F-ADDR/U-ADDR 字段的最后一个 MDO 位之后，再按需进行符号扩展。完整地址的计算（定义见上文 <<Address Compression,Address Compression>> 一章）应在 U-ADDR 字段完成符号扩展后进行。'''

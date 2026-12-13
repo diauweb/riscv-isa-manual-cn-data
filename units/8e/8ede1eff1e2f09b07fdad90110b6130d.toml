@@ -1,0 +1,20 @@
+unit_id = "8ede1eff1e2f09b07fdad90110b6130d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+As of this writing, no standard CSRs have side effects on field writes.
+For these CSRs, an implementation need not inspect the mask value in _rs1_
+to check for field-write side effects of insn:csrrs[] or insn:csrrc[].
+
+Defining CSRs with side effects on field writes is not recommended.
+===='''
+zh = '''
+[NOTE]
+====
+截至本文撰写时，还没有标准 CSR 在字段写入时产生副作用。对于这些 CSR，实现不必检查 _rs1_ 中的掩码值，以确定 insn:csrrs[] 或 insn:csrrc[] 是否存在字段写入副作用。
+
+不建议定义在字段写入时产生副作用的 CSR。
+===='''

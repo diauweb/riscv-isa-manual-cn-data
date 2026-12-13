@@ -1,0 +1,29 @@
+unit_id = "4c21f697762c9c5fecea4b0633bb64a4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+RISC-V has been designed to support extensive customization and
+specialization. Each base integer ISA can be extended with one or more
+optional instruction-set extensions. An extension may be categorized as
+either standard, custom, or non-conforming. For this purpose, we divide
+each RISC-V instruction-set encoding space (and related encoding spaces
+such as the CSRs) into three disjoint categories: _standard_,
+_reserved_, and _custom_. Standard extensions and encodings are defined
+by RISC-V International; any extensions not defined by RISC-V International are
+_non-standard_. Each base ISA and its standard extensions use only
+standard encodings, and shall not conflict with each other in their uses
+of these encodings. Reserved encodings are currently not defined but are
+saved for future standard extensions; once thus used, they become
+standard encodings. Custom encodings shall never be used for standard
+extensions and are made available for vendor-specific non-standard
+extensions. Non-standard extensions are either custom extensions, that
+use only custom encodings, or _non-conforming_ extensions, that use any
+standard or reserved encoding. Instruction-set extensions are generally
+shared but may provide slightly different functionality depending on the
+base ISA. <<extending>> describes various ways
+of extending the RISC-V ISA. We have also developed a naming convention
+for RISC-V base instructions and instruction-set extensions, described
+in detail in <<naming>>.'''
+zh = '''
+RISC-V 的设计支持广泛的定制与专用化。每个基础整数 ISA 都可由一个或多个可选指令集扩展进行扩展。扩展可分为标准扩展、自定义扩展或不合规扩展。为此，我们将每个 RISC-V 指令集编码空间（以及 CSR 等相关编码空间）划分为 3 个互不相交的类别：__标准__、__保留__和__自定义__。标准扩展和标准编码由 RISC-V International 定义；凡不是由 RISC-V International 定义的扩展均为__非标准__扩展。每个基础 ISA 及其标准扩展仅使用标准编码，且在使用这些编码时不应相互冲突。保留编码目前尚未定义，但为未来的标准扩展而保留；一旦用于标准扩展，便成为标准编码。自定义编码不得用于标准扩展，而是供厂商专用的非标准扩展使用。非标准扩展分为两类：仅使用自定义编码的自定义扩展，以及使用任何标准编码或保留编码的__不合规__扩展。指令集扩展通常是共享的，但可能因基础 ISA 不同而提供略有差异的功能。<<extending>> 介绍了扩展 RISC-V ISA 的各种方式。我们还为 RISC-V 基础指令和指令集扩展制定了命名约定，详见 <<naming>>。'''

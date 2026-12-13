@@ -1,0 +1,21 @@
+unit_id = "8dc1f0bd48fc149dc712b9195717290a"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:mip_seip_mie_seie_op]#If supervisor mode is implemented, bits csr:mip[seip] and csr:mie[seie] are
+the interrupt-pending and interrupt-enable bits for supervisor-level external interrupts.#
+[#norm:mip_seip_acc]#csr::[seip] is writable in csr:mip[]#, and may be written by
+M-mode software to indicate to S-mode that an external interrupt is
+pending. Additionally, the platform-level interrupt controller may
+generate supervisor-level external interrupts.
+[#norm:intr_sei_op]#Supervisor-level external interrupts are made pending based on the logical-OR of the
+software-writable csr::[seip] bit and the signal from the external interrupt controller.#
+[#norm:mip_seip_rdcsr]#When csr:mip[] is read with a CSR instruction, the value of the
+csr::[seip] bit returned in the _rd_ destination register is the logical-OR of
+the software-writable bit and the interrupt signal from the interrupt
+controller#, but [#norm:mip_seip_wrcsr]#the signal from the interrupt controller is not used to
+calculate the value written to csr::[seip]. Only the software-writable csr::[seip] bit
+participates in the read-modify-write sequence of a insn:csrrs[] or insn:csrrc[] instruction.#'''
+zh = '''
+'''

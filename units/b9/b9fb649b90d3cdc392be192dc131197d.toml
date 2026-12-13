@@ -1,0 +1,15 @@
+unit_id = "b9fb649b90d3cdc392be192dc131197d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+With RCpc annotations alone, store-release-to-load-acquire ordering is
+not enforced. This facilitates the porting of code written under the TSO
+and/or RCpc memory models. To enforce store-release-to-load-acquire
+ordering, the code must use store-release-RCsc and load-acquire-RCsc
+operations so that PPO rule 7 applies. RCpc alone is
+sufficient for many use cases in C/C\++ but is insufficient for many
+other use cases in C/C++, Java, and Linux, to name just a few examples;
+see <<memory_porting, Memory Porting>> for details.'''
+zh = '''
+仅使用 RCpc 标注时，不会实施从释放存储到获取加载的排序。这便于移植在 TSO 或 RCpc 内存模型下编写的代码。要实施从释放存储到获取加载的排序，代码应使用 RCsc 释放存储操作和 RCsc 获取加载操作，以使 PPO 规则 7 适用。仅使用 RCpc 足以满足 C/C\++ 中许多用例的需求，但不足以满足 C/C++、Java 和 Linux 等环境中的许多其他用例，这里仅举几个例子；详见 <<memory_porting, 内存移植>>。'''

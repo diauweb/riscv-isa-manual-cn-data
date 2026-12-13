@@ -1,0 +1,48 @@
+unit_id = "59f83ee568ab69345df666ae67fa2b4f"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Bit FIOM exists for a specific circumstance when an I/O device is being
+emulated for U-mode and both of the following are true: (a) the emulated
+device has a memory buffer that should be I/O space but is actually
+mapped to main memory via address translation, and (b) multiple physical
+harts are involved in accessing this emulated device from U-mode.
+
+A hypervisor running in S-mode without the benefit of the hypervisor
+extension of <<hypervisor>> may need to emulate
+a device for U-mode if paravirtualization cannot be employed. If the
+same hypervisor provides a virtual machine (VM) with multiple virtual
+harts, mapped one-to-one to real harts, then multiple harts may
+concurrently access the emulated device, perhaps because: (a) the guest
+OS within the VM assigns device interrupt handling to one hart while the
+device is also accessed by a different hart outside of an interrupt
+handler, or (b) control of the device (or partial control) is being
+migrated from one hart to another, such as for interrupt load balancing
+within the VM. For such cases, guest software within the VM is expected
+to properly coordinate access to the (emulated) device across multiple
+harts using mutex locks and/or interprocessor interrupts as usual, which
+in part entails executing I/O fences. But those I/O fences may not be
+sufficient if some of the device ``I/O'' is actually main memory,
+unknown to the guest. Setting FIOM=1 modifies those fences (and all
+other I/O fences executed in U-mode) to include main memory, too.
+
+Software can always avoid the need to set FIOM by never using main
+memory to emulate a device memory buffer that should be I/O space.
+However, this choice usually requires trapping all U-mode accesses to
+the emulated buffer, which might have a noticeable impact on
+performance. The alternative offered by FIOM is sufficiently inexpensive
+to implement that we consider it worth supporting even if only rarely
+enabled.
+===='''
+zh = '''
+[NOTE]
+====
+FIOM 位针对一种特定情形而设：为 U 模式模拟 I/O 设备，且同时满足以下两个条件：(a) 模拟设备有一个本应属于 I/O 空间的内存缓冲区，但实际上通过地址转换映射到了主存；(b) 多个物理硬件线程在 U 模式下访问此模拟设备。
+
+在 S 模式下运行且未借助 <<hypervisor>> 中虚拟机监控器扩展的虚拟机监控器，如果无法采用半虚拟化，可能需要为 U 模式模拟设备。若同一虚拟机监控器为虚拟机（VM）提供多个虚拟硬件线程，并将其一对一映射到真实硬件线程，则多个硬件线程可能并发访问该模拟设备，原因可能是：(a) VM 中的客户机 OS 将设备中断处理分配给一个硬件线程，而另一个硬件线程在中断处理程序之外也访问该设备；或 (b) 设备控制权（或部分控制权）正从一个硬件线程迁移到另一个硬件线程，例如为了在 VM 内实现中断负载均衡。对于此类情况，VM 内的客户机软件通常会照常使用互斥锁、处理器间中断或二者，正确协调多个硬件线程对（模拟）设备的访问，其中一部分工作是执行 I/O 屏障。但是，如果设备的部分“I/O”实际为主存而客户机并不知情，这些 I/O 屏障可能不够。设置 FIOM=1 后，这些屏障（以及 U 模式下执行的所有其他 I/O 屏障）也会将主存纳入其中。
+
+只要不使用主存来模拟本应属于 I/O 空间的设备内存缓冲区，软件便始终无须设置 FIOM。不过，这种做法通常需要使 U 模式对模拟缓冲区的所有访问都触发陷阱，可能会对性能产生显著影响。FIOM 提供的替代方案实现成本足够低，因此即使很少启用，我们也认为值得支持。
+===='''

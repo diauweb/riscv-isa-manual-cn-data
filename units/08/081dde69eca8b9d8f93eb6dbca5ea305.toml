@@ -1,0 +1,36 @@
+unit_id = "081dde69eca8b9d8f93eb6dbca5ea305"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Reset the component by setting `tr??Active` = 0.
+** This should be done by writing a value 0x0 to `tr??Control` register.
+* Read-back and wait until `tr??Active` = 0 is read, which means that a component reached a reset state.
+* Release a component from reset by setting `tr??Active` = 1.
+** This should be done by writing a value 0x1 to `tr??Control` register. This write will reset most of other enable/mode bits in this register and all WARL and read-only fields will be set to defaults.
+* Read-back and wait until `tr??Active` = 1 is read, which means that a component was released from reset.
+** In this moment `tr??Enable` is set to 0 and the component is not yet enabled.
+** Component clock should be enabled to allow programming of other registers.
+
+* Optionally save `tr??Control` register as it holds all reset values of all fields. It may be cached/shadowed, and trace tool may execute faster write-only (instead a read-modify-write) operations.
+* Handle `tr??VerMinor/Major` as described in 'Versioning of Components' chapter.
+** If `tr??VerMajor` is 0 (for Trace Encoder component) either handle it as pre-ratified/initial version 0 or generate fatal error with an appropriate error message.
+* Read `tr??Impl` and compare `tr??ComType` field with expected value.
+* Set some WARL fields and read back to discover supported component configuration - make sure the component is NOT enabled (by setting `tr??Enable` to 1) by mistake.
+* Configure some initial values in all needed registers/fields. Optionally Read-back to assure these are set properly.'''
+zh = '''
+* 通过设置 `tr??Active` = 0 来复位组件。
+** 此操作应通过向 `tr??Control` 寄存器写入值 0x0 来完成。
+* 回读并等待，直至读到 `tr??Active` = 0，这表示组件已进入复位状态。
+* 通过设置 `tr??Active` = 1，使组件解除复位。
+** 此操作应通过向 `tr??Control` 寄存器写入值 0x1 来完成。此写入会将该寄存器中的大多数其他使能/模式位复位，并将所有 WARL 字段和只读字段设置为默认值。
+* 回读并等待，直至读到 `tr??Active` = 1，这表示组件已解除复位。
+** 此时 `tr??Enable` 设置为 0，组件尚未使能。
+** 应使能组件时钟，以便对其他寄存器进行编程。
+
+* 可选择保存 `tr??Control` 寄存器的值，因为其中包含所有字段的复位值。可缓存该值或保存其影子副本，这样跟踪工具可执行更快速的只写操作（而非读-改-写操作）。
+* 按“组件版本控制”一章中的说明处理 `tr??VerMinor/Major`。
+** 如果（对于跟踪编码器组件）`tr??VerMajor` 为 0，则将其作为批准前/初始版本 0 处理，或生成致命错误并给出相应的错误消息。
+* 读取 `tr??Impl`，并将 `tr??ComType` 字段与预期值进行比较。
+* 设置一些 WARL 字段并回读，以发现组件支持的配置；确保不会因误将 `tr??Enable` 设置为 1 而意外使能组件。
+* 在所有需要的寄存器/字段中配置一些初始值。可选择回读，以确保这些值设置正确。'''

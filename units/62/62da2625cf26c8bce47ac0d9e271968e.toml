@@ -1,0 +1,17 @@
+unit_id = "62da2625cf26c8bce47ac0d9e271968e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For example, the Advanced Interrupt Architecture (AIA) for RISC-V adds
+to a hart as many as ten supervisor-level CSRs (`siselect`, `sireg`, `stopi`,
+`sseteipnum`, `sclreipnum`, `sseteienum`, `sclreienum`, `sclaimei`, `sieh`, and `siph`) and
+provides also the option for hardware to be backward-compatible with older,
+pre-AIA software. Because an older hypervisor that is oblivious to the AIA will
+not know to swap any of the AIA's new CSRs on context switches, the registers may
+then be used as a covert channel between multiple guest OSes that run atop this
+hypervisor. Although traditional practices might consider such a communication
+channel harmless, the intense focus on security today argues that a means be
+offered to plug such channels.'''
+zh = '''
+例如，RISC-V 的高级中断架构（AIA）为硬件线程新增多达 10 个监管级 CSR（`siselect`、`sireg`、`stopi`、`sseteipnum`、`sclreipnum`、`sseteienum`、`sclreienum`、`sclaimei`、`sieh` 和 `siph`），并提供了使硬件向后兼容 AIA 出现之前的旧版软件的选项。由于不了解 AIA 的旧版虚拟机监控器不知道在上下文切换时需要交换任何 AIA 新增 CSR，因此，在此虚拟机监控器之上运行的多个客户机 OS 之间可能将这些寄存器用作隐蔽通道。尽管传统做法可能认为这种通信通道无害，但当今对安全的高度关注表明，有必要提供封堵此类通道的手段。'''

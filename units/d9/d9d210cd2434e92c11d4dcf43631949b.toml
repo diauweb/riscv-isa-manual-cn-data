@@ -1,0 +1,18 @@
+unit_id = "d9d210cd2434e92c11d4dcf43631949b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The consequence of this specification is that on the occurrence of a double trap the
+RNMI handler is not provided with information that a trap reports in the
+csr:mtval[] and the csr:mtval2[] registers. This information, if needed, can be obtained
+by the RNMI handler by decoding the instruction at the address in csr:mnepc[] and
+examining its source register contents.
+===='''
+zh = '''
+[NOTE]
+====
+按此规定，发生双重陷阱时，不会向 RNMI 处理程序提供陷阱通常在 csr:mtval[] 和 csr:mtval2[] 寄存器中报告的信息。若需要此信息，RNMI 处理程序可通过对 csr:mnepc[] 中地址处的指令进行译码并检查其源寄存器内容来获取。
+===='''

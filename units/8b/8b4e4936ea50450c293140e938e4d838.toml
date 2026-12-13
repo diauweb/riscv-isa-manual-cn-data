@@ -1,0 +1,14 @@
+unit_id = "8b4e4936ea50450c293140e938e4d838"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. all instructions older than the trapping vector instruction have committed their results
+. no instructions newer than the trapping vector instruction have altered architectural state
+. any operations within the trapping vector instruction affecting result elements preceding the index in the csr:vstart[] CSR have committed their results
+. no operations within the trapping vector instruction affecting elements at or following the csr:vstart[] CSR have altered architectural state except if restarting and completing the affected vector instruction will nevertheless produce the correct final state.'''
+zh = '''
+. 所有早于陷入向量指令的指令均已提交其结果；
+. 所有晚于陷入向量指令的指令均未改变架构状态；
+. 陷入向量指令内，影响 csr:vstart[] CSR 中索引之前的结果元素的任何操作均已提交其结果；
+. 陷入向量指令内，影响 csr:vstart[] CSR 中索引处及之后元素的任何操作均未改变架构状态，除非重新启动并完成受影响的向量指令仍能产生正确的最终状态。'''

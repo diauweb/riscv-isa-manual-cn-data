@@ -1,0 +1,316 @@
+unit_id = "56ccf788fae63818431b9213218d0e90"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[dmcontrol-haltreq]] `((haltreq))`
+a|Writing 0 clears the halt request bit for all currently selected
+harts. This may cancel outstanding halt requests for those harts.
+
+Writing 1 sets the halt request bit for all currently selected
+harts. Running harts will halt whenever their halt request bit is
+set.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+
+Writes to this bit should be ignored while an abstract command is
+executing.
+a|*WARZ*
+a|-
+|[[dmcontrol-resumereq]] `((resumereq))`
+a|Writing 1 causes the currently selected harts to resume once, if
+they are halted when the write occurs. It also clears the resume
+ack bit for those harts.
+
+{dmcontrol-resumereq} is ignored if {dmcontrol-haltreq} is set.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+
+Writes to this bit should be ignored while an abstract command is
+executing.
+a|*W1*
+a|-
+|[[dmcontrol-hartreset]] `((hartreset))`
+a|This optional field writes the reset bit for all the currently
+selected harts.  To perform a reset the debugger writes 1, and then
+writes 0 to deassert the reset signal.
+
+While this bit is 1, the debugger must not change which harts are
+selected.
+
+If this feature is not implemented, the bit always stays 0, so
+after writing 1 the debugger can read the register back to see if
+the feature is supported.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+a|*WARL*
+a|0
+|[[dmcontrol-ackhavereset]] `((ackhavereset))`
+a|
+
+0 (nop): No effect.
+
+
+1 (ack): Clears `havereset` for any selected harts.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+
+Writes to this bit should be ignored while an abstract command is
+executing.
+a|*W1*
+a|-
+|[[dmcontrol-ackunavail]] `((ackunavail))`
+a|
+
+0 (nop): No effect.
+
+
+1 (ack): Clears `unavail` for any selected harts that are currently available.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+a|*W1*
+a|-
+|[[dmcontrol-hasel]] `((hasel))`
+a|Selects the definition of currently selected harts.
+
+0 (single): There is a single currently selected hart, that is selected by {hartsel}.
+
+
+1 (multiple): There may be multiple currently selected harts -- the hart
+selected by {hartsel}, plus those selected by the hart array mask
+register.
+
+An implementation which does not implement the hart array mask register
+must tie this field to 0. A debugger which wishes to use the hart array
+mask register feature should set this bit and read back to see if the functionality
+is supported.
+a|*WARL*
+a|0
+|[[dmcontrol-hartsello]] `((hartsello))`
+a|The low 10 bits of {hartsel}: the DM-specific index of the hart to
+select. This hart is always part of the currently selected harts.
+a|*WARL*
+a|0
+|[[dmcontrol-hartselhi]] `((hartselhi))`
+a|The high 10 bits of {hartsel}: the DM-specific index of the hart to
+select. This hart is always part of the currently selected harts.
+a|*WARL*
+a|0
+|[[dmcontrol-setkeepalive]] `((setkeepalive))`
+a|This optional field sets {keepalive} for all currently selected
+harts, unless {dmcontrol-clrkeepalive} is simultaneously set to
+1.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+a|*W1*
+a|-
+|[[dmcontrol-clrkeepalive]] `((clrkeepalive))`
+a|This optional field clears {keepalive} for all currently selected
+harts.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+a|*W1*
+a|-
+|[[dmcontrol-setresethaltreq]] `((setresethaltreq))`
+a|This optional field writes the halt-on-reset request bit for all
+currently selected harts, unless {dmcontrol-clrresethaltreq} is
+simultaneously set to 1.
+When set to 1, each selected hart will halt upon the next deassertion
+of its reset. The halt-on-reset request bit is not automatically
+cleared. The debugger must write to {dmcontrol-clrresethaltreq} to clear it.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+
+If {dmstatus-hasresethaltreq} is 0, this field is not implemented.
+
+Writes to this bit should be ignored while an abstract command is
+executing.
+a|*W1*
+a|-
+|[[dmcontrol-clrresethaltreq]] `((clrresethaltreq))`
+a|This optional field clears the halt-on-reset request bit for all
+currently selected harts.
+
+Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.
+
+Writes to this bit should be ignored while an abstract command is
+executing.
+a|*W1*
+a|-
+|[[dmcontrol-ndmreset]] `((ndmreset))`
+a|This bit controls the reset signal from the DM to the rest of the
+hardware platform. The signal should reset every part of the hardware platform, including
+every hart, except for the DM and any logic required to access the
+DM.
+To perform a hardware platform reset the debugger writes 1,
+and then writes 0
+to deassert the reset.
+a|*R/W*
+a|0
+|[[dmcontrol-dmactive]] `((dmactive))`
+a|This bit serves as a reset signal for the Debug Module itself.
+After changing the value of this bit, the debugger must poll
+{dm-dmcontrol} until {dmcontrol-dmactive} has taken the requested value
+before performing any action that assumes the requested {dmcontrol-dmactive}
+state change has completed.  Hardware may
+take an arbitrarily long time to complete activation or deactivation and will
+indicate completion by setting {dmcontrol-dmactive} to the requested value.
+During this time, the DM may ignore any register writes.
+
+0 (inactive): The module's state, including authentication mechanism,
+takes its reset values (the {dmcontrol-dmactive} bit is the only bit which can
+be written to something other than its reset value). Any accesses
+to the module may fail. Specifically, {dmstatus-version} might not return
+correct data.
+
+When this value is written, the DM may ignore any other bits written
+to {dmcontrol} in the same write.
+
+
+1 (active): The module functions normally.
+
+No other mechanism should exist that may result in resetting the
+Debug Module after power up.
+
+To place the Debug Module into a known state, a debugger should write 0 to {dmcontrol-dmactive},
+poll until {dmcontrol-dmactive} is observed 0, write 1 to {dmcontrol-dmactive}, and
+poll until {dmcontrol-dmactive} is observed 1.
+
+Implementations may pay attention to this bit to further aid
+debugging, for example by preventing the Debug Module from being
+power gated while debugging is active.
+a|*R/W*
+a|0
+|==='''
+zh = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[dmcontrol-haltreq]] `((haltreq))`
+a|写入 0 会清零所有当前选定硬件线程的暂停请求位。这可能会取消这些硬件线程尚未处理的暂停请求。
+
+写入 1 会置位所有当前选定硬件线程的暂停请求位。正在运行的硬件线程会在其暂停请求位置位时暂停。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*WARZ*
+a|-
+|[[dmcontrol-resumereq]] `((resumereq))`
+a|写入 1 时，如果当前选定的硬件线程在写入发生时处于暂停状态，则使其恢复运行一次。这还会清零这些硬件线程的恢复确认位。
+
+若 {dmcontrol-haltreq} 已置位，则忽略 {dmcontrol-resumereq}。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-hartreset]] `((hartreset))`
+a|此可选字段用于写入所有当前选定硬件线程的复位位。要执行复位，调试器先写入 1，再写入 0 以将复位信号置无效。
+
+此位为 1 期间，调试器不得更改选定的硬件线程。
+
+若未实现此特性，此位始终保持 0，因此调试器可在写入 1 后读回该寄存器，以检查是否支持此特性。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+a|*WARL*
+a|0
+|[[dmcontrol-ackhavereset]] `((ackhavereset))`
+a|
+
+0（无操作）：无影响。
+
+
+1（确认）：将选定硬件线程的 `havereset` 清零。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-ackunavail]] `((ackunavail))`
+a|
+
+0（无操作）：无影响。
+
+
+1（确认）：将当前可用的选定硬件线程的 `unavail` 清零。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+a|*W1*
+a|-
+|[[dmcontrol-hasel]] `((hasel))`
+a|选择“当前选定硬件线程”的定义。
+
+0（单个）：只有一个当前选定的硬件线程，由 {hartsel} 选择。
+
+
+1（多个）：当前选定的硬件线程可能有多个，即 {hartsel} 选择的硬件线程，加上硬件线程阵列掩码寄存器选择的硬件线程。
+
+若未实现硬件线程阵列掩码寄存器，则应将此字段固定为 0。希望使用硬件线程阵列掩码寄存器功能的调试器，宜将此位置位并读回，以检查是否支持该功能。
+a|*WARL*
+a|0
+|[[dmcontrol-hartsello]] `((hartsello))`
+a|{hartsel} 的低 10 位：要选择的硬件线程的 DM 专用索引。此硬件线程始终包含在当前选定的硬件线程中。
+a|*WARL*
+a|0
+|[[dmcontrol-hartselhi]] `((hartselhi))`
+a|{hartsel} 的高 10 位：要选择的硬件线程的 DM 专用索引。此硬件线程始终包含在当前选定的硬件线程中。
+a|*WARL*
+a|0
+|[[dmcontrol-setkeepalive]] `((setkeepalive))`
+a|此可选字段将所有当前选定硬件线程的 {keepalive} 置位，除非同时将 {dmcontrol-clrkeepalive} 置为 1。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+a|*W1*
+a|-
+|[[dmcontrol-clrkeepalive]] `((clrkeepalive))`
+a|此可选字段将所有当前选定硬件线程的 {keepalive} 清零。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+a|*W1*
+a|-
+|[[dmcontrol-setresethaltreq]] `((setresethaltreq))`
+a|此可选字段写入所有当前选定硬件线程的复位即暂停请求位，除非同时将 {dmcontrol-clrresethaltreq} 置为 1。置为 1 后，每个选定的硬件线程都将在其复位信号下一次置无效时暂停。复位即暂停请求位不会自动清零。调试器应通过写入 {dmcontrol-clrresethaltreq} 将其清零。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+
+若 {dmstatus-hasresethaltreq} 为 0，则未实现此字段。
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-clrresethaltreq]] `((clrresethaltreq))`
+a|此可选字段将所有当前选定硬件线程的复位即暂停请求位清零。
+
+写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-ndmreset]] `((ndmreset))`
+a|此位控制从 DM 发往硬件平台其余部分的复位信号。除 DM 及访问 DM 所需的逻辑外，该信号宜使硬件平台的每个部分（包括每个硬件线程）复位。要对硬件平台复位，调试器先写入 1，再写入 0 以将复位置无效。
+a|*R/W*
+a|0
+|[[dmcontrol-dmactive]] `((dmactive))`
+a|此位用作调试模块自身的复位信号。更改此位的值后，调试器应轮询 {dm-dmcontrol}，直至 {dmcontrol-dmactive} 变为所请求的值，然后再执行任何以所请求的 {dmcontrol-dmactive} 状态更改已完成为前提的操作。硬件可能耗费任意长的时间完成激活或停用，并通过将 {dmcontrol-dmactive} 设置为所请求的值来指示完成。在此期间，DM 可忽略任何寄存器写入。
+
+0（非活动）：模块的状态（包括认证机制）采用复位值（{dmcontrol-dmactive} 位是唯一可写入非复位值的位）。对模块的任何访问都可能失败。具体而言，{dmstatus-version} 可能不返回正确数据。
+
+写入此值时，DM 可忽略同一次写操作中对 {dmcontrol} 其他位的写入。
+
+
+1（活动）：模块正常工作。
+
+上电后，不宜存在其他可能使调试模块复位的机制。
+
+要将调试模块置于已知状态，调试器宜向 {dmcontrol-dmactive} 写入 0，轮询直至观测到 {dmcontrol-dmactive} 为 0，再向 {dmcontrol-dmactive} 写入 1，并轮询直至观测到 {dmcontrol-dmactive} 为 1。
+
+实现可监测此位，以进一步辅助调试，例如在调试处于活动状态时防止调试模块进入电源门控状态。
+a|*R/W*
+a|0
+|==='''

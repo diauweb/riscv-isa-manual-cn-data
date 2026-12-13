@@ -1,0 +1,17 @@
+unit_id = "7d484a787bed5e57641e3626c603698d"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+By default, all traps at any privilege level are handled in machine
+mode, though a machine-mode handler can redirect traps back to the
+appropriate level with the MRET instruction
+(<<otherpriv>>). To increase performance,
+implementations can provide individual read/write bits within `medeleg`
+and `mideleg` to indicate that certain exceptions and interrupts should
+be processed directly by a lower privilege level. The machine exception
+delegation register (`medeleg`) is a 64-bit read/write register.
+The machine interrupt delegation (`mideleg`) register is an MXLEN-bit
+read/write register.'''
+zh = '''
+'''

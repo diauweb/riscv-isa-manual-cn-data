@@ -1,0 +1,23 @@
+unit_id = "19977ebd7d5122e92edbb1815976f5c6"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+.Notes to software developers
+[NOTE,caption="SH"]
+====
+The insn:pack*[] instructions are
+useful for re-arranging halfwords within words, and
+generally getting data into the right shape prior to applying transforms.
+This is particularly useful for cryptographic algorithms which pass inputs
+around as (potentially unaligned) byte strings, but can operate on words
+made out of those byte strings.
+This occurs (for example) in AES when loading blocks and keys (which may not
+be word aligned) into registers to perform the round functions.
+===='''
+zh = '''
+.软件开发人员注意事项
+[NOTE,caption="SH"]
+====
+insn:pack*[] 指令可用于重新排列字中的半字，通常也可在进行变换前将数据整理为所需形式。这对于以（可能非对齐的）字节串形式传递输入、但可对这些字节串组成的字进行运算的密码算法尤其有用。例如，AES 在将分组和密钥（可能并非按字对齐）加载到寄存器中以执行轮函数时，就会出现这种情况。
+===='''

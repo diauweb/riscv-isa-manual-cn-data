@@ -1,0 +1,33 @@
+unit_id = "27f73303bf8fd11492bda7862857a557"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* The _prestart_ elements are those whose element index is less than the
+initial value in the csr:vstart[] register.  [#norm:vector_prestart_element]#The prestart elements do not raise exceptions and do not update the destination vector register.#
+
+* The _body_ elements are those whose element index is greater than or equal
+to the initial value in the csr:vstart[] register, and less than the current
+vector length setting in `vl`. The body can be split into two disjoint subsets:
+
+** The _active_ elements during a vector instruction's execution are the
+elements within the body and where the current mask is enabled at that element
+position.  [#norm:vector_active_element]#The active elements can raise exceptions and update the destination vector register group.#
+
+** The _inactive_ elements are the elements within the body
+but where the current mask is disabled at that element
+position.  [#norm:vector_inactive_element]#The inactive elements do not raise exceptions and do not update any destination vector register group unless masked agnostic is specified (csr:vtype[vma]=1), in which case inactive elements may be overwritten with 1s.#
+
+* The _tail_ elements during a vector instruction's execution are the
+elements past the current vector length setting specified in `vl`.
+[#norm:vector_tail_element]#The tail elements do not raise exceptions, and do not update any destination vector register group unless tail agnostic is specified (csr:vtype[vta]=1), in which case tail elements may be overwritten with 1s, or with the result of the instruction in the case of mask-producing instructions except for mask loads.  When LMUL < 1, the tail includes the elements past VLMAX that are held in the same vector register.#'''
+zh = '''
+* __起始前__元素是指元素索引小于 csr:vstart[] 寄存器初始值的元素。[#norm:vector_prestart_element]##起始前元素不会产生异常，也不会更新目标向量寄存器。##
+
+* __主体__元素是指元素索引大于或等于 csr:vstart[] 寄存器中的初始值，且小于 `vl` 中当前向量长度设置的元素。主体可拆分为两个互不相交的子集：
+
+** 向量指令执行期间的__活跃__元素，是主体内且当前掩码在该元素位置启用的元素。[#norm:vector_active_element]##活跃元素可引发异常，并更新目标向量寄存器组。##
+
+** __非活跃__元素是主体内、但当前掩码在该元素位置禁用的元素。[#norm:vector_inactive_element]##非活跃元素不会产生异常，也不会更新任何目标向量寄存器组，除非指定掩码不可知（csr:vtype[vma]=1），此时非活跃元素可改写为全 1。##
+
+* 向量指令执行期间的__尾部__元素，是超出 `vl` 所指定当前向量长度设置的元素。[#norm:vector_tail_element]##尾部元素不会产生异常，也不会更新任何目标向量寄存器组，除非指定尾部不可知（csr:vtype[vta]=1），此时尾部元素可改写为全 1；对于产生掩码的指令（掩码加载指令除外），也可改写为指令结果。当 LMUL < 1 时，尾部还包括同一向量寄存器中超出 VLMAX 的元素。##'''

@@ -1,0 +1,35 @@
+unit_id = "957a7dae68582cca41f330b93de26de9"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* If __rs1__=`x0` and __rs2__=`x0`, the fence orders all reads and writes
+made to any level of the page tables, for all address spaces. The fence
+also invalidates all address-translation cache entries, for all address
+spaces.
+* If __rs1__=`x0` and __rs2__&#8800;``x0``, the fence orders all
+reads and writes made to any level of the page tables, but only for the
+address space identified by integer register _rs2_. Accesses to _global_
+mappings (see <<translation>>) are not ordered. The
+fence also invalidates all address-translation cache entries matching
+the address space identified by integer register _rs2_, except for
+entries containing global mappings.
+* If __rs1__&#8800;``x0`` and __rs2__=`x0`, the fence orders only
+reads and writes made to leaf page table entries corresponding to the
+virtual address in __rs1__, for all address spaces. The fence also
+invalidates all address-translation cache entries that contain leaf page
+table entries corresponding to the virtual address in _rs1_, for all
+address spaces.
+* If __rs1__&#8800;``x0`` and __rs2__&#8800;``x0``, the
+fence orders only reads and writes made to leaf page table entries
+corresponding to the virtual address in _rs1_, for the address space
+identified by integer register _rs2_. Accesses to global mappings are
+not ordered. The fence also invalidates all address-translation cache
+entries that contain leaf page table entries corresponding to the
+virtual address in _rs1_ and that match the address space identified by
+integer register _rs2_, except for entries containing global mappings.'''
+zh = '''
+* 若 __rs1__=`x0` 且 __rs2__=`x0`，该屏障对所有地址空间中针对页表任意级别的所有读取和写入进行排序。该屏障还使所有地址空间中的全部地址转换缓存表项无效。
+* 若 __rs1__=`x0` 且 __rs2__&#8800;``x0``，该屏障对针对页表任意级别的所有读取和写入进行排序，但仅针对整数寄存器 __rs2__ 标识的地址空间。对__全局__映射（见 <<translation>>）的访问不参与排序。该屏障还使与整数寄存器 __rs2__ 标识的地址空间匹配的所有地址转换缓存表项无效，但包含全局映射的表项除外。
+* 若 __rs1__&#8800;``x0`` 且 __rs2__=`x0`，该屏障仅对所有地址空间中与 __rs1__ 中虚拟地址对应的叶页表项的读取和写入进行排序。该屏障还使所有地址空间中含有与 __rs1__ 中虚拟地址对应的叶页表项的全部地址转换缓存表项无效。
+* 若 __rs1__&#8800;``x0`` 且 __rs2__&#8800;``x0``，该屏障仅对整数寄存器 __rs2__ 标识的地址空间中与 __rs1__ 中虚拟地址对应的叶页表项的读取和写入进行排序。对全局映射的访问不参与排序。该屏障还使含有与 __rs1__ 中虚拟地址对应的叶页表项、且与整数寄存器 __rs2__ 标识的地址空间匹配的所有地址转换缓存表项无效，但包含全局映射的表项除外。'''

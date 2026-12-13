@@ -1,0 +1,15 @@
+unit_id = "57e3fed033bef5171d8fcabb7693d151"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:msip_sz_acc]#A hart's memory-mapped csr:msip[] register is a 32-bit read/write register#,
+where [#norm:msip_enc]#bits 31{endash}1 read as zero and bit 0 contains the csr::[msip] bit.#
+[#norm:msip_update_max_time]#When the memory-mapped csr:msip[] register changes, it is guaranteed to be
+reflected in csr:mip[msip] eventually, but not necessarily immediately.#
+[#norm:mip_msip_mie_msie_maybe_rdonly0]#If a system has only one hart, or
+if a platform standard supports the delivery of machine-level
+interprocessor interrupts through external interrupts (MEI) instead,
+then csr:mip[msip] and csr:mie[msie] may both be read-only zeros.#'''
+zh = '''
+'''

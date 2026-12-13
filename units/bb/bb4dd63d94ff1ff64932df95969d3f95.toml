@@ -1,0 +1,14 @@
+unit_id = "bb4dd63d94ff1ff64932df95969d3f95"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `f` registers of the RISC-V floating-point extensions and the `v` registers of
+the vector extension would similarly be potential covert channels between user
+threads, except for the existence of the FS and VS fields in the `sstatus`
+register. Even if an OS is unaware of, say, the vector extension and its `v`
+registers, access to those registers is blocked when the VS field is
+initialized to zero, either at machine level or by the OS itself initializing
+`sstatus`.'''
+zh = '''
+RISC-V 浮点扩展的 `f` 寄存器和向量扩展的 `v` 寄存器同样可能成为用户线程之间的隐蔽通道，但 `sstatus` 寄存器中的 FS 和 VS 字段避免了这一问题。例如，即使 OS 不了解向量扩展及其 `v` 寄存器，只要将 VS 字段初始化为零（无论在机器级完成，还是由 OS 自身初始化 `sstatus`），对这些寄存器的访问就会受阻。'''

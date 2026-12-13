@@ -1,0 +1,16 @@
+unit_id = "436922129858ac0309d111b8f4016d0e"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+<<hgatp-mode>> shows the encodings of the MODE field when
+HSXLEN=32 and HSXLEN=64. When MODE=Bare, guest physical addresses are
+equal to supervisor physical addresses, and there is no further memory
+protection for a guest virtual machine beyond the physical memory
+protection scheme described in <<pmp>>. In this
+case, software must write zero to the remaining fields in `hgatp`.
+Attempting to select MODE=Bare with a nonzero pattern in the remaining fields
+has an UNSPECIFIED effect on the value that the remaining fields assume and an
+UNSPECIFIED effect on G-stage address translation and protection behavior.'''
+zh = '''
+'''

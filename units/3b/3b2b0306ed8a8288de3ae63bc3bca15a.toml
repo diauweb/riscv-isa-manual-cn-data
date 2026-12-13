@@ -1,0 +1,16 @@
+unit_id = "3b2b0306ed8a8288de3ae63bc3bca15a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:zicfiss_enc]#The Zicfiss instructions, except `SSAMOSWAP.W/D`, are encoded using a subset of
+May-Be-Operation instructions defined by the Zimop and Zcmop extensions.#
+This subset of instructions revert to their Zimop/Zcmop defined behavior when
+the Zicfiss extension is not implemented or if the extension has not been
+activated. A program that is built with Zicfiss instructions can thus continue
+to operate correctly, but without backward-edge control-flow integrity, on
+processors that do not support the Zicfiss extension or if the Zicfiss extension
+is not active. The Zicfiss extension may be activated for use individually and
+independently for each privilege mode.'''
+zh = '''
+[#norm:zicfiss_enc]##Zicfiss 指令（`SSAMOSWAP.W/D` 除外）采用 Zimop 和 Zcmop 扩展定义的 May-Be-Operation 指令子集进行编码。##未实现 Zicfiss 扩展或该扩展尚未激活时，这个指令子集会恢复为 Zimop/Zcmop 定义的行为。因此，使用 Zicfiss 指令构建的程序，在不支持 Zicfiss 扩展的处理器上或 Zicfiss 扩展未激活时，仍能继续正确运行，但不具备后向边控制流完整性。Zicfiss 扩展可针对每种特权模式分别独立激活使用。'''

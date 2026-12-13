@@ -1,0 +1,18 @@
+unit_id = "5f67e4c4c5442c9848bb881efe5a714d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[TIP]
+====
+Since the NTL instructions are encoded as ADDs, they can be used within
+LR/SC loops without voiding the forward-progress guarantee. But, since
+using other loads and stores within an LR/SC loop _does_ void the
+forward-progress guarantee, the only reason to use an NTL within such a
+loop is to modify the LR or the SC.
+===='''
+zh = '''
+[TIP]
+====
+由于 NTL 指令编码为 ADD 指令，因此可在 LR/SC 循环中使用，而不会使前向进度保证失效。但是，在 LR/SC 循环中使用其他加载和存储__确实会__使前向进度保证失效，因此，在这类循环中使用 NTL 的唯一理由就是将其应用于 LR 或 SC。
+===='''

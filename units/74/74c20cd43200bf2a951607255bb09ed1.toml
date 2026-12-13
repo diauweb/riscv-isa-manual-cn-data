@@ -1,0 +1,17 @@
+unit_id = "74c20cd43200bf2a951607255bb09ed1"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The ext:zilsd[] extension defines load-pair and store-pair instructions for RV32.
+When this extension is not implemented, transferring double-precision operands
+in ext:zdinx[] from or to memory requires two loads or stores. Register moves
+need only a single insn:fsgnj.d[] instruction, however.
+===='''
+zh = '''
+[NOTE]
+====
+ext:zilsd[] 扩展为 RV32 定义了寄存器对加载和寄存器对存储指令。未实现此扩展时，将 ext:zdinx[] 中的双精度操作数传入内存或从内存传出需要 2 次加载或存储。不过，寄存器间传送只需 1 条 insn:fsgnj.d[] 指令。
+===='''

@@ -1,0 +1,14 @@
+unit_id = "c7527ad07fd0751bedb0ae8e751bf068"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Some instructions lead a hart to perform multiple memory accesses. This
+includes vector loads and stores, as well as `cm.push` and `cm.pop`
+instructions. The Trigger Module should match such accesses as if they
+all happened individually. E.g. a vector load should be treated as if it
+performed multiple loads of size SEW (selected element width), and
+`cm.push` should be treated as if it performed multiple stores of size
+XLEN.'''
+zh = '''
+某些指令会使硬件线程执行多次访存，包括向量加载和存储，以及 `cm.push` 和 `cm.pop` 指令。触发器模块宜按每次访问均单独发生的方式匹配此类访问。例如，向量加载宜视为执行了多次大小为 SEW（所选元素宽度）的加载，`cm.push` 则宜视为执行了多次大小为 XLEN 的存储。'''

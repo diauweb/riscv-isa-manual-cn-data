@@ -1,0 +1,54 @@
+unit_id = "cff5802972bbd3613d8522b4344a9bc6"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. All hart registers (including CSRs) can be read/written.
+. Memory can be accessed either from the hart's point of view, through
+the system bus directly, or both.
+. RV32, RV64, and future RV128 are all supported.
+. Any hart in the hardware platform can be independently debugged.
+. A debugger can discover almost footnote:[Notable exceptions include
+information about the memory map and peripherals.] everything it needs
+to know itself, without user configuration.
+. Each hart can be debugged from the very first instruction executed.
+. A RISC-V hart can be halted when a software breakpoint instruction is
+executed.
+. Hardware single-step can execute one instruction at a time.
+. Debug functionality is independent of the debug transport used.
+. The debugger does not need to know anything about the
+microarchitecture of the harts it is debugging.
+. Arbitrary subsets of harts can be halted and resumed simultaneously.
+(Optional)
+. Arbitrary instructions can be executed on a halted hart. That means no
+new debug functionality is needed when a core has additional or custom
+instructions or state, as long as there exist programs that can move
+that state into GPRs. (Optional)
+. Registers can be accessed without halting. (Optional)
+. A running hart can be directed to execute a short sequence of
+instructions, with little overhead. (Optional)
+. A system bus manager allows memory access without involving any hart.
+(Optional)
+. A RISC-V hart can be halted when a trigger matches the PC, read/write
+address/data, or an instruction opcode. (Optional)
+. Harts can be grouped, and harts in the same group will all halt when
+any of them halts. These groups can also react to or notify external
+triggers. (Optional)'''
+zh = '''
+. 所有硬件线程寄存器（包括 CSR）均可读写。
+. 可从硬件线程的视角访问内存，也可直接通过系统总线访问内存，或同时支持这两种方式。
+. 支持 RV32、RV64 和未来的 RV128。
+. 硬件平台中的任何硬件线程均可独立调试。
+. 调试器几乎能自行发现其需要了解的所有信息footnote:[显著的例外包括内存映射和外设相关信息。]，无须用户配置。
+. 每个硬件线程都可从其执行的第 1 条指令开始调试。
+. 执行软件断点指令时，可暂停 RISC-V 硬件线程。
+. 硬件单步每次可执行 1 条指令。
+. 调试功能独立于所使用的调试传输方式。
+. 调试器无须了解所调试硬件线程的微体系结构。
+. 可同时暂停和恢复硬件线程的任意子集。（可选）
+. 可在已暂停的硬件线程上执行任意指令。这意味着，只要存在能将这些状态移入 GPR 的程序，当内核具有额外或自定义指令或状态时，就无须新增调试功能。（可选）
+. 无须暂停即可访问寄存器。（可选）
+. 可指示正在运行的硬件线程执行一小段指令序列，且开销很小。（可选）
+. 系统总线管理器允许在不涉及任何硬件线程的情况下访问内存。（可选）
+. 当触发器匹配 PC、读/写地址/数据或指令操作码时，可暂停 RISC-V 硬件线程。（可选）
+. 可对硬件线程分组，同一组中的任一硬件线程暂停时，组内所有硬件线程均会暂停。这些组还可响应外部触发器或向其发出通知。（可选）'''

@@ -1,0 +1,18 @@
+unit_id = "775d79d518b5d93b62a74b16f08e67cb"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+Many coprocessor extensions are only used in limited contexts that
+allows software to safely unconfigure or even disable units when done.
+This reduces the context-switch overhead of large stateful coprocessors.
+
+We separate out floating-point state from other extension state, as when
+a floating-point unit is present the floating-point registers are part
+of the standard calling convention, and so user-mode software cannot
+know when it is safe to disable the floating-point unit.
+===='''
+zh = '''
+'''

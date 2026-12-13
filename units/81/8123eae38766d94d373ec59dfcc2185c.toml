@@ -1,0 +1,18 @@
+unit_id = "8123eae38766d94d373ec59dfcc2185c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Except when specified otherwise, implicit reads that do not raise an
+exception may occur arbitrarily early and
+speculatively, even before the machine could possibly prove that the
+read will be needed. For instance, a valid implementation could attempt
+to read all of main memory at the earliest opportunity, cache as many
+fetchable (executable) bytes as possible for later instruction fetches,
+and avoid reading main memory for instruction fetches ever again. To
+ensure that certain implicit reads are ordered only after writes to the
+same memory locations, software must execute specific fence or
+cache-control instructions defined for this purpose (such as the
+insnlink:fence.i[] instruction).'''
+zh = '''
+除非另有规定，不引发异常的隐式读取可任意提前进行，且可采用推测方式，甚至可在机器尚无法证明需要进行该读取之前发生。例如，合规实现可在最早可行的时机尝试读取全部主内存，尽可能多地缓存可供取指（可执行）的字节供后续取指使用，此后取指时再也无须读取主内存。为确保某些隐式读取仅在对相同内存位置的写入之后发生，软件应执行为此定义的特定屏障或缓存控制指令（例如 insnlink:fence.i[] 指令）。'''

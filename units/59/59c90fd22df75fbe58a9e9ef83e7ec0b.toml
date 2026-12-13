@@ -1,0 +1,14 @@
+unit_id = "59c90fd22df75fbe58a9e9ef83e7ec0b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Note that after taking the transition above the memory store operations
+do not yet have their values. The importance of splitting this
+transition from the transition below is that it allows other
+program-order-successor store instructions to observe the memory
+footprint of this instruction, and if they don’t overlap, propagate out
+of order as early as possible (i.e. before the data register value
+becomes available).'''
+zh = '''
+注意，进行上述转换后，内存存储操作尚不具有各自的值。将本转换与下述转换分开的意义在于，程序顺序中位于其后的其他存储指令可以观察本指令的内存足迹；若内存足迹不重叠，这些指令便可尽早乱序传播（即在数据寄存器的值可用之前）。'''

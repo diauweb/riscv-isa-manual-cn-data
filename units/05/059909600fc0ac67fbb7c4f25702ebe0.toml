@@ -1,0 +1,23 @@
+unit_id = "059909600fc0ac67fbb7c4f25702ebe0"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The 64-bit carry-less multiply instructions can be used for implementing GCM in the absence of the `zvkg` extension.
+We do not make these instructions exclusive as the 64-bit carry-less multiply is readily derived from the
+instructions in the `zvkg` extension and can have utility in other areas.
+Likewise, we treat other SEW values as reserved so as not to preclude
+future extensions from using this opcode with different element widths.
+For example, a future extension might define an `SEW`=32 version of this instruction to enable `Zve32*` implementations to have
+vector carry-less multiplication instructions.
+===='''
+zh = '''
+[NOTE]
+====
+未提供 `zvkg` 扩展时，可使用 64 位无进位乘法指令实现 GCM。
+我们并未使这些指令互斥，因为 64 位无进位乘法很容易由 `zvkg` 扩展中的指令推导得出，而且在其他领域也可能有用。
+同样，我们将其他 SEW 值作为保留值处理，以免阻碍未来扩展将该操作码用于不同的元素宽度。
+例如，未来扩展可能定义该指令的 `SEW`=32 版本，使 `Zve32*` 实现能提供向量无进位乘法指令。
+===='''

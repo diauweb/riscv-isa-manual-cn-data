@@ -1,0 +1,20 @@
+unit_id = "2a29d5a1318c7b316af4a770f6b401a3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The assembly syntax adds two mandatory flags to the insn:vsetvli[] instruction:'''
+zh = '''
+汇编语法为 insn:vsetvli[] 指令增加了 2 个必需的标志：
+
+----
+ ta   # 尾部无关
+ tu   # 尾部保持不变
+ ma   # 掩码无关
+ mu   # 掩码保持不变
+
+ vsetvli t0, a0, e32, m4, ta, ma   # 尾部无关，掩码无关
+ vsetvli t0, a0, e32, m4, tu, ma   # 尾部保持不变，掩码无关
+ vsetvli t0, a0, e32, m4, ta, mu   # 尾部无关，掩码保持不变
+ vsetvli t0, a0, e32, m4, tu, mu   # 尾部保持不变，掩码保持不变
+----'''

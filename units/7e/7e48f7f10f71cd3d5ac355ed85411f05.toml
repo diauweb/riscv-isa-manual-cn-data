@@ -1,0 +1,18 @@
+unit_id = "7e48f7f10f71cd3d5ac355ed85411f05"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* The encoder is enabled or disabled, or its configuration is changed,
+to inform the decoder of the operating mode of the encoder;
+* After the final qualified instruction has been traced, to inform the
+decoder that tracing has stopped;
+* If trace packets are lost (for example if the buffer into which
+packets are being written fills up), in this situation, the 1st packet
+loaded into the buffer when space next becomes available must be a
+_support_ packet. Following this, tracing will resume with a sync
+packet.'''
+zh = '''
+* 编码器使能、禁用或配置发生更改时，告知解码器编码器的工作模式；
+* 最后一条合格指令完成跟踪后，告知解码器跟踪已停止；
+* 若跟踪数据包丢失（例如，用于写入数据包的缓冲区已满），在这种情况下，缓冲区下次出现可用空间时，写入其中的第 1 个数据包应是 _support_ 数据包。随后，将以同步数据包恢复跟踪。'''

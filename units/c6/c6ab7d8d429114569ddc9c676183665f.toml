@@ -1,0 +1,17 @@
+unit_id = "c6ab7d8d429114569ddc9c676183665f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:zicfiss_link_reg_func_enter]#When ext:zicfiss[] is enabled, each function that needs to spill the link register,
+typically non-leaf functions, store the link register value to the regular stack
+and a shadow copy of the link register value to the shadow stack when the
+function is entered (the prologue).# [#norm:zicfiss_link_reg_func_return]#When such a function returns (the
+epilogue), the function loads the link register from the regular stack and
+the shadow copy of the link register from the shadow stack.# [#norm:zicfiss_stack_compare]#Then, the link
+register value from the regular stack and the shadow link register value from
+the shadow stack are compared. A mismatch of the two values is indicative of a
+subversion of the return address control variable and causes a software-check
+exception.#'''
+zh = '''
+[#norm:zicfiss_link_reg_func_enter]##启用 ext:zicfiss[] 后，每个需要转存链接寄存器的函数（通常为非叶函数）在进入时（序言），会将链接寄存器的值存储到常规栈，并将该值的影子副本存储到影子栈。##[#norm:zicfiss_link_reg_func_return]##此类函数返回时（尾声），会从常规栈加载链接寄存器，并从影子栈加载链接寄存器的影子副本。##[#norm:zicfiss_stack_compare]##随后，比较来自常规栈的链接寄存器值和来自影子栈的影子链接寄存器值。两个值不匹配表明返回地址控制变量已遭篡改，并会引发软件检查异常。##'''

@@ -1,0 +1,14 @@
+unit_id = "085d0ab6dfd589cb20813e6d60e1943c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+`vmadc` and `vmsbc` add or subtract the source operands, optionally
+add the carry-in or subtract the borrow-in if masked (`vm=0`), and
+write the result back to mask register `vd`.  If unmasked (`vm=1`),
+there is no carry-in or borrow-in.  These instructions operate on and
+write back all body elements, even if masked.  Because these
+instructions produce a mask value, they always operate with a
+tail-agnostic policy.'''
+zh = '''
+`vmadc` 和 `vmsbc` 将源操作数相加或相减；若启用掩码（`vm=0`），还可加入进位输入或减去借位输入；并将结果写回掩码寄存器 `vd`。若未启用掩码（`vm=1`），则没有进位输入或借位输入。即使启用掩码，这些指令也会处理并写回所有主体元素。由于这些指令生成掩码值，因此始终采用尾部不可知策略。'''

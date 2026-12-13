@@ -1,0 +1,17 @@
+unit_id = "af466fd0e78e1034e79fd8bd88a1f36f"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+There are separate {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq} bits so that
+it is possible to write {dm-dmcontrol} without changing the halt-on-reset
+request bit for each selected hart, when not all selected harts have
+the same configuration.
+===='''
+zh = '''
+[NOTE]
+====
+设置独立的 {dmcontrol-setresethaltreq} 和 {dmcontrol-clrresethaltreq} 位，是为了在所有选定硬件线程的配置不尽相同时，仍能写入 {dm-dmcontrol} 而不改变每个选定硬件线程的复位即暂停请求位。
+===='''

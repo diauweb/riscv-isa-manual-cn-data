@@ -1,0 +1,23 @@
+unit_id = "f86fe8d07a4606c2f9c359f2af87e415"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+_Like a load or store instruction, a CMO instruction may or may not be permitted
+to access a cache block based on the states of the `MPRV`, `MPV`, and `MPP` bits
+in `mstatus` and the `SUM` and `MXR` bits in `mstatus`, `sstatus`, and
+`vsstatus`._
+
+_This specification expects that implementations will process cache-block
+management instructions like store/AMO instructions, so store/AMO exceptions are
+appropriate for these instructions, regardless of the permissions required._
+===='''
+zh = '''
+[NOTE]
+====
+__与加载或存储指令一样，CMO 指令是否可访问某个缓存块，可能取决于 `mstatus` 中的 `MPRV`、`MPV` 和 `MPP` 位，以及 `mstatus`、`sstatus` 和 `vsstatus` 中的 `SUM` 和 `MXR` 位。__
+
+__本规范预期实现会像处理存储/AMO 指令一样处理缓存块管理指令，因此，无论需要何种权限，这些指令都适合使用存储/AMO 异常。__
+===='''

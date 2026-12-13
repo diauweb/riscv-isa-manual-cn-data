@@ -1,0 +1,15 @@
+unit_id = "82bd289b91f15a6e8e10c960a296c802"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When _rs1_=`x0` and _rd_=`x0`, the instruction operates as if the current
+vector length in `vl` is used as the AVL, and the resulting value is
+written to `vl`, but not to a destination register.  This form can
+only be used when VLMAX and hence `vl` is not actually changed by the
+new SEW/LMUL ratio.  Use of the instruction with a new SEW/LMUL ratio
+that would result in a change of VLMAX is reserved.
+Use of the instruction is also reserved if `vill` was 1 beforehand.
+Implementations may set `vill` in either case.'''
+zh = '''
+当 __rs1__=`x0` 且 __rd__=`x0` 时，该指令按将 `vl` 中的当前向量长度用作 AVL 的方式操作，并将所得值写入 `vl`，但不写入目标寄存器。这种形式只能用于新的 SEW/LMUL 比率实际不改变 VLMAX，从而也不改变 `vl` 的情况。以会导致 VLMAX 改变的新 SEW/LMUL 比率使用该指令，属于保留用法。若 `vill` 事先为 1，使用该指令也属于保留用法。在任一情况下，实现均可将 `vill` 置位。'''

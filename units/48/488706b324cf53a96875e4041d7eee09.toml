@@ -1,0 +1,15 @@
+unit_id = "488706b324cf53a96875e4041d7eee09"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: This definition permits insn:ld[] and insn:sd[] instructions giving rise to exactly one
+memory access, regardless of alignment.
+If instructions with 4-byte-aligned effective address are decomposed
+into two 32b operations, there is no constraint on the order in which the
+operations are performed and each operation is guaranteed to be atomic.
+These decomposed sequences are interruptible.
+Exceptions might occur on subsequent operations, making the effects of previous
+operations within the same instruction visible.'''
+zh = '''
+NOTE: 此定义允许 insn:ld[] 和 insn:sd[] 指令无论对齐情况如何，都恰好产生一次访存。若将有效地址按 4 字节对齐的指令分解为两个 32 位操作，则不约束这些操作的执行顺序，且保证每个操作均以原子方式执行。分解后的序列可以在执行中途响应中断。后续操作可能发生异常，使同一指令中先前操作的影响可见。'''

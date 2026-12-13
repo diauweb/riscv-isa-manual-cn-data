@@ -1,0 +1,15 @@
+unit_id = "fd5b251d3ada10d32cc74073521120c8"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. if _i_ is a normal fence and it has `.pr` set, all
+program-order-previous load instructions are finished;
+. if _i_ is a normal fence and it has `.pw` set, all
+program-order-previous store instructions are finished; and
+. if _i_ is a `fence.tso`, all program-order-previous load
+and store instructions are finished.'''
+zh = '''
+. 若 _i_ 是普通屏障且 `.pr` 置位，则程序顺序中先前的所有加载指令均已结束；
+. 若 _i_ 是普通屏障且 `.pw` 置位，则程序顺序中先前的所有存储指令均已结束；以及
+. 若 _i_ 是 `fence.tso`，则程序顺序中先前的所有加载和存储指令均已结束。'''

@@ -1,0 +1,14 @@
+unit_id = "f63a6bab7264c2b75e037f4778f0710d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+These bits are encoded so that most of the time they will compress away,
+having no impact on efficiency, by taking on the same value as the
+preceding bit in the packet (*notify* is normally the same value as the
+MSB of the *address* field, and *updiscon* is normally the same value as
+*notify*). They are required in order to cover a pathological case where
+otherwise the decoding software would not be able to reconstruct the
+program execution unambiguously. Consider the following code fragment:'''
+zh = '''
+对这些位编码时，令其大多数时间取与数据包中前一位相同的值，从而可在压缩时消除，不影响效率（*notify* 通常与 *address* 字段的最高有效位取值相同，*updiscon* 通常与 *notify* 取值相同）。引入这些位是为了处理一种极端情形，否则解码软件将无法无歧义地重建程序执行过程。考虑以下代码片段：'''

@@ -1,0 +1,17 @@
+unit_id = "fce3de4121b854f2d0357c56101c741f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Returns can only be treated as inferable if the associated call has
+already been reported in an earlier packet. The encoder must ensure that
+this is the case. This can be accomplished by utilizing a counter to
+keep track of the number of nested calls being traced. The counter
+increments on calls (but not tail calls), and decrements on returns (see
+<<JumpClasses>> for definitions). The counter
+will not over or underflow, and is reset to 0 whenever a synchronization
+packet is sent. Returns will be treated as inferable and will not
+generate a trace packet if the count is non-zero (i.e. the associated
+call was already reported in an earlier packet).'''
+zh = '''
+仅当关联调用已在较早的数据包中报告时，才可将返回视为可推断。编码器应确保满足此条件。为此，可以使用计数器记录所跟踪的嵌套调用数量。遇到调用时计数器递增（尾调用除外），遇到返回时递减（定义见 <<JumpClasses>>）。该计数器不会上溢或下溢，并在每次发送同步数据包时复位为 0。如果计数值非零（即关联调用已在较早的数据包中报告），则将返回视为可推断，且不生成跟踪数据包。'''

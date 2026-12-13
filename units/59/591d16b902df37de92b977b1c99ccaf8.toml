@@ -1,0 +1,17 @@
+unit_id = "591d16b902df37de92b977b1c99ccaf8"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Misaligned accesses to shadow stack are not required and enforcing alignment is
+more secure to detect errors in the program. An access-fault exception is raised
+instead of address-misaligned exception in such cases to indicate fatality and
+that the instruction must not be emulated by a trap handler.
+===='''
+zh = '''
+[NOTE]
+====
+不要求支持对影子栈的非对齐访问，而强制对齐有助于检测程序错误，安全性更高。在这些情况下，会引发访问错误异常而非地址非对齐异常，以表明该错误是致命的，且陷阱处理程序不得模拟该指令。
+===='''

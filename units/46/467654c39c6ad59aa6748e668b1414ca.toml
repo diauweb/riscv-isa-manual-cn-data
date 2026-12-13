@@ -1,0 +1,41 @@
+unit_id = "467654c39c6ad59aa6748e668b1414ca"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The timer facility is defined to use wall-clock time rather than a cycle
+counter to support modern processors that run with a highly variable
+clock frequency to save energy through dynamic voltage and frequency
+scaling.
+
+Accurate real-time clocks (RTCs) are relatively expensive to provide
+(requiring a crystal or MEMS oscillator) and have to run even when the
+rest of system is powered down, and so there is usually only one in a
+system located in a different frequency/voltage domain from the
+processors. Hence, the RTC must be shared by all the harts in a system
+and accesses to the RTC will potentially incur the penalty of a
+voltage-level-shifter and clock-domain crossing. It is thus more natural
+to expose `mtime` as a memory-mapped register than as a CSR.
+
+Without the ext:sstc[] extension, lower privilege levels do not have their own
+`timecmp` registers.
+Instead, machine-mode software can implement any number of virtual
+timers on a hart by multiplexing the next timer interrupt into the
+`mtimecmp` register.
+
+Simple fixed-frequency systems can use a single clock for both cycle
+counting and wall-clock time.
+===='''
+zh = '''
+[NOTE]
+====
+定时器设施定义为使用挂钟时间而非周期计数器，以支持通过动态电压和频率调节来节能的现代处理器；此类处理器运行时的时钟频率变化很大。
+
+提供精确的实时时钟（RTC）成本相对较高（需要晶体或 MEMS 振荡器），而且系统其余部分断电时 RTC 仍须运行，因此系统中通常只有一个 RTC，且其所在的频率/电压域与处理器不同。因此，系统中的所有硬件线程必须共享 RTC，访问 RTC 还可能产生电压电平转换和跨时钟域带来的额外开销。因此，将 `mtime` 作为内存映射寄存器而非 CSR 提供更为自然。
+
+若无 ext:sstc[] 扩展，较低特权级没有自己的 `timecmp` 寄存器。机器模式软件可将下一次定时器中断复用到 `mtimecmp` 寄存器，从而在一个硬件线程上实现任意数量的虚拟定时器。
+
+简单的固定频率系统可让周期计数和挂钟时间共用一个时钟。
+===='''

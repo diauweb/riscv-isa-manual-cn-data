@@ -1,0 +1,12 @@
+unit_id = "01fd01a1021d2a67bdb940b5e3ec2d54"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upon entry into Debug Mode, the `pelp` bit in `dcsr` is updated with the `ELP`
+at the privilege level the hart was previously in, and the `ELP` is set to
+`NO_LP_EXPECTED`. When a hart resumes from Debug Mode, if the new privilege mode
+is `y`, then `ELP` is set to the value of `pelp` if `__y__LPE` (see <<FCFIACT>>)
+is 1; otherwise, it is set to `NO_LP_EXPECTED`.'''
+zh = '''
+进入调试模式时，将 `dcsr` 中的 `pelp` 位更新为硬件线程先前所在特权级的 `ELP`，并将 `ELP` 设置为 `NO_LP_EXPECTED`。硬件线程从调试模式恢复执行时，若新特权模式为 `y`，则当 `__y__LPE`（见 <<FCFIACT>>）为 1 时，将 `ELP` 设置为 `pelp` 的值；否则，将其设置为 `NO_LP_EXPECTED`。'''

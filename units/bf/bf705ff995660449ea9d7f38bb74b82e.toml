@@ -1,0 +1,8 @@
+unit_id = "bf705ff995660449ea9d7f38bb74b82e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Loads stack-pointer relative 64-bit value into registers `rd'` and `rd'+1`. It computes its effective address by adding the zero-extended offset, scaled by 8, to the stack pointer, `x2`. It expands to insn:ld[rd,offset(x2)]. insn:c.ldsp[] is only valid when _rd_{ne}x0; the code points with _rd_=x0 are reserved.'''
+zh = '''
+将栈指针相对地址处的 64 位值加载到寄存器 `rd'` 和 `rd'+1`。其有效地址的计算方法是：将零扩展后的偏移量乘以 8，再与栈指针 `x2` 相加。该指令展开为 insn:ld[rd,offset(x2)]。仅当 __rd__{ne}x0 时，insn:c.ldsp[] 才有效；__rd__=x0 的编码点均为保留编码。'''

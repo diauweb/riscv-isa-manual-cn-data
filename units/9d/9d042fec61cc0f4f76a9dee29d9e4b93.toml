@@ -1,0 +1,15 @@
+unit_id = "9d042fec61cc0f4f76a9dee29d9e4b93"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Earlier drafts required a trap when setting `vtype` to an
+illegal value.  However, this would have added the first
+data-dependent trap on a CSR write to the ISA.  Implementations could
+choose to trap when illegal values are written to `vtype` instead of
+setting `vill`, to allow emulation to support new configurations for
+forward-compatibility.  The current scheme supports light-weight
+runtime interrogation of the supported vector unit configurations by
+checking if `vill` is clear for a given setting.'''
+zh = '''
+NOTE: 早期草案要求将 `vtype` 设置为非法值时触发陷阱。但这会在 ISA 中引入首个在写 CSR 时由数据决定是否触发的陷阱。实现可选择在向 `vtype` 写入非法值时触发陷阱，而不是将 `vill` 置位，以便通过模拟支持新配置，实现前向兼容。当前方案支持轻量级运行时查询：检查给定设置下 `vill` 是否清零，即可确定向量单元支持的配置。'''

@@ -1,0 +1,17 @@
+unit_id = "ac98fc315d0cf336662d1e8e401d26fc"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The insn:fence.i[] instruction is used to synchronize the instruction and data
+streams. RISC-V does not guarantee that stores to instruction memory will be
+made visible to instruction fetches on a RISC-V hart until that hart executes a
+insn:fence.i[] instruction. A insn:fence.i[] instruction ensures that a
+subsequent instruction fetch on a RISC-V hart will see any previous data stores
+already visible to the same RISC-V hart. insn:fence.i[] does _not_ ensure that
+other RISC-V harts' instruction fetches will observe the local hart's stores in
+a multiprocessor system. To make a store to instruction memory visible to all
+RISC-V harts, the writing hart also has to execute a data insnlink:fence[]
+before requesting that all remote RISC-V harts execute a insn:fence.i[].'''
+zh = '''
+insn:fence.i[] 指令用于同步指令流和数据流。在硬件线程执行 insn:fence.i[] 指令之前，RISC-V 不保证对指令内存的存储会对该 RISC-V 硬件线程的取指可见。insn:fence.i[] 指令可确保 RISC-V 硬件线程后续的取指能够看到此前已对同一 RISC-V 硬件线程可见的任何数据存储。在多处理器系统中，insn:fence.i[] 并__不__保证其他 RISC-V 硬件线程的取指能观察到本地硬件线程的存储。要使对指令内存的存储对所有 RISC-V 硬件线程可见，执行写入的硬件线程还应先执行数据 insnlink:fence[]，然后再请求所有远程 RISC-V 硬件线程执行 insn:fence.i[]。'''

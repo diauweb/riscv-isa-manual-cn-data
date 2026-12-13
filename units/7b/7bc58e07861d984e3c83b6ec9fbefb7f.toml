@@ -1,0 +1,77 @@
+unit_id = "7bc58e07861d984e3c83b6ec9fbefb7f"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The four base ISAs in RISC-V are treated as distinct base ISAs. A common
+question is why is there not a single ISA, and in particular, why is
+RV32I not a strict subset of RV64I? Some earlier ISA designs (SPARC,
+MIPS) adopted a strict superset policy when increasing address space
+size to support running existing 32-bit binaries on new 64-bit hardware.
+
+The main advantage of explicitly separating base ISAs is that each base
+ISA can be optimized for its needs without requiring to support all the
+operations needed for other base ISAs. For example, RV64I can omit
+instructions and CSRs that are only needed to cope with the narrower
+registers in RV32I. The RV32I variants can use encoding space otherwise
+reserved for instructions only required by wider address-space variants.
+
+The main disadvantage of not treating the design as a single ISA is that
+it complicates the hardware needed to emulate one base ISA on another
+(e.g., RV32I on RV64I). However, differences in addressing and
+illegal-instruction traps generally mean some mode switch would be required in
+hardware in any case even with full superset instruction encodings, and
+the different RISC-V base ISAs are similar enough that supporting
+multiple versions is relatively low cost. Although some have proposed
+that the strict superset design would allow legacy 32-bit libraries to
+be linked with 64-bit code, this is impractical in practice, even with
+compatible encodings, due to the differences in software calling
+conventions and system-call interfaces.
+
+The RISC-V privileged architecture provides fields in `misa` to control
+the unprivileged ISA at each level to support emulating different base
+ISAs on the same hardware. We note that newer SPARC and MIPS ISA
+revisions have deprecated support for running 32-bit code unchanged on
+64-bit systems.
+
+A related question is why there is a different encoding for 32-bit adds
+in RV32I (insn:add[]) and RV64I (insn:addw[])? The insn:addw[] opcode could be used for
+32-bit adds in RV32I and insn:addd[] for 64-bit adds in RV64I, instead of the
+existing design which uses the same opcode insn:add[] for 32-bit adds in RV32I
+and 64-bit adds in RV64I with a different opcode insn:addw[] for 32-bit adds in
+RV64I. This would also be more consistent with the use of the same insn:lw[]
+opcode for 32-bit load in both RV32I and RV64I. The very first versions
+of RISC-V ISA did have a variant of this alternate design, but the
+RISC-V design was changed to the current choice in January 2011. Our
+focus was on supporting 32-bit integers in the 64-bit ISA, not on
+providing compatibility with the 32-bit ISA, and the motivation was to
+remove the asymmetry that arose from having not all opcodes in RV32I
+have a insn:*w[] suffix (e.g., insn:addw[], but insn:and[] not insn:andw[]). In hindsight, this was
+perhaps not well-justified and a consequence of designing both ISAs at
+the same time as opposed to adding one later to sit on top of another,
+and also from a belief we had to fold platform requirements into the ISA
+spec which would imply that all the RV32I instructions would have been
+required in RV64I. It is too late to change the encoding now, but this
+is also of little practical consequence for the reasons stated above.
+
+It has been noted we could enable the insn:*w[] variants as an extension to
+RV32I systems to provide a common encoding across RV64I and a future
+RV32 variant.
+===='''
+zh = '''
+[NOTE]
+====
+RISC-V 的 4 个基础 ISA 被视为不同的基础 ISA。一个常见问题是，为什么不采用单一 ISA，尤其是为什么 RV32I 不是 RV64I 的严格子集？一些早期 ISA 设计（SPARC、MIPS）在扩大地址空间时采用严格超集策略，以支持在新的 64 位硬件上运行现有 32 位二进制程序。
+
+明确划分各基础 ISA 的主要优点是，每个基础 ISA 都可针对自身需求进行优化，而无须支持其他基础 ISA 所需的全部操作。例如，RV64I 可省略仅为适应 RV32I 较窄寄存器而需要的指令和 CSR。RV32I 变体则可使用原本为仅较宽地址空间变体所需的指令保留的编码空间。
+
+不将该设计视为单一 ISA 的主要缺点是，这增加了在一个基础 ISA 上模拟另一个基础 ISA（例如在 RV64I 上模拟 RV32I）所需硬件的复杂性。不过，即使采用完整的超集指令编码，寻址和非法指令陷阱的差异通常也意味着硬件无论如何都需要进行某种模式切换；而不同 RISC-V 基础 ISA 之间足够相似，因此支持多个版本的成本相对较低。尽管有人提出，严格超集设计可让旧版 32 位库与 64 位代码链接，但由于软件调用约定和系统调用接口不同，即使编码兼容，这在实际中也不可行。
+
+RISC-V 特权架构在 `misa` 中提供了字段，用于控制各特权级的非特权 ISA，以支持在同一硬件上模拟不同的基础 ISA。我们注意到，较新的 SPARC 和 MIPS ISA 修订版已弃用对 32 位代码不加修改地在 64 位系统上运行的支持。
+
+一个相关问题是，为何 RV32I（insn:add[]）和 RV64I（insn:addw[]）中的 32 位加法采用不同编码？本可以在 RV32I 中使用 insn:addw[] 操作码执行 32 位加法，在 RV64I 中使用 insn:addd[] 执行 64 位加法，而不是采用现有设计：RV32I 的 32 位加法和 RV64I 的 64 位加法使用相同的 insn:add[] 操作码，另为 RV64I 的 32 位加法使用不同的 insn:addw[] 操作码。这也与 RV32I 和 RV64I 中的 32 位加载均使用相同 insn:lw[] 操作码的做法更加一致。RISC-V ISA 的最初版本确实采用过这种备选设计的一个变体，但 RISC-V 设计于 2011 年 1 月改为当前方案。我们关注的是在 64 位 ISA 中支持 32 位整数，而不是提供与 32 位 ISA 的兼容性；这样做的动机是消除一种不对称：RV32I 中并非所有操作码都有 insn:*w[] 后缀（例如有 insn:addw[]，但 insn:and[] 没有对应的 insn:andw[]）。事后看来，这一理由或许并不充分。它是两个 ISA 同时设计的结果，而不是后来在一个 ISA 之上添加另一个 ISA；另一个原因是，我们当时认为必须将平台需求纳入 ISA 规范，这意味着 RV64I 也需要包含所有 RV32I 指令。现在再改编码已为时过晚，但基于上述原因，这也几乎没有实际影响。
+
+有人指出，可以在 RV32I 系统上以扩展形式启用 insn:*w[] 变体，从而在 RV64I 和未来的 RV32 变体之间提供通用编码。
+===='''

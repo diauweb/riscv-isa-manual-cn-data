@@ -1,0 +1,55 @@
+unit_id = "8f4aec65174b4d4a04ae45f8048b0032"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The PTE updates due to memory accesses ordered-after a FENCE are not
+themselves ordered by the FENCE.
+
+Simpler implementations may order the Page Table Entry (PTE) update
+to precede all subsequent explicit memory accesses, as opposed to
+ensuring that the PTE update is precisely sequenced before subsequent
+explicit memory accesses to the associated virtual page.
+
+Prior versions of this specification required PTE A bit updates to be
+exact, but allowing the A bit to be updated as a result of speculation
+simplifies the implementation of address translation prefetchers. System
+software typically uses the A bit as a page replacement policy hint, but
+does not require exactness for functional correctness. On the other
+hand, D bit updates are still required to be exact and performed in
+program order, as the D bit affects the functional correctness of page
+eviction.
+
+Implementations are of course still permitted to perform both A and D
+bit updates only in an exact manner.
+
+In both cases, requiring atomicity ensures that the PTE update will not
+be interrupted by other intervening writes to the page table, as such
+interruptions could lead to A/D bits being set on PTEs that have been
+reused for other purposes, on memory that has been reclaimed for other
+purposes, and so on. Simple implementations may instead generate
+page-fault exceptions.
+
+The A and D bits are never cleared by the implementation. If the
+supervisor software does not rely on accessed and/or dirty bits, e.g. if
+it does not swap memory pages to secondary storage or if the pages are
+being used to map I/O space, it should always set them to 1 in the PTE
+to improve performance.
+===='''
+zh = '''
+[NOTE]
+====
+对于排序在 FENCE 之后的内存访问，其导致的 PTE 更新本身不受该 FENCE 排序。
+
+较简单的实现可将页表项（PTE）更新排在所有后续显式内存访问之前，而无须确保将 PTE 更新精确地安排在对相关虚拟页的后续显式内存访问之前。
+
+本规范的早期版本要求 PTE A 位更新具有精确性，但允许因推测而更新 A 位可简化地址转换预取器的实现。系统软件通常将 A 位用作页替换策略的提示，但功能正确性并不要求其精确。另一方面，D 位更新仍需精确并按程序顺序执行，因为 D 位会影响页淘汰的功能正确性。
+
+当然，实现仍可仅按精确方式执行 A 位和 D 位的更新。
+
+在两种情况下，原子性要求都可确保其他插入的页表写入不会打断 PTE 更新；否则，这种打断可能会导致在已改作他用的 PTE 上、已回收并改作他用的内存上设置 A/D 位等问题。简单实现也可改为引发页错误异常。
+
+实现从不清零 A 位和 D 位。若监管软件不依赖 A 位、D 位或二者，例如，它不将内存页交换到二级存储，或这些页用于映射 I/O 空间，则建议始终在 PTE 中将这些位置为 1，以提高性能。
+===='''

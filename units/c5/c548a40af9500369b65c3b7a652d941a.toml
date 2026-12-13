@@ -1,0 +1,19 @@
+unit_id = "c548a40af9500369b65c3b7a652d941a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For most purposes, it is simpler to think of the shared memory as an
+array, i.e., a map from memory locations to memory store operation
+slices, where each memory location is mapped to a one-byte slice of the
+most recent memory store operation to that location. However, this
+abstraction is not detailed enough to properly handle the `sc`
+instruction. The RVWMO allows store operations from the same hart as the
+`sc` to intervene between the store operation of the `sc` and the store
+operations the paired `lr` read from. To allow such store operations to
+intervene, and forbid others, the array abstraction must be extended to
+record more information. Here, we use a list as it is very simple, but a
+more efficient and scalable implementations should probably use
+something better.'''
+zh = '''
+在大多数情况下，将共享内存简单地看作数组即可，即内存位置到内存存储操作切片的映射；其中，每个内存位置都映射到最近一次写入该位置的内存存储操作的一个单字节切片。然而，这种抽象不够细致，无法正确处理 `sc` 指令。RVWMO 允许来自 `sc` 所在硬件线程的存储操作，插入到该 `sc` 的存储操作与其配对 `lr` 所读取的存储操作之间。为允许这类存储操作插入而禁止其他存储操作插入，必须扩展数组抽象以记录更多信息。这里采用列表，因为它非常简单；但效率更高、可扩展性更强的实现或许应采用更好的方案。'''

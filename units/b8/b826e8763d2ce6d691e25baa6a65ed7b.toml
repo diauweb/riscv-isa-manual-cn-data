@@ -1,0 +1,16 @@
+unit_id = "b826e8763d2ce6d691e25baa6a65ed7b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:pmp_a_field_encoding]#The A field in a PMP entry's configuration register encodes the
+address-matching mode of the associated PMP address register. The
+encoding of this field is shown in <<norm:pmpcfg_a_enc>>.#
+[#norm:pmp_a_field_off]#When A=0, this PMP entry is disabled and matches no addresses.# Two other
+address-matching modes are supported: [#norm:pmp_a_field_napot_na4]#naturally aligned power-of-2
+regions (NAPOT), including the special case of naturally aligned
+four-byte regions (NA4);# and the top boundary of an arbitrary range
+(TOR). These modes support four-byte granularity.'''
+zh = '''
+[#norm:pmp_a_field_encoding]##PMP 表项配置寄存器中的 A 字段，对相关 PMP 地址寄存器的地址匹配模式进行编码。该字段的编码见<<norm:pmpcfg_a_enc>>。##
+[#norm:pmp_a_field_off]##A=0 时，该 PMP 表项禁用，不匹配任何地址。##另外还支持两种地址匹配模式：[#norm:pmp_a_field_napot_na4]##自然对齐且大小为 2 的幂的区域（NAPOT），包括自然对齐的 4 字节区域（NA4）这一特殊情况；##以及任意地址范围的上界（TOR）。这些模式支持 4 字节粒度。'''

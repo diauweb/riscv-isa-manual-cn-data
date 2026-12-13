@@ -1,0 +1,56 @@
+unit_id = "c652d297acfcc34c40d9744e60c13f66"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Where there is a choice between:
+  1) supporting diverse implementation strategies for an algorithm
+  or
+  2) supporting a single implementation style which is more performant /
+     less expensive;
+  the vector crypto extensions will pick the more constrained but performant
+  option.
+  This fits a common pattern in other parts of the RISC-V specifications,
+  where recommended (but not required) instruction sequences for performing
+  particular tasks are given as an example, such that both hardware and
+  software implementers can optimize for only a single use-case.
+
+* The extensions will be designed to support _existing_ standardized
+  cryptographic constructs well.
+  It will not try to support proposed standards, or cryptographic
+  constructs which exist only in academia.
+  Cryptographic standards which are settled upon concurrently with or after
+  the RISC-V vector cryptographic extensions standardization will be dealt with
+  by future RISC-V vector cryptographic
+  standard extensions.
+
+* Historically, there has been some discussion
+  cite:[LSYRR:04]
+  on how newly supported operations in general-purpose computing might
+  enable new bases for cryptographic algorithms.
+  The standard will not try to anticipate new useful low-level
+  operations which _may_ be useful as building blocks for
+  future cryptographic constructs.
+
+* Regarding side-channel countermeasures:
+  Where relevant, proposed instructions must aim to remove the
+  possibility of any timing side-channels. All instructions
+  shall be implemented with data-independent timing. That is, the latency of
+  the execution of these instructions shall not vary with different input values.'''
+zh = '''
+* 若需在以下两者之间选择：
+  1) 支持某种算法的多种实现策略，或
+  2) 支持性能更高、成本更低的单一实现方式；
+  向量密码扩展将选择约束更多但性能更高的方案。
+  这符合 RISC-V 规范其他部分的常见模式：以示例形式给出执行特定任务的建议采用（但非强制）的指令序列，使硬件和软件实现者均可仅针对单一用例进行优化。
+
+* 这些扩展的设计将为__现有__标准化密码构造提供良好支持。
+  不会试图支持拟定中的标准，或仅存在于学术界的密码构造。
+  在 RISC-V 向量密码扩展标准化的同时或之后确定的密码标准，将由未来的 RISC-V 向量密码标准扩展处理。
+
+* 历史上，关于通用计算中新支持的操作可能如何为密码算法提供新的基础，已有一些讨论
+  cite:[LSYRR:04]。
+  本标准不会试图预判哪些新的底层操作__可能__有助于构建未来的密码构造。
+
+* 关于侧信道防护措施：
+  在相关情况下，所提出的指令应力求消除产生任何计时侧信道的可能性。所有指令均应采用数据无关时序实现。也就是说，这些指令的执行延迟不应随输入值不同而变化。'''

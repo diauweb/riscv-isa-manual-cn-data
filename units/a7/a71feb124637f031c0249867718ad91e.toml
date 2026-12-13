@@ -1,0 +1,16 @@
+unit_id = "a71feb124637f031c0249867718ad91e"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The encoding of the MODE field is shown in
+<<mtvec-mode>>. When MODE=Direct, all traps into
+machine mode cause the `pc` to be set to the address in the BASE field.
+When MODE=Vectored, all synchronous exceptions into machine mode cause
+the `pc` to be set to the address in the BASE field, whereas interrupts
+cause the `pc` to be set to the address in the BASE field plus four
+times the interrupt cause number. For example, a machine-mode timer
+interrupt (see <<mcauses>>) causes the `pc`
+to be set to BASE+`0x1c`.'''
+zh = '''
+'''

@@ -1,0 +1,13 @@
+unit_id = "58868d1d44e137826e7d7305c8b96799"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Memory mapped as an SS page cannot be written to by instructions other than
+`SSAMOSWAP.W/D`, `SSPUSH`, and `C.SSPUSH`. Attempts will raise a store/AMO
+access-fault exception. Implicit accesses, including instruction fetches to an SS
+page, are not permitted. Such accesses will raise an access-fault exception
+appropriate to the access type. However, the shadow stack is readable by all
+instructions that only load from memory.'''
+zh = '''
+除 `SSAMOSWAP.W/D`、`SSPUSH` 和 `C.SSPUSH` 外，其他指令不能写入映射为 SS 页的内存。此类写入尝试将引发存储/AMO 访问错误异常。不得隐式访问 SS 页，包括对 SS 页取指。此类访问将引发与访问类型相应的访问错误异常。但所有仅从内存加载的指令都能读取影子栈。'''

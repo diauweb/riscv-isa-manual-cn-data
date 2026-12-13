@@ -1,0 +1,14 @@
+unit_id = "d1088eaf88870fb7c1c87c4c0c200683"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The execution environment is responsible for ensuring the eventual
+forward progress of each of its harts. For a given hart, that
+responsibility is suspended while the hart is exercising a mechanism
+that explicitly waits for an event, such as the wait-for-interrupt
+instruction defined in <<wfi>>; and that
+responsibility ends if the hart is terminated. The following events
+constitute forward progress:'''
+zh = '''
+执行环境负责确保其每个硬件线程最终都能取得前向进展。对于给定的硬件线程，当它使用显式等待某一事件的机制（如 <<wfi>> 定义的等待中断指令）时，执行环境暂停履行该责任；若该硬件线程终止，执行环境则不再承担该责任。下列事件构成前向进展：'''

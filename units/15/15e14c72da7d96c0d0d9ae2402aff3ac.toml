@@ -1,0 +1,13 @@
+unit_id = "15e14c72da7d96c0d0d9ae2402aff3ac"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When `mseccfg.RLB` (Rule Locking Bypass) a WARL field that provides a mechanism
+to temporarily modify *Locked* PMP rules. When `mseccfg.RLB` is 1, locked PMP
+rules may be removed or modified and locked PMP rules may be edited. When
+`mseccfg.RLB` is 0 and `pmpcfg.L` is 1 in any rule or entry (including disabled
+entries), then `mseccfg.RLB` remains 0 and any further modifications to
+`mseccfg.RLB` are ignored until a *PMP reset*.'''
+zh = '''
+`mseccfg.RLB`（规则锁定旁路）是一个 WARL 字段，提供临时修改**已锁定** PMP 规则的机制。当 `mseccfg.RLB` 为 1 时，可移除或修改已锁定的 PMP 规则，也可编辑已锁定的 PMP 规则。当 `mseccfg.RLB` 为 0，且任一规则或表项（包括已禁用表项）中的 `pmpcfg.L` 为 1 时，`mseccfg.RLB` 保持为 0；此后硬件忽略对 `mseccfg.RLB` 的任何进一步修改，直至发生**PMP 复位**。'''

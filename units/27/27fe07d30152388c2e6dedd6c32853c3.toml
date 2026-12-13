@@ -1,0 +1,13 @@
+unit_id = "27fe07d30152388c2e6dedd6c32853c3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+C.ADDIW is an RV64C/RV128C-only instruction that performs the same
+computation but produces a 32-bit result, then sign-extends result to 64
+bits. C.ADDIW expands into `addiw rd, rd, imm`. The immediate can be
+zero for C.ADDIW, where this corresponds to `sext.w rd`. C.ADDIW is
+valid only when _rd_≠`x0`; the code points with
+_rd_=`x0` are reserved.'''
+zh = '''
+C.ADDIW 是 RV64C/RV128C 专用指令，执行相同的计算，但产生 32 位结果，然后将结果符号扩展到 64 位。C.ADDIW 展开为 `addiw rd, rd, imm`。C.ADDIW 的立即数可为零，此时对应 `sext.w rd`。C.ADDIW 仅在 __rd__≠`x0` 时有效；__rd__=`x0` 的编码点保留。'''

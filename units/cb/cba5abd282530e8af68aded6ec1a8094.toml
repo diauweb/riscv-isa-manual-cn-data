@@ -1,0 +1,27 @@
+unit_id = "cba5abd282530e8af68aded6ec1a8094"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The format and schema of the configuration data structure have yet to be
+standardized.
+
+***
+
+While the `mconfigptr` register will simply be hardwired in some implementations,
+other implementations may provide a means to configure the value
+returned on CSR reads. For example, `mconfigptr` might present the value
+of a memory-mapped register that is programmed by the platform or by
+M-mode software towards the beginning of the boot process.
+===='''
+zh = '''
+[NOTE]
+====
+配置数据结构的格式和模式尚未标准化。
+
+***
+
+在某些实现中，`mconfigptr` 寄存器只是硬连线；其他实现则可能提供配置 CSR 读取返回值的方法。例如，`mconfigptr` 可能返回一个内存映射寄存器的值，该寄存器由平台或 M 模式软件在启动过程开始阶段编程。
+===='''

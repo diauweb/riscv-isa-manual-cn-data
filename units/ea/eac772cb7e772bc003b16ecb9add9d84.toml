@@ -1,0 +1,20 @@
+unit_id = "eac772cb7e772bc003b16ecb9add9d84"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.*Register: trFunnelDisInput: Disable Individual Funnel Inputs (trBaseFunnel+0x008)*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*Bit* |*Field* |*Description* |*RW* |*Reset*
+|15:0 |trFunnelDisInput |*1:* Funnel input *#n* (bit position in register) is disabled. Incoming messages are read from diabled input but discarded.|WARL|<<Undef,Undef>>
+|31:16 |--|Reserved|--|0
+|==='''
+zh = '''
+.*寄存器：trFunnelDisInput：禁用各汇聚器输入（trBaseFunnel+0x008）*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*位* |*字段* |*说明* |*读写* |*复位值*
+|15:0 |trFunnelDisInput |*1:* 禁用汇聚器输入**#n**（位号对应寄存器中的位位置）。仍从已禁用的输入读取传入消息，但会将其丢弃。|WARL|<<Undef,Undef>>
+|31:16 |--|保留|--|0
+|==='''

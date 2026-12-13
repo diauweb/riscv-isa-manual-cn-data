@@ -1,0 +1,14 @@
+unit_id = "a31d1d828b1ad84d5634fc580cd2d531"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A cache-block prefetch instruction is permitted to access the specified cache
+block whenever a load instruction, store instruction, or instruction fetch is
+permitted to access the corresponding physical addresses. If access to the cache
+block is not permitted, a cache-block prefetch instruction does not raise any
+exceptions and shall not access any caches or memory. During address
+translation, the instruction does _not_ check the accessed and dirty bits and
+neither raises an exception nor sets the bits.'''
+zh = '''
+只要加载指令、存储指令或取指可访问相应的物理地址，缓存块预取指令就可访问指定的缓存块。若不允许访问该缓存块，缓存块预取指令不会引发任何异常，且不应访问任何缓存或内存。在地址转换期间，该指令__不__检查访问位和脏位，既不引发异常，也不将这些位置位。'''

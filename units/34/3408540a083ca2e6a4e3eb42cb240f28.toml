@@ -1,0 +1,20 @@
+unit_id = "3408540a083ca2e6a4e3eb42cb240f28"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Same-address load-load ordering requirements are far more subtle. The
+basic requirement is that a younger load must not return a value that is
+older than a value returned by an older load in the same hart to the
+same address. This is often known as "`CoRR`" (Coherence for Read-Read
+pairs), or as part of a broader "`coherence`" or "`sequential
+consistency per location`" requirement. Some architectures in the past
+have relaxed same-address load-load ordering, but in hindsight this is
+generally considered to complicate the programming model too much, and
+so RVWMO requires CoRR ordering to be enforced. However, because the
+global memory order corresponds to the order in which loads perform
+rather than the ordering of the values being returned, capturing CoRR
+requirements in terms of the global memory order requires a bit of
+indirection.'''
+zh = '''
+同地址加载—加载排序要求要微妙得多。基本要求是，在同一硬件线程中对同一地址的访问中，较新的加载不得返回比较早加载所返回值更旧的值。这通常称为“CoRR”（读—读对一致性），或更宽泛的“一致性”或“单位置顺序一致性”要求的一部分。过去有些体系结构放松了同地址加载—加载排序，但事后来看，人们普遍认为这会使编程模型过于复杂，因此 RVWMO 要求强制实施 CoRR 排序。然而，全局内存顺序对应的是加载生效的顺序，而非返回值的排序，因此用全局内存顺序表达 CoRR 要求需要借助一定的间接表述。'''

@@ -1,0 +1,12 @@
+unit_id = "30fedf81c86219372a2db67b52182a40"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+All standard vector floating-point arithmetic operations follow the
+IEEE 754-2008 arithmetic standard.  [#norm:V_fp_frm]#All vector floating-point operations use the dynamic rounding mode in the csr:frm[] register.#  [#norm:V_inv_frm_rsv]#Use of the `frm` field
+when it contains an invalid rounding mode by any vector floating-point
+instruction--even those that do not depend on the rounding mode, or
+when csr:vl[]=0, or when csr:vstart[] {ge} csr:vl[]{emdash}is reserved.#'''
+zh = '''
+所有标准向量浮点算术操作均遵循 IEEE 754-2008 算术标准。[#norm:V_fp_frm]##所有向量浮点操作均使用 csr:frm[] 寄存器中的动态舍入模式。##[#norm:V_inv_frm_rsv]##当 `frm` 字段包含无效舍入模式时，任何向量浮点指令使用该字段均为保留行为，即使指令不依赖舍入模式，或 csr:vl[]=0，或 csr:vstart[] {ge} csr:vl[]，也不例外。##'''

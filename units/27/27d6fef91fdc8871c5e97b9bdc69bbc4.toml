@@ -1,0 +1,24 @@
+unit_id = "27d6fef91fdc8871c5e97b9bdc69bbc4"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_It is expected that operating systems (OSs) will access `sctrdepth` only at boot, to select the maximum supported depth value.  More frequent accesses may result in reduced performance in virtualization scenarios, as a result of traps from VS-mode incurred._
+
+_There may be scenarios where software chooses to operate on only a subset of the entries, to reduce overhead.  In such cases tools may choose to read only the lower entries, and OSs may choose to save/restore only on the lower entries while using SCTRCLR to clear the others._
+
+_The value in configurable depth lies in supporting VM migration.  It is expected that a platform spec may specify that one or more CTR depth values must be supported.  A hypervisor may wish to restrict guests to using one of these required depths, in order to ensure that such guests can be migrated to any system that complies with the platform spec.  The trapping behavior specified for VS-mode accesses to `sctrdepth` ensures that the hypervisor can impose such restrictions._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__预计操作系统（OS）只会在引导时访问 `sctrdepth`，以选择支持的最大深度值。若访问更频繁，虚拟化场景中的性能可能因 VS 模式访问产生的陷入而降低。__
+
+__为降低开销，软件可能选择仅操作部分表项。在这种情况下，工具可选择仅读取编号较小的表项，操作系统可选择仅保存/恢复编号较小的表项，同时使用 SCTRCLR 清除其他表项。__
+
+__可配置深度的价值在于支持 VM 迁移。平台规范可能会要求支持一个或多个 CTR 深度值。虚拟机监控器可能希望将客户机限制为使用这些要求的深度之一，以确保此类客户机能够迁移到任何符合该平台规范的系统。针对 VS 模式访问 `sctrdepth` 所规定的陷入行为，可确保虚拟机监控器能够施加此类限制。__
+===='''

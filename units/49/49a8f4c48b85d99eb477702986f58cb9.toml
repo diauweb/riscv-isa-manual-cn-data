@@ -1,0 +1,41 @@
+unit_id = "49a8f4c48b85d99eb477702986f58cb9"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Double-precision loads and stores are a significant fraction of static and
+dynamic instructions, hence the motivation to provide the extlink:zcd[] extension.
+
+Single-precision loads and stores are not a significant source of static or
+dynamic compression for programs compiled for the LP64D and ILP32D calling
+conventions.
+However, for microcontrollers that only provide hardware single-precision
+floating-point units and whose programs use the ILP32F calling convention, the
+single-precision loads and stores are used at least as frequently as
+double-precision loads and stores are used in LP64D and ILP32D--hence the
+motivation to provide compressed support for these in the XLEN=32-only extlink:zcf[]
+extension.
+
+Short-range subroutine calls are more likely in small binaries for
+microcontrollers, hence the motivation to include these in ext:zca[].
+
+Although reusing opcodes for different purposes for different base ISAs
+adds some complexity to documentation, the impact on implementation
+complexity is small even for designs that support multiple base ISAs.
+The compressed floating-point load and store variants use the same
+instruction format with the same register specifiers as the wider
+integer loads and stores.
+===='''
+zh = '''
+[NOTE]
+====
+双精度加载和存储在静态指令和动态指令中都占很大比例，这正是提供 extlink:zcd[] 扩展的动因。
+
+对于按 LP64D 和 ILP32D 调用约定编译的程序，单精度加载和存储对静态或动态压缩的贡献并不显著。然而，对于仅提供硬件单精度浮点单元、且程序采用 ILP32F 调用约定的微控制器，其单精度加载和存储的使用频率，至少与 LP64D 和 ILP32D 中双精度加载和存储的使用频率相当——这正是要在 XLEN=32 专用的 extlink:zcf[] 扩展中为这些指令提供压缩支持的动因。
+
+微控制器的小型二进制程序更可能使用短程子程序调用，因此将这些调用包含在 ext:zca[] 中。
+
+尽管针对不同基础 ISA 将操作码重用于不同用途会增加一些文档复杂性，但即使对于支持多种基础 ISA 的设计，其对实现复杂性的影响也很小。压缩浮点加载和存储变体与较宽的整数加载和存储指令采用相同的指令格式及相同的寄存器指定符。
+===='''

@@ -1,0 +1,23 @@
+unit_id = "b32fa889b082e0ae7f737587dfdd5a84"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+[circle]
+* <<initiate_store_footprint, Initiate memory store operation footprints>>: At this point the memory footprint of the store is provisionally
+known.
+
+* <<instantiate_store_value, Instantiate memory store operation values>>: At this point the memory store operations have their values and
+program-order-successor memory load operations can be satisfied by
+forwarding from them.
+
+* <<commit_stores, Commit store instruction>>: At this point the store operations are guaranteed to happen (the
+instruction can no longer be restarted or discarded), and they can start
+being propagated to memory.'''
+zh = '''
+[circle]
+* <<initiate_store_footprint, 初始化内存存储操作足迹>>：此时，存储操作的内存足迹已初步确定。
+
+* <<instantiate_store_value, 实例化内存存储操作值>>：此时，各内存存储操作已具有各自的值，程序顺序上位于其后的内存加载操作可通过这些存储操作的前递得到满足。
+
+* <<commit_stores, 提交存储指令>>：此时，存储操作必然会发生（该指令已不能再重启或丢弃），并且可开始传播到内存。'''

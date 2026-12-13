@@ -1,0 +1,17 @@
+unit_id = "2a0410fd8ca2f161ae63aa634f1d4840"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: We have considered adding a whole register mask load instruction
+(`vl1rm.v`) but have decided to omit from initial extension.  The
+primary purpose would be to inform the microarchitecture that the data
+will be used as a mask.  The same effect can be achieved with the
+following code sequence, whose cost is at most four instructions. Of
+these, the first could likely be removed as `vl` is often already
+in a scalar register, and the last might already be present if the
+following vector instruction needs a new SEW/LMUL. So, in best case
+only two instructions (of which only one performs vector operations) are needed to synthesize the effect of the
+dedicated instruction:'''
+zh = '''
+NOTE: 我们曾考虑增加整寄存器掩码加载指令（`vl1rm.v`），但决定不将其纳入初始扩展。该指令的主要用途是告知微体系结构，这些数据将用作掩码。以下代码序列可实现同样的效果，其开销至多为 4 条指令。其中，第一条很可能可以省去，因为 `vl` 通常已保存在标量寄存器中；如果后续向量指令需要新的 SEW/LMUL，最后一条可能已经存在。因此，在最佳情况下，只需 2 条指令（其中只有 1 条执行向量操作）即可实现该专用指令的效果：'''

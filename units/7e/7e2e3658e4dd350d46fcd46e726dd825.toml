@@ -1,0 +1,28 @@
+unit_id = "7e2e3658e4dd350d46fcd46e726dd825"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_Profiling tools often collect call stacks along with each sample. Stack
+walking, however, is a complex and often slow process that may require
+recompilation (e.g., -fno-omit-frame-pointer) to work reliably. With RAS
+emulation, tools can ask CTR hardware to save call stacks even for
+unmodified code._
+
+_CTR RAS emulation has limitations.  The CTR buffer will contain only partial stacks in cases where the call stack depth was greater than the CTR depth, CTR recording was enabled at a lower point in the call stack than main(), or where the CTR buffer was cleared since main()._
+
+_The CTR stack may be corrupted in cases where calls and returns are not symmetric, such as with stack unwinding (e.g., setjmp/longjmp, C++ exceptions), where stale call entries may be left on the CTR stack, or user stack switching, where calls from multiple stacks may be intermixed._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__性能剖析工具通常在采集每个样本时一并收集调用栈。然而，栈遍历是一个复杂且往往缓慢的过程，可能需要重新编译（例如使用 -fno-omit-frame-pointer）才能可靠工作。借助 RAS 模拟，即使代码未经修改，工具也能让 CTR 硬件保存调用栈。__
+
+__CTR 的 RAS 模拟存在限制。若调用栈深度大于 CTR 深度、CTR 记录在比 main() 更深的调用栈位置才使能，或自 main() 执行以来 CTR 缓冲区曾被清零，则 CTR 缓冲区中将仅包含部分调用栈。__
+
+__若调用与返回不对称，CTR 栈的内容可能出错。例如，栈展开（如 setjmp/longjmp、C++ 异常）可能会在 CTR 栈中留下陈旧的调用记录项；用户栈切换则可能使来自多个栈的调用交错出现。__
+===='''

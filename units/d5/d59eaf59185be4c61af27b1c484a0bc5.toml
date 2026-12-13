@@ -1,0 +1,15 @@
+unit_id = "d59eaf59185be4c61af27b1c484a0bc5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The current Privileged arch specification only defines a hardware mechanism for
+generating machine-mode timer interrupts (based on the mtime and mtimecmp
+registers). With the resultant requirement that timer services for
+S-mode/HS-mode (and for VS-mode) have to all be provided by M-mode - via SBI
+calls from S/HS-mode up to M-mode (or VS-mode calls to HS-mode and then to
+M-mode). M-mode software then multiplexes these multiple logical timers onto
+its one physical M-mode timer facility, and the M-mode timer interrupt handler
+passes timer interrupts back down to the appropriate lower privilege mode.'''
+zh = '''
+现行特权架构规范仅定义了一种基于 mtime 和 mtimecmp 寄存器生成机器模式定时器中断的硬件机制。因此，S 模式/HS 模式（以及 VS 模式）的定时器服务均应由 M 模式提供：S/HS 模式通过 SBI 调用进入 M 模式（VS 模式则先调用 HS 模式，再进入 M 模式）。随后，M 模式软件将这些逻辑定时器复用到其唯一的物理 M 模式定时器设施上，M 模式定时器中断处理程序再将定时器中断传回相应的较低特权模式。'''

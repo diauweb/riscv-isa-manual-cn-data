@@ -1,0 +1,19 @@
+unit_id = "fbec4676cf3478f18257099019ddb996"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The fused multiply-add (FMA) instructions consume a large part of the
+32-bit instruction encoding space. Some alternatives considered were to
+restrict FMA to only use dynamic rounding modes, but static rounding
+modes are useful in code that exploits the lack of product rounding.
+Another alternative would have been to use rd to provide rs3, but this
+would require additional move instructions in some common sequences. The current design still leaves a large portion of the 32-bit encoding space open while avoiding having FMA be non-orthogonal.
+===='''
+zh = '''
+[NOTE]
+====
+融合乘加（FMA）指令占用了 32 位指令编码空间的很大一部分。曾考虑的一种替代方案是将 FMA 限制为只能使用动态舍入模式，但静态舍入模式对于利用乘积不进行舍入这一特性的代码很有用。另一种替代方案是使用 rd 提供 rs3，但这会要求在一些常见指令序列中增加传送指令。当前设计在避免 FMA 出现非正交性的同时，仍使很大一部分 32 位编码空间保持空闲。
+===='''

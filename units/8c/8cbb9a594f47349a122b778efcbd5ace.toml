@@ -1,0 +1,21 @@
+unit_id = "8cbb9a594f47349a122b778efcbd5ace"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The Abstract Command interface is designed to allow a debugger to write
+commands as fast as possible, and then later check whether they
+completed without error. In the common case the debugger will be much
+slower than the target and commands succeed, which allows for maximum
+throughput. If there is a failure, the interface ensures that no
+commands execute after the failing one. To discover which command
+failed, the debugger has to look at the state of the DM (e.g. contents
+of {dm-data0}) or hart (e.g. contents of a register modified by a Program Buffer program) to determine which one failed.
+===='''
+zh = '''
+[NOTE]
+====
+抽象命令接口的设计允许调试器尽快写入命令，然后稍后再检查命令是否已完成且无错误。通常情况下，调试器远慢于目标端，而且命令都能成功执行，因此可获得最大吞吐量。如果发生失败，该接口可确保在失败命令之后不再执行任何命令。要确定失败的命令，调试器需要查看 DM 的状态（例如 {dm-data0} 的内容）或硬件线程的状态（例如程序缓冲区程序所修改寄存器的内容）。
+===='''

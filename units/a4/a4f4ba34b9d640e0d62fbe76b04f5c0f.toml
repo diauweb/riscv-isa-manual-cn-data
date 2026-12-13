@@ -1,0 +1,19 @@
+unit_id = "a4f4ba34b9d640e0d62fbe76b04f5c0f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+TVM exists in `mstatus` to allow machine-level software to modify the
+address translations managed by a supervisor-level OS, usually for the
+purpose of inserting another stage of address translation below that
+controlled by the OS. The instruction traps enabled by TVM=1 permit
+machine level to co-opt both `satp` and `hgatp` and substitute _shadow
+page tables_ that merge the OS’s chosen page translations with M-level’s
+lower-stage translations, all without the OS being aware. M-level
+software needs this ability not only to emulate the hypervisor extension
+if not already supported, but also to emulate any future RISC-V
+extensions that may modify or add address translation stages, perhaps,
+for example, to improve support for nested hypervisors, i.e., running
+hypervisors atop other hypervisors.'''
+zh = '''
+`mstatus` 中的 TVM 用于让机器级软件修改由监管级 OS 管理的地址转换，通常是为了在 OS 控制的转换之下再插入一级地址转换。TVM=1 使能的指令陷入让机器级软件能够接管 `satp` 和 `hgatp`，并改用__影子页表__，将 OS 选择的页转换与 M 级的较低阶段转换合并，而 OS 全程对此并不知情。M 级软件需要这种能力，不仅是为了在尚未支持虚拟机监控器扩展时模拟该扩展，也是为了模拟未来可能修改或增加地址转换阶段的任何 RISC-V 扩展；例如，这些扩展可能是为了改进对嵌套虚拟机监控器的支持，即在其他虚拟机监控器之上运行虚拟机监控器。'''

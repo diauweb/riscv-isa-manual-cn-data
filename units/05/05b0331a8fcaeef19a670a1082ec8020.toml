@@ -1,0 +1,12 @@
+unit_id = "05b0331a8fcaeef19a670a1082ec8020"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A program-order-previous store operation that was not available when
+taking the transition above might make latexmath:[$msoss$] provisionally
+unsound (violating coherence) when it becomes available. That store will
+prevent the load from being finished (see <<finish, Finish instruction>>), and will cause it to
+restart when that store operation is propagated (see <<prop_store, Propagate store operation>>).'''
+zh = '''
+一个程序顺序位于该加载之前、在进行上述转换时尚不可用的存储操作，在其变为可用后，可能使 latexmath:[$msoss$] 暂时不可靠（违反一致性）。该存储将阻止此加载完成（见<<finish, 完成指令>>），并在该存储操作传播时导致此加载重启（见<<prop_store, 传播存储操作>>）。'''

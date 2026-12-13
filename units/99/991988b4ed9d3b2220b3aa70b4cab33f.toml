@@ -1,0 +1,22 @@
+unit_id = "991988b4ed9d3b2220b3aa70b4cab33f"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. `lr` instructions are loads.
+. Successful `sc` instructions are stores.
+. It is UNSPECIFIED whether failing `sc` instructions are stores or not.
+. Each AMO instruction is a load for the read portion of the operation.
+The address is always available to trigger on, although the value loaded
+might not be, depending on the hardware implementation.
+. Each AMO instruction is a store for the write portion of the operation.
+The address is always available to trigger on. Whether data store triggers match on AMOs is UNSPECIFIED.
+. If the destination register of any load or AMO is `zero` then it is UNSPECIFIED whether a
+data load trigger will match.'''
+zh = '''
+. `lr` 指令属于加载。
+. 成功的 `sc` 指令属于存储。
+. 失败的 `sc` 指令是否属于存储并未规定。
+. 对于操作的读取部分，每条 AMO 指令均属于加载。地址始终可供触发器匹配，但所加载的值是否可供匹配则取决于硬件实现。
+. 对于操作的写入部分，每条 AMO 指令均属于存储。地址始终可供触发器匹配。数据存储触发器是否会在 AMO 上匹配并未规定。
+. 若任何加载或 AMO 的目标寄存器为 `zero`，数据加载触发器是否会匹配并未规定。'''

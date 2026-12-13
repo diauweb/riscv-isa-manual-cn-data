@@ -1,0 +1,12 @@
+unit_id = "d018865e1070e1d6ded311bbced4b509"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:vsmul_op]#The signed fractional multiply instruction produces a 2*SEW product of
+the two SEW inputs, then shifts the result right by SEW-1 bits,
+rounding these bits according to csr:vxrm[], then saturates the result to
+fit into SEW bits.#  [#norm:vxsat_op_vsmul]#If the result causes saturation, the csr:vxsat[] bit
+is set.#'''
+zh = '''
+[#norm:vsmul_op]##有符号小数乘法指令将 2 个 SEW 位输入相乘，产生 2*SEW 位乘积，然后将结果右移 SEW-1 位，根据 csr:vxrm[] 对移出的位进行舍入，最后对结果进行饱和处理，使其符合 SEW 位的表示范围。##[#norm:vxsat_op_vsmul]##若结果导致饱和，则将 csr:vxsat[] 位置位。##'''

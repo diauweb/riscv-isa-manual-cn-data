@@ -1,0 +1,15 @@
+unit_id = "884b2af71689388c7ceffe99f036dc06"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Many architectures include separate notions of "`ordering`" and
+"`completion`" fences, especially as it relates to I/O (as opposed to
+regular main memory). Ordering fences simply ensure that memory
+operations stay in order, while completion fences ensure that
+predecessor accesses have all completed before any successors are made
+visible. RISC-V does not explicitly distinguish between ordering and
+completion fences. Instead, this distinction is simply inferred from
+different uses of the FENCE bits.'''
+zh = '''
+许多架构都分别定义了“排序”屏障和“完成”屏障，尤其是在涉及 I/O（而非普通主内存）时。排序屏障仅确保内存操作保持顺序，而完成屏障则确保所有前驱访问均已完成，然后才使任何后继访问可见。RISC-V 并未对排序屏障和完成屏障作显式区分。这种区别只需根据 FENCE 位的不同用法来推断。'''

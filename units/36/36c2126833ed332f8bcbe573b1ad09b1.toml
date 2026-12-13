@@ -1,0 +1,19 @@
+unit_id = "36c2126833ed332f8bcbe573b1ad09b1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:hip_vstip_op]#A virtual supervisor timer interrupt becomes pending, as reflected in the
+csr::[vstip] bit in the csr:hip[] register, whenever (csr:time[] + csr:htimedelta[]), truncated
+to qty:64[bits], contains a value greater than or equal to csr:vstimecmp[], treating
+the values as unsigned integers.#
+[#norm:hip_vstip_clear]#If the result of this comparison changes, it is guaranteed to be reflected in
+csr::[vstip] eventually, but not necessarily immediately.
+The interrupt remains posted until csr:vstimecmp[] becomes greater than (csr:time[] + csr:htimedelta[]),
+typically as a result of writing csr:vstimecmp[].#
+[#norm:hip_vstip_enable]#The interrupt will be taken based on the standard interrupt enable and
+delegation rules while V=1.#'''
+zh = '''
+[#norm:hip_vstip_op]##每当（csr:time[] + csr:htimedelta[]）截断为 qty:64[bits] 后所得的值大于或等于 csr:vstimecmp[] 时（将这些值视为无符号整数），虚拟监管定时器中断就会变为待处理状态，并反映在 csr:hip[] 寄存器的 csr::[vstip] 位中。##
+[#norm:hip_vstip_clear]##若此比较的结果发生变化，则保证最终会反映在 csr::[vstip] 中，但不一定立即反映。该中断会一直保持待处理状态，直到 csr:vstimecmp[] 大于（csr:time[] + csr:htimedelta[]），这通常是写入 csr:vstimecmp[] 的结果。##
+[#norm:hip_vstip_enable]##当 V=1 时，将依据标准中断使能和委托规则响应此中断。##'''

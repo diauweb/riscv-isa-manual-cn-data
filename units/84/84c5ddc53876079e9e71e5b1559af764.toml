@@ -1,0 +1,25 @@
+unit_id = "84c5ddc53876079e9e71e5b1559af764"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When tracing ends, the encoder reports the address of the last traced
+instruction, and follows this with a format 3, subformat 3 (supporting
+information) packet. Two codes are provided for indicating that tracing
+has ended: *ended_rep* and *ended_ntr*. This relates to exactly the same
+ambiguous case described in detail in <<sec:updiscon>>, and
+in principle, the mechanism described in that section can be used to
+disambiguate when the last traced instruction is at looplabel. However,
+that mechanism relies on knowing when creating the format 1/2 packet,
+that a format 3 packet will be generated from the next instruction. This
+is possible because the encoding algorithm uses a 3-stage pipe with
+access to the previous, current and next instructions. However, decoding
+that the next instruction is a privilege change or exception is
+straightforward, but determining whether the next instruction meets the
+filtering criteria is much more involved, and this information won't
+typically be available, at least not without adding an additional
+pipeline stage, which is expensive. This means a different mechanism is
+required, and that is provided by having two codes to indicate that
+tracing has ended:'''
+zh = '''
+跟踪结束时，编码器报告最后一条被跟踪指令的地址，随后发出格式 3、子格式 3（支持信息）数据包。提供 2 个代码用于指示跟踪已结束：*ended_rep* 和 *ended_ntr*。这与 <<sec:updiscon>> 中详述的歧义情形完全相同。原则上，当最后一条被跟踪的指令位于 looplabel 时，可采用该节所述机制消除歧义。但是，该机制依赖于在创建格式 1/2 数据包时就知道将基于下一条指令生成格式 3 数据包。这是可能的，因为编码算法使用 3 级流水线，可访问前一条、当前及下一条指令。通过译码判断下一条指令是否涉及特权级变更或异常较为直接，但确定下一条指令是否符合过滤条件则复杂得多。通常无法获得此信息，至少在不额外增加一级流水线的情况下无法获得，而增加一级流水线的开销很大。因此需要另一种机制，即使用 2 个代码指示跟踪已结束：'''

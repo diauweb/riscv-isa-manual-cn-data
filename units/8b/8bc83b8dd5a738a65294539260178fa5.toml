@@ -1,0 +1,18 @@
+unit_id = "8bc83b8dd5a738a65294539260178fa5"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: The definition of agnostic result policy is left loose to
+accommodate migrating application threads between harts on a small
+in-order core (which probably leaves agnostic regions undisturbed) and
+harts on a larger out-of-order core with register renaming (which
+probably overwrites agnostic elements with 1s).  As it might be
+necessary to restart in the middle, we allow arbitrary mixing of
+agnostic policies within a single vector instruction.  This allowed
+mixing of policies also enables implementations that might change
+policies for different granules of a vector register, for example,
+using undisturbed within a granule that is actively operated on but
+renaming to all 1s for granules in the tail.'''
+zh = '''
+NOTE: 无关结果策略的定义较为宽松，以适应应用线程在以下硬件线程之间迁移：小型按序内核上的硬件线程（很可能让无关区域保持不变），以及具有寄存器重命名功能的较大型乱序内核上的硬件线程（很可能将无关元素改写为全 1）。由于可能需要在中途重启，我们允许在单条向量指令内任意混用无关策略。这种允许混用策略的做法还使实现能够针对向量寄存器的不同区段改变策略，例如，对正在操作的区段内部采用保持不变，而对尾部区段通过重命名使其值变为全 1。'''

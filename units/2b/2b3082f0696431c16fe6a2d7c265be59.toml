@@ -1,0 +1,59 @@
+unit_id = "2b3082f0696431c16fe6a2d7c265be59"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Coherence is straightforward to provide for a shared memory region that
+is not cached by any agent. The PMA for such a region would simply
+indicate it should not be cached in a private or shared cache.
+
+Coherence is also straightforward for read-only regions, which can be
+safely cached by multiple agents without requiring a cache-coherence
+scheme. The PMA for this region would indicate that it can be cached,
+but that writes are not supported.
+
+Some read-write regions might only be accessed by a single agent, in
+which case they can be cached privately by that agent without requiring
+a coherence scheme. The PMA for such regions would indicate they can be
+cached. The data can also be cached in a shared cache, as other agents
+should not access the region.
+
+If an agent can cache a read-write region that is accessible by other
+agents, whether caching or non-caching, a cache-coherence scheme is
+required to avoid use of stale values. In regions lacking hardware cache
+coherence (hardware-incoherent regions), cache coherence can be
+implemented entirely in software, but software coherence schemes are
+notoriously difficult to implement correctly and often have severe
+performance impacts due to the need for conservative software-directed
+cache-flushing. Hardware cache-coherence schemes require more complex
+hardware and can impact performance due to the cache-coherence probes,
+but are otherwise invisible to software.
+
+For each hardware cache-coherent region, the PMA would indicate that the
+region is coherent and which hardware coherence controller to use if the
+system has multiple coherence controllers. For some systems, the
+coherence controller might be an outer-level shared cache, which might
+itself access further outer-level cache-coherence controllers
+hierarchically.
+
+Most memory regions within a platform will be coherent to software,
+because they will be fixed as either uncached, read-only, hardware
+cache-coherent, or only accessed by one agent.
+===='''
+zh = '''
+[NOTE]
+====
+对于任何代理都不缓存的共享内存区域，很容易提供一致性。此类区域的 PMA 只需将其标记为不可在私有或共享缓存中缓存。
+
+只读区域的一致性也很容易提供，多个代理可安全地缓存这类区域，无须缓存一致性机制。该区域的 PMA 会表明其可缓存，但不支持写入。
+
+某些读写区域可能仅由单个代理访问，此时该代理可将其私有缓存，而无须一致性机制。此类区域的 PMA 会表明其可缓存。数据也可缓存在共享缓存中，因为按设计其他代理不访问该区域。
+
+如果一个代理能缓存其他代理可访问的读写区域，无论这些代理是否进行缓存，都需要缓存一致性机制，以避免使用陈旧值。在缺乏硬件缓存一致性的区域（硬件非一致性区域）中，缓存一致性可完全由软件实现，但软件一致性机制素来难以正确实现，而且往往需要保守地由软件控制缓存冲刷，因而严重影响性能。硬件缓存一致性机制需要更复杂的硬件，并可能因缓存一致性探测而影响性能，但除此之外对软件不可见。
+
+对于每个硬件缓存一致性区域，PMA 会表明该区域具有一致性；若系统有多个一致性控制器，还会表明使用哪个硬件一致性控制器。在某些系统中，一致性控制器可能是外层共享缓存，而该缓存自身可能在层次结构中访问更外层的缓存一致性控制器。
+
+平台中的大多数内存区域对软件而言都具有一致性，因为它们会固定为不缓存、只读、硬件缓存一致或仅由一个代理访问。
+===='''

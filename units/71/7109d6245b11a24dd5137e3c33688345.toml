@@ -1,0 +1,30 @@
+unit_id = "7109d6245b11a24dd5137e3c33688345"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* If the reported address is the instruction following a return, and it
+is not mis-predicted, the encoder must report the current stack depth or
+call count if it is non-zero. Without this, the decoder would attempt to
+follow the execution path until it encountered the reported address from
+the outermost nested call;
+* If the reported address is not the instruction following a return, the
+encoder must report the current stack depth or call count unless:
+** There have been no returns since the last call (in which case the
+decoder will correctly stop in the innermost call), or
+** There has been at least one branch since the last return (in which
+case the decoder will correctly stop in the call where there are no
+unprocessed branches).
++
+Without this, the decoder would follow the execution path until it
+encountered the reported address, and in most cases this would be the
+correct point. However, this cannot be guaranteed for recursive
+functions, as the reported address will occur multiple times in the
+execution path.'''
+zh = '''
+* 若所报告的地址是返回之后指令的地址，且未发生预测错误，则在当前栈深度或调用计数非零时，编码器应报告相应值。否则，解码器会尝试沿执行路径推进，直至在最外层嵌套调用中遇到所报告的地址；
+* 若所报告的地址并非返回之后指令的地址，则编码器应报告当前栈深度或调用计数，除非：
+** 自上次调用以来未发生返回（此时解码器会正确地在最内层调用中停止）；或
+** 自上次返回以来至少发生了 1 个分支（此时解码器会正确地在不存在未处理分支的调用中停止）。
++
+若不报告该信息，解码器会沿执行路径推进，直至遇到所报告的地址；在大多数情况下，这就是正确的位置。但对于递归函数，无法保证这一点，因为执行路径中会多次出现所报告的地址。'''

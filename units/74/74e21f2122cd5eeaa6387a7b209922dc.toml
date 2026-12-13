@@ -1,0 +1,15 @@
+unit_id = "74e21f2122cd5eeaa6387a7b209922dc"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The SUM (permit Supervisor User Memory access) bit modifies the
+privilege with which S-mode loads and stores access virtual memory.
+[#norm:mstatus_sum_op]#When SUM=0, S-mode memory accesses to pages that are accessible by U-mode
+(U=1 in <<sv32pte>>) will fault. When SUM=1, these accesses are permitted.#
+[#norm:mstatus_sum_op_no-vm]#SUM has no effect when page-based virtual memory is not in effect.#
+Note that, [#norm:mstatus_sum_op_mprv_mpp]#while SUM is ordinarily ignored when not
+executing in S-mode, it _is_ in effect when MPRV=1 and MPP=S.#
+[#norm:mstatus_sum_rdonly0]#SUM is read-only 0 if S-mode is not supported or if `satp`.MODE is read-only 0.#'''
+zh = '''
+'''

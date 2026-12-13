@@ -1,0 +1,19 @@
+unit_id = "5c9624edd1b7053d1cee35eb91e959cf"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+In RISC-V, all instructions are executed unconditionally or at least
+their execution can be determined based on the program binary. The
+instructions between the deltas can all be assumed to be executed
+sequentially. Because of this, there is no need to report sequential
+instructions in the trace, only whether the branches were taken or not
+and the address of taken indirect branches or jumps. If the program
+counter is changed by an amount that cannot be determined from the
+execution binary, the trace decoder needs to be given the destination
+address (i.e. the address of the next valid instruction). Examples of
+this are indirect branches or jumps, where the next instruction address
+is determined by the contents of a register rather than a constant
+embedded in the program binary.'''
+zh = '''
+在 RISC-V 中，所有指令均无条件执行，或者至少可以根据程序二进制文件确定其是否执行。可以假定增量之间的指令均按顺序执行。因此，无须在跟踪中报告顺序指令，只需报告分支是否跳转，以及发生跳转的间接分支或跳转指令的目标地址。如果程序计数器的变化量无法根据所执行程序的二进制文件确定，则需向跟踪解码器提供目的地址（即下一条有效指令的地址）。间接分支或跳转就是这种情况的示例，其下一条指令的地址由寄存器内容确定，而不是由嵌入程序二进制文件中的常量确定。'''

@@ -1,0 +1,20 @@
+unit_id = "e19fc0d2855f3e907bc686e8a8f706ff"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We reserved several PTE bits for a possible extension that improves
+support for sparse address spaces by allowing page-table levels to be
+skipped, reducing memory usage and TLB refill latency. These reserved
+bits may also be used to facilitate research experimentation. The cost
+is reducing the physical address space, but is presently ample. When it
+no longer suffices, the reserved bits that remain unallocated could be
+used to expand the physical address space.
+===='''
+zh = '''
+[NOTE]
+====
+我们为一种可能的扩展保留了若干 PTE 位，该扩展允许跳过页表层级，从而改进对稀疏地址空间的支持，并减少内存占用和 TLB 重填延迟。这些保留位也可用于支持研究试验。代价是物理地址空间会缩小，但目前仍然足够。当其不再足够时，可使用尚未分配的保留位来扩展物理地址空间。
+===='''

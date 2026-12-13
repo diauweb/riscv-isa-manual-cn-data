@@ -1,0 +1,21 @@
+unit_id = "1db3070b99796154f94fd78a8eefc3a8"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* If the number of correctly predicted branches is 31 or more, then
+format 0, subformat 0 is always used;
+* Else, if the jump target cache is supported and enabled, and the
+address being reported is in the cache, then normally format 0,
+subformat 1 will be used, reporting the cache index associated with the
+address. This will include branch information if there are any branches
+to report. However, the encoder may chose to output the equivalent
+format 1 or 2 packet (containing the differential address, with or
+without branch information) if that will result in a shorter packet (see
+<<sec:format0>>);
+* Else, if there are branches to report, format 1 is used, otherwise
+format 2.'''
+zh = '''
+* 若预测正确的分支数量至少为 31，则始终使用格式 0、子格式 0；
+* 否则，若支持跳转目标缓存且该缓存已使能，并且所报告的地址位于该缓存中，则通常使用格式 0、子格式 1，报告与该地址关联的缓存索引。若有待报告的分支，该数据包还将包含分支信息。但是，若输出等效的格式 1 或格式 2 数据包（包含差分地址，可带或不带分支信息）能使数据包更短，编码器可选择输出这种数据包（见<<sec:format0>>）；
+* 其他情况下，若有分支需要报告，则使用格式 1；否则使用格式 2。'''

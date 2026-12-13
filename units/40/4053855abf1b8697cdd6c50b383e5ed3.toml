@@ -1,0 +1,95 @@
+unit_id = "4053855abf1b8697cdd6c50b383e5ed3"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+
+The RISC-V architecture decouples the notion of atomicity from the
+notion of ordering. Unlike architectures such as TSO, RISC-V atomics
+under RVWMO do not impose any ordering requirements by default. Ordering
+semantics are only guaranteed by the PPO rules that otherwise apply.
+
+RISC-V contains two types of atomics: AMOs and LR/SC pairs. These
+conceptually behave differently, in the following way. LR/SC behave as
+if the old value is brought up to the core, modified, and written back
+to memory, all while a reservation is held on that memory location. AMOs
+on the other hand conceptually behave as if they are performed directly
+in memory. AMOs are therefore inherently atomic, while LR/SC pairs are
+atomic in the slightly different sense that the memory location in
+question will not be modified by another hart during the time the
+original hart holds the reservation.
+
+[frame=none]
+|====
+|(a) lr.d a0, 0(s0) |(a) lr.d a0, 0(s0) |(a) lr.w a0, 0(s0) |(a) lr.w a0, 0(s0)
+
+|(b) sd t1, 0(s0)  |(b) sw t1, 4(s0)  |(b) sw t1, 4(s0) |(b) sw t1, 4(s0)
+
+|(c) sc.d t3, t2, 0(s0) |(c) sc.d t3, t2, 0(s0) |(c) sc.w t3, t2, 0(s0) |(c) addi s0, s0, 8
+
+||||(d) sc.w t3, t2, 0(s0)
+|====
+[[litmus_lrsdsc]]
+<<litmus_lrsdsc, Figure 4>>: In all four (independent) instances, the final  store-conditional instruction is permitted but not guaranteed to succeed.
+
+The atomicity axiom forbids stores from other harts from being
+interleaved in global memory order between an LR and the SC paired with
+that LR. The atomicity axiom does not forbid loads from being
+interleaved between the paired operations in program order or in the
+global memory order, nor does it forbid stores from the same hart or
+stores to non-overlapping locations from appearing between the paired
+operations in either program order or in the global memory order. For
+example, the SC instructions in <<litmus_lrsdsc>> may (but are not
+guaranteed to) succeed. None of those successes would violate the
+atomicity axiom, because the intervening non-conditional stores are from
+the same hart as the paired load-reserved and store-conditional
+instructions. This way, a memory system that tracks memory accesses at
+cache line granularity (and which therefore will see the four snippets
+of <<litmus_lrsdsc>> as identical) will not
+be forced to fail a store-conditional instruction that happens to
+(falsely) share another portion of the same cache line as the memory
+location being held by the reservation.
+
+The atomicity axiom also technically supports cases in which the LR and
+SC touch different addresses and/or use different access sizes; however,
+use cases for such behaviors are expected to be rare in practice.
+Likewise, scenarios in which stores from the same hart between an LR/SC
+pair actually overlap the memory location(s) referenced by the LR or SC
+are expected to be rare compared to scenarios where the intervening
+store may simply fall onto the same cache line.
+
+[[mm-progress]]
+==== Progress axiom
+
+[IMPORTANT]
+===='''
+zh = '''
+====
+
+RISC-V 架构将原子性与排序这两个概念解耦。与 TSO 等架构不同，在 RVWMO 下，RISC-V 原子操作默认不施加任何排序要求。其顺序语义仅由其他原本适用的 PPO 规则保证。
+
+RISC-V 包含两类原子操作：AMO 和 LR/SC 对。从概念上看，二者的行为有所不同，具体如下。LR/SC 的行为如同先将旧值取到核心，经修改后写回内存，在此期间一直持有对该内存位置的保留。而 AMO 的行为则如同直接在内存中执行。因此，AMO 天然具有原子性；LR/SC 对的原子性含义则稍有不同，即在原硬件线程持有保留期间，其他硬件线程不会修改所涉内存位置。
+
+[frame=none]
+|====
+|(a) lr.d a0, 0(s0) |(a) lr.d a0, 0(s0) |(a) lr.w a0, 0(s0) |(a) lr.w a0, 0(s0)
+
+|(b) sd t1, 0(s0)  |(b) sw t1, 4(s0)  |(b) sw t1, 4(s0) |(b) sw t1, 4(s0)
+
+|(c) sc.d t3, t2, 0(s0) |(c) sc.d t3, t2, 0(s0) |(c) sc.w t3, t2, 0(s0) |(c) addi s0, s0, 8
+
+||||(d) sc.w t3, t2, 0(s0)
+|====
+[[litmus_lrsdsc]]
+<<litmus_lrsdsc, 图 4>>：在所有 4 个（相互独立的）实例中，最后一条条件存储指令均允许成功，但不保证成功。
+
+原子性公理禁止在全局内存顺序中，将其他硬件线程的存储操作插入某个 LR 及与之配对的 SC 之间。原子性公理不禁止在程序顺序或全局内存顺序中将加载操作插入这对操作之间，也不禁止同一硬件线程的存储或访问不重叠位置的存储在上述任一顺序中位于这对操作之间。例如，<<litmus_lrsdsc>> 中的 SC 指令可能成功，但不保证成功。这些成功情形都不违反原子性公理，因为夹在中间的非条件存储与配对的保留加载和条件存储指令来自同一硬件线程。这样，对于恰好与保留所针对的内存位置（错误地）共享同一缓存行另一部分的条件存储指令，以缓存行为粒度跟踪内存访问的内存系统（因此会将 <<litmus_lrsdsc>> 中的 4 个代码片段视为相同）就不会被迫使该指令失败。
+
+从技术上讲，原子性公理还支持 LR 和 SC 访问不同地址、使用不同访问宽度或二者兼有的情况；不过，这类行为预计在实践中很少使用。同样，与夹在中间的存储操作只是恰好位于同一缓存行的情形相比，LR/SC 对之间来自同一硬件线程的存储实际与 LR 或 SC 引用的一个或多个内存位置重叠，预计会更为少见。
+
+[[mm-progress]]
+==== 进展公理
+
+[IMPORTANT]
+===='''

@@ -1,0 +1,63 @@
+unit_id = "b53780e34ebfccac88aaa5e37dd0a57e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Register save/restore code at function entry/exit represents a
+significant portion of static code size. The stack-pointer-based
+compressed loads and stores in RVC are effective at reducing the
+save/restore static code size by a factor of 2 while improving
+performance by reducing dynamic instruction bandwidth.
+
+A common mechanism used in other ISAs to further reduce save/restore
+code size is load-multiple and store-multiple instructions. We
+considered adopting these for RISC-V but noted the following drawbacks
+to these instructions:
+
+* These instructions complicate processor implementations.
+* For virtual memory systems, some data accesses could be resident in
+physical memory and some could not, which requires a new restart
+mechanism for partially executed instructions.
+* Unlike the rest of the RVC instructions, there is no IFD equivalent to
+Load Multiple and Store Multiple.
+* Unlike the rest of the RVC instructions, the compiler would have to be aware
+of these load-multiple and store-multiple instructions to both allocate
+registers in the expected order and also to schedule the loads and
+stores contiguously and in the proper order, to maximize the chances of them
+being detected and replaced by an assembler or linker with the equivalent
+load-multiple or store-multiple compressed instruction.
+* Simple microarchitectural implementations will constrain how other
+instructions can be scheduled around the load and store multiple
+instructions, leading to a potential performance loss.
+* The desire for sequential register allocation might conflict with the
+featured registers selected for the CIW, CL, CS, CA, and CB formats.
+
+Furthermore, much of the gains can be realized in software by replacing
+prologue and epilogue code with subroutine calls to common prologue and
+epilogue code, a technique described in Section 5.6 of cite:[waterman-phd].
+
+While reasonable architects might come to different conclusions, we
+decided to omit load and store multiple and instead use the
+software-only approach of calling save/restore millicode routines to
+attain the greatest code size reduction.
+===='''
+zh = '''
+[NOTE]
+====
+函数入口和出口处的寄存器保存/恢复代码在静态代码大小中占相当大比例。RVC 中基于栈指针的压缩加载和存储可有效将保存/恢复代码的静态大小缩小至原来的一半，同时通过减少动态指令带宽来提高性能。
+
+其他 ISA 常用多重加载和多重存储指令进一步减小保存/恢复代码的大小。我们曾考虑在 RISC-V 中采用这类指令，但注意到其存在以下缺点：
+
+* 这些指令使处理器实现复杂化。
+* 对于虚拟内存系统，某些数据访问的目标可能驻留在物理内存中，而另一些可能不驻留，这需要为已部分执行的指令提供一种新的重启机制。
+* 与 RVC 的其他指令不同，IFD 中没有与多重加载和多重存储等效的指令。
+* 与 RVC 的其他指令不同，编译器需要感知这些多重加载和多重存储指令，既要按预期顺序分配寄存器，又要连续且按正确顺序调度这些加载和存储，从而最大限度地提高汇编器或链接器检测出这些指令、并用等效的多重加载或多重存储压缩指令将其替换的可能性。
+* 简单的微体系结构实现会限制如何在多重加载和多重存储指令前后调度其他指令，可能造成性能损失。
+* 对连续寄存器分配的需求可能与 CIW、CL、CS、CA 和 CB 格式所选用的寄存器相冲突。
+
+此外，可通过软件获得大部分收益：将函数序言和尾声代码替换为对公共函数序言和尾声代码的子程序调用。cite:[waterman-phd] 第 5.6 节介绍了这一技术。
+
+尽管其他架构师可能会合理地得出不同结论，我们仍决定不采用多重加载和多重存储指令，而采用纯软件方案，调用保存/恢复毫代码例程，以实现最大程度的代码大小缩减。
+===='''

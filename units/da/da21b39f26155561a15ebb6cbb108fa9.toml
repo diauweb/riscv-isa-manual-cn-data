@@ -1,0 +1,15 @@
+unit_id = "da21b39f26155561a15ebb6cbb108fa9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Preserved program order is _not_ required to respect the ordering of a
+store followed by a load to an overlapping address. This complexity
+arises due to the ubiquity of store buffers in nearly all
+implementations. Informally, the load may perform (return a value) by
+forwarding from the store while the store is still in the store buffer,
+and hence before the store itself performs (writes back to globally
+visible memory). Any other hart will therefore observe the load as
+performing before the store.'''
+zh = '''
+保留程序顺序无须遵循先存储、后加载且二者地址重叠的排序。几乎所有实现都普遍使用存储缓冲区，因此产生了这种复杂性。非正式地说，当存储仍在存储缓冲区中时，加载可通过从该存储前递数据而生效（返回值），因此加载会先于存储本身生效（写回全局可见内存）。因此，任何其他硬件线程都会观察到加载先于存储生效。'''

@@ -1,0 +1,11 @@
+unit_id = "8a18aaad0a4f96c0af2bfb785afb577e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The combination of these rules means that a debugger cannot simply set a
+trigger by writing {csr-tdata1}, then {csr-tdata2}, etc. The current value of {csr-tdata2} might not be legal
+with the new value of {csr-tdata1}. To help with this situation, it is guaranteed
+that writing 0 to {csr-tdata1} disables the trigger, and leaves it in a state where {csr-tdata2} and {csr-tdata3} can be written with any value that makes sense for any trigger type supported by this trigger.'''
+zh = '''
+综合上述规则，调试器不能仅通过依次写入 {csr-tdata1}、{csr-tdata2} 等寄存器来设置触发器。{csr-tdata2} 的当前值与 {csr-tdata1} 的新值组合后可能不合法。为解决这一问题，规范保证：向 {csr-tdata1} 写入 0 会禁用触发器，并使其处于这样一种状态，即 {csr-tdata2} 和 {csr-tdata3} 可写入对该触发器所支持的任一触发器类型而言有意义的任意值。'''

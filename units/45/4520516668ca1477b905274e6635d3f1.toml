@@ -1,0 +1,11 @@
+unit_id = "4520516668ca1477b905274e6635d3f1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a guest-page-fault trap is taken into M-mode, `mtval2` is written
+with either zero or the guest physical address that faulted, shifted
+right by 2 bits. For other traps, `mtval2` is set to zero, but a future
+standard or extension may redefine `mtval2's` setting for other traps.'''
+zh = '''
+当客户机页错误陷阱进入 M 模式时，向 `mtval2` 写入 0，或写入引发错误的客户机物理地址右移 2 位后的值。对于其他陷阱，`mtval2` 置为 0，但未来的标准或扩展可重新定义 `mtval2's` 在其他陷阱下的设置。'''

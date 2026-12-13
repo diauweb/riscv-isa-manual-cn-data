@@ -1,0 +1,16 @@
+unit_id = "44e0535f65a990fc9ee4754a9e977b9e"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:trap_def_m_mode]#By default, all traps at any privilege level are handled in machine
+mode#, though a machine-mode handler can redirect traps back to the
+appropriate level with the insn:mret[] instruction (<<otherpriv>>). To increase performance,
+[#norm:medeleg_mideleg_per_bit_rw]#implementations can provide individual read/write bits within
+csr:medeleg[] and csr:mideleg[] to indicate that certain exceptions and interrupts should
+be processed directly by a lower privilege level.#
+[#norm:medeleg_sz_acc]#The machine exception delegation register (csr:medeleg[]) is a 64-bit read/write register.#
+[#norm:mideleg_sz_acc]#The machine interrupt delegation (csr:mideleg[]) register is an MXLEN-bit
+read/write register.#'''
+zh = '''
+'''

@@ -1,0 +1,14 @@
+unit_id = "4f0ef5eea5020bf8ca1274639d6393eb"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The atomicity axiom also technically supports cases in which the LR and
+SC touch different addresses and/or use different access sizes; however,
+use cases for such behaviors are expected to be rare in practice.
+Likewise, scenarios in which stores from the same hart between an LR/SC
+pair actually overlap the memory location(s) referenced by the LR or SC
+are expected to be rare compared to scenarios where the intervening
+store may simply fall onto the same cache line.'''
+zh = '''
+从技术上说，原子性公理还支持 LR 与 SC 访问不同地址、使用不同访问大小或二者兼有的情形；不过，预计此类行为在实际应用中的用例很少。同样，与夹在 LR/SC 对之间的存储可能只是落在同一缓存行的情形相比，同一硬件线程在 LR/SC 对之间的存储实际与 LR 或 SC 引用的一个或多个内存位置重叠的情形，预计更为少见。'''

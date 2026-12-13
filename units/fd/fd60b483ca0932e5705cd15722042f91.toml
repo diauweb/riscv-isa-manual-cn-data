@@ -1,0 +1,149 @@
+unit_id = "fd60b483ca0932e5705cd15722042f91"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[dtmcs-errinfo]] `((errinfo))`
+a|This optional field may provide additional detail about an error
+that occurred when communicating with a DM. It is updated whenever
+{dmi-op} is updated by the hardware or when 1 is written to
+{dtmcs-dmireset}.
+
+0 (not implemented): This field is not implemented.
+
+
+1 (dmi error): There was an error between the DTM and DMI.
+
+
+2 (communication error): There was an error between the DMI and a DMI subordinate.
+
+
+3 (device error): The DMI subordinate reported an error.
+
+
+4 (unknown): There is no error to report, or no further information available
+about the error. This is the reset value if the field is implemented.
+
+Other values are reserved for future use by this specification.
+a|*R*
+a|4
+|[[dtmcs-dtmhardreset]] `((dtmhardreset))`
+a|Writing 1 to this bit does a hard reset of the DTM,
+causing the DTM to forget about any outstanding DMI transactions, and
+returning all registers and internal state to their reset value.
+In general this should only be used when the Debugger has
+reason to expect that the outstanding DMI transaction will never
+complete (e.g. a reset condition caused an inflight DMI transaction to
+be cancelled).
+a|*W1*
+a|-
+|[[dtmcs-dmireset]] `((dmireset))`
+a|Writing 1 to this bit clears the sticky error state and resets
+{dtmcs-errinfo}, but does not affect outstanding DMI transactions.
+a|*W1*
+a|-
+|[[dtmcs-idle]] `((idle))`
+a|This is a hint to the debugger of the minimum number of
+cycles a debugger should spend in
+Run-Test/Idle after every DMI scan to avoid a '`busy`'
+return code ({dtmcs-dmistat} of 3). A debugger must still
+check {dtmcs-dmistat} when necessary.
+
+0: It is not necessary to enter Run-Test/Idle at all.
+
+1: Enter Run-Test/Idle and leave it immediately.
+
+2: Enter Run-Test/Idle and stay there for 1 cycle before leaving.
+
+And so on.
+a|*R*
+a|Preset
+|[[dtmcs-dmistat]] `((dmistat))`
+a|Read-only alias of {dmi-op}.
+a|*R*
+a|0
+|[[dtmcs-abits]] `((abits))`
+a|The size of {dmi-address} in {dtm-dmi}.
+a|*R*
+a|Preset
+|[[dtmcs-version]] `((version))`
+a|
+
+0 (0.11): Version described in spec version 0.11.
+
+
+1 (1.0): Version described in spec versions 0.13 and 1.0.
+
+
+15 (custom): Version not described in any available version of this spec.
+a|*R*
+a|1
+|==='''
+zh = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |说明 |访问 |复位
+|[[dtmcs-errinfo]] `((errinfo))`
+a|与 DM 通信时发生错误，此可选字段可提供有关该错误的更多细节。每当硬件更新 {dmi-op} 或向 {dtmcs-dmireset} 写入 1 时，此字段都会更新。
+
+0（not implemented）：未实现此字段。
+
+
+1（dmi error）：DTM 与 DMI 之间发生错误。
+
+
+2（communication error）：DMI 与 DMI 从设备之间发生错误。
+
+
+3（device error）：DMI 从设备报告了错误。
+
+
+4（unknown）：没有错误可报告，或没有关于该错误的更多信息。若实现此字段，则此为复位值。
+
+其他值保留供本规范未来使用。
+a|*R*
+a|4
+|[[dtmcs-dtmhardreset]] `((dtmhardreset))`
+a|向此位写入 1 会对 DTM 进行硬复位，使 DTM 不再跟踪任何未完成的 DMI 事务，并将所有寄存器和内部状态恢复为复位值。通常，仅当调试器有理由预期未完成的 DMI 事务永远不会完成时（例如，复位状况导致在途 DMI 事务被取消），才宜使用此功能。
+a|*W1*
+a|-
+|[[dtmcs-dmireset]] `((dmireset))`
+a|向此位写入 1 会清除粘滞错误状态并复位 {dtmcs-errinfo}，但不影响未完成的 DMI 事务。
+a|*W1*
+a|-
+|[[dtmcs-idle]] `((idle))`
+a|此字段向调试器提示：为避免返回‘busy’返回码（{dtmcs-dmistat} 为 3），每次 DMI 扫描后，调试器应在 Run-Test/Idle 中停留的最少周期数。必要时，调试器仍应检查 {dtmcs-dmistat}。
+
+0：完全不必进入 Run-Test/Idle。
+
+1：进入 Run-Test/Idle，随后立即离开。
+
+2：进入 Run-Test/Idle，停留 1 个周期后离开。
+
+依此类推。
+a|*R*
+a|预置
+|[[dtmcs-dmistat]] `((dmistat))`
+a|{dmi-op} 的只读别名。
+a|*R*
+a|0
+|[[dtmcs-abits]] `((abits))`
+a|{dtm-dmi} 中 {dmi-address} 的位宽。
+a|*R*
+a|预置
+|[[dtmcs-version]] `((version))`
+a|
+
+0（0.11）：规范 0.11 版中描述的版本。
+
+
+1（1.0）：规范 0.13 和 1.0 版中描述的版本。
+
+
+15（custom）：本规范任何可用版本均未描述的版本。
+a|*R*
+a|1
+|==='''

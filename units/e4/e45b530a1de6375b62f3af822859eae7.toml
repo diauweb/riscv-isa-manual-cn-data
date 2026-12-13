@@ -1,0 +1,15 @@
+unit_id = "e45b530a1de6375b62f3af822859eae7"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: The value of 128 was chosen as a compromise for application
+processors. Providing a larger VLEN allows stripmining code to be
+elided in some cases for short vectors, but also increases the size of
+the minimum implementation.  Note that larger LMUL can be used to
+avoid stripmining for longer known-size application vectors at the
+cost of having fewer available vector register groups. For example, an
+LMUL of 8 allows vectors of up to sixteen 64-bit elements to be
+processed without stripmining using four vector register groups.'''
+zh = '''
+NOTE: 选择 128 这一数值是对应用处理器的折中。对于短向量，提供更大的 VLEN 有时可省去条带挖掘代码，但也会增大最小实现的规模。请注意，对于已知长度的较长应用向量，可使用更大的 LMUL 来避免条带挖掘，代价是可用的向量寄存器组更少。例如，LMUL 为 8 时，可使用 4 个向量寄存器组，在不进行条带挖掘的情况下处理最多包含 16 个 64 位元素的向量。'''

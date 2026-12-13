@@ -1,0 +1,24 @@
+unit_id = "5d2296a786c0d9d291a96e473a16db95"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This is a loop with an indirect jump back to the next iteration. This is
+an uninferable discontinuity, and will be reported via a format 1 or 2
+packet. Note however that the initial entry into the loop is
+fall-through from the instruction at looplabel - 4, and will not be
+reported explicitly. This means that when reconstructing the execution
+path of the program, the looplabel address is encountered twice. On
+first glance, it appears that the decoder can determine when it reaches
+the loop label for the 1st time that this is not the end of execution,
+because the preceding instruction was not one that can cause an
+uninferable discontinuity. It can therefore continue reconstructing the
+execution path until it reaches the *_JALR_*, from where it can deduce
+that *_opcode B_* at looplabel is the final retired instruction.
+However, there are circumstances where this approach does not work. For
+example, consider the case where there is an exception at looplabel 4.
+In this case, the decoder cannot tell whether this occurred during the
+1st or 2nd loop iterations, without additional information from the
+encoder. This is the purpose of the *updiscon* field. In more detail:'''
+zh = '''
+此循环通过间接跳转进入下一次迭代。这属于不可推断的不连续，将通过格式 1 或 2 的数据包报告。但请注意，初次进入循环是从 looplabel - 4 处的指令顺序执行进入的，不会显式报告。这意味着重建程序执行路径时，会遇到 looplabel 地址两次。初看之下，解码器第 1 次到达循环标签时，似乎可以判定这并非执行结束点，因为其前一条指令并非可导致不可推断不连续的指令。因此，解码器可继续重建执行路径，直至到达 *_JALR_*，并由此推断 looplabel 处的 *_opcode B_* 是最后退休的指令。然而，在某些情况下，这种方法并不适用。例如，考虑 looplabel 4 处发生异常的情况。此时，若没有编码器提供的附加信息，解码器无法判断异常发生在第 1 次还是第 2 次循环迭代中。这正是 *updiscon* 字段的用途。详述如下：'''

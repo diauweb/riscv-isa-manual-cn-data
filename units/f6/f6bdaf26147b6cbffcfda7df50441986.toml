@@ -1,0 +1,20 @@
+unit_id = "f6bdaf26147b6cbffcfda7df50441986"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+An implicit read of the memory-management data structures may return any
+translation for an address that was valid at any time since the most
+recent SFENCE.VMA that subsumes that address. The ordering implied by
+SFENCE.VMA does not place implicit reads and writes to the
+memory-management data structures into the global memory order in a way
+that interacts cleanly with the standard RVWMO ordering rules. In
+particular, even though an SFENCE.VMA orders prior explicit accesses
+before subsequent implicit accesses, and those implicit accesses are
+ordered before their associated explicit accesses, SFENCE.VMA does not
+necessarily place prior explicit accesses before subsequent explicit
+accesses in the global memory order. These implicit loads also need not
+otherwise obey normal program order semantics with respect to prior
+loads or stores to the same address.'''
+zh = '''
+隐式读取内存管理数据结构时，可返回自最近一次涵盖某地址的 SFENCE.VMA 以来，在任何时刻对该地址有效的任一转换结果。SFENCE.VMA 所蕴含的排序关系，并不会以能与标准 RVWMO 排序规则清晰衔接的方式，将内存管理数据结构的隐式读取和写入纳入全局内存顺序。具体而言，即使 SFENCE.VMA 将先前的显式访问排在后续的隐式访问之前，而这些隐式访问又排在与其关联的显式访问之前，SFENCE.VMA 也未必在全局内存顺序中将先前的显式访问排在后续的显式访问之前。此外，这些隐式加载相对于同一地址先前的加载或存储，也无须遵守通常的程序顺序语义。'''

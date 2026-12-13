@@ -1,0 +1,20 @@
+unit_id = "588e17d4d15888189c79056892579a3a"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+.Note on necessity of instruction
+====
+This instruction is performance-critical to SHA3. Specifically, the Chi step of the FIPS 202 Keccak Permutation.
+Emulating it via 2 instructions is expected to have significant performance impact.
+The `.vv` form of the instruction is what is needed for SHA3; the `.vx` form was added for completeness.
+===='''
+zh = '''
+[NOTE]
+.指令必要性说明
+====
+该指令对 SHA3 的性能至关重要，具体体现在 FIPS 202 Keccak 置换的 Chi 步骤中。
+若用 2 条指令模拟该指令，预计会显著影响性能。
+SHA3 需要该指令的 `.vv` 形式；加入 `.vx` 形式是为了完整性。
+===='''

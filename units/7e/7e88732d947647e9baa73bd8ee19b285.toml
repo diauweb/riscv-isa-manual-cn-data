@@ -1,0 +1,46 @@
+unit_id = "7e88732d947647e9baa73bd8ee19b285"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+A consequence of this specification is that an implementation may use
+any translation for an address that was valid at any time since the most
+recent SFENCE.VMA that subsumes that address. In particular, if a leaf
+PTE is modified but a subsuming SFENCE.VMA is not executed, either the
+old translation or the new translation will be used, but the choice is
+unpredictable. The behavior is otherwise well-defined.
+
+In a conventional TLB design, it is possible for multiple entries to
+match a single address if, for example, a page is upgraded to a
+superpage without first clearing the original non-leaf PTE’s valid bit
+and executing an SFENCE.VMA with __rs1__=`x0`. In this case, a similar
+remark applies: it is unpredictable whether the old non-leaf PTE or the
+new leaf PTE is used, but the behavior is otherwise well defined.
+
+Another consequence of this specification is that it is generally unsafe
+to update a PTE using a set of stores of a width less than the width of
+the PTE, as it is legal for the implementation to read the PTE at any
+time, including when only some of the partial stores have taken effect.
+
+***
+
+This specification permits the caching of PTEs whose V (Valid) bit is
+clear. Operating systems must be written to cope with this possibility,
+but implementers are reminded that eagerly caching invalid PTEs will
+reduce performance by causing additional page faults.
+===='''
+zh = '''
+[NOTE]
+====
+本规范的一个推论是，实现可使用自最近一次涵盖某地址的 SFENCE.VMA 以来，在任何时刻对该地址有效的任一转换结果。具体而言，若修改了某个叶 PTE，但未执行涵盖该地址的 SFENCE.VMA，则会使用旧转换结果或新转换结果，但无法预测具体使用哪一个。除此之外，其行为均有明确定义。
+
+在传统的 TLB 设计中，例如，若在未先将原非叶 PTE 的有效位清零并执行 __rs1__=`x0` 的 SFENCE.VMA 的情况下，将页升级为超级页，则可能存在多个表项同时匹配一个地址。此情况下也有类似的说明：无法预测使用旧非叶 PTE 还是新叶 PTE，但除此之外，其行为均有明确定义。
+
+本规范的另一个推论是，用一组宽度小于 PTE 宽度的存储操作更新 PTE 通常并不安全，因为实现在任何时刻读取 PTE 都属于合法行为，包括仅有一部分存储操作已经生效时。
+
+***
+
+本规范允许缓存 V（有效）位已清零的 PTE。操作系统在编写时必须能够应对这种可能性，但也提醒实现者，主动缓存无效 PTE 会因产生额外页错误而降低性能。
+===='''

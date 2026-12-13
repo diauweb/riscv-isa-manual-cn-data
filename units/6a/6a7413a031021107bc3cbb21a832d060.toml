@@ -1,0 +1,18 @@
+unit_id = "6a7413a031021107bc3cbb21a832d060"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Implementations with S-mode but without the ext:f[] extension are permitted,
+but not required, to make the csr::[fs] field be read-only zero. Some such
+implementations will choose _not_ to have the csr::[fs] field be read-only
+zero, so as to enable emulation of the ext:f[] extension for both S-mode and
+U-mode via invisible traps into M-mode.
+===='''
+zh = '''
+[NOTE]
+====
+对于实现了 S 模式但未实现 ext:f[] 扩展的实现，可以将 csr::[fs] 字段设为只读 0，也可以不这样做。其中一些实现会选择__不__将 csr::[fs] 字段设为只读 0，以便通过对软件不可见的方式陷入 M 模式，为 S 模式和 U 模式模拟 ext:f[] 扩展。
+===='''

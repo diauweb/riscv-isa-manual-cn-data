@@ -1,0 +1,23 @@
+unit_id = "b1007933c491d2de07e9a27f9ffc9dec"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For a hypervisor to benefit from the extension context status, it must
+have its own copy in the HS-level `sstatus`, maintained independently of
+a guest OS running in VS-mode. While a version of the extension context
+status obviously must exist in `vsstatus` for VS-mode, a hypervisor
+cannot rely on this version being maintained correctly, given that
+VS-level software can change `vsstatus`.FS arbitrarily. If the HS-level
+`sstatus`.FS were not independently active and maintained by the
+hardware in parallel with `vsstatus`.FS while V=1, hypervisors would
+always be forced to conservatively swap all floating-point state when
+context-switching between virtual machines.
+===='''
+zh = '''
+[NOTE]
+====
+虚拟机监控器若要从扩展上下文状态中获益，应在 HS 级 `sstatus` 中保有自己的副本，其维护独立于 VS 模式下运行的客户机 OS。尽管 VS 模式的 `vsstatus` 中显然应存在扩展上下文状态的一个版本，但鉴于 VS 级软件可任意更改 `vsstatus`.FS，虚拟机监控器不能依赖此版本得到正确维护。如果 HS 级 `sstatus`.FS 不能在 V=1 时独立生效并由硬件与 `vsstatus`.FS 并行维护，虚拟机监控器在虚拟机之间进行上下文切换时，就将始终不得不保守地交换所有浮点状态。
+===='''

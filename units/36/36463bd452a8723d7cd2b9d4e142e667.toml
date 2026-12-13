@@ -1,0 +1,8 @@
+unit_id = "36463bd452a8723d7cd2b9d4e142e667"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Trap returns have similar treatment.  [#norm:trapret_enabled]#Trap returns between enabled privilege modes are recorded as normal.#  [#norm:trapret_to_disabled]#Trap returns from an enabled mode back to a disabled mode are partially recorded, such that `ctrtarget`.PC is 0.#  [#norm:trapret_from_disabled]#Trap returns from a disabled mode to an enabled mode are not recorded.#'''
+zh = '''
+陷阱返回的处理方式与此类似。[#norm:trapret_enabled]##已使能的特权模式之间发生的陷阱返回按常规记录。##[#norm:trapret_to_disabled]##陷阱返回从已使能的模式回到已禁用的模式时，仅记录部分内容，且 `ctrtarget`.PC 为 0。##[#norm:trapret_from_disabled]##从已禁用的模式返回已使能的模式的陷阱返回不予记录。##'''

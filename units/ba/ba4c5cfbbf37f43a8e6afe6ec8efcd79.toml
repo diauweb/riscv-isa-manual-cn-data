@@ -1,0 +1,14 @@
+unit_id = "ba4c5cfbbf37f43a8e6afe6ec8efcd79"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Another test that highlights the behavior of store buffers is shown in
+<<litmus_ppoca>>. In this example, (d) is
+ordered before (e) because of the control dependency, and (f) is ordered
+before (g) because of the address dependency. However, (e) is _not_
+necessarily ordered before (f), even though (f) returns the value
+written by (e). This could correspond to the following sequence of
+events:'''
+zh = '''
+另一个突出存储缓冲区行为的测试见 <<litmus_ppoca>>。在本例中，由于控制依赖，(d) 排序在 (e) 之前；由于地址依赖，(f) 排序在 (g) 之前。然而，尽管 (f) 返回 (e) 写入的值，(e) 却__不__一定排序在 (f) 之前。这可能对应以下事件序列：'''

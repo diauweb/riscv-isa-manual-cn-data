@@ -1,0 +1,8 @@
+unit_id = "62b1c3c47a4ce8e8cf799ce3423e4eec"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Insertion of _null_ packets typically occurs at a trace sink where there are no sideband signals accompanying the data stream to identify valid data. Packets emitted from a trace source are generally transported over some form of on-chip transport (e.g. ATB) that includes sideband signalling to indicate when data is valid.  In this situation when there is no data to send, valid is simply deasserted.  That said, the *flow* field definition in _null_ packets is unchanged, so _null_ packets can be routed from a trace source to a specific sink if required.  When generated at a sink, the *flow* field value is unimportant and is typically 0. If the sink is generating a bit stream (i.e. the byte boundaries are not inherently known to the recipient) then the *flow* field must be zero in all _null_ packets within the generated bitstream.'''
+zh = '''
+如果跟踪接收端没有伴随数据流、用于标识有效数据的边带信号，通常会在该接收端插入 _null_ 数据包。跟踪源发出的数据包一般通过某种片上传输机制（例如 ATB）传输，该机制包含边带信号，用于指示数据何时有效。在这种情况下，没有数据可发送时，只需将 valid 置无效。不过，_null_ 数据包中的 *flow* 字段定义不变，因此，如有需要，仍可将 _null_ 数据包从跟踪源路由到特定接收端。由接收端生成时，*flow* 字段的值无关紧要，通常为 0。若接收端生成比特流（即接收方无法直接得知字节边界），则所生成比特流中所有 _null_ 数据包的 *flow* 字段均应为 0。'''

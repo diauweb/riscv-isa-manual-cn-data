@@ -1,0 +1,8 @@
+unit_id = "8a44529a9d987ba8519c9ea98f63ac82"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+To prevent this attack vector, two mechanisms known as Supervisor Memory Access Prevention (SMAP) and Supervisor Memory Execution Prevention (SMEP) were introduced in recent systems. The first one prevents the OS from accessing the memory of an unprivileged process unless a specific code path is followed, and the second one prevents the OS from executing the memory of an unprivileged process at all times. RISC-V already includes support for SMAP, through the ``sstatus.SUM`` bit, and for SMEP by always denying execution of virtual memory pages marked with the U bit, with Supervisor mode (OS) privileges, as mandated on the Privilege Spec.'''
+zh = '''
+为阻止这种攻击途径，近年的系统引入了两种机制：监管级内存访问防护（SMAP）和监管级内存执行防护（SMEP）。第一种机制防止 OS 访问非特权进程的内存，除非沿特定代码路径执行；第二种机制则始终防止 OS 执行非特权进程内存中的代码。RISC-V 已通过 ``sstatus.SUM`` 位支持 SMAP，并按特权规范的规定，通过始终拒绝以监管模式（OS）权限执行标记了 U 位的虚拟内存页中的代码来支持 SMEP。'''

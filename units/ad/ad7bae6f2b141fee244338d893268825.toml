@@ -1,0 +1,14 @@
+unit_id = "ad7bae6f2b141fee244338d893268825"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Typically, fewer bits are allocated for `RCID` (e.g., to support tens of RCIDs)
+than for `MCID` (e.g., to support hundreds of MCIDs). A common `RCID` is usually
+used to group apps or VMs, pooling resource allocations to meet collective SLAs.
+If an SLA breach occurs, unique MCIDs enable granular monitoring, aiding
+decisions on resource adjustment, associating a different `RCID` with a subset
+of members, or migrating members to other machines. The larger pool of MCIDs
+speeds up this analysis.'''
+zh = '''
+通常，`RCID` 分配的位数少于 `MCID`，例如前者支持数十个 RCID，后者支持数百个 MCID。通常使用共享的 `RCID` 对应用或 VM 分组，汇聚资源分配以满足整体 SLA。若发生 SLA 违例，唯一的 MCID 可支持细粒度监控，为调整资源、为部分成员关联不同的 `RCID` 或将成员迁移到其他机器等决策提供依据。更大的 MCID 池可加快这类分析。'''

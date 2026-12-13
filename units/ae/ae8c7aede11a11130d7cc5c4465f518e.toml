@@ -1,0 +1,27 @@
+unit_id = "ae8c7aede11a11130d7cc5c4465f518e"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.*Register: trFunnelControl: Trace Funnel Control Register (trBaseFunnel+0x000)*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*Bit* |*Field* |*Description* |*RW* |*Reset*
+|0 |trFunnelActive |Primary activate/reset bit for trace funnel. When 0, the Trace Funnel may have clocks gated off or be powered
+down, and other register locations may be inaccessible. Hardware may take an arbitrarily long time to process power-up and power-down and will indicate completion when the read value of this bit matches what was written. See <<Reset and Discovery,Reset and Discovery>> chapter for more details.|RW|0
+|1 |trFunnelEnable |*1:* Trace Funnel enabled. Setting `trFunnelEnable` to 0 flushes any queued trace data to output. See <<Enabling and Disabling,Enabling and Disabling>> chapter for more details.|RW|0
+|2 |--|Reserved|--|0
+|3 |trFunnelEmpty |Reads 1 when Trace Funnel internal buffers are empty |RO|1
+|31:4 |--|Reserved|--|0
+|==='''
+zh = '''
+.*寄存器：trFunnelControl：跟踪汇聚器控制寄存器（trBaseFunnel+0x000）*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*位* |*字段* |*说明* |*读写* |*复位值*
+|0 |trFunnelActive |跟踪汇聚器的主激活/复位位。为 0 时，跟踪汇聚器的时钟可被门控关闭或电源可被切断，其他寄存器位置可能无法访问。硬件完成上电和断电处理可能耗时任意长；该位的读出值与写入值一致时，表示处理已完成。详情见<<Reset and Discovery,复位与发现>>一章。|RW|0
+|1 |trFunnelEnable |*1:* 启用跟踪汇聚器。将 `trFunnelEnable` 设为 0 会将所有排队的跟踪数据冲刷到输出。详情见<<Enabling and Disabling,启用与禁用>>一章。|RW|0
+|2 |--|保留|--|0
+|3 |trFunnelEmpty |跟踪汇聚器内部缓冲区为空时读为 1 |RO|1
+|31:4 |--|保留|--|0
+|==='''

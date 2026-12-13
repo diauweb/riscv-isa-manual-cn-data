@@ -1,0 +1,12 @@
+unit_id = "1b4e4a42d8213fcabe307258632197ea"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The MXR (Make eXecutable Readable) bit modifies the privilege with which loads access virtual memory.
+[#norm:mstatus_mxr_op]#When MXR=0, only loads from pages marked readable (R=1 in <<sv32pte>>) will succeed.
+When MXR=1, loads from pages marked either readable or executable (R=1 or
+X=1) will succeed.  MXR has no effect when page-based virtual memory is not in effect.#
+[#norm:mstatus_mxr_rdonly0_no_smode]#MXR is read-only 0 if S-mode is not supported.#'''
+zh = '''
+'''

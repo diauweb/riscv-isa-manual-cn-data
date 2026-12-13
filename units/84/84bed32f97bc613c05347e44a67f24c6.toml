@@ -1,0 +1,20 @@
+unit_id = "84bed32f97bc613c05347e44a67f24c6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Suppose the hart is capable of retiring up to 4 instructions in a cycle,
+via a single block. Instruction trace is enabled throughout, but the
+requirement is to collect data trace for the 1st load (instruction 1),
+and filtering is configured to match the address of this instruction
+only. However, information about instruction addresses is passed to the
+encoder at the block level, and the block boundaries are invisible to
+the decoder. For instruction trace, all instructions in a block are
+traced if any of the instructions in that block match the filtering
+criteria. That is fine for instruction trace - the address of the 1st
+and last traced instruction are output explicitly. There will be some
+fuzziness about precisely what those addresses will be depending on
+where the block boundaries fall, but this is not a concern as everything
+is always self-consistent.'''
+zh = '''
+假设硬件线程能够通过单个块在每周期退休至多 4 条指令。始终启用指令跟踪，但要求是仅为第 1 次加载（指令 1）采集数据跟踪信息，并且过滤配置为仅匹配该指令的地址。然而，指令地址信息以块为单位传递给编码器，而解码器无法看到块边界。对于指令跟踪，只要块中任一指令符合过滤条件，就会跟踪该块中的所有指令。这对指令跟踪没有问题，因为会明确输出所跟踪的第 1 条和最后一条指令的地址。这些地址的具体值会因块边界的位置而有所不同，但这没有问题，因为所有信息始终自洽。'''

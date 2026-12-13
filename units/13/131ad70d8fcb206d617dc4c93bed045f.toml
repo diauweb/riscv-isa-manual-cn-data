@@ -1,0 +1,14 @@
+unit_id = "131ad70d8fcb206d617dc4c93bed045f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `seed` CSR must be accessed with a read-write instruction. A read-only
+instruction such as `CSRRS/CSRRC` with `rs1=x0` or `CSRRSI/CSRRCI` with
+`uimm=0` will raise an illegal instruction exception.
+The write value (in `rs1` or `uimm`) must be ignored by implementations.
+The purpose of the write is to signal polling and flushing.'''
+zh = '''
+访问 `seed` CSR 应使用读写指令。只读指令（例如 `rs1=x0` 的 `CSRRS/CSRRC`，或 `uimm=0` 的 `CSRRSI/CSRRCI`）会触发非法指令异常。
+实现应忽略写入值（`rs1` 或 `uimm` 中的值）。
+写入用于发出轮询和冲刷信号。'''

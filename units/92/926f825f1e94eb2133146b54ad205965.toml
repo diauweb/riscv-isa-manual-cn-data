@@ -1,0 +1,13 @@
+unit_id = "926f825f1e94eb2133146b54ad205965"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: A full set of floating-point narrowing conversions is not
+supported as single instructions. Conversions can be implemented in
+a sequence of halving steps.  Results are equivalently rounded and
+the same exception flags are raised if all but the last halving step
+use round-towards-odd (`vfncvt.rod.f.f.w`).  Only the final step
+should use the desired rounding mode.'''
+zh = '''
+NOTE: 并未以单条指令形式支持一整套浮点窄化转换。转换可通过一系列宽度减半步骤实现。若除最后一步外的所有宽度减半步骤均使用向奇数舍入（`vfncvt.rod.f.f.w`），则舍入结果等价，且置位的异常标志相同。只有最后一步应当使用所需的舍入模式。'''

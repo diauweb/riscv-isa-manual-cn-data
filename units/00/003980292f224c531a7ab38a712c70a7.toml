@@ -1,0 +1,13 @@
+unit_id = "003980292f224c531a7ab38a712c70a7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The hypervisor extension changes the behavior of the Modify Privilege
+field, MPRV, of `mstatus`. When MPRV=0, translation and protection
+behave as normal. When MPRV=1, explicit memory accesses are translated
+and protected, and endianness is applied, as though the current
+virtualization mode were set to MPV and the current nominal privilege
+mode were set to MPP. <<h-mprv>> enumerates the cases.'''
+zh = '''
+虚拟机监控器扩展改变了 `mstatus` 的修改特权（Modify Privilege）字段 MPRV 的行为。MPRV=0 时，地址转换和保护按正常方式进行。MPRV=1 时，显式访存的地址转换、保护和字节序处理，均按当前虚拟化模式为 MPV、当前名义特权模式为 MPP 的情况进行。<<h-mprv>> 列举了各种情况。'''

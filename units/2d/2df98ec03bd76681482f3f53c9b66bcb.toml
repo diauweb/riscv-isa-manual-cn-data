@@ -1,0 +1,20 @@
+unit_id = "2df98ec03bd76681482f3f53c9b66bcb"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Some algorithms may load the previous data value of a memory location into the
+register used as the compare data value source by a ext:zacas[] instruction. When
+using a ext:zacas[] instruction that uses a register pair to source the compare value,
+the two registers may be loaded using two individual loads. The two individual
+loads may read an inconsistent pair of values but that is not an issue since the
+insn:amocas[] operation itself uses an atomic load-pair from memory to obtain the
+data value for its comparison.
+===='''
+zh = '''
+[NOTE]
+====
+某些算法可能会将内存位置先前的数据值加载到寄存器中，作为 ext:zacas[] 指令的比较数据值来源。若 ext:zacas[] 指令使用寄存器对提供比较值，则可使用两条独立的加载指令分别加载这两个寄存器。这两次独立加载可能读到一对不一致的值，但这并不构成问题，因为 insn:amocas[] 操作本身会以原子方式从内存成对加载，获得用于比较的数据值。
+===='''

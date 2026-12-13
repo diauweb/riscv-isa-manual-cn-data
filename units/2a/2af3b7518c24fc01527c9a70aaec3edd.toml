@@ -1,0 +1,15 @@
+unit_id = "2af3b7518c24fc01527c9a70aaec3edd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:vfrec7_op_unex]#For the non-exceptional cases, the seven high bits of significand (after the
+leading one) are used to address the following table.
+The output of the table becomes the seven high bits of the result significand
+(after the leading one); the remainder of the result significand is zero.
+Subnormal inputs are normalized and the exponent adjusted appropriately before
+the lookup.
+The output exponent is chosen to make the result approximate the reciprocal of
+the argument, and subnormal outputs are denormalized accordingly.#'''
+zh = '''
+[#norm:vfrec7_op_unex]##对于非异常情形，使用有效数（前导 1 之后）的高 7 位索引下表。查表结果作为结果有效数（前导 1 之后）的高 7 位；结果有效数的其余位均为 0。查表前，先对非规格化输入进行规格化，并相应调整阶码。选择输出阶码，使结果逼近自变量的倒数；非规格化输出则作相应的非规格化处理。##'''

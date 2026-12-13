@@ -1,0 +1,11 @@
+unit_id = "d8a9e4b5276c44482d693dbee932a45d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+C.ADD adds the values in registers _rd_ and _rs2_ and writes the result
+to register _rd_. C.ADD expands into `add rd, rd, rs2`. C.ADD is only
+valid when _rs2_≠`x0`; the code points with _rs2_=`x0` correspond to the C.JALR
+and C.EBREAK instructions. The code points with _rs2_≠`x0` and _rd_=`x0` are HINTs.'''
+zh = '''
+C.ADD 将寄存器 __rd__ 和 __rs2__ 中的值相加，并将结果写入寄存器 __rd__。C.ADD 展开为 `add rd, rd, rs2`。仅当 __rs2__≠`x0` 时，C.ADD 才有效；__rs2__=`x0` 的编码点对应 C.JALR 和 C.EBREAK 指令。__rs2__≠`x0` 且 __rd__=`x0` 的编码点为 HINT。'''

@@ -1,0 +1,19 @@
+unit_id = "30a4291491beab6e461f9c73e3ab3668"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. Always use FENCE RW,W/FENCE R,RW, and never use _aq_/_rl_. This
+suffices but is undesirable, as it defeats the purpose of the _aq_/_rl_
+modifiers.
+. Always use _aq_/_rl_, and never use FENCE RW,W/FENCE R,RW. This does
+not currently work due to the lack of load and store opcodes with _aq_
+and _rl_ modifiers.
+. Strengthen the mappings of release operations such that they would
+enforce sufficient orderings in the presence of either type of acquire
+mapping. This is the currently recommended solution, and the one shown
+in <<linuxmappings>>.'''
+zh = '''
+. 始终使用 FENCE RW,W/FENCE R,RW，绝不使用 __aq__/__rl__。这种做法足够，但并不可取，因为会使 __aq__/__rl__ 修饰符失去意义。
+. 始终使用 __aq__/__rl__，绝不使用 FENCE RW,W/FENCE R,RW。由于缺少带 __aq__ 和 __rl__ 修饰符的加载和存储操作码，这种做法目前不可行。
+. 强化释放操作的映射，使其在采用任一种获取映射时都能强制执行足够的排序。这是目前建议采用的解决方案，也是 <<linuxmappings>> 所示的方案。'''

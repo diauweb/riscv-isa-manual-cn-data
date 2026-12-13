@@ -1,0 +1,16 @@
+unit_id = "adee05f09330e72022d28342fe686227"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+((((register source spcifiers, c-ext))))
+The formats were designed to keep bits for the two register source
+specifiers in the same place in all instructions, while the destination
+register field can move. When the full 5-bit destination register
+specifier is present, it is in the same place as in the 32-bit RISC-V
+encoding. Where immediates are sign-extended, the sign-extension is
+always from bit 12. Immediate fields have been scrambled, as in the base
+specification, to reduce the number of immediate muxes required.'''
+zh = '''
+((((寄存器源指定符, C 扩展))))
+这些格式的设计使所有指令中两个源寄存器指定符的位都保持在相同位置，而目的寄存器字段的位置可以变化。当存在完整的 5 位目的寄存器指定符时，其位置与 32 位 RISC-V 编码中的相同。对立即数进行符号扩展时，一律从第 12 位开始扩展。与基础规范一样，立即数字段的位次经过打乱，以减少所需的立即数多路选择器数量。'''

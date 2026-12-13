@@ -1,0 +1,21 @@
+unit_id = "f1fb59d164f06bc7a24600a8dd37f08e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upon reset, a hart’s privilege mode is set to M. The `mstatus` fields
+MIE and MPRV are reset to 0. If little-endian memory accesses are
+supported, the `mstatus`/`mstatush` field MBE is reset to 0. The `misa`
+register is reset to enable the maximal set of supported extensions,
+as described in <<misa>>.  For
+implementations with the "A" standard extension, there is no valid
+load reservation. The `pc` is set to an implementation-defined reset
+vector. The `mcause` register is set to a value indicating the cause of
+the reset. Writable PMP registers’ A and L fields are set to 0, unless
+the platform mandates a different reset value for some PMP registers’ A
+and L fields. If the hypervisor extension is implemented, the
+`hgatp`.MODE and `vsatp`.MODE fields are reset to 0. If the Smrnmi
+extension is implemented, the `mnstatus`.NMIE field is reset to 0. No
+ *WARL* field contains an illegal value. All other hart state is UNSPECIFIED.'''
+zh = '''
+复位后，硬件线程的特权模式设置为 M。`mstatus` 的 MIE 和 MPRV 字段复位为 0。若支持小端序内存访问，`mstatus`/`mstatush` 的 MBE 字段复位为 0。如 <<misa>> 所述，`misa` 寄存器复位后启用实现所支持的最大扩展集合。对于具有“A”标准扩展的实现，不存在有效的加载保留。`pc` 设置为由实现定义的复位向量。`mcause` 寄存器设置为表示复位原因的值。可写 PMP 寄存器的 A 和 L 字段设置为 0，除非平台规定某些 PMP 寄存器的 A 和 L 字段采用不同的复位值。若实现虚拟机监控器扩展，`hgatp`.MODE 和 `vsatp`.MODE 字段复位为 0。若实现 Smrnmi 扩展，`mnstatus`.NMIE 字段复位为 0。任何 *WARL* 字段均不含非法值。所有其他硬件线程状态均未规定（UNSPECIFIED）。'''

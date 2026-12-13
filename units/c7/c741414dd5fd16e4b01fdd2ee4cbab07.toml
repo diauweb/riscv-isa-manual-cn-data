@@ -1,0 +1,15 @@
+unit_id = "c741414dd5fd16e4b01fdd2ee4cbab07"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:c-add_op]#C.ADD adds the values in registers _rd_ and _rs2_ and writes the result
+to register _rd_. C.ADD expands into `add rd, rd, rs2`.#
+[#norm:c-add_val]#C.ADD is only
+valid when _rs2_≠`x0`; the code points with _rs2_=`x0` correspond to the C.JALR
+and C.EBREAK instructions.#
+[#norm:c-add_hint]#The code points with _rs2_≠`x0` and _rd_=`x0` are HINTs.#'''
+zh = '''
+[#norm:c-add_op]##C.ADD 将寄存器 __rd__ 和 __rs2__ 中的值相加，并将结果写入寄存器 __rd__。C.ADD 展开为 `add rd, rd, rs2`。##
+[#norm:c-add_val]##仅当 __rs2__≠`x0` 时，C.ADD 才有效；__rs2__=`x0` 的编码点对应 C.JALR 和 C.EBREAK 指令。##
+[#norm:c-add_hint]##__rs2__≠`x0` 且 __rd__=`x0` 的编码点为 HINT。##'''

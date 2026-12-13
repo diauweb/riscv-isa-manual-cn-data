@@ -1,0 +1,13 @@
+unit_id = "282f68ef3c130970bfd10742a87f60d6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Depending on the microarchitecture, data accessed through System Bus
+Access might not always be coherent with that observed by each hart. It
+is up to the debugger to enforce coherency if the implementation does
+not. This specification does not define a standard way to do this.
+Possibilities may include writing to special memory-mapped locations, or
+executing special instructions via the Program Buffer.'''
+zh = '''
+取决于微架构，通过系统总线访问获得的数据可能并不总是与各硬件线程观察到的数据一致。若实现未保证一致性，则由调试器负责保证。本规范未定义实现此功能的标准方法。可行的方法可能包括向特殊的内存映射位置写入，或通过程序缓冲区执行特殊指令。'''

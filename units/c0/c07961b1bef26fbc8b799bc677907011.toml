@@ -1,0 +1,14 @@
+unit_id = "c07961b1bef26fbc8b799bc677907011"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:mip_bits_wr_or_rdonly]#Each individual bit in register `mip` may be writable or may be read-only.#
+[#norm:mip_bits_wr_op]#When bit _i_ in `mip` is writable, a pending interrupt _i_
+can be cleared by writing 0 to this bit.#
+[#norm:mip_bits_rdonly_op]#If interrupt _i_ can become pending but bit _i_ in `mip` is read-only, the implementation must
+provide some other mechanism for clearing the pending interrupt.#'''
+zh = '''
+[#norm:mip_bits_wr_or_rdonly]##`mip` 寄存器的每个位均可为可写位或只读位。##
+[#norm:mip_bits_wr_op]##当 `mip` 中的位 __i__ 可写时，可通过向该位写入 0 来清除中断 __i__ 的待处理状态。##
+[#norm:mip_bits_rdonly_op]##若中断 __i__ 可能进入待处理状态，但 `mip` 中的位 __i__ 为只读，则实现应提供某种其他机制来清除该待处理中断。##'''

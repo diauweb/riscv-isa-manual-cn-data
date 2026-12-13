@@ -1,0 +1,17 @@
+unit_id = "a6b05c76fbdd947fffa5c8a3d34d7a8b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For breakpoint and memory access traps that write a nonzero value to
+`stval`, GVA is redundant with field SPV (the two bits are set the same)
+except when the explicit memory access of an HLV, HLVX, or HSV
+instruction causes a fault. In that case, SPV=0 but GVA=1.
+===='''
+zh = '''
+[NOTE]
+====
+对于向 `stval` 写入非零值的断点和访存陷阱，GVA 与 SPV 字段冗余（两个位的设置相同），但 HLV、HLVX 或 HSV 指令的显式访存引发故障时除外。此时 SPV=0，而 GVA=1。
+===='''

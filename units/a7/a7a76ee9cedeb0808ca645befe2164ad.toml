@@ -1,0 +1,13 @@
+unit_id = "a7a76ee9cedeb0808ca645befe2164ad"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Software should not set the _rl_ bit on an
+insn:lr[] instruction unless the _aq_ bit is also set, nor should software set
+the _aq_ bit on an insn:sc[] instruction unless the _rl_ bit is also set.
+insn:lr.rl[] and insn:sc.aq[] instructions are not guaranteed to provide any
+stronger ordering than those with both bits clear, but may result in lower
+performance.'''
+zh = '''
+除非同时设置 __aq__ 位，否则软件不宜在 insn:lr[] 指令上设置 __rl__ 位；同样，除非同时设置 __rl__ 位，否则软件不宜在 insn:sc[] 指令上设置 __aq__ 位。不保证 insn:lr.rl[] 和 insn:sc.aq[] 指令比两位均清零的指令提供更强的排序，并且可能导致性能降低。'''

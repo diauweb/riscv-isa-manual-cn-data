@@ -1,0 +1,18 @@
+unit_id = "bdb69c26cc3f4ca9d28997a3ca6a696f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Accesses by one hart to an I/O region are observable not only by other
+harts and bus mastering devices but also by the targeted I/O devices,
+and I/O regions may be accessed with either _relaxed_ or _strong_
+ordering. Accesses to an I/O region with relaxed ordering are generally
+observed by other harts and bus mastering devices in a manner similar to
+the ordering of accesses to an RVWMO memory region, as discussed in
+the I/O Ordering section in the RVWMO Explanatory Material appendix
+of Volume I of this specification.
+By contrast, accesses
+to an I/O region with strong ordering are generally observed by other
+harts and bus mastering devices in program order.'''
+zh = '''
+硬件线程对 I/O 区域的访问，不仅其他硬件线程和总线主控设备能观察到，目标 I/O 设备也能观察到；对 I/O 区域的访问可采用__宽松__排序或__强__排序。对采用宽松排序的 I/O 区域的访问，其他硬件线程和总线主控设备观察到的顺序通常类似于对 RVWMO 内存区域访问的排序，具体讨论见本规范第 I 卷 RVWMO 解释性材料附录中的 I/O 排序一节。相比之下，对采用强排序的 I/O 区域的访问，其他硬件线程和总线主控设备通常按程序顺序观察到。'''

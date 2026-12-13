@@ -1,0 +1,18 @@
+unit_id = "4d341eef08985bf46e6d33d04432d519"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+<<opcodemap>> shows a map of the major opcodes for
+RVG. Major opcodes with 3 or more lower bits set are reserved for
+instruction lengths greater than 32 bits. Opcodes marked as _reserved_
+should be avoided for custom instruction-set extensions as they might be
+used by future standard extensions. Major opcodes marked as _custom-0_
+and _custom-1_ will be avoided by future standard extensions and are
+recommended for use by custom instruction-set extensions within the base
+32-bit instruction format. The opcodes marked _custom-2/rv128_ and
+_custom-3/rv128_ are reserved for future use by RV128, but will
+otherwise be avoided for standard extensions and so can also be used for
+custom instruction-set extensions in RV32 and RV64.'''
+zh = '''
+<<opcodemap>>给出了 RVG 的主操作码映射。低 3 位或更多位均为 1 的主操作码保留用于长度大于 32 位的指令。自定义指令集扩展不宜使用标记为__保留__的操作码，因为未来的标准扩展可能使用这些操作码。未来的标准扩展将避免使用标记为__自定义-0__和__自定义-1__的主操作码，基础 32 位指令格式中的自定义指令集扩展宜使用这些操作码。标记为__自定义-2/rv128__和__自定义-3/rv128__的操作码保留供 RV128 将来使用，但除此之外，标准扩展将避免使用这些操作码，因此它们也可用于 RV32 和 RV64 中的自定义指令集扩展。'''

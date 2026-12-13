@@ -1,0 +1,40 @@
+unit_id = "0b006047e6b8c6f178a51f3aca3424a5"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Timing attacks are much more powerful than was realised before the 2010s,
+which has led to a significant mitigation effort in current cryptographic
+code-bases.
+* Cryptography developers use static and dynamic security testing tools
+to trace the handling of secret information and detect occasions where it
+influences a branch or is used for a table lookup.
+* Architectural testing for Zkt can be pragmatic and semi-formal;
+_security by design_ against basic timing attacks can usually be achieved via
+conscious implementation (of relevant iterative multi-cycle instructions or
+instructions composed of micro-ops) in way that avoids data-dependent latency.
+* Laboratory testing may utilize statistical timing attack leakage analysis
+techniques such as those described in ISO/IEC 17825 cite:[IS16].
+* Binary executables should not contain secrets in the instruction encodings
+(Kerckhoffs's principle), so instruction timing may leak information about
+immediates, ordering of input registers, etc. There may be an exception to this
+in systems where a binary loader modifies the executable for purposes of
+relocation -- and it is desirable to keep the execution location (PC) secret.
+This is why instructions such as LUI, AUIPC, and ADDI are on the list.
+* The rules used by audit tools are relatively simple to understand.
+Very briefly; we call the plaintext, secret keys, expanded keys, nonces,
+and other such variables "`secrets`". A secret variable (arithmetically)
+modifying any other variable/register turns that into a secret too.
+If a secret ends up in address calculation affecting a load or store, that
+is a violation. If a secret affects a branch's condition, that is also a
+violation. A secret variable location or register becomes a non-secret via
+specific zeroization/sanitisation or by being declared ciphertext
+(or otherwise no-longer-secret information). In essence, secrets can only
+"`touch`" instructions on the Zkt list while they are secrets.'''
+zh = '''
+* 计时攻击的威力远超 2010 年代之前人们的认识，这促使当前的密码代码库投入了大量工作来缓解此类攻击。
+* 密码开发者使用静态和动态安全测试工具跟踪秘密信息的处理过程，并检测秘密信息影响分支或用于查表的情况。
+* Zkt 的架构测试可采用务实、半形式化的方法；通常，在实现相关的迭代多周期指令或由微操作组成的指令时，有意识地避免数据依赖延迟，即可通过__安全设计__防范基本计时攻击。
+* 实验室测试可采用统计计时攻击泄露分析技术，例如 ISO/IEC 17825 cite:[IS16] 中所述的技术。
+* 二进制可执行文件不应在指令编码中包含秘密（柯克霍夫原则），因此指令计时可能泄露有关立即数、输入寄存器顺序等的信息。但在二进制加载器为重定位而修改可执行文件的系统中，可能存在例外，而且执行位置（PC）需要保密。这正是 LUI、AUIPC 和 ADDI 等指令被列入列表的原因。
+* 审计工具使用的规则相对容易理解。简而言之，我们将明文、秘密密钥、扩展密钥、nonce 及其他此类变量称为“秘密”。秘密变量若以算术方式修改其他任何变量或寄存器，也会使后者成为秘密。若秘密最终参与加载或存储的地址计算，就属于违规。若秘密影响分支条件，同样属于违规。秘密变量所在的存储位置或寄存器经过特定的零化或清理后，或其内容声明为密文（或其他不再是秘密的信息）后，即成为非秘密。本质上，秘密在仍属秘密期间只能“接触”Zkt 列表中的指令。'''

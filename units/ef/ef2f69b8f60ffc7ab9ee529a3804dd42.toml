@@ -1,0 +1,20 @@
+unit_id = "ef2f69b8f60ffc7ab9ee529a3804dd42"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We reserve all-zero instructions to be illegal instructions to help trap
+attempts to execute zero-ed or non-existent portions of the memory
+space. The all-zero value should not be redefined in any non-standard
+extension. Similarly, we reserve instructions with all bits set to 1
+(corresponding to very long instructions in the RISC-V variable-length
+encoding scheme) as illegal to capture another common value seen in
+non-existent memory regions.
+===='''
+zh = '''
+[NOTE]
+====
+将全零指令保留为非法指令，有助于在试图执行已清零或不存在的内存区域时触发陷阱。任何非标准扩展都不应重新定义全零值。同样，将所有位均为 1 的指令（在 RISC-V 可变长度编码方案中对应很长的指令）保留为非法指令，以捕获不存在内存区域中常见的另一种值。
+===='''

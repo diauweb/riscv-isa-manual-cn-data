@@ -1,0 +1,12 @@
+unit_id = "5404ec680e930fd5e181c677447f3d94"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The PMP must not disallow fetches, loads, or stores in the address range
+associated with the Debug Module when the hart is in Debug Mode,
+regardless of how the PMP is configured. The same is true of PMA.
+Without this guarantee, the park loop would enter an infinite loop of
+traps and debug would not be possible.'''
+zh = '''
+无论 PMP 如何配置，硬件线程处于调试模式时，PMP 都不得禁止在调试模块对应的地址范围内取指、加载或存储。PMA 也同样如此。若无此保证，驻留循环会不断陷入陷阱，形成无限循环，调试也将无法进行。'''

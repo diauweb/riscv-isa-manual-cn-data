@@ -1,0 +1,248 @@
+unit_id = "00401ad181cfe2cd365e42049376ed45"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+
+Preserved program order is _not_ required to respect the ordering of a
+store followed by a load to an overlapping address. This complexity
+arises due to the ubiquity of store buffers in nearly all
+implementations. Informally, the load may perform (return a value) by
+forwarding from the store while the store is still in the store buffer,
+and hence before the store itself performs (writes back to globally
+visible memory). Any other hart will therefore observe the load as
+performing before the store.
+
+Consider the <<litms_sb_forward>>. When running this program on an implementation with
+store buffers, it is possible to arrive at the final outcome `a0=1, a1=0, a2=1, a3=0` as follows:
+
+[[litms_sb_forward]]
+.A store buffer forwarding litmus test (outcome permitted)
+[float="center",align="center",cols=".^1a,.^1a",frame="none",grid="none",options="noheader"]
+|===
+|
+[%autowidth,float="center",align="center",cols="^,<,^,<",options="header",align="center"]
+!===
+2+^!Hart 0 2+^!Hart 1
+2+^!li t1, 1 2+^!li t1, 1
+2+<!(a) sw t1,0(s0) 2+!(e) sw t1,0(s1)
+2+<!(b) lw a0,0(s0) 2+!(f) lw a2,0(s1)
+2+<!(c) fence r,r 2+!(g) fence r,r
+2+<!(d) lw a1,0(s1) 2+!(h) lw a3,0(s0)
+4+^!Outcome: `a0=1`, `a1=0`, `a2=1`, `a3=0`
+!===
+|
+!===
+//a! graphviz::images/graphviz/litmus_sb_fwd.txt[]
+a! image::graphviz/litmus_sb_fwd.png[]
+!===
+|===
+
+* (a) executes and enters the first hart's private store buffer
+* (b) executes and forwards its return value 1 from (a) in the
+store buffer
+* (c) executes since all previous loads (i.e., (b)) have
+completed
+* (d) executes and reads the value 0 from memory
+* (e) executes and enters the second hart's private store buffer
+* (f) executes and forwards its return value 1 from (e) in the
+store buffer
+* (g) executes since all previous loads (i.e., (f)) have
+completed
+* (h) executes and reads the value 0 from memory
+* (a) drains from the first hart's store buffer to memory
+* (e) drains from the second hart's store buffer to memory
+
+Therefore, the memory model must be able to account for this behavior.
+
+To put it another way, suppose the definition of preserved program order
+did include the following hypothetical rule: memory access
+_a_ precedes memory access _b_ in preserved
+program order (and hence also in the global memory order) if
+_a_ precedes _b_ in program order and
+_a_ and _b_ are accesses to the same memory
+location, _a_ is a write, and _b_ is a read.
+Call this "Rule X". Then we get the following:
+
+* (a) precedes (b): by rule X
+* (b) precedes (d): by rule <<overlapping-ordering, 4>>
+* (d) precedes (e): by the load value axiom. Otherwise, if (e)
+preceded (d), then (d) would be required to return the value 1. (This is
+a perfectly legal execution; it's just not the one in question)
+* (e) precedes (f): by rule X
+* (f) precedes (h): by rule <<overlapping-ordering, 4>>
+* (h) precedes (a): by the load value axiom, as above.
+
+The global memory order must be a total order and cannot be cyclic,
+because a cycle would imply that every event in the cycle happens before
+itself, which is impossible. Therefore, the execution proposed above
+would be forbidden, and hence the addition of rule X would forbid
+implementations with store buffer forwarding, which would clearly be
+undesirable.
+
+Nevertheless, even if (b) precedes (a) and/or (f) precedes (e) in the
+global memory order, the only sensible possibility in this example is
+for (b) to return the value written by (a), and likewise for (f) and
+(e). This combination of circumstances is what leads to the second
+option in the definition of the load value axiom. Even though (b)
+precedes (a) in the global memory order, (a) will still be visible to
+(b) by virtue of sitting in the store buffer at the time (b) executes.
+Therefore, even if (b) precedes (a) in the global memory order, (b)
+should return the value written by (a) because (a) precedes (b) in
+program order. Likewise for (e) and (f).
+
+[[litmus_ppoca]]
+.Key for test that highlights the behavior of store buffers
+[float="center",align="center",cols=".^1a,.^1a",frame="none",grid="none",options="noheader"]
+.The "PPOCA" store buffer forwarding litmus test (outcome permitted)
+|===
+|
+[%autowidth,cols="^,<,^,<",options="header",float="center",align="center"]
+!===
+2+^!Hart 0 2+^!Hart 1
+! !li t1, 1 !!li t1, 1
+!(a) !sw t1,0(s0) !!LOOP:
+!(b) !fence w,w !(d) !lw a0,0(s1)
+!(c) !sw t1,0(s1) !!beqz a0, LOOP
+2+! !(e) !sw t1,0(s2)
+2+! !(f) !lw a1,0(s2)
+2+! ! !xor a2,a1,a1
+2+! ! !add s0,s0,a2
+2+! !(g) !lw a2,0(s0)
+4+!Outcome: `a0=1`, `a1=1`, `a2=0`
+!===
+|
+!===
+//a! graphviz::images/graphviz/litmus_ppoca.txt[]
+a! image::graphviz/litmus_ppoca.png[]
+!===
+|===
+
+Another test that highlights the behavior of store buffers is shown in
+<<litmus_ppoca>>. In this example, (d) is
+ordered before (e) because of the control dependency, and (f) is ordered
+before (g) because of the address dependency. However, (e) is _not_
+necessarily ordered before (f), even though (f) returns the value
+written by (e). This could correspond to the following sequence of
+events:
+
+* (e) executes speculatively and enters the second hart's private
+store buffer (but does not drain to memory)
+* (f) executes speculatively and forwards its return value 1 from
+(e) in the store buffer
+* (g) executes speculatively and reads the value 0 from memory
+* (a) executes, enters the first hart's private store buffer, and
+drains to memory
+* (b) executes and retires
+* (c) executes, enters the first hart's private store buffer, and
+drains to memory
+* (d) executes and reads the value 1 from memory
+* (e), (f), and (g) commit, since the speculation turned out to be
+correct
+* (e) drains from the store buffer to memory
+
+[[atomicityaxiom]]
+==== Atomicity axiom
+
+[IMPORTANT]
+===='''
+zh = '''
+====
+
+对于存储之后加载重叠地址的情况，保留程序顺序__不__要求保持二者的顺序。这种复杂性源于几乎所有实现都普遍使用存储缓冲区。非正式地说，存储仍在存储缓冲区中时，加载就可能通过从该存储前递数据而生效（返回值），因此先于存储本身生效（写回全局可见内存）。其他硬件线程因此都会观察到加载先于存储生效。
+
+考虑 <<litms_sb_forward>>。在带存储缓冲区的实现上运行此程序时，可能按以下过程得到最终结果 `a0=1, a1=0, a2=1, a3=0`：
+
+[[litms_sb_forward]]
+.存储缓冲区前递 litmus 测试（允许的结果）
+[float="center",align="center",cols=".^1a,.^1a",frame="none",grid="none",options="noheader"]
+|===
+|
+[%autowidth,float="center",align="center",cols="^,<,^,<",options="header",align="center"]
+!===
+2+^!硬件线程 0 2+^!硬件线程 1
+2+^!li t1, 1 2+^!li t1, 1
+2+<!(a) sw t1,0(s0) 2+!(e) sw t1,0(s1)
+2+<!(b) lw a0,0(s0) 2+!(f) lw a2,0(s1)
+2+<!(c) fence r,r 2+!(g) fence r,r
+2+<!(d) lw a1,0(s1) 2+!(h) lw a3,0(s0)
+4+^!结果：`a0=1`、`a1=0`、`a2=1`、`a3=0`
+!===
+|
+!===
+//a! graphviz::images/graphviz/litmus_sb_fwd.txt[]
+a! image::graphviz/litmus_sb_fwd.png[]
+!===
+|===
+
+* (a) 执行，并进入第一个硬件线程的私有存储缓冲区；
+* (b) 执行，并从存储缓冲区中的 (a) 前递返回值 1；
+* (c) 执行，因为此前所有加载（即 (b)）均已完成；
+* (d) 执行，并从内存读取值 0；
+* (e) 执行，并进入第二个硬件线程的私有存储缓冲区；
+* (f) 执行，并从存储缓冲区中的 (e) 前递返回值 1；
+* (g) 执行，因为此前所有加载（即 (f)）均已完成；
+* (h) 执行，并从内存读取值 0；
+* (a) 从第一个硬件线程的存储缓冲区写入内存；
+* (e) 从第二个硬件线程的存储缓冲区写入内存。
+
+因此，内存模型需要能够解释这种行为。
+
+换言之，假设保留程序顺序的定义包含下面这条假想规则：若 _a_ 在程序顺序中位于 _b_ 之前，_a_ 和 _b_ 访问同一内存位置，且 _a_ 为写操作、_b_ 为读操作，则内存访问 _a_ 在保留程序顺序中（因此也在全局内存顺序中）位于内存访问 _b_ 之前。将此规则称为“规则 X”。于是可得：
+
+* (a) 位于 (b) 之前：依据规则 X；
+* (b) 位于 (d) 之前：依据规则 <<overlapping-ordering, 4>>；
+* (d) 位于 (e) 之前：依据加载值公理。否则，若 (e) 位于 (d) 之前，则 (d) 应返回值 1。（这是一种完全合法的执行，只是并非此处所讨论的执行）；
+* (e) 位于 (f) 之前：依据规则 X；
+* (f) 位于 (h) 之前：依据规则 <<overlapping-ordering, 4>>；
+* (h) 位于 (a) 之前：同上，依据加载值公理。
+
+全局内存顺序必须是全序且不能包含环，因为环意味着其中每个事件都发生在自身之前，而这是不可能的。因此，上述设想的执行会被禁止，加入规则 X 也就会禁止采用存储缓冲区前递的实现，这显然不可取。
+
+尽管如此，即使全局内存顺序中 (b) 位于 (a) 之前、(f) 位于 (e) 之前，或二者兼有，本例中唯一合理的可能仍是 (b) 返回 (a) 写入的值，(f) 与 (e) 同理。正是这组情况促成了加载值公理定义中的第二个分支。即使 (b) 在全局内存顺序中位于 (a) 之前，由于 (b) 执行时 (a) 仍在存储缓冲区中，(b) 仍能看到 (a)。因此，即使 (b) 在全局内存顺序中位于 (a) 之前，(b) 也应返回 (a) 写入的值，因为 (a) 在程序顺序中位于 (b) 之前。(e) 和 (f) 同理。
+
+[[litmus_ppoca]]
+.突出存储缓冲区行为的测试说明
+[float="center",align="center",cols=".^1a,.^1a",frame="none",grid="none",options="noheader"]
+.“PPOCA”存储缓冲区前递 litmus 测试（允许的结果）
+|===
+|
+[%autowidth,cols="^,<,^,<",options="header",float="center",align="center"]
+!===
+2+^!硬件线程 0 2+^!硬件线程 1
+! !li t1, 1 !!li t1, 1
+!(a) !sw t1,0(s0) !!LOOP:
+!(b) !fence w,w !(d) !lw a0,0(s1)
+!(c) !sw t1,0(s1) !!beqz a0, LOOP
+2+! !(e) !sw t1,0(s2)
+2+! !(f) !lw a1,0(s2)
+2+! ! !xor a2,a1,a1
+2+! ! !add s0,s0,a2
+2+! !(g) !lw a2,0(s0)
+4+!结果：`a0=1`、`a1=1`、`a2=0`
+!===
+|
+!===
+//a! graphviz::images/graphviz/litmus_ppoca.txt[]
+a! image::graphviz/litmus_ppoca.png[]
+!===
+|===
+
+<<litmus_ppoca>> 展示了另一个突出存储缓冲区行为的测试。本例中，控制依赖使 (d) 排序在 (e) 之前，地址依赖使 (f) 排序在 (g) 之前。然而，即使 (f) 返回 (e) 写入的值，(e) 也__不一定__排序在 (f) 之前。这可能对应以下事件序列：
+
+* (e) 推测执行并进入第二个硬件线程的私有存储缓冲区（但不写入内存）；
+* (f) 推测执行，并从存储缓冲区中的 (e) 前递返回值 1；
+* (g) 推测执行，并从内存读取值 0；
+* (a) 执行，进入第一个硬件线程的私有存储缓冲区，并写入内存；
+* (b) 执行并退休；
+* (c) 执行，进入第一个硬件线程的私有存储缓冲区，并写入内存；
+* (d) 执行，并从内存读取值 1；
+* 由于推测结果正确，(e)、(f) 和 (g) 提交；
+* (e) 从存储缓冲区写入内存。
+
+[[atomicityaxiom]]
+==== 原子性公理
+
+[IMPORTANT]
+===='''

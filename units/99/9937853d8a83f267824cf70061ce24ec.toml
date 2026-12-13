@@ -1,0 +1,13 @@
+unit_id = "9937853d8a83f267824cf70061ce24ec"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The TVM (Trap Virtual Memory) bit is a *WARL* field that supports intercepting
+supervisor virtual-memory management operations. When TVM=1, attempts to
+read or write the `satp` CSR or execute an SFENCE.VMA or SINVAL.VMA
+instruction while executing in S-mode will raise an illegal-instruction
+exception. When TVM=0, these operations are permitted in S-mode. TVM is
+read-only 0 when S-mode is not supported.'''
+zh = '''
+'''

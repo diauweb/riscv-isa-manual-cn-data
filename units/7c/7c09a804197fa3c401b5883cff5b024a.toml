@@ -1,0 +1,64 @@
+unit_id = "7c09a804197fa3c401b5883cff5b024a"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.Synchronous exception priority in decreasing priority order.
+[%autowidth,float="center",align="center",cols="<,>,<",options="header",]
+|===
+|Priority |Exc.Code |Description
+|_Highest_ |3 |Instruction address breakpoint
+| .>|12, 1 .<|During instruction address translation: +
+First encountered page fault or access fault
+| .>|1 .<|With physical address for instruction: +
+Instruction access fault
+
+| .>|2 +
+0 +
+8,9,11 +
+3 +
+3 .<|Illegal instruction +
+Instruction address misaligned +
+Environment call +
+Environment break +
+Load/store/AMO address breakpoint
+
+| .>|4,6 .<|Optionally: +
+Load/store/AMO address misaligned
+| .>|13, 15, 5, 7 .<|During address translation for an explicit memory access: +
+First encountered page fault or access fault
+| .>|5,7 .<|With physical address for an explicit memory access: +
+Load/store/AMO access fault
+.>|_Lowest_ .>|4,6 .<|If not higher priority: +
+Load/store/AMO address misaligned
+|==='''
+zh = '''
+.同步异常优先级（按优先级从高到低排列）
+[%autowidth,float="center",align="center",cols="<,>,<",options="header",]
+|===
+|优先级 |Exc.Code |描述
+|__最高__ |3 |指令地址断点
+| .>|12, 1 .<|指令地址转换期间： +
+首先遇到的页错误或访问故障
+| .>|1 .<|使用指令的物理地址时： +
+指令访问故障
+
+| .>|2 +
+0 +
+8,9,11 +
+3 +
+3 .<|非法指令 +
+指令地址非对齐 +
+环境调用 +
+环境断点 +
+加载/存储/AMO 地址断点
+
+| .>|4,6 .<|可选： +
+加载/存储/AMO 地址非对齐
+| .>|13, 15, 5, 7 .<|显式访存的地址转换期间： +
+首先遇到的页错误或访问故障
+| .>|5,7 .<|显式访存已获得物理地址时： +
+加载/存储/AMO 访问故障
+.>|__最低__ .>|4,6 .<|若不具有更高优先级： +
+加载/存储/AMO 地址非对齐
+|==='''

@@ -1,0 +1,26 @@
+unit_id = "34f57c3acd9a883f849721bb2e2274f0"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+[disc]
+* <<early_sc_fail, Early sc fail>>: This causes the `sc` to fail, either a spontaneous fail or because it is not paired with a program-order-previous `lr`.
+
+* <<paired_sc, Paired sc>>: This transition indicates the `sc` is paired with an `lr` and might
+succeed.
+
+* <<commit_sc, Commit and propagate store operation of an sc>>: This is an atomic execution of the transitions <<commit_stores, Commit store instruction>> and <<prop_store, Propagate store operation>>, it is enabled
+only if the stores from which the `lr` read from have not been
+overwritten.
+
+* <<late_sc_fail, Late sc fail>>: This causes the `sc` to fail, either a spontaneous fail or because
+the stores from which the `lr` read from have been overwritten.'''
+zh = '''
+[disc]
+* <<early_sc_fail, sc 提前失败>>：此转换使 `sc` 失败，可能是自发失败，也可能是因为它没有与程序顺序上位于其前的 `lr` 配对。
+
+* <<paired_sc, sc 配对>>：此转换表明 `sc` 已与某个 `lr` 配对，并且可能成功。
+
+* <<commit_sc, 提交并传播 sc 的存储操作>>：此转换以原子方式执行 <<commit_stores, 提交存储指令>>和 <<prop_store, 传播存储操作>>两次转换，仅当作为 `lr` 读取来源的存储操作尚未被覆写时才可执行。
+
+* <<late_sc_fail, sc 后期失败>>：此转换使 `sc` 失败，可能是自发失败，也可能是因为作为 `lr` 读取来源的存储操作已被覆写。'''

@@ -1,0 +1,16 @@
+unit_id = "2473685e62f4156058da626153dd8891"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The EEI will define what I/O operations are possible, and in particular,
+which memory addresses when accessed by load and store instructions will
+be treated and ordered as device input and device output operations
+respectively rather than memory reads and writes. For example,
+memory-mapped I/O devices will typically be accessed with uncached loads
+and stores that are ordered using the I and O bits rather than the R and
+W bits. Instruction-set extensions might also describe new I/O
+instructions that will also be ordered using the I and O bits in a
+FENCE instruction.'''
+zh = '''
+EEI 将定义哪些 I/O 操作可用，具体而言，还将定义加载和存储指令访问哪些内存地址时，相应访问会分别作为设备输入或设备输出操作而非内存读取或写入来处理和排序。例如，内存映射 I/O 设备通常使用不经缓存的加载和存储来访问，并使用 I 位和 O 位而非 R 位和 W 位进行排序。指令集扩展还可能描述新的 I/O 指令，这些指令同样使用 FENCE 指令中的 I 位和 O 位进行排序。'''

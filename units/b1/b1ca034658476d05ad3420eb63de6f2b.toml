@@ -1,0 +1,31 @@
+unit_id = "b1ca034658476d05ad3420eb63de6f2b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We restricted the length of insn:lr[]/insn:sc[] loops to fit within 64 contiguous
+instruction bytes in the base ISA to avoid undue restrictions on
+instruction cache and TLB size and associativity. Similarly, we
+disallowed other loads and stores within the loops to avoid restrictions
+on data-cache associativity in simple implementations that track the
+reservation within a private cache. The restrictions on branches and
+jumps limit the time that can be spent in the sequence. Floating-point
+operations and integer multiply/divide were disallowed to simplify the
+operating system's emulation of these instructions on implementations
+lacking appropriate hardware support.
+
+Software is not forbidden from using unconstrained insn:lr[]/insn:sc[] sequences, but
+portable software must detect the case that the sequence repeatedly
+fails, then fall back to an alternate code sequence that does not rely
+on an unconstrained insn:lr[]/insn:sc[] sequence. Implementations are permitted to
+unconditionally fail any unconstrained insn:lr[]/insn:sc[] sequence.
+===='''
+zh = '''
+[NOTE]
+====
+在基础 ISA 中，我们将 insn:lr[]/insn:sc[] 循环的长度限制为能容纳在 64 个连续指令字节内，以免对指令缓存和 TLB 的大小及相联度造成过度限制。同样，我们禁止在循环内使用其他加载和存储，以免简单实现对数据缓存相联度施加限制；这类实现在私有缓存中跟踪保留。对分支和跳转的限制则限制了可在该序列中花费的时间。我们还禁止浮点运算和整数乘除运算，以简化操作系统在缺乏相应硬件支持的实现上对这些指令的模拟。
+
+并不禁止软件使用不受约束的 insn:lr[]/insn:sc[] 序列，但可移植软件应检测序列反复失败的情况，然后回退到不依赖于不受约束的 insn:lr[]/insn:sc[] 序列的备用代码序列。实现可无条件使任何不受约束的 insn:lr[]/insn:sc[] 序列失败。
+===='''

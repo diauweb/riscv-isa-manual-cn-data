@@ -1,0 +1,20 @@
+unit_id = "17b0f5a3eda583bb26302d2d44d429cc"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Effective virtualization requires that as many instructions run natively
+as possible inside a virtualized environment, while any privileged
+accesses trap to the virtual machine monitor. cite:[goldbergvm] CSRs that are read-only
+at some lower privilege level are shadowed into separate CSR addresses
+if they are made read-write at a higher privilege level. This avoids
+trapping permitted lower-privilege accesses while still causing traps on
+illegal accesses. Currently, the counters are the only shadowed CSRs.
+===='''
+zh = '''
+[NOTE]
+====
+有效的虚拟化需要让尽可能多的指令在虚拟化环境中原生运行，同时让任何特权访问都陷入虚拟机监控器。cite:[goldbergvm] 若 CSR 在某个较低特权级下为只读，而在较高特权级下改为读写，则会将其影子副本映射到独立的 CSR 地址。这样既可避免获准的较低特权级访问触发陷阱，又能使非法访问触发陷阱。目前，计数器是唯一采用这种影子映射的 CSR。
+===='''

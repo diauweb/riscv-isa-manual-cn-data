@@ -1,0 +1,22 @@
+unit_id = "d9fbeb0c924b850c25e3f9f4a94e5dfd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For harts that can retire a maximum of N non-zero *itype* values per
+clock cycle, the signal groups MR, OR and either BR or SR must be
+replicated N times. Typically N is determined by the maximum number of
+branches that can be retired per clock cycle. Signal group 0 represents
+information about the oldest instruction block, and group N-1 represents
+the newest instruction block. The interface supports no more than one
+privilege change, context change, exception or interrupt per cycle and
+so signals in groups M and O are not replicated. Furthermore, *itype*
+can only take the value 1 or 2 in one of the signal groups, and this
+must be the newest valid group (i.e. *iretire* and *itype* must be zero
+for higher numbered groups). If fewer than N groups are required in a
+cycle, then lower numbered groups must be used first. For example, if
+there is one branch, use only group 0, if there are two branches,
+instructions up to the 1st branch must be reported in group 0 and
+instructions up to the 2nd branch must be reported in group 1 and so on.'''
+zh = '''
+对于每个时钟周期最多能退休 N 个非零 *itype* 值的硬件线程，MR、OR 以及 BR 或 SR 之一的信号组应复制 N 份。通常，N 由每个时钟周期能退休的最大分支数确定。信号组 0 表示最旧指令块的信息，信号组 N-1 表示最新指令块的信息。该接口每周期至多支持 1 次特权级变更、上下文变更、异常或中断，因此 M 组和 O 组中的信号不复制。此外，只有一组信号中的 *itype* 能取值 1 或 2，且该组应是最新的有效组（即编号更大的各组，其 *iretire* 和 *itype* 应为零）。若某周期需要的组数少于 N，则应先使用编号较小的组。例如，若有 1 个分支，仅使用组 0；若有 2 个分支，截至第 1 个分支的指令应在组 0 中报告，截至第 2 个分支的指令应在组 1 中报告，依此类推。'''

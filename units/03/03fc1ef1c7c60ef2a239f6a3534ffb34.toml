@@ -1,0 +1,40 @@
+unit_id = "03fc1ef1c7c60ef2a239f6a3534ffb34"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Numerous additions and improvements to the commentary sections.
+* Separate version numbers for each chapter.
+* Modification to long instruction encodings latexmath:[$>$]64 bits to
+avoid moving the _rd_ specifier in very long instruction formats.
+* CSR instructions are now described in the base integer format where
+the counter registers are introduced, as opposed to only being
+introduced later in the floating-point section (and the companion
+privileged architecture manual).
+* The SCALL and SBREAK instructions have been renamed to `ECALL` and
+`EBREAK`, respectively. Their encoding and functionality are unchanged.
+* Clarification of floating-point NaN handling, and a new canonical NaN
+value.
+* Clarification of values returned by floating-point to integer
+conversions that overflow.
+* Clarification of `LR/SC` allowed successes and required failures,
+including use of compressed instructions in the sequence.
+* A new `RV32E` base ISA proposal for reduced integer register counts,
+supports `MAC` extensions.
+* A revised calling convention.
+* Relaxed stack alignment for soft-float calling convention, and
+description of the RV32E calling convention.
+* A revised proposal for the `C` compressed extension, version 1.9 .'''
+zh = '''
+* 对评注部分作了大量补充和改进。
+* 各章采用独立的版本号。
+* 修改了位长 latexmath:[$>$]64 位的长指令编码，以免在超长指令格式中移动 _rd_ 说明符。
+* CSR 指令现在在介绍计数器寄存器的基础整数格式部分进行描述，而不再只在后面的浮点部分（以及配套的特权体系结构手册）中介绍。
+* SCALL 和 SBREAK 指令已分别重命名为 `ECALL` 和 `EBREAK`，其编码和功能保持不变。
+* 阐明了浮点 NaN 的处理方式，并新增了规范 NaN 值。
+* 阐明了发生上溢时，浮点数到整数转换所返回的值。
+* 阐明了 `LR/SC` 允许成功及应失败的情形，包括在序列中使用压缩指令的情况。
+* 提出新的 `RV32E` 基础 ISA 提案，以减少整数寄存器数量，并支持 `MAC` 扩展。
+* 修订了调用约定。
+* 放宽了软浮点调用约定的栈对齐要求，并增加了对 RV32E 调用约定的描述。
+* 提出了修订后的 `C` 压缩扩展提案，版本为 1.9。'''

@@ -1,0 +1,15 @@
+unit_id = "6960dcbbf7507d5e163a7c634730bdc5"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Implementations may choose to track the dirtiness of the floating-point
+register state imprecisely by reporting the state to be dirty even when
+it has not been modified. On some implementations, some instructions
+that do not mutate the floating-point state may cause the state to
+transition from Initial or Clean to Dirty. On other implementations,
+dirtiness might not be tracked at all, in which case the valid FS states
+are Off and Dirty, and an attempt to set FS to Initial or Clean causes
+it to be set to Dirty.'''
+zh = '''
+'''

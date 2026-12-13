@@ -1,0 +1,17 @@
+unit_id = "b20dfb33c8c990e68a9590921af57bd9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The WFI instruction can also be executed when interrupts are disabled.
+The operation of WFI must be unaffected by the global interrupt bits in
+`mstatus` (MIE and SIE) and the delegation register `mideleg` (i.e.,
+the hart must resume if a locally enabled interrupt becomes pending,
+even if it has been delegated to a less-privileged mode), but should
+honor the individual interrupt enables (e.g, MTIE) (i.e.,
+implementations should avoid resuming the hart if the interrupt is
+pending but not individually enabled). WFI is also required to resume
+execution for locally enabled interrupts pending at any privilege level,
+regardless of the global interrupt enable at each privilege level.'''
+zh = '''
+在中断被禁用时也可执行 WFI 指令。WFI 的操作应不受 `mstatus` 中全局中断位（MIE 和 SIE）以及委托寄存器 `mideleg` 的影响（即，若本地使能的中断变为待处理状态，即使该中断已委托给特权级较低的模式，硬件线程也应恢复执行），但宜遵循各个中断使能位（例如 MTIE）（即，若中断处于待处理状态但未单独使能，实现宜避免恢复硬件线程的执行）。对于在任何特权级处于待处理状态的本地使能中断，WFI 也应恢复执行，无论各特权级的全局中断使能状态如何。'''

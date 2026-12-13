@@ -1,0 +1,16 @@
+unit_id = "643d0da0f8d5b17867830936dfc10005"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Almost all trigger functionality is optional. All `tdata` registers
+follow write-any-read-legal semantics. If a debugger writes an
+unsupported configuration, the register will read back a value that is
+supported (which may simply be a disabled trigger). This means that a
+debugger must always read back values it writes to `tdata` registers,
+unless it already knows what is supported. Writes to one `tdata`
+register must not modify the contents of other `tdata` registers, nor
+the configuration of any trigger besides the one that is currently
+selected.'''
+zh = '''
+几乎所有触发器功能均为可选。所有 `tdata` 寄存器均遵循任意写入、合法读取语义。若调试器写入不支持的配置，读回的寄存器值将是受支持的值（也可能只是禁用了触发器）。因此，除非调试器已经知晓支持哪些配置，否则每次写入 `tdata` 寄存器后都应读回所写入的值。写入一个 `tdata` 寄存器时，不得修改其他 `tdata` 寄存器的内容，也不得修改当前所选触发器以外任何触发器的配置。'''

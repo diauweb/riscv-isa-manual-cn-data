@@ -1,0 +1,25 @@
+unit_id = "2d8c95d0fd2b292b0e13397ac1297101"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+To return after handling a trap, there are separate trap return
+instructions per privilege level, MRET and SRET.
+[#norm:mret_presence]#MRET is always provided.#
+[#norm:sret_presence]#SRET must be provided if supervisor mode is supported, and
+should raise an illegal-instruction exception otherwise.#
+SRET must also raise an illegal-instruction exception when executed in S-mode while TSR=1
+in `mstatus`, as described in <<virt-control>>.
+[#norm:xret_in_higher_mode]#An __x__RET instruction can be executed in privilege mode _x_ or higher,
+where executing a lower-privilege __x__RET instruction will pop the relevant lower-privilege
+interrupt enable and privilege mode stack.#
+[#norm:xret_in_lower_mode]#Attempting to execute an __x__RET
+instruction in a mode less privileged than _x_ will raise an
+illegal-instruction exception.#'''
+zh = '''
+处理陷阱后，可使用各特权级对应的陷阱返回指令 MRET 和 SRET 返回。
+[#norm:mret_presence]##始终提供 MRET。##
+[#norm:sret_presence]##若支持监管模式，则应提供 SRET；若不支持，则宜触发非法指令异常。##
+此外，如 <<virt-control>> 所述，当 SRET 在 S 模式中执行且 `mstatus` 中的 TSR=1 时，也应触发非法指令异常。
+[#norm:xret_in_higher_mode]##__x__RET 指令可在特权模式 __x__ 或更高特权模式中执行；执行较低特权级的 __x__RET 指令时，会弹出相应的较低特权级中断使能栈和特权模式栈。##
+[#norm:xret_in_lower_mode]##试图在特权级低于 __x__ 的模式中执行 __x__RET 指令，会触发非法指令异常。##'''

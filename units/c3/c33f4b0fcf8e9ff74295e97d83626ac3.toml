@@ -1,0 +1,14 @@
+unit_id = "c33f4b0fcf8e9ff74295e97d83626ac3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Second, the Quick Access abstract command can be used to halt a hart,
+quickly execute the contents of the Program Buffer, and let the hart run
+again. Combined with instructions that allow Program Buffer code to
+access the `data` registers, as described in {dm-hartinfo}, this can be used to
+quickly perform a memory or register access. For some hardware platforms
+this will be too intrusive, but many hardware platforms that can't be
+halted can bear an occasional hiccup of a hundred or less cycles.'''
+zh = '''
+其次，可使用快速访问抽象命令暂停硬件线程，快速执行程序缓冲区的内容，然后让硬件线程恢复运行。结合 {dm-hartinfo} 所述的、允许程序缓冲区代码访问 `data` 寄存器的指令，可用它快速执行一次内存或寄存器访问。对某些硬件平台而言，这种方式的侵入性仍然过强，但许多无法暂停的硬件平台能够承受偶尔出现持续至多 100 个周期的短暂停顿。'''

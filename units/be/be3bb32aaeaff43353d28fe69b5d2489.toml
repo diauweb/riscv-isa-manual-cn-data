@@ -1,0 +1,13 @@
+unit_id = "be3bb32aaeaff43353d28fe69b5d2489"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If bit FIOM (Fence of I/O implies Memory) is set to one in `menvcfg`,
+FENCE instructions executed in modes less privileged than M are modified
+so the requirement to order accesses to device I/O implies also the
+requirement to order main memory accesses. <<menvcfg-FIOM>>
+details the modified interpretation of FENCE instruction bits PI, PO,
+SI, and SO for modes less privileged than M when FIOM=1.'''
+zh = '''
+若 `menvcfg` 中的 FIOM（I/O 屏障隐含内存屏障）位置为 1，则会修改在特权级低于 M 的模式下执行的 FENCE 指令，使对设备 I/O 访问的排序要求也隐含对主存访问的排序要求。当 FIOM=1 时，<<menvcfg-FIOM>> 详述了特权级低于 M 的模式中 FENCE 指令位 PI、PO、SI 和 SO 的修改后解释。'''

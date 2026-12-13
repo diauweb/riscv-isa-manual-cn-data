@@ -1,0 +1,13 @@
+unit_id = "fd4d5ec788c0aaea51240d92ec37418e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `vstart` CSR is writable by unprivileged code, but non-zero
+`vstart` values may cause vector instructions to run substantially
+slower on some implementations, so `vstart` should not be used by
+application programmers.  A few vector instructions cannot be
+executed with a non-zero `vstart` value and will raise an illegal
+instruction exception as defined below.'''
+zh = '''
+非特权代码可写 `vstart` CSR，但在某些实现上，非零的 `vstart` 值可能使向量指令的运行速度显著降低，因此应用程序程序员不宜使用 `vstart`。少数向量指令不能在 `vstart` 值非零时执行，并将按下文的定义引发非法指令异常。'''

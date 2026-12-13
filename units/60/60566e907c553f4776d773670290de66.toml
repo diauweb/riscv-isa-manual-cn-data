@@ -1,0 +1,25 @@
+unit_id = "60566e907c553f4776d773670290de66"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+As a special case of this rule, the value written to one CSR may control
+whether a field of a second CSR is writable (with multiple legal values)
+or is read-only. When a write to the controlling CSR causes the second
+CSR's field to change from previously read-only to now writable, that
+field immediately gets an `UNSPECIFIED` but legal value, unless specified otherwise.
+
+***
+Some CSR fields are, when writable, defined as aliases of other CSR
+fields. Let _x_ be such a CSR field, and let _y_ be the CSR field it aliases when writable. If a write to a controlling CSR causes field _x_ to change from previously read-only to now writable, the new value of _x_ is not `UNSPECIFIED` but instead immediately reflects the existing value of its alias _y_, as required.
+===='''
+zh = '''
+[NOTE]
+====
+作为此规则的一种特殊情况，写入一个 CSR 的值可控制第二个 CSR 的某字段是可写（具有多个合法值）还是只读。当写入起控制作用的 CSR 导致第二个 CSR 的字段由此前的只读变为现在可写时，除非另有规定，该字段会立即获得一个 `UNSPECIFIED` 但合法的值。
+
+***
+某些 CSR 字段在可写时被定义为其他 CSR 字段的别名。令 __x__ 表示此类 CSR 字段，令 __y__ 表示 __x__ 在可写时作为别名所指向的 CSR 字段。若写入起控制作用的 CSR 使字段 __x__ 由此前的只读变为现在可写，则 __x__ 的新值并非 `UNSPECIFIED`，而是按规定立即反映其别名 __y__ 的现有值。
+===='''

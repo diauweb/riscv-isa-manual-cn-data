@@ -1,0 +1,21 @@
+unit_id = "6d54b3c203ad8c4496337360584ca6af"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For non-idempotent regions, implicit reads and writes must not be
+performed early or speculatively, with the following exceptions. When a
+non-speculative implicit read is performed, an implementation is
+permitted to additionally read any of the bytes within a naturally
+aligned power-of-2 region containing the address of the non-speculative
+implicit read. Furthermore, when a non-speculative instruction fetch is
+performed, an implementation is permitted to additionally read any of
+the bytes within the _next_ naturally aligned power-of-2 region of the
+same size (with the address of the region taken modulo
+2^XLEN^. The results of these additional reads
+may be used to satisfy subsequent early or speculative implicit reads.
+The size of these naturally aligned power-of-2 regions is
+implementation-defined, but, for systems with page-based virtual memory,
+must not exceed the smallest supported page size.'''
+zh = '''
+对于非幂等区域，不得提前或推测执行隐式读取和写入，但以下情况除外。执行非推测隐式读取时，实现还可读取包含该非推测隐式读取地址、自然对齐且大小为 2 的幂的区域内的任意字节。此外，执行非推测取指时，实现还可读取__下一个__大小相同、自然对齐且大小为 2 的幂的区域内的任意字节（该区域地址按 2^XLEN^ 取模）。这些额外读取的结果可用于满足后续的提前或推测隐式读取。这些自然对齐且大小为 2 的幂的区域，其大小由实现定义；但对于采用页式虚拟内存的系统，不得超过支持的最小页大小。'''

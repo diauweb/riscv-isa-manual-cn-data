@@ -1,0 +1,13 @@
+unit_id = "595a9bbf0fae6d3fbe65275119df5905"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For a hart that can retire multiple instructions per cycle, but no more
+than one branch, the preferred solution is to use one instance of
+signals from groups BR, MR and OR. However, if the hart can retire N
+branches in a cycle, N instances of signals from groups MR, OR and
+either SR or BR must be used (each instance can be either a single
+instruction or a block).'''
+zh = '''
+对于每周期能退休多条指令、但至多退休 1 个分支的硬件线程，首选方案是 BR、MR 和 OR 组的信号各使用 1 个实例。然而，若硬件线程能在一个周期内退休 N 个分支，则应使用 MR、OR 以及 SR 或 BR 之一的信号组各 N 个实例（每个实例既可对应一条指令，也可对应一个块）。'''

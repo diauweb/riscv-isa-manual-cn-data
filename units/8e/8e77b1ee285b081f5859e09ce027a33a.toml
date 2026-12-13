@@ -1,0 +1,13 @@
+unit_id = "8e77b1ee285b081f5859e09ce027a33a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Executing the Program Buffer may cause the value of {csr-dpc} to become
+UNSPECIFIED. If that is the case, it must be possible to read/write
+{csr-dpc} using an abstract command with {accessregister-postexec} not
+set.  The debugger must attempt to save {csr-dpc} between halting and
+executing a Program Buffer, and then restore {csr-dpc} before leaving
+Debug Mode.'''
+zh = '''
+执行程序缓冲区可能使 {csr-dpc} 的值变为 UNSPECIFIED。若如此，应能在未设置 {accessregister-postexec} 的情况下，使用抽象命令读写 {csr-dpc}。调试器应在暂停后、执行程序缓冲区前尝试保存 {csr-dpc}，并在离开调试模式前恢复 {csr-dpc}。'''

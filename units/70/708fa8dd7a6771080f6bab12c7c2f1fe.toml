@@ -1,0 +1,21 @@
+unit_id = "708fa8dd7a6771080f6bab12c7c2f1fe"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+.Non-normative
+====
+A spurious timer interrupt might occur if an interrupt handler advances
+stimecmp then immediately returns, because STIP might not yet have fallen in
+the interim. All software should be written to assume this event is possible,
+but most software should assume this event is extremely unlikely. It is almost
+always more performant to incur an occasional spurious timer interrupt than to
+poll STIP until it falls.
+===='''
+zh = '''
+[NOTE]
+.Non-normative
+====
+如果中断处理程序增大 stimecmp 后立即返回，则可能发生伪定时器中断，因为 STIP 在此期间可能尚未清零。编写所有软件时都需考虑这一事件的可能性，但大多数软件通常可认为这种事件极不可能发生。与轮询 STIP 直至其清零相比，容忍偶发的伪定时器中断几乎总能带来更好的性能。
+===='''

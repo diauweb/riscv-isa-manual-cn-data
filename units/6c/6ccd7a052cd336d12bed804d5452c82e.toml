@@ -1,0 +1,26 @@
+unit_id = "6ccd7a052cd336d12bed804d5452c82e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For example, in a system with a private L1 and shared L2, NTL.P1
+followed by PREFETCH.R might prefetch into L2 with read intent.
+
+To prefetch into the innermost level of cache, do not prefix the
+prefetch instruction with an NTL instruction.
+
+In some systems, NTL.ALL followed by a prefetch instruction might
+prefetch into a cache or prefetch buffer internal to a memory
+controller.
+===='''
+zh = '''
+[NOTE]
+====
+例如，在具有私有 L1 和共享 L2 的系统中，NTL.P1 后紧跟 PREFETCH.R，可能按读意图将数据预取到 L2 中。
+
+若要将数据预取到最内层缓存，请勿在预取指令前添加 NTL 指令。
+
+在某些系统中，NTL.ALL 后紧跟一条预取指令，可能会将数据预取到内存控制器内部的缓存或预取缓冲区中。
+===='''

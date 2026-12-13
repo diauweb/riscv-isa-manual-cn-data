@@ -1,0 +1,13 @@
+unit_id = "f1f106b4ee471a0ac008e7ac12a58f94"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+It can be enabled for individual interrupt numbers by setting the bit
+corresponding to the interrupt number in {csr-tdata2}. The interrupt
+number is interpreted in the mode that the trap handler executes in.
+(E.g. virtualized interrupt numbers are not the same in every mode.)
+In addition the trigger can be enabled for non-maskable interrupts using
+{itrigger-nmi}.'''
+zh = '''
+通过将 {csr-tdata2} 中与中断编号对应的位置位，可针对各个中断编号使能此触发器。中断编号按陷阱处理程序的执行模式解释。（例如，虚拟化中断编号并非在每种模式下都相同。）此外，可使用 {itrigger-nmi} 针对不可屏蔽中断使能此触发器。'''

@@ -1,0 +1,30 @@
+unit_id = "df88738f0f5b5f1f476251047e52a5a3"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The above language intends to capture the trigger behavior with respect
+to the cache operations to be introduced in a forthcoming I/D
+consistency extension.
+
+For RISC-V Base Cache Management Operation ISA Extensions 1.0.1, this
+means the following:
+
+. `cbo.clean`, `cbo.flush`, and `cbo.inval` match as if they are stores because they affect consistency.
+. `cbo.zero` matches as if it is a store because it performs a block write of
+constant data.
+. The prefetch instructions don't match at all.
+===='''
+zh = '''
+[NOTE]
+====
+上述文字旨在描述 forthcoming I/D 一致性扩展将引入的缓存操作所对应的触发器行为。
+
+对于 RISC-V 基础缓存管理操作 ISA 扩展 1.0.1，其含义如下：
+
+. `cbo.clean`、`cbo.flush` 和 `cbo.inval` 会影响一致性，因此按存储进行匹配。
+. `cbo.zero` 会执行常量数据块写入，因此按存储进行匹配。
+. 预取指令完全不匹配。
+===='''

@@ -1,0 +1,29 @@
+unit_id = "7c683ef86145c0c4bbd465c71ce7d442"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Changed insn:mret[] and insn:sret[] to clear csr:mstatus[mprv] when leaving M-mode.
+* Reserved additional csr:satp[] patterns for future use.
+* Stated that the csr:scause[] Exception Code field must implement bits 4–0
+at minimum.
+* Relaxed I/O regions have been specified to follow RVWMO. The previous
+specification implied that PPO rules other than fences and
+acquire/release annotations did not apply.
+* Constrained the LR/SC reservation set size and shape when using
+page-based virtual memory.
+* PMP changes require an insn:sfence.vma[] on any hart that implements
+page-based virtual memory, even if VM is not currently enabled.
+* Allowed for speculative updates of page table entry A bits.
+* Clarify that if the address-translation algorithm non-speculatively
+reaches a PTE in which a bit reserved for future standard use is set, a
+page-fault exception must be raised.'''
+zh = '''
+* 更改了 insn:mret[] 和 insn:sret[]，使其在离开 M 模式时将 csr:mstatus[mprv] 清零。
+* 为将来使用保留了更多 csr:satp[] 位模式。
+* 规定了 csr:scause[] 的异常代码字段至少应实现第 4–0 位。
+* 规定了宽松 I/O 区域遵循 RVWMO。之前的规范暗示，除屏障和获取/释放标注外，其他 PPO 规则均不适用。
+* 在使用基于页的虚拟内存时，约束了 LR/SC 保留集的大小和形状。
+* PMP 发生更改后，任何实现基于页的虚拟内存的硬件线程都应执行 insn:sfence.vma[]，即使当前未启用虚拟内存也是如此。
+* 允许对页表项 A 位进行推测更新。
+* 澄清如果地址转换算法以非推测方式遍历到某个 PTE，且其中供未来标准使用而保留的位已置位，则应触发页错误异常。'''

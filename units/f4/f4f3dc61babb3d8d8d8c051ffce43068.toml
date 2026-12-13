@@ -1,0 +1,16 @@
+unit_id = "f4f3dc61babb3d8d8d8c051ffce43068"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+We considered a unified register file for both integer and floating-point values
+as this simplifies software register allocation and calling conventions, and
+reduces total user state. However, a split organization increases the total
+number of registers accessible with a given instruction width, simplifies
+provision of enough register file ports for wide superscalar issue, supports
+decoupled floating-point-unit architectures, and simplifies use of internal
+floating-point encoding techniques. Compiler support and calling conventions for
+split register file architectures are well understood, and using dirty bits on
+floating-point register file state can reduce context-switch overhead.'''
+zh = '''
+我们曾考虑让整数值和浮点值共用一个统一的寄存器堆，因为这能简化软件寄存器分配和调用约定，并减少用户状态总量。然而，分离式组织可在指令宽度给定时增加可访问的寄存器总数，更容易提供足够的寄存器堆端口以支持宽超标量发射，支持解耦式浮点单元架构，并简化内部浮点编码技术的使用。人们对分离式寄存器堆架构下的编译器支持和调用约定已有充分了解，而在浮点寄存器堆状态中使用脏位还可降低上下文切换开销。'''

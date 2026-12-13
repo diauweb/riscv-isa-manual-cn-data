@@ -1,0 +1,16 @@
+unit_id = "20c40d6e6e9e72902c17767734e40deb"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:vfrsqrt7_op_unex]#For the non-exceptional cases, the low bit of the exponent and the six high
+bits of significand (after the leading one) are concatenated and used to
+address the following table.
+The output of the table becomes the seven high bits of the result significand
+(after the leading one); the remainder of the result significand is zero.
+Subnormal inputs are normalized and the exponent adjusted appropriately before
+the lookup.
+The output exponent is chosen to make the result approximate the reciprocal of
+the square root of the argument.#'''
+zh = '''
+[#norm:vfrsqrt7_op_unex]##对于非异常情形，将阶码的最低位与有效数（前导 1 之后）的高 6 位拼接，用于索引下表。查表结果作为结果有效数（前导 1 之后）的高 7 位；结果有效数的其余位均为 0。查表前，先对非规格化输入进行规格化，并相应调整阶码。选择输出阶码，使结果逼近自变量的平方根倒数。##'''

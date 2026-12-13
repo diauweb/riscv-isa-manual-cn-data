@@ -1,0 +1,26 @@
+unit_id = "82e072cb8b0e6d04d26bc71e90835740"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For example, if we name the software-writable SEIP bit `B` and the
+signal from the external interrupt controller `E`, then if
+`csrrs t0, mip, t1` is executed, `t0[9]` is written with `B || E`, then
+`B` is written with `B || t1[9]`. If `csrrw t0, mip, t1` is executed,
+then `t0[9]` is written with `B || E`, and `B` is simply written with
+`t1[9]`. In neither case does `B` depend upon `E`.
+
+The SEIP field behavior is designed to allow a higher privilege layer to
+mimic external interrupts cleanly, without losing any real external
+interrupts. The behavior of the CSR instructions is slightly modified
+from regular CSR accesses as a result.
+===='''
+zh = '''
+[NOTE]
+====
+例如，若将软件可写的 SEIP 位命名为 `B`，将来自外部中断控制器的信号命名为 `E`，则执行 `csrrs t0, mip, t1` 时，会将 `B || E` 写入 `t0[9]`，再将 `B || t1[9]` 写入 `B`。若执行 `csrrw t0, mip, t1`，则会将 `B || E` 写入 `t0[9]`，并仅将 `t1[9]` 写入 `B`。两种情况下，`B` 均不取决于 `E`。
+
+SEIP 字段的行为旨在让较高特权层模拟外部中断，同时不丢失任何真实的外部中断。因此，CSR 指令的行为与常规 CSR 访问略有不同。
+===='''

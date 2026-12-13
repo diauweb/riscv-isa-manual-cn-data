@@ -1,0 +1,22 @@
+unit_id = "cd85420fd0a747dc4d48aeeea74031e0"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Ssstrict definition applies to the execution environment claiming to be
+RVB23S64-compatible.
+That execution environment will take a contained trap to supervisor-mode
+(however that trap is implemented, including, but not limited to,
+emulation/delegation in the outer execution environment).
+Ssstrict (and all the other RVB23S64 mandates and options) does not apply to
+any guest VMs run by a hypervisor.
+An RVB23S64 hypervisor can provide guest VMs that are also RVB23S64-compatible
+but with an expanded set of emulated standard instructions.
+An RVB23S64 hypervisor can also choose to implement guest VMs that are not
+RVB23S64 compatible (e.g., only RVA20S64).'''
+zh = '''
+NOTE: Ssstrict 的定义适用于声称与 RVB23S64 兼容的执行环境。
+该执行环境将产生受控陷阱并陷入监管模式（无论该陷阱如何实现，包括但不限于在外层执行环境中进行模拟/委托）。
+Ssstrict（以及所有其他 RVB23S64 强制要求和选项）不适用于由虚拟机监控器运行的任何客户机 VM。
+RVB23S64 虚拟机监控器能提供同样与 RVB23S64 兼容的客户机 VM，但通过模拟支持更多的标准指令。
+RVB23S64 虚拟机监控器还可选择实现与 RVB23S64 不兼容的客户机 VM（例如仅支持 RVA20S64）。'''

@@ -1,0 +1,16 @@
+unit_id = "ab880e59651d49d95f29590e4f4891bd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:zicfiss_enc]#The ext:zicfiss[] instructions, except insn:ssamoswap.w[] and insn:ssamoswap.d[], are encoded using a subset of
+May-Be-Operation instructions defined by the ext:zimop[] and ext:zcmop[] extensions.#
+This subset of instructions revert to their ext:zimop[]- or ext:zcmop[]-defined behavior when
+the ext:zicfiss[] extension is not implemented or if the extension has not been
+activated. A program that is built with ext:zicfiss[] instructions can thus continue
+to operate correctly, but without backward-edge CFI, on
+processors that do not support the ext:zicfiss[] extension or if the ext:zicfiss[] extension
+is not active. The ext:zicfiss[] extension may be activated for use individually and
+independently for each privilege mode.'''
+zh = '''
+[#norm:zicfiss_enc]##ext:zicfiss[] 指令（insn:ssamoswap.w[] 和 insn:ssamoswap.d[] 除外）采用 ext:zimop[] 和 ext:zcmop[] 扩展定义的 May-Be-Operation 指令子集进行编码。##未实现 ext:zicfiss[] 扩展或该扩展尚未激活时，这个指令子集会恢复为 ext:zimop[] 或 ext:zcmop[] 定义的行为。因此，使用 ext:zicfiss[] 指令构建的程序，在不支持 ext:zicfiss[] 扩展的处理器上或 ext:zicfiss[] 扩展未激活时，仍能继续正确运行，但不具备后向边 CFI。ext:zicfiss[] 扩展可针对每种特权模式分别独立激活使用。'''

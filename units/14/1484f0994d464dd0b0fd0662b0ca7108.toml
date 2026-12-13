@@ -1,0 +1,12 @@
+unit_id = "1484f0994d464dd0b0fd0662b0ca7108"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Unlike some other architectures, the RISC-V jump (JAL with _rd_=`x0`)
+instruction should always be used for unconditional branches instead of
+a conditional branch instruction with an always-true condition. RISC-V
+jumps are also PC-relative and support a much wider offset range than
+branches, and will not pollute conditional-branch prediction tables.'''
+zh = '''
+与某些其他架构不同，RISC-V 中的无条件分支宜始终使用跳转指令（_rd_=`x0` 的 JAL），而不宜使用条件恒为真的条件分支指令。RISC-V 跳转同样采用 PC 相对寻址，其支持的偏移范围远大于分支指令，而且不会污染条件分支预测表。'''

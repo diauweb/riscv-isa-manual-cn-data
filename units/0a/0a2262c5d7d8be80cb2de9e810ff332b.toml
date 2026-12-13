@@ -1,0 +1,13 @@
+unit_id = "0a2262c5d7d8be80cb2de9e810ff332b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+To guarantee that no sensitive data is read twice and that different
+callers don’t get correlated output, it is required that hardware
+implements _wipe-on-read_ on the randomness pathway during each read
+(successful poll). For the same reasons, only complete and fully
+processed random words shall be made available via `entropy` (ES16 status
+of `seed`).'''
+zh = '''
+为保证敏感数据不会被读取两次，且不同调用方不会获得相关输出，硬件应在随机性通路上的每次读取（轮询成功）时实现__读后擦除__。出于同样的原因，仅应通过 `entropy`（`seed` 的 ES16 状态）提供完整且经过充分处理的随机字。'''

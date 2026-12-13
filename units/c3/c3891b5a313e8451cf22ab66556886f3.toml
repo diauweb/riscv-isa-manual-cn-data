@@ -1,0 +1,13 @@
+unit_id = "c3891b5a313e8451cf22ab66556886f3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Debuggers won't be aware if an instruction has been partially executed.
+When they resume execution, they will execute the same instruction once
+more. Therefore, it's crucial that partially executing the instruction
+and then executing it again leaves the hart in a state closely
+resembling the state it would have been in if the instruction had only
+been executed once.'''
+zh = '''
+调试器无法得知一条指令是否已部分执行。恢复执行时，调试器会再次执行同一指令。因此，至关重要的一点是，部分执行该指令后再重新执行，应使硬件线程所处的状态非常接近该指令仅执行一次后所处的状态。'''

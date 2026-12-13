@@ -1,0 +1,14 @@
+unit_id = "975db6001f79a6cedc9169756100a289"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: This definition allows implementations to elide register writeback for
+some HINTs, while allowing them to execute other HINTs in the same manner as
+other integer computational instructions.
+The implementation choice is observable only by privilege modes with an XLEN
+setting greater than the current XLEN; it is invisible to the current
+privilege mode.'''
+zh = '''
+NOTE: 此定义允许实现对某些 HINT 省略寄存器写回，同时允许其按照与其他整数运算指令相同的方式执行其他 HINT。
+只有 XLEN 设置大于当前 XLEN 的特权模式才能观察到实现所作的选择；当前特权模式无法观察到这一选择。'''

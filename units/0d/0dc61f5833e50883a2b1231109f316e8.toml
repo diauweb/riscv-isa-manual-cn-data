@@ -1,0 +1,22 @@
+unit_id = "0dc61f5833e50883a2b1231109f316e8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The order in which loads perform does not always directly correspond to
+the relative age of the values those two loads return. In particular, a
+load _b_ may perform before another load _a_ to
+the same address (i.e., _b_ may execute before
+_a_, and _b_ may appear before _a_
+in the global memory order), but _a_ may nevertheless return
+an older value than _b_. This discrepancy captures (among
+other things) the reordering effects of buffering placed between the
+core and memory. For example, _b_ may have returned a value
+from a store in the store buffer, while _a_ may have ignored
+that younger store and read an older value from memory instead. To
+account for this, at the time each load performs, the value it returns
+is determined by the load value axiom, not just strictly by determining
+the most recent store to the same address in the global memory order, as
+described below.'''
+zh = '''
+加载生效的顺序并不总是直接对应于这些加载返回值的相对新旧程度。尤其是，对同一地址的加载 __b__ 可能先于另一个加载 __a__ 生效（即 __b__ 可能先于 __a__ 执行，且在全局内存顺序中 __b__ 可能位于 __a__ 之前），但 __a__ 返回的值仍可能比 __b__ 返回的值更旧。这种差异反映了核与内存之间缓冲机制造成的重排序等影响。例如，__b__ 可能返回存储缓冲区中某个存储的值，而 __a__ 可能忽略那个较新的存储，转而从内存中读取较旧的值。为描述这种情况，如下文所述，每个加载生效时，其返回值由加载值公理确定，而不能仅通过确定全局内存顺序中同一地址最近的存储来严格判定。'''

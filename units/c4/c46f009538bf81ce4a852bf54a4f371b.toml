@@ -1,0 +1,13 @@
+unit_id = "c46f009538bf81ce4a852bf54a4f371b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+These conditions for an interrupt trap to occur must be evaluated in a
+bounded amount of time from when an interrupt becomes, or ceases to be,
+pending in `sip`, and must also be evaluated immediately following the
+execution of an SRET instruction or an explicit write to a CSR on which
+these interrupt trap conditions expressly depend (including `sip`, `sie`
+and `sstatus`).'''
+zh = '''
+从中断在 `sip` 中变为待处理或不再待处理之时起，应在有限时间内评估这些中断陷入条件；此外，在执行 SRET 指令之后，或显式写入这些中断陷入条件明确依赖的 CSR（包括 `sip`、`sie` 和 `sstatus`）之后，也应立即评估这些条件。'''

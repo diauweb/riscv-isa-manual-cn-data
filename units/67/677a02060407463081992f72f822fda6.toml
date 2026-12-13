@@ -1,0 +1,15 @@
+unit_id = "677a02060407463081992f72f822fda6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For AMOs, the A extension requires that the address held in _rs1_ be
+naturally aligned to the size of the operand (i.e., eight-byte aligned
+for _doublewords_ and four-byte aligned for _words_). If the address
+is not naturally aligned, an address-misaligned exception or an
+access-fault exception will be generated. The access-fault exception can
+be generated for a memory access that would otherwise be able to
+complete except for the misalignment, if the misaligned access should
+not be emulated.'''
+zh = '''
+对于 AMO，A 扩展要求 __rs1__ 中保存的地址按操作数大小自然对齐（即__双字__按 8 字节对齐，__字__按 4 字节对齐）。若地址未自然对齐，将产生地址非对齐异常或访问错误异常。若不宜模拟非对齐访问，则对于除未对齐外本可完成的内存访问，可能产生访问错误异常。'''

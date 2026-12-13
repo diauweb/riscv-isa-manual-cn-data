@@ -1,0 +1,12 @@
+unit_id = "4816378e26a93d03a64ae342d9cf822b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Due to clock and power domain crossing issues, it might not be possible
+to perform arbitrary DMI accesses across hardware platform reset. While
+{dmcontrol-ndmreset}  or any external reset is asserted, the only supported DM
+operations are reading/writing {dm-dmcontrol} and reading
+{dmstatus-ndmresetpending}. The behavior of other accesses is undefined.'''
+zh = '''
+由于跨时钟域和电源域的问题，在硬件平台复位期间可能无法执行任意 DMI 访问。{dmcontrol-ndmreset} 或任何外部复位置有效期间，受支持的 DM 操作仅为读/写 {dm-dmcontrol} 以及读取 {dmstatus-ndmresetpending}。其他访问的行为未定义。'''

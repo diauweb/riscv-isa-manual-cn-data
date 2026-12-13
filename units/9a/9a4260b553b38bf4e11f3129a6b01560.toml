@@ -1,0 +1,22 @@
+unit_id = "9a4260b553b38bf4e11f3129a6b01560"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Consider the litmus test of <<litmus-rsw>>.
+The outcome `a0=1`, `a1=v`, `a2=v`, `a3=0` (where _v_ is
+some value written by another hart) can be observed by allowing (g) and
+(h) to be reordered. This might be done speculatively, and the
+speculation can be justified by the microarchitecture (e.g., by snooping
+for cache invalidations and finding none) because replaying (h) after
+(g) would return the value written by the same store anyway. Hence
+assuming `a1` and `a2` would end up with the same value written by the
+same store anyway, (g) and (h) can be legally reordered. The global
+memory order corresponding to this execution would be
+(h),(k),(a),(c),(d),(g).'''
+zh = '''
+考虑 <<litmus-rsw>> 中的 litmus 测试。若允许 (g) 和 (h) 重排序，就可观察到结果 `a0=1`、`a1=v`、`a2=v`、`a3=0`（其中 __v__ 是另一个硬件线程写入的某个值）。这可能通过推测执行来实现，并且微体系结构可以证明这种推测是合理的（例如，通过窥探缓存使无效请求，并发现没有此类请求），因为在 (g) 之后重放 (h)，无论如何仍会返回同一存储写入的值。因此，假设 `a1` 和 `a2` 最终总会得到同一存储写入的相同值，(g) 和 (h) 就能合法地重排序。此执行对应的全局内存顺序为 (h)、(k)、(a)、(c)、(d)、(g)。
+
+对于 <<litmus-rsw>> 中 `a1` 不等于 `a2` 的测试执行，实际上要求 (g) 在全局内存顺序中位于 (h) 之前。在这种情况下，如果允许 (h) 在全局内存顺序中位于 (g) 之前，就会违反 CoRR，因为此时 (h) 返回的值比 (g) 返回的值更旧。因此，<<overlapping-ordering, 规则 2>> 禁止出现这种 CoRR 违例。这样一来，<<overlapping-ordering, 规则 2>> 在所有情况下强制实施 CoRR 的同时，又保持足够弱，允许真实微体系结构中常见的“RSW”和“fri-rfi”模式，从而实现了审慎的平衡。
+
+还有一条重叠地址规则：<<overlapping-ordering, 规则 3>> 只是规定，在 AMO 或 SC 完成全局生效之前（SC 还须成功），后续加载不能返回该 AMO 或 SC 写入的值。这在一定程度上自然源于以下概念性观点：AMO 和 SC 指令都应以原子方式在内存中执行。但值得注意的是，<<overlapping-ordering, 规则 3>> 规定，硬件甚至不得在非推测情况下将 AMOSWAP 正在存储的值前递给后续加载，尽管 AMOSWAP 的存储值实际上并不像其他 AMO 那样在语义上依赖于内存中的原值。即使从 SC 前递的存储值在语义上不依赖配对 LR 返回的值，也同样如此。'''

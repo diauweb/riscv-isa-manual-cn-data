@@ -1,0 +1,80 @@
+unit_id = "c0b2dd6dba391bef7fef9ce3abe0423f"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. *Machine Security Configuration (mseccfg)* is a new RW Machine mode CSR, used for configuring various security mechanisms present on the hart, and only accessible to Machine mode. It is 64 bits wide, and is at address *0x747 on RV64* and *0x747 (low 32bits), 0x757 (high 32bits) on RV32*. All mseccfg fields defined on this proposal are WARL, and the remaining bits are reserved for future standard use and should always read zero. The reset value of mseccfg is implementation-specific, otherwise if backwards compatibility is a requirement it should reset to zero on hard reset.
+
+. On ``mseccfg`` we introduce a field on bit 2 called *Rule Locking Bypass (mseccfg.RLB)* with the following functionality:
++
+.. When ``mseccfg.RLB`` is 1 *locked* PMP rules may be removed/modified and *locked* PMP entries may be edited.
+
+.. When ``mseccfg.RLB`` is 0 and ``pmpcfg.L`` is 1 in any rule or entry (including disabled entries), then ``mseccfg.RLB`` remains 0 and any further modifications to ``mseccfg.RLB`` are ignored until a *PMP reset*.
++
+[CAUTION]
+====
+Note that this feature is intended to be used as a debug mechanism, or as a temporary workaround during the boot process for simplifying software, and optimizing the allocation of memory and PMP rules. Using this functionality under normal operation, after the boot process is completed, should be avoided since it weakens the protection of _M-mode-only_ rules. Vendors who don’t need this functionality may hardwire this field to 0.
+====
+
+. On ``mseccfg`` we introduce a field in bit 1 called *Machine Mode Whitelist Policy (mseccfg.MMWP)*. This is a sticky bit, meaning that once set it cannot be unset until a *PMP reset*. When set it changes the default PMP policy for M-mode when accessing memory regions that don’t have a matching PMP rule, to *denied* instead of *ignored*.
+
+. On ``mseccfg`` we introduce a field in bit 0 called *Machine Mode Lockdown (mseccfg.MML)*. This is a sticky bit, meaning that once set it cannot be unset until a *PMP reset*. When ``mseccfg.MML`` is set the system's behavior changes in the following way:
+
+.. The meaning of ``pmpcfg.L`` changes: Instead of marking a rule as *locked* and *enforced* in all modes, it now marks a rule as *M-mode-only* when set and *S/U-mode-only* when unset. The formerly reserved encoding of ``pmpcfg.RW=01``, and the encoding ``pmpcfg.LRWX=1111``, now encode a *Shared-Region*.
++
+An _M-mode-only_ rule is *enforced* on Machine mode and *denied* in Supervisor or User mode. It also remains *locked* so that any further modifications to its associated configuration or address registers are ignored until a *PMP reset*, unless ``mseccfg.RLB`` is set.
++
+An _S/U-mode-only_ rule is *enforced* on Supervisor and User modes and *denied* on Machine mode.
++
+A _Shared-Region_ rule is *enforced* on all modes, with restrictions depending on the ``pmpcfg.L`` and ``pmpcfg.X`` bits:
++
+* A _Shared-Region_ rule where ``pmpcfg.L`` is not set can be used for sharing data between M-mode and S/U-mode, so is not executable. M-mode has read/write access to that region, and S/U-mode has read access if ``pmpcfg.X`` is not set, or read/write access if ``pmpcfg.X`` is set.
++
+* A _Shared-Region_ rule where ``pmpcfg.L`` is set can be used for sharing code between M-mode and S/U-mode, so is not writeable. Both M-mode and S/U-mode have execute access on the region, and M-mode also has read access if ``pmpcfg.X`` is set. The rule remains *locked* so that any further modifications to its associated configuration or address registers are ignored until a *PMP reset*, unless ``mseccfg.RLB`` is set.
++
+* The encoding ``pmpcfg.LRWX=1111`` can be used for sharing data between M-mode and S/U mode, where both modes only have read-only access to the region. The rule remains *locked* so that any further modifications to its associated configuration or address registers are ignored until a *PMP reset*, unless ``mseccfg.RLB`` is set.
+
+
+.. Adding a rule with executable privileges that either is *M-mode-only* or a *locked* *Shared-Region* is not possible and such ``pmpcfg`` writes are ignored, leaving ``pmpcfg`` unchanged. This restriction can be temporarily lifted by setting ``mseccfg.RLB`` e.g. during the boot process.
+
+.. Executing code with Machine mode privileges is only possible from memory regions with a matching *M-mode-only* rule or a *locked* *Shared-Region* rule with executable privileges. Executing code from a region without a matching rule or with a matching _S/U-mode-only_ rule is *denied*.
+
+.. If ``mseccfg.MML`` is not set, the combination of ``pmpcfg.RW=01`` remains reserved for future standard use.'''
+zh = '''
+. **机器安全配置（mseccfg）**是一个新的机器模式读写 CSR，用于配置硬件线程中已有的各种安全机制，且仅机器模式可访问。该 CSR 宽 64 位，地址在 **RV64 上为 0x747**，在 **RV32 上为 0x747（低 32 位）、0x757（高 32 位）**。本提案定义的所有 mseccfg 字段均为 WARL，其余位保留供将来的标准使用，且读取值宜始终为零。mseccfg 的复位值因实现而异；若要求向后兼容，则宜在硬复位时复位为零。
+
+. 在 ``mseccfg`` 的第 2 位引入一个字段，称为**规则锁定绕过（mseccfg.RLB）**，其功能如下：
++
+.. ``mseccfg.RLB`` 为 1 时，可移除或修改**锁定**的 PMP 规则，并可编辑**锁定**的 PMP 表项。
+
+.. 当 ``mseccfg.RLB`` 为 0，且任一规则或表项（包括禁用的表项）中的 ``pmpcfg.L`` 为 1 时，``mseccfg.RLB`` 保持为 0；在发生 **PMP 复位**前，硬件忽略对 ``mseccfg.RLB`` 的任何后续修改。
++
+[CAUTION]
+====
+请注意，此功能旨在用作调试机制，或用作引导过程中的临时变通方案，以简化软件并优化内存和 PMP 规则的分配。在引导过程完成后的正常运行中使用此功能会削弱__仅 M 模式__规则的保护，因此应避免。不需要此功能的供应商可将此字段硬连线为 0。
+====
+
+. 在 ``mseccfg`` 的第 1 位引入一个字段，称为**机器模式允许列表策略（mseccfg.MMWP）**。该位为粘滞位，即一旦置位，在 **PMP 复位**之前便无法清零。置位后，M 模式访问没有匹配 PMP 规则的内存区域时，默认 PMP 策略由**忽略**改为**拒绝**。
+
+. 在 ``mseccfg`` 的第 0 位引入一个字段，称为**机器模式锁定（mseccfg.MML）**。该位为粘滞位，即一旦置位，在 **PMP 复位**之前便无法清零。``mseccfg.MML`` 置位后，系统的行为发生以下变化：
+
+.. ``pmpcfg.L`` 的含义发生变化：它不再将规则标记为**锁定**且在所有模式下均**实施**，而是在置位时将规则标记为**仅 M 模式**，在未置位时标记为**仅 S/U 模式**。原先保留的编码 ``pmpcfg.RW=01`` 以及编码 ``pmpcfg.LRWX=1111``，现在均用于表示**共享区域**。
++
+__仅 M 模式__规则在机器模式下**实施**，在监管模式或用户模式下**拒绝**。该规则也保持**锁定**，因此除非 ``mseccfg.RLB`` 已置位，否则在 **PMP 复位**之前，硬件忽略对其关联配置寄存器或地址寄存器的任何后续修改。
++
+__仅 S/U 模式__规则在监管模式和用户模式下**实施**，在机器模式下**拒绝**。
++
+__共享区域__规则在所有模式下均**实施**，其限制取决于 ``pmpcfg.L`` 和 ``pmpcfg.X`` 位：
++
+* ``pmpcfg.L`` 未置位的__共享区域__规则可用于在 M 模式和 S/U 模式之间共享数据，因此该区域不可执行。M 模式对该区域具有读写访问权限；若 ``pmpcfg.X`` 未置位，S/U 模式具有读取权限，若 ``pmpcfg.X`` 置位，则具有读写权限。
++
+* ``pmpcfg.L`` 置位的__共享区域__规则可用于在 M 模式和 S/U 模式之间共享代码，因此该区域不可写入。M 模式和 S/U 模式均对该区域具有执行权限；若 ``pmpcfg.X`` 置位，M 模式还具有读取权限。该规则保持**锁定**，因此除非 ``mseccfg.RLB`` 已置位，否则在 **PMP 复位**之前，硬件忽略对其关联配置寄存器或地址寄存器的任何后续修改。
++
+* 编码 ``pmpcfg.LRWX=1111`` 可用于在 M 模式和 S/U 模式之间共享数据，此时两种模式均只能读取该区域。该规则保持**锁定**，因此除非 ``mseccfg.RLB`` 已置位，否则在 **PMP 复位**之前，硬件忽略对其关联配置寄存器或地址寄存器的任何后续修改。
+
+
+.. 无法添加具有执行权限的**仅 M 模式**规则或**锁定的共享区域**规则；硬件忽略此类 ``pmpcfg`` 写入，因此 ``pmpcfg`` 保持不变。可通过设置 ``mseccfg.RLB`` 暂时解除这一限制，例如在引导过程中。
+
+.. 只有内存区域具有匹配的**仅 M 模式**规则，或具有匹配且带执行权限的**锁定共享区域**规则，才能以机器模式权限执行该区域中的代码。对于没有匹配规则或匹配规则为__仅 S/U 模式__的区域，系统**拒绝**执行其中的代码。
+
+.. 若 ``mseccfg.MML`` 未置位，``pmpcfg.RW=01`` 组合仍保留供将来的标准使用。'''

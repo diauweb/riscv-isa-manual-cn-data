@@ -1,0 +1,12 @@
+unit_id = "e608e7b5c3efd06bc83b0209b6b44a6c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Which states a hart that is reset goes through is implementation
+dependent. Harts may be unavailable while reset is asserted, and some
+time after reset is deasserted. They might transition to running for
+some time after reset is deasserted. Finally they end up either running
+or halted, depending on {dmcontrol-haltreq} and `resethaltreq`.'''
+zh = '''
+硬件线程在复位过程中经历哪些状态取决于实现。复位置有效期间以及复位置无效后的一段时间内，硬件线程可能不可用。复位置无效后，硬件线程也可能先转为运行中状态并持续一段时间。最终，硬件线程会进入运行中或已暂停状态，具体取决于 {dmcontrol-haltreq} 和 `resethaltreq`。'''

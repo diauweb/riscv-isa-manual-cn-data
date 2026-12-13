@@ -1,0 +1,29 @@
+unit_id = "b374e1019eb2151d4e64ba52cc255133"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Strong ordering can be used to improve compatibility with legacy device
+driver code, or to enable increased performance compared to insertion of
+explicit ordering instructions when the implementation is known to not
+reorder accesses.
+
+Local strong ordering (channel 0) is the default form of strong ordering
+as it is often straightforward to provide if there is only a single
+in-order communication path between the hart and the I/O device.
+
+Generally, different strongly ordered I/O regions can share the same
+ordering channel without additional ordering hardware if they share the
+same interconnect path and the path does not reorder requests.
+===='''
+zh = '''
+[NOTE]
+====
+强排序可用于提高与旧式设备驱动程序代码的兼容性，或者在已知实现不会对访问重排序时，获得比插入显式排序指令更高的性能。
+
+局部强排序（通道 0）是强排序的默认形式，因为如果硬件线程与 I/O 设备之间只有一条按序通信路径，通常很容易提供这种排序。
+
+通常，若不同的强排序 I/O 区域共用同一互连路径，且该路径不对请求重排序，则这些区域可共用同一排序通道，而无须额外的排序硬件。
+===='''

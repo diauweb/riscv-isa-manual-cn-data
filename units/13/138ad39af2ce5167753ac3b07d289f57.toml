@@ -1,0 +1,38 @@
+unit_id = "138ad39af2ce5167753ac3b07d289f57"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* If an invalidate operation _i_ precedes a load _r_ and operates on a byte _x_
+  returned by _r_, and no store to _x_ appears between _i_ and _r_ in program
+  order or in the global memory order, then _r_ returns any of the following
+  values for _x_:
+
+. If no clean or flush operations on _x_ precede _i_ in the global memory order,
+  either the initial value of _x_ or the value of any store to _x_ that precedes
+  _i_
+
+. If no store to _x_ precedes a clean or flush operation on _x_ in the global
+  memory order and if the clean or flush operation on _x_ precedes _i_ in the
+  global memory order, either the initial value of _x_ or the value of any store
+  to _x_ that precedes _i_
+
+. If a store to _x_ precedes a clean or flush operation on _x_ in the global
+  memory order and if the clean or flush operation on _x_ precedes _i_ in the
+  global memory order, either the value of the latest store to _x_ that precedes
+  the latest clean or flush operation on _x_ or the value of any store to _x_
+  that both precedes _i_ and succeeds the latest clean or flush operation on _x_
+  that precedes _i_
+
+. The value of any store to _x_ by a non-coherent agent regardless of the above
+  conditions'''
+zh = '''
+* 若使无效操作 _i_ 先于加载操作 _r_，且作用于由 _r_ 返回的字节 _x_，并且无论在程序顺序还是全局内存顺序中，_i_ 和 _r_ 之间都没有对 _x_ 的存储操作，则 _r_ 可为 _x_ 返回以下任一值：
+
+. 若全局内存顺序中不存在先于 _i_ 的对 _x_ 的清理或冲刷操作，则返回 _x_ 的初始值，或任意先于 _i_ 的对 _x_ 的存储操作所写入的值
+
+. 若对 _x_ 的清理或冲刷操作在全局内存顺序中先于 _i_，且全局内存顺序中不存在先于该操作的对 _x_ 的存储操作，则返回 _x_ 的初始值，或任意先于 _i_ 的对 _x_ 的存储操作所写入的值
+
+. 若全局内存顺序中，某个对 _x_ 的存储操作先于对 _x_ 的清理或冲刷操作，且后者先于 _i_，则返回以下任一值：对 _x_ 的最近一次存储操作所写入的值，该存储操作先于对 _x_ 的最近一次清理或冲刷操作；或任意对 _x_ 的存储操作所写入的值，该存储操作既先于 _i_，又后于在 _i_ 之前对 _x_ 进行的最近一次清理或冲刷操作
+
+. 无论上述条件如何，均可返回非一致性代理对 _x_ 执行的任意存储操作所写入的值'''

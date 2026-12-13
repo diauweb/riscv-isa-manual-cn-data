@@ -1,0 +1,17 @@
+unit_id = "ad7567ff31c30a9609e4555be41c04ad"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If software at any privilege level does not support multiple contexts for
+less-privilege levels, then it may choose to maximize less-privileged access to
+all state by writing a value of all ones to the `stateen` CSRs at its level (the
+`mstateen` CSRs for machine level, the `sstateen` CSRs for an OS, and the `hstateen`
+CSRs for a hypervisor), without knowing all the state to which it is granting
+access. This is justified because there is no risk of a covert channel between
+execution contexts at the less-privileged level when only one context exists
+at that level. This situation is expected to be common for machine level, and
+it might also arise, for example, for a type-1 hypervisor that hosts only a
+single guest virtual machine.'''
+zh = '''
+若任一特权级的软件不支持较低特权级的多个上下文，则它可选择将本级 `stateen` CSR（机器级的 `mstateen` CSR、OS 的 `sstateen` CSR，以及虚拟机监控器的 `hstateen` CSR）写为全 1 的值，从而最大限度地开放较低特权级对所有状态的访问，而无须了解自己正在允许访问的全部状态。这种做法是合理的，因为当较低特权级只有一个上下文时，该级的执行上下文之间不存在隐蔽通道风险。这种情况预计在机器级很常见；例如，对于仅托管单个客户虚拟机的 1 型虚拟机监控器，也可能出现这种情况。'''

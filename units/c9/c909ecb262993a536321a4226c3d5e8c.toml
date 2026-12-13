@@ -1,0 +1,19 @@
+unit_id = "c909ecb262993a536321a4226c3d5e8c"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* An _invalidate operation_ deallocates the copy of the cache block
+
+* A _clean operation_ performs a write transfer to another cache or to memory if
+  the data in the copy of the cache block have been modified by a store
+  operation
+
+* A _flush operation_ atomically performs a clean operation followed by an
+  invalidate operation'''
+zh = '''
+* __失效操作__解除分配该缓存块副本；
+
+* 若存储操作已修改缓存块副本中的数据，__清理操作__会向另一个缓存或内存执行写传输；
+
+* __冲刷操作__以原子方式先执行清理操作，再执行失效操作。'''

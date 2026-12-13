@@ -1,0 +1,12 @@
+unit_id = "f8e34598fd421455556e315b97b8ebb8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The values written to `mcause` on an NMI are implementation-defined. The
+high Interrupt bit of `mcause` should be set to indicate that this was
+an interrupt. An Exception Code of 0 is reserved to mean "unknown
+cause" and implementations that do not distinguish sources of NMIs via
+the `mcause` register should return 0 in the Exception Code.'''
+zh = '''
+发生 NMI 时写入 `mcause` 的值由实现定义。宜将 `mcause` 的最高位（Interrupt 位）置位，以表明这是中断。Exception Code 字段的值 0 保留用于表示“原因未知”，不通过 `mcause` 寄存器区分 NMI 来源的实现宜在 Exception Code 字段中返回 0。'''

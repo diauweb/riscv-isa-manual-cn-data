@@ -1,0 +1,22 @@
+unit_id = "9427a4a671ffcc864823858fb9d7f4d4"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Bit `trRamHasSRAM` must be tied to 1 and `trRamMode` must be tied to 0.
+* Bit `trRamWrap` must be implemented.
+* Register `trRamLimitLow` must be implemented but can be hard coded to value '2^M-4' (address 0x..FC).
+* Register `trRamWPLow` must at least accept a write of 0.
+* Register `trRamRPLow` must accept any 32-bit aligned value in inclusive range < 0 .. `trRamLimitLow` >.
+** If width of access to SRAM is wider than 32-bits any 32-bit aligned value of `trRamRP` must be allowed and reads must be buffered.
+* Register `trRamData` may be implemented for reading only.
+* All other registers/fields/bits may be tied to 0.'''
+zh = '''
+* `trRamHasSRAM` 位应固定为 1，`trRamMode` 应固定为 0。
+* 应实现 `trRamWrap` 位。
+* 应实现 `trRamLimitLow` 寄存器，但其值可硬编码为 '2^M-4'（地址 0x..FC）。
+* `trRamWPLow` 寄存器至少应接受写入 0。
+* `trRamRPLow` 寄存器应接受闭区间 < 0 .. `trRamLimitLow` > 内任意 32 位对齐的值。
+** 若 SRAM 的访问宽度大于 32 位，则应允许 `trRamRP` 取任意 32 位对齐的值，并应对读取进行缓冲。
+* `trRamData` 寄存器可仅实现读访问。
+* 所有其他寄存器/字段/位均可固定为 0。'''

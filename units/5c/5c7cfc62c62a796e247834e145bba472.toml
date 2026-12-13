@@ -1,0 +1,54 @@
+unit_id = "5c7cfc62c62a796e247834e145bba472"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+
+The conversion of an Sv32x4, Sv39x4, Sv48x4, or Sv57x4 guest physical
+address is accomplished with the same algorithm used for Sv32, Sv39,
+Sv48, or Sv57, as presented in
+<<sv32algorithm>>, except that:
+
+* `hgatp` substitutes for the usual `satp`;
+* for the translation to begin, the effective privilege mode must be
+VS-mode or VU-mode;
+* when checking the U bit, the current privilege mode is always taken to
+be U-mode; and
+* guest-page-fault exceptions are raised instead of regular page-fault
+exceptions.
+
+For G-stage address translation, all memory accesses (including those
+made to access data structures for VS-stage address translation) are
+considered to be user-level accesses, as though executed in U-mode.
+Access type permissions—readable, writable, or executable—are checked
+during G-stage translation the same as for VS-stage translation. For a
+memory access made to support VS-stage address translation (such as to
+read/write a VS-level page table), permissions and the need to set A
+and/or D bits at the G-stage level are checked as though for an implicit
+load or store, not for the original access type. However, any exception
+is always reported for the original access type (instruction, load, or
+store/AMO).
+
+The G bit in all G-stage PTEs is reserved for future standard use. Until
+its use is defined by a standard extension, it should be cleared by
+software for forward compatibility, and must be ignored by hardware.
+
+[NOTE]
+===='''
+zh = '''
+====
+
+Sv32x4、Sv39x4、Sv48x4 或 Sv57x4 客户机物理地址的转换，分别采用 <<sv32algorithm>> 所述的 Sv32、Sv39、Sv48 或 Sv57 的相同算法完成，但有以下例外：
+
+* 以 `hgatp` 代替通常的 `satp`；
+* 要开始转换，有效特权模式应为 VS 模式或 VU 模式；
+* 检查 U 位时，当前特权模式始终视为 U 模式；以及
+* 触发客户机页错误异常，而不是普通的页错误异常。
+
+对于 G 阶段地址转换，所有访存（包括为访问 VS 阶段地址转换数据结构而进行的访存）都视为用户级访问，如同在 U 模式下执行。访问类型权限（可读、可写或可执行）在 G 阶段转换期间的检查方式与 VS 阶段转换相同。对于为支持 VS 阶段地址转换而进行的访存（例如读/写 VS 级页表），G 阶段层面的权限以及是否需要设置 A 位、D 位或二者，均按隐式加载或存储来检查，而非按原始访问类型检查。但是，任何异常始终按原始访问类型（指令、加载或存储/AMO）报告。
+
+所有 G 阶段 PTE 中的 G 位均保留供未来的标准使用。在标准扩展定义其用途之前，软件宜将其清零以保持前向兼容性，硬件应忽略该位。
+
+[NOTE]
+===='''

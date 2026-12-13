@@ -1,0 +1,16 @@
+unit_id = "0b8ead1a06c3b751373bfedfe1b13a3f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Alternatives to <<tsomappings>> are also possible. A TSO
+store can be mapped onto AMOSWAP with _rl_ set. However, since RVWMO PPO
+Rule <<overlapping-ordering, 3>> forbids forwarding of values from
+AMOs to subsequent loads, the use of AMOSWAP for stores may negatively
+affect performance. A TSO load can be mapped using LR with _aq_ set: all
+such LR instructions will be unpaired, but that fact in and of itself
+does not preclude the use of LR for loads. However, again, this mapping
+may also negatively affect performance if it puts more pressure on the
+reservation mechanism than was originally intended.'''
+zh = '''
+也可采用不同于 <<tsomappings>> 的映射。TSO 存储可映射为置位 __rl__ 的 AMOSWAP。然而，由于 RVWMO PPO 规则 <<overlapping-ordering, 3>> 禁止将值从 AMO 前递给后续加载，使用 AMOSWAP 实现存储可能对性能产生负面影响。TSO 加载可使用置位 __aq__ 的 LR 进行映射：所有此类 LR 指令都将不成对，但仅此事实并不妨碍使用 LR 实现加载。不过，同样地，如果这种映射给保留机制带来的压力超出原有设计预期，也可能对性能产生负面影响。'''

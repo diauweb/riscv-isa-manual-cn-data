@@ -1,0 +1,16 @@
+unit_id = "1279845754249c72d04bfa6892b444d6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+An _acquire_ operation, as would be used at the start of a critical
+section, requires all memory operations following the acquire in program
+order to also follow the acquire in the global memory order. This
+ensures, for example, that all loads and stores inside the critical
+section are up to date with respect to the synchronization variable
+being used to protect it. Acquire ordering can be enforced in one of two
+ways: with an acquire annotation, which enforces ordering with respect
+to just the synchronization variable itself, or with a FENCE R,RW, which
+enforces ordering with respect to all previous loads.'''
+zh = '''
+获取操作（例如临界区开头所使用的操作）要求，程序顺序中位于获取操作之后的所有内存操作，在全局内存顺序中也位于该获取操作之后。例如，这确保临界区内的所有加载和存储都以用于保护该临界区的同步变量的最新状态为准。获取排序可通过以下两种方式之一来实施：使用获取标注，仅相对于同步变量本身实施排序；或使用 FENCE R,RW，相对于所有先前的加载实施排序。'''

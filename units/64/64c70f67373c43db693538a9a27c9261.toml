@@ -1,0 +1,11 @@
+unit_id = "64c70f67373c43db693538a9a27c9261"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+C.SDSP is an RV64C/RV128C-only instruction that stores a 64-bit value in
+register _rs2_ to memory. It computes an effective address by adding the
+_zero_-extended offset, scaled by 8, to the stack pointer, `x2`. It
+expands to `sd rs2, offset(x2)`.'''
+zh = '''
+C.SDSP 是 RV64C/RV128C 专用指令，将寄存器 __rs2__ 中的 64 位值存入内存。它将经__零__扩展的偏移量乘以 8，再与栈指针 `x2` 相加，得到有效地址。该指令展开为 `sd rs2, offset(x2)`。'''

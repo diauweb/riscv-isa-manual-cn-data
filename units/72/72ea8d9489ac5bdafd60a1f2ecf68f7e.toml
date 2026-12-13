@@ -1,0 +1,14 @@
+unit_id = "72ea8d9489ac5bdafd60a1f2ecf68f7e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Vector indexed segment loads and stores move contiguous segments where
+each segment is located at an address given by adding the scalar base
+address in the `rs1` field to byte offsets in vector register `vs2`.
+Both ordered and unordered forms are provided, where the ordered forms
+access segments in element order.  However, even for the ordered form,
+accesses to the fields within an individual segment are not ordered
+with respect to each other.'''
+zh = '''
+向量变址段加载和存储用于搬移连续段；每个段的地址均由 `rs1` 字段中的标量基址与向量寄存器 `vs2` 中的字节偏移量相加确定。同时提供有序和无序两种形式，有序形式按元素顺序访问各段。但即便是有序形式，对单个段内各字段的访问相互之间也无序。'''

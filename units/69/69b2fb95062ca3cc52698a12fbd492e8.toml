@@ -1,0 +1,30 @@
+unit_id = "69b2fb95062ca3cc52698a12fbd492e8"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Each component sending a trace message/packet must assure the entire packet can be accepted by the destination component (or pushed into the FIFO buffer).
+** Sending a partial packet is NEVER allowed as it will not be possible to process and decode such a trace.
+* If a component cannot send an entire message/packet it must wait until it is possible to do so.
+* Tracing is typically required to be non-intrusive, and if the Trace Encoder cannot keep up with the hart it should drop the packet and wait for the receiver to be ready.
+** Once trace is allowed to resume it must issue an instruction trace synchronization message/packet so the decoder will be aware that some (unknown) amount of trace has been lost.
+** It is advisable to drain the trace pipeline to some hysteresis level before resuming - otherwise a lot of short chunks of trace may be produced.
+* Optionally the Trace Encoder may be configured to stall the hart to avoid trace data loss.
+* To prevent trace overflows the following techniques can be used:
+** Add a FIFO capable of holding several trace messages/packets to mitigate bursts of trace data.
+** Use wider internal busses to provide more bandwidth.
+** Make sure funnels and sinks provide the same or more bandwidth than encoders.
+** Use triggers to create trace windows/ranges to limit amount of trace data - especially in multi-core configurations.'''
+zh = '''
+* 发送跟踪消息/包的每个组件都应确保目的组件能接收完整的包（或能将其推入 FIFO 缓冲区）。
+** 不得发送不完整的包，否则将无法处理和解码此类跟踪数据。
+* 若组件无法发送完整的消息/包，则应等待，直至能够发送。
+* 通常要求跟踪具有非侵入性；若跟踪编码器无法跟上硬件线程，则宜丢弃包并等待接收方就绪。
+** 允许恢复跟踪后，跟踪编码器应发出指令跟踪同步消息/包，使解码器得知已有若干数量未知的跟踪数据丢失。
+** 宜在恢复前将跟踪流水线排空至一定的迟滞水平，否则可能产生大量短小的跟踪数据片段。
+* 作为可选功能，可将跟踪编码器配置为使硬件线程停顿，以避免跟踪数据丢失。
+* 为防止跟踪溢出，可采用以下技术：
+** 添加能容纳若干跟踪消息/包的 FIFO，以缓解跟踪数据突发。
+** 使用更宽的内部总线，以提供更大带宽。
+** 确保汇聚器和接收器提供的带宽与编码器相同或更高。
+** 使用触发器创建跟踪窗口/范围，以限制跟踪数据量，在多核配置中尤其如此。'''

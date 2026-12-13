@@ -1,0 +1,13 @@
+unit_id = "3d0417dbfd8e445a58646634707061c1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When multiple floating-point precisions are supported, then valid values
+of narrower _n_-bit types, _n_<FLEN, are represented in the lower _n_ bits of an FLEN-bit NaN value, in a process termed NaN-boxing. The upper bits of a valid NaN-boxed value must be all 1s. Valid NaN-boxed _n_-bit values
+therefore appear as negative quiet NaNs (qNaNs) when viewed as any wider
+_m_-bit value, _n_ < _m_ {le} FLEN. Any operation that writes a narrower result to an 'f' register must write all 1s to the uppermost FLEN-_n_ bits to yield a legal NaN-boxedvalue.
+(((floating-point, requirements)))'''
+zh = '''
+当支持多种浮点精度时，较窄的 __n__ 位类型（__n__<FLEN）的有效值以 FLEN 位 NaN 值的形式表示，并位于其低 __n__ 位，此过程称为 NaN 装箱。有效 NaN 装箱值的高位应全为 1。因此，将有效的 NaN 装箱 __n__ 位值视为任意更宽的 __m__ 位值（__n__ < __m__ {le} FLEN）时，它表现为负静默 NaN（qNaN）。任何将较窄结果写入 'f' 寄存器的操作，都应将高 FLEN-__n__ 位写为全 1，以形成合法的 NaN 装箱值。
+(((浮点, 要求)))'''

@@ -1,0 +1,20 @@
+unit_id = "d38c1468b673c5f1f238aacca2e8501d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Store-to-load forwarding is a common technique employed by high-performance
+processor implementations. Zicfiss implementations may prevent forwarding from
+a non-shadow-stack store to the `SSPOPCHK` or the `C.SSPOPCHK` instructions. A
+non-shadow-stack store causes a fault if done to a page mapped as a shadow
+stack. However, such determination may be delayed till the PTE has been examined
+and thus may be used to transiently forward the data from such stores to
+`SSPOPCHK` or to `C.SSPOPCHK`.
+===='''
+zh = '''
+[NOTE]
+====
+存储到加载前递是高性能处理器实现常用的一种技术。Zicfiss 实现可阻止从非影子栈存储到 `SSPOPCHK` 或 `C.SSPOPCHK` 指令的前递。向映射为影子栈的页面执行非影子栈存储会导致错误。但是，可能要到检查 PTE 后才能作出此判定，因此仍可能在瞬态执行中将此类存储的数据前递给 `SSPOPCHK` 或 `C.SSPOPCHK`。
+===='''

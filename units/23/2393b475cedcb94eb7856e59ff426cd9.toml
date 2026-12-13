@@ -1,0 +1,15 @@
+unit_id = "2393b475cedcb94eb7856e59ff426cd9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Non-cryptographic PRNGs, such as LFSRs and the linear-congruential
+generators found in many programming libraries, may generate statistically
+satisfactory random numbers but must never be used for cryptographic
+keying. This is because they are not designed to resist
+_cryptanalysis_; it is usually possible to take some output and
+mathematically derive the "seed" or the internal state of the PRNG
+from it. This is a security problem since knowledge of the state
+allows the attacker to compute future or past outputs.'''
+zh = '''
+非密码学 PRNG（例如 LFSR 和许多程序库中的线性同余生成器）可能生成统计特性令人满意的随机数，但不得用于生成密码学密钥。这是因为其设计并未考虑抵御__密码分析__；通常可以获取部分输出，并通过数学方法据此推导出 PRNG 的“种子”或内部状态。攻击者一旦获知该状态，就能计算出未来或过去的输出，因而形成安全问题。'''

@@ -1,0 +1,22 @@
+unit_id = "600baa4795ec8d96d76af57072784609"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+
+Field GVA (Guest Virtual Address) is written by the implementation
+whenever a trap is taken into HS-mode. For any trap (breakpoint, address
+misaligned, access fault, page fault, or guest-page fault) that writes a
+guest virtual address to `stval`, GVA is set to 1. For any other trap
+into HS-mode, GVA is set to 0.
+
+[NOTE]
+===='''
+zh = '''
+====
+
+每当陷阱陷入 HS 模式时，实现都会写入 GVA（客户机虚拟地址）字段。对于任何会将客户机虚拟地址写入 `stval` 的陷阱（断点、地址非对齐、访问故障、页错误或客户机页错误），GVA 置为 1。对于任何其他陷入 HS 模式的陷阱，GVA 置为 0。
+
+[NOTE]
+===='''

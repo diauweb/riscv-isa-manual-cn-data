@@ -1,0 +1,20 @@
+unit_id = "f7307246ee5ee39d8af9032754c41eae"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+<<armmappings>> provides a mapping from ARM memory
+operations onto RISC-V memory instructions. Since RISC-V does not
+currently have plain load and store opcodes with _aq_ or _rl_
+annotations, ARM load-acquire and store-release operations should be
+mapped using fences instead. Furthermore, in order to enforce
+store-release-to-load-acquire ordering, there must be a FENCE RW,RW
+between the store-release and load-acquire; <<armmappings>>
+enforces this by always placing the fence in front of each acquire
+operation. ARM load-exclusive and store-exclusive instructions can
+likewise map onto their RISC-V LR and SC equivalents, but instead of
+placing a FENCE RW,RW in front of an LR with _aq_ set, we simply also
+set _rl_ instead. ARM ISB maps on RISC-V to FENCE.I followed by
+FENCE R,R similarly to how ISYNC maps for Power.'''
+zh = '''
+<<armmappings>> 给出了 ARM 内存操作到 RISC-V 内存指令的映射。由于 RISC-V 目前没有带 __aq__ 或 __rl__ 标注的普通加载和存储操作码，因此应改用屏障来映射 ARM 获取加载和释放存储操作。此外，为强制执行释放存储到获取加载的排序，释放存储与获取加载之间应有 FENCE RW,RW；<<armmappings>> 通过始终将屏障置于每个获取操作之前来实现这一点。ARM 独占加载和独占存储指令同样可分别映射为对应的 RISC-V LR 和 SC 指令，但我们并不在置位 __aq__ 的 LR 前放置 FENCE RW,RW，而只是另外置位 __rl__。与 Power 的 ISYNC 映射方式类似，ARM ISB 在 RISC-V 上映射为 FENCE.I 后接 FENCE R,R。'''

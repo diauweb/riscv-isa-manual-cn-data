@@ -1,0 +1,14 @@
+unit_id = "612d880706504c6a484338845742393f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A consequence of the transition condition above is that
+store-release-RCsc memory store operations cannot be forwarded to
+load-acquire-RCsc instructions: latexmath:[$msoss$] does not include
+memory store operations from finished stores (as those must be
+propagated memory store operations), and the condition above requires
+all program-order-previous store-releases-RCsc to be finished when the
+load is acquire-RCsc.'''
+zh = '''
+上述转换条件的一个结果是，RCsc 释放存储指令所对应的内存存储操作不能前递给 RCsc 获取加载指令：latexmath:[$msoss$] 不包含来自已完成存储指令的内存存储操作（因为这些操作必定已经传播），并且上述条件要求，当加载为 RCsc 获取加载时，程序顺序位于其之前的所有 RCsc 释放存储均已完成。'''

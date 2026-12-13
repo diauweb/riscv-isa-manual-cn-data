@@ -1,0 +1,14 @@
+unit_id = "17ea613c4a742b2b2780cfa169b32d8f"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+An option that was considered but discarded was to allow implementations to set PMLEN depending on the active addressing mode. For example, PMLEN could be set to 16 for Sv48 and to 25 for Sv39. However, having a single value of PMLEN (e.g., setting PMLEN to 16 for both Sv39 and Sv48 rather than 25) facilitates TLB implementations in designs that support Sv39 and Sv48 but not Sv57. 16 bits are sufficient for current pointer masking use cases but allow for a TLB implementation that matches against the same number of virtual tag bits independently of whether it is running with Sv39 or Sv48. However, if Sv57 is supported, tag matching may need to be conditional on the current address translation mode.
+===='''
+zh = '''
+[NOTE]
+====
+曾考虑但最终放弃的一种方案是，允许实现根据当前生效的寻址模式设置 PMLEN。例如，可将 Sv48 的 PMLEN 设为 16，将 Sv39 的 PMLEN 设为 25。然而，在支持 Sv39 和 Sv48 但不支持 Sv57 的设计中，采用单一的 PMLEN 值（例如，Sv39 和 Sv48 均将 PMLEN 设为 16，而非将 Sv39 的 PMLEN 设为 25）有助于实现 TLB。16 位足以满足当前指针掩码用例的需要，并使 TLB 实现无论使用 Sv39 还是 Sv48，都能匹配相同数量的虚拟标签位。然而，如果支持 Sv57，标签匹配可能需要根据当前地址转换模式进行条件判断。
+===='''

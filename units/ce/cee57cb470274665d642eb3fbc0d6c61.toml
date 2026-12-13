@@ -1,0 +1,13 @@
+unit_id = "cee57cb470274665d642eb3fbc0d6c61"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `mseccfg.MMWP` (Machine-Mode Allowlist Policy) is a WARL field. This field
+changes the default PMP policy for Machine mode when accessing memory regions
+that don't have a matching PMP rule. This is a sticky bit, meaning that once
+set it cannot be unset until a *PMP reset*. When set it changes the default
+PMP policy for M-mode when accessing memory regions that don’t have a matching
+*PMP rule*, to *denied* instead of *ignored*.'''
+zh = '''
+`mseccfg.MMWP`（机器模式允许列表策略）是一个 WARL 字段。对于没有匹配 PMP 规则的内存区域，此字段会更改机器模式访问这些区域时采用的默认 PMP 策略。这是一个粘滞位，即一旦置位，在发生**PMP 复位**前无法清零。置位后，M 模式访问没有匹配 **PMP 规则**的内存区域时，默认 PMP 策略由**忽略**改为**拒绝**。'''

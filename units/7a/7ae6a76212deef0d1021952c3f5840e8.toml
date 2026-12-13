@@ -1,0 +1,51 @@
+unit_id = "7ae6a76212deef0d1021952c3f5840e8"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* The inclusion of all ratified extensions through March 2024.
+* Transliterated the document from LaTeX into AsciiDoc.
+* Defined the csr:misa[v] field to reflect that the ext:v[] extension has been
+implemented.
+* Defined the RV32-only csr:medelegh[] and csr:hedelegh[] CSRs.
+* Defined the misaligned atomicity granule PMA, superseding the proposed ext:zam[]
+  extension.
+* Allocated interrupt 13 for ext:sscofpmf[] csr::[lcofi] interrupt.
+* Defined hardware error and software check exception codes.
+* Specified synchronization requirements when changing the csr::[pbmte] fields
+in csr:menvcfg[] and csr:henvcfg[].
+* Incorporated Svade and Svadu extension specifications.
+* Clarified that "`platform- or custom-use`" interrupts are actually
+"`platform-use interrupts`", where the platform can choose to make some custom.
+* Clarified semantics of explicit accesses to CSRs wider than XLEN bits.
+* Clarified that MXLEN{ge}SXLEN.
+* Clarified that insn:wfi[] is not a HINT instruction.
+* Clarified that VS-stage page-table accesses set G-stage A/D bits.
+* Clarified ordering rules when PBMT=IO is used on main-memory regions.
+* Clarified ordering rules for hardware A/D bit updates.
+* Clarified that, for a given exception cause, `__x__tval` might sometimes
+be set to a nonzero value but sometimes not.
+* Clarified exception behavior of unimplemented or inaccessible CSRs.
+* Clarified that Svpbmt allows implementations to override additional PMAs.
+* Exposed count-overflow interrupts to VS-mode.'''
+zh = '''
+* 纳入了截至 2024 年 3 月所有已批准的扩展。
+* 将文档从 LaTeX 转写为 AsciiDoc。
+* 定义了 csr:misa[v] 字段，用于反映已实现 ext:v[] 扩展。
+* 定义了 RV32 专用的 csr:medelegh[] 和 csr:hedelegh[] CSR。
+* 定义了非对齐原子性粒度 PMA，取代提议的 ext:zam[] 扩展。
+* 将中断 13 分配给 ext:sscofpmf[] 的 csr::[lcofi] 中断。
+* 定义了硬件错误和软件检查异常代码。
+* 规定了更改 csr:menvcfg[] 和 csr:henvcfg[] 中的 csr::[pbmte] 字段时的同步要求。
+* 纳入了 Svade 和 Svadu 扩展规范。
+* 澄清“平台或自定义用途”中断实际上是“平台用途中断”，平台可选择将其中一些设为自定义用途。
+* 澄清了显式访问位宽大于 XLEN 位的 CSR 的语义。
+* 澄清了 MXLEN{ge}SXLEN。
+* 澄清了 insn:wfi[] 不是 HINT 指令。
+* 澄清了 VS 阶段页表访问会设置 G 阶段的 A/D 位。
+* 澄清了在主内存区域使用 PBMT=IO 时的排序规则。
+* 澄清了硬件更新 A/D 位的排序规则。
+* 澄清了对于给定的异常原因，`__x__tval` 有时可能设为非零值，有时则不一定。
+* 澄清了未实现或不可访问 CSR 的异常行为。
+* 澄清了 Svpbmt 允许实现覆盖其他 PMA。
+* 将计数上溢中断暴露给 VS 模式。'''

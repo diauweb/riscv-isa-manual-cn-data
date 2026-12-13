@@ -1,0 +1,27 @@
+unit_id = "cb3dede8108cc99a4ffeaf98cf49677b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+[[sat_from_mem]]
+===== Satisfy memory load operation from memory
+
+For an instruction instance latexmath:[$i$] of a non-AMO load
+instruction or an AMO instruction in the context of the <<do_amo, Satisfy, commit and propagate operations of an AMO>> transition,
+any memory load operation latexmath:[$mlo$] in
+latexmath:[$i.\textit{mem\_loads}$] that has unsatisfied slices, can be
+satisfied from memory if all the conditions of <sat_by_forwarding, Satisfy memory load operation by forwarding from unpropagated stores>> are satisfied. Action:
+let latexmath:[$msoss$] be the memory store operation slices from memory
+covering the unsatisfied slices of latexmath:[$mlo$], and apply the
+action of <<do_amo, Satisfy memory operation by forwarding from unpropagates stores>>.
+[NOTE]
+===='''
+zh = '''
+====
+[[sat_from_mem]]
+===== 从内存满足内存加载操作
+
+对于非 AMO 加载指令的指令实例 latexmath:[$i$]，或处于 <<do_amo, AMO 的满足、提交和传播操作>> 转换上下文中的 AMO 指令实例，若 latexmath:[$i.\textit{mem\_loads}$] 中的任何内存加载操作 latexmath:[$mlo$] 具有未满足分片，则在满足 <sat_by_forwarding, 通过前递未传播的存储操作来满足内存加载操作>> 的全部条件时，latexmath:[$mlo$] 可从内存得到满足。动作：令 latexmath:[$msoss$] 为内存中覆盖 latexmath:[$mlo$] 未满足分片的内存存储操作分片，并执行 <<do_amo, 通过前递未传播的存储操作来满足内存操作>> 的动作。
+[NOTE]
+===='''

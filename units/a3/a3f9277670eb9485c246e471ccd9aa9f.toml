@@ -1,0 +1,52 @@
+unit_id = "a3f9277670eb9485c246e471ccd9aa9f"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* The previous version of this document was released under a Creative
+Commons Attribution 4.0 International License by the original authors,
+and this and future versions of this document will be released under the
+same license.
+* Rearranged chapters to put all extensions first in canonical order.
+* Improvements to the description and commentary.
+* Modified implicit hinting suggestion on `JALR` to support more efficient
+macro-op fusion of `LUI/JALR` and `AUIPC/JALR` pairs.
+* Clarification of constraints on load-reserved/store-conditional
+sequences.
+* A new table of control and status register (CSR) mappings.
+* Clarified purpose and behavior of high-order bits of `fcsr`.
+* Corrected the description of the `FNMADD`._fmt_ and `FNMSUB`._fmt_
+instructions, which had suggested the incorrect sign of a zero result.
+* Instructions `FMV.S.X` and `FMV.X.S` were renamed to `FMV.W.X` and `FMV.X.W`
+respectively to be more consistent with their semantics, which did not
+change. The old names will continue to be supported in the tools.
+* Specified behavior of narrower (latexmath:[$<$]FLEN) floating-point
+values held in wider `f` registers using NaN-boxing model.
+* Defined the exception behavior of FMA(latexmath:[$\infty$], 0, qNaN).
+* Added note indicating that the `P` extension might be reworked into an
+integer packed-SIMD proposal for fixed-point operations using the
+integer registers.
+* A draft proposal of the V vector instruction-set extension.
+* An early draft proposal of the N user-level traps extension.
+* An expanded pseudoinstruction listing.
+* Removal of the calling convention chapter, which has been superseded
+by the RISC-V ELF psABI Specification cite:[riscv-elf-psabi].
+* The C extension has been frozen and renumbered version 2.0.'''
+zh = '''
+* 本文档的上一版本由原作者依据知识共享署名 4.0 国际许可协议发布，本版本及后续版本也将依据同一许可协议发布。
+* 按规范顺序重新排列章节，将所有扩展置于前面。
+* 改进了描述和评注。
+* 修改了关于 `JALR` 隐式给出提示的建议，以支持对 `LUI/JALR` 和 `AUIPC/JALR` 指令对进行更高效的宏操作融合。
+* 阐明了加载保留/条件存储序列的约束。
+* 新增控制状态寄存器（CSR）映射表。
+* 阐明了 `fcsr` 高位的用途和行为。
+* 更正了对 `FNMADD`._fmt_ 和 `FNMSUB`._fmt_ 指令的描述；此前的描述为零结果给出了错误的符号。
+* 分别将指令 `FMV.S.X` 和 `FMV.X.S` 重命名为 `FMV.W.X` 和 `FMV.X.W`，以使其与自身语义更一致；语义并未改变。工具将继续支持旧名称。
+* 规定了采用 NaN 装箱模型时，较窄（latexmath:[$<$]FLEN）的浮点值存放在较宽 `f` 寄存器中的行为。
+* 定义了 FMA(latexmath:[$\infty$], 0, qNaN) 的异常行为。
+* 新增说明，指出 `P` 扩展可能会改作整数打包 SIMD 提案，使用整数寄存器进行定点运算。
+* 新增 V 向量指令集扩展的草案提案。
+* 新增 N 用户级陷阱扩展的早期草案提案。
+* 扩充了伪指令列表。
+* 删除了调用约定章节，其内容已由 RISC-V ELF psABI 规范 cite:[riscv-elf-psabi] 取代。
+* C 扩展已冻结，版本号重定为 2.0。'''

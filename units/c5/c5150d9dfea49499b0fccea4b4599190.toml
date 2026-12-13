@@ -1,0 +1,16 @@
+unit_id = "c5150d9dfea49499b0fccea4b4599190"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+There is an additional problem with using {csr-icount} to single step. An instruction
+may cause an exception into a more privileged mode where the trigger is
+not enabled. The exception handler might address the cause of the
+exception, and then restart the instruction. Examples of this include
+page faults, FPU instructions when the FPU is not yet enabled, and
+interrupts. When a user is single stepping through such code, they will
+have to step twice to get past the restarted instruction. The first time
+the exception handler runs, and the second time the instruction actually
+executes. That is confusing and usually undesirable.'''
+zh = '''
+使用 {csr-icount} 进行单步执行还有一个问题。一条指令可能引发异常并进入更高特权模式，而该触发器在此模式下未使能。异常处理程序可能处理异常原因，然后重新启动该指令。这种情况的例子包括页错误、FPU 尚未使能时的 FPU 指令，以及中断。用户单步执行这类代码时，需要单步执行两次才能越过这条重新启动的指令。第一次执行的是异常处理程序，第二次才真正执行该指令。这容易令人困惑，通常也不符合预期。'''

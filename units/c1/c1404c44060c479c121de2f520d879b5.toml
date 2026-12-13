@@ -1,0 +1,22 @@
+unit_id = "c1404c44060c479c121de2f520d879b5"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.*Typical Trace RAM Sink Configurations*
+[cols="8%,18%,~,12%,15%,15%",options="header"]
+|===
+|*Mode*      |*trRamStart* |*trRamLimit* |*trRamWP* |*trRamRP* |*trRamData*
+|SRAM        |0 |Hard coded to max size (2^M - A) at reset, but can be possibly trimmed|Required  |Required |Required
+|SMEM Generic |Any (2^N aligned) |Any (`trRamStart` + 2^M - A) - must be set by trace tool |Required  |Not implemented|Not implemented
+|SMEM Fixed   |Fixed (2^N aligned) |Fixed to max size at reset (`trRamStart` + 2^M - A), but can be possibly trimmed |Required  |Not implemented|Not implemented
+|==='''
+zh = '''
+.*典型跟踪 RAM 接收器配置*
+[cols="8%,18%,~,12%,15%,15%",options="header"]
+|===
+|*模式*      |*trRamStart* |*trRamLimit* |*trRamWP* |*trRamRP* |*trRamData*
+|SRAM        |0 |复位时硬编码为最大大小（2^M - A），但也可能支持裁剪|应实现  |应实现 |应实现
+|SMEM 通用 |任意值（2^N 对齐） |任意值（`trRamStart` + 2^M - A），应由跟踪工具设置 |应实现  |未实现|未实现
+|SMEM 固定   |固定值（2^N 对齐） |复位时固定为最大大小（`trRamStart` + 2^M - A），但也可能支持裁剪 |应实现  |未实现|未实现
+|==='''

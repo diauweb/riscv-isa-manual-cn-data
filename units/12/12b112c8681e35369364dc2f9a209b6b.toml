@@ -1,0 +1,20 @@
+unit_id = "12b112c8681e35369364dc2f9a209b6b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:mstateen_bit_correspondence]#For every bit with a defined purpose in an `sstateen` CSR, the same bit is
+defined in the matching `mstateen` CSR to control access below machine level to
+the same state.# The upper 32 bits of an `mstateen` CSR (or for RV32, the
+corresponding high-half CSR) control access to state that is inherently
+inaccessible to user level, so no corresponding enable bits in the
+supervisor-level `sstateen` CSR are applicable. [#norm:mstateen_bit_allocation]#The intention is to allocate bits
+for this purpose starting at the most-significant end, bit 63, through to bit
+32, and then on to the next-higher `mstateen` CSR.# [#norm:mstateen_bit_encroachment]#If the rate that bits are
+being allocated from the least-significant end for `sstateen` CSRs is
+sufficiently low, allocation from the most-significant end of `mstateen` CSRs may
+be allowed to encroach on the lower 32 bits before jumping to the next-higher
+`mstateen` CSR.# [#norm:sstateen_encroachment_bits_roz]#In that case, the bit positions of "encroaching" bits will remain
+forever read-only zeros in the matching `sstateen` CSRs.#'''
+zh = '''
+[#norm:mstateen_bit_correspondence]##对于 `sstateen` CSR 中每个具有已定义用途的位，在对应的 `mstateen` CSR 中定义相同的位，用于控制机器级以下对相同状态的访问。##`mstateen` CSR 的高 32 位（对于 RV32，则为相应的高半部 CSR）控制对用户级原本就无法访问的状态的访问，因此，对应的使能位不适用于监管级 `sstateen` CSR。[#norm:mstateen_bit_allocation]##计划为此用途从最高有效位端（第 63 位）开始分配位，依次分配到第 32 位，然后再转到下一个编号更大的 `mstateen` CSR。##[#norm:mstateen_bit_encroachment]##若从最低有效位端为 `sstateen` CSR 分配位的速度足够慢，则在转到下一个编号更大的 `mstateen` CSR 之前，可允许从 `mstateen` CSR 最高有效位端进行的分配延伸至低 32 位。##[#norm:sstateen_encroachment_bits_roz]##此时，对应 `sstateen` CSR 中与这些“侵占”位位置相同的位将永久为只读零。##'''

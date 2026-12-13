@@ -1,0 +1,18 @@
+unit_id = "be9bececad2fa4ca9211fb8c608766d4"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:mtvec_mandatory]#The csr:mtvec[] register must always be implemented#, but
+[#norm:mtvec_rdonly]#can contain a read-only value.#
+If csr:mtvec[] is writable, the set of values the register
+may hold can vary by implementation.
+[#norm:mtvec_base_align_4b]#The value in the csr::[base] field must
+always be aligned on a 4-byte boundary#, and
+[#norm:mtvec_base_align_func_mode]#the csr::[mode] setting may impose
+additional alignment constraints on the value in the csr::[base] field.#
+Note that the CSR contains only bits XLEN-1 through 2 of the address csr::[base].
+When used as an address, the lower two bits are filled with zeroes to obtain
+an XLEN-bit address that is always aligned on a 4-byte boundary.'''
+zh = '''
+'''

@@ -1,0 +1,13 @@
+unit_id = "f2b2cc3fd8fba461d6241982fa93db7e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Vector loads and stores have an EEW encoded directly in the
+instruction.  The corresponding EMUL is calculated as EMUL =
+(EEW/SEW)*LMUL. If the EMUL would be out of range (EMUL>8 or
+EMUL<1/8), the instruction encoding is reserved.  The vector register
+groups must have legal register specifiers for the selected EMUL,
+otherwise the instruction encoding is reserved.'''
+zh = '''
+向量加载和存储具有直接在指令中编码的 EEW。对应的 EMUL 按 EMUL = (EEW/SEW)*LMUL 计算。若 EMUL 超出范围（EMUL>8 或 EMUL<1/8），则该指令编码保留。对于所选 EMUL，向量寄存器组的寄存器指定符应合法，否则该指令编码保留。'''

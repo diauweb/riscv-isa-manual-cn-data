@@ -1,0 +1,18 @@
+unit_id = "448c7b29be586f1fb63f9093c9df2a5d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+An unsuccessful `AMOCAS.W/D/Q` may either not perform a memory write or may
+write back the old value loaded from memory. The memory write, if produced, does
+not have release semantics, regardless of `rl`.
+Irrespective of whether a write is actually performed, the instruction is
+treated as an AMO for the purposes of the RVWMO PPO rules.
+===='''
+zh = '''
+[NOTE]
+====
+未成功的 `AMOCAS.W/D/Q` 既可不执行内存写入，也可写回从内存加载的旧值。若产生内存写入，则无论 `rl` 为何值，该写入均不具有释放语义。无论是否实际执行写入，就 RVWMO PPO 规则而言，该指令均按 AMO 处理。
+===='''

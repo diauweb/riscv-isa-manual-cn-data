@@ -1,0 +1,12 @@
+unit_id = "c1bd378cb02a7a5f47816b8ff711d454"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If both the quotient and remainder are required from the same division,
+the recommended code sequence is: DIV[U] _rdq, rs1, rs2_; REM[U] _rdr,
+rs1, rs2_ (_rdq_ cannot be the same as _rs1_ or _rs2_).
+Microarchitectures can then fuse these into a single divide operation
+instead of performing two separate divides.'''
+zh = '''
+若同一次除法既需要商又需要余数，推荐的代码序列为：DIV[U] __rdq, rs1, rs2__; REM[U] __rdr, rs1, rs2__（__rdq__ 不得与 __rs1__ 或 __rs2__ 相同）。这样，微架构就能将这些指令融合为一次除法运算，而无需执行两次独立除法。'''

@@ -1,0 +1,46 @@
+unit_id = "7078d07defc1a0e51e7d2a7fbffb7e8f"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+By allowing wake-up when interrupts are disabled, an alternate entry
+point to an interrupt handler can be called that does not require saving
+the current context, as the current context can be saved or discarded
+before the WFI is executed.
+
+As implementations are free to implement WFI as a NOP, software must
+explicitly check for any relevant pending but disabled interrupts in the
+code following an WFI, and should loop back to the WFI if no suitable
+interrupt was detected. The `mip` or `sip` registers can be interrogated
+to determine the presence of any interrupt in machine or supervisor mode
+respectively.
+
+The operation of WFI is unaffected by the delegation register settings.
+
+WFI is defined so that an implementation can trap into a higher
+privilege mode, either immediately on encountering the WFI or after some
+interval to initiate a machine-mode transition to a lower power state,
+for example.
+
+***
+
+The same "`wait-for-event`" template might be used for possible future
+extensions that wait on memory locations changing, or message arrival.
+===='''
+zh = '''
+[NOTE]
+====
+允许在中断禁用时唤醒，意味着可以调用无需保存当前上下文的中断处理程序备用入口点，因为当前上下文可在执行 WFI 前保存或丢弃。
+
+由于实现可自由地将 WFI 实现为 NOP，软件必须在 WFI 之后的代码中显式检查任何相关且处于待处理状态但被禁用的中断，并在未检测到合适的中断时循环回 WFI。可分别查询 `mip` 或 `sip` 寄存器，以确定机器模式或监管模式中是否存在中断。
+
+WFI 的操作不受委托寄存器设置的影响。
+
+WFI 的定义使实现能够陷入更高特权模式：既可在遇到 WFI 时立即陷入，也可在经过一段时间后陷入，例如，在机器模式下启动向更低功耗状态的转换。
+
+***
+
+未来的扩展可能沿用同一“等待事件”模板，用于等待内存位置发生变化或消息到达。
+===='''

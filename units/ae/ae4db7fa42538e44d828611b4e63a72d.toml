@@ -1,0 +1,17 @@
+unit_id = "ae4db7fa42538e44d828611b4e63a72d"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. That hart halts normally, with {dcsr-cause} reflecting the original cause of the
+halt.
+. All the other harts in the halt group that are running will quickly
+halt. {dcsr-cause} for those harts should be set to 6, but may be set to 3. Other
+harts in the halt group that are halted but have started the process of
+resuming must also quickly become halted, even if they do resume
+briefly.
+. Any external triggers in that group are notified.'''
+zh = '''
+. 该硬件线程正常暂停，{dcsr-cause} 反映暂停的原始原因。
+. 暂停组中所有其他正在运行的硬件线程都会迅速暂停。这些硬件线程的 {dcsr-cause} 宜设置为 6，也可设置为 3。暂停组中其他已暂停但已开始恢复运行过程的硬件线程也应迅速转为已暂停状态，即使其间短暂恢复运行。
+. 该组中的所有外部触发器都会收到通知。'''

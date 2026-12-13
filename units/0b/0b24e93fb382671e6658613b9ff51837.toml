@@ -1,0 +1,9 @@
+unit_id = "0b24e93fb382671e6658613b9ff51837"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+To ensure resumable trap handling is possible for the load instructions, the base register must have its original value if a trap is taken. The other register in the pair can have been updated.
+This affects x2 for the stack pointer relative instruction and rs1 otherwise.'''
+zh = '''
+为确保能够对加载指令进行可恢复的陷阱处理，若触发陷阱，基址寄存器应保持其原值。寄存器对中的另一个寄存器的值可能已更新。对于栈指针相对指令，此要求适用于 x2；对于其他指令，则适用于 rs1。'''

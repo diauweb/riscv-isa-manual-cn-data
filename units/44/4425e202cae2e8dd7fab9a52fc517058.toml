@@ -1,0 +1,27 @@
+unit_id = "4425e202cae2e8dd7fab9a52fc517058"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We recommend providing RsrvEventual support for main memory regions
+where possible. Most I/O regions will not support LR/SC accesses, as
+these are most conveniently built on top of a cache-coherence scheme,
+but some may support RsrvNonEventual or RsrvEventual.
+
+***
+
+When LR/SC is used for memory locations marked RsrvNonEventual, software
+should provide alternative fall-back mechanisms used when lack of
+progress is detected.
+===='''
+zh = '''
+[NOTE]
+====
+在可能的情况下，建议为主内存区域提供 RsrvEventual 支持。多数 I/O 区域不会支持 LR/SC 访问，因为这类访问最便于在缓存一致性机制之上实现，但有些 I/O 区域可能支持 RsrvNonEventual 或 RsrvEventual。
+
+***
+
+当对标记为 RsrvNonEventual 的内存位置使用 LR/SC 时，建议软件提供备用的回退机制，以便在检测到无法取得进展时使用。
+===='''

@@ -1,0 +1,19 @@
+unit_id = "03d40ad62dc74e984c61e7f50e599f5c"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For lower privilege modes, any trap (synchronous or asynchronous) is
+usually taken at a higher privilege mode with interrupts disabled upon
+entry. The higher-level trap handler will either service the trap and
+return using the stacked information, or, if not returning immediately
+to the interrupted context, will save the privilege stack before
+re-enabling interrupts, so only one entry per stack is required.
+===='''
+zh = '''
+[NOTE]
+====
+对于较低特权模式，任何陷阱（同步或异步）通常都会陷入较高特权模式，并在进入时禁用中断。较高特权级的陷阱处理程序会处理该陷阱并使用栈中保存的信息返回；若不立即返回被中断的上下文，则会在重新使能中断前保存特权栈，因此每个栈只需 1 个栈项。
+===='''

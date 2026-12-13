@@ -1,0 +1,15 @@
+unit_id = "7ce22227557e73f23980073fb3c625e4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The FROUND.S instruction rounds the single-precision floating-point
+number in floating-point register _rs1_ to an integer, according to the
+rounding mode specified in the instruction's _rm_ field. It then writes
+that integer, represented as a single-precision floating-point number,
+to floating-point register _rd_. Zero and infinite inputs are copied to
+_rd_ unmodified. Signaling NaN inputs cause the invalid operation
+exception flag to be set; no other exception flags are set. FROUND.S is
+encoded like FCVT.S.D, but with _rs2_=4.'''
+zh = '''
+FROUND.S 指令按照指令中 __rm__ 字段指定的舍入模式，将浮点寄存器 __rs1__ 中的单精度浮点数舍入为整数，然后将该整数以单精度浮点数的形式写入浮点寄存器 __rd__。零和无穷大输入原样复制到 __rd__。信号 NaN 输入会置位无效操作异常标志；不置位其他异常标志。FROUND.S 的编码方式与 FCVT.S.D 相同，但 __rs2__=4。'''

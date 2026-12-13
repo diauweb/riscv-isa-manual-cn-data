@@ -1,0 +1,19 @@
+unit_id = "ec30f0c1ebb3bf6a8d8844983d319ca7"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* In the opcode of _i_, _rs1_, _rs2_, or _rs3_ is set to
+_r_
+* _i_ is a CSR instruction, and in the opcode of
+_i_, _csr_ is set to _r_, unless _i_
+is insn:csrrw[] or insn:csrrwi[] and _rd_ is set to `x0`
+* _r_ is a CSR and an implicit source register for
+_i_, as defined in <<source-dest-regs>>
+* _r_ is a CSR that aliases with another source register for
+_i_'''
+zh = '''
+* 在 __i__ 的操作码中，__rs1__、__rs2__ 或 __rs3__ 设置为 __r__；
+* __i__ 是 CSR 指令，且在 __i__ 的操作码中，__csr__ 设置为 __r__，但 __i__ 为 insn:csrrw[] 或 insn:csrrwi[] 且 __rd__ 设置为 `x0` 的情况除外；
+* __r__ 是 CSR，且是 <<source-dest-regs>> 中定义的 __i__ 的隐式源寄存器；
+* __r__ 是与 __i__ 的另一个源寄存器互为别名的 CSR。'''

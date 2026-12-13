@@ -1,0 +1,13 @@
+unit_id = "04a7fd4b108488ed3224c2df6dc3ac53"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Executing a user-mode instruction to disable a unit and place it into
+the Off state will cause an illegal-instruction exception to be raised
+if any subsequent instruction tries to use the unit before it is turned
+back on. A user-mode instruction to turn a unit on must also ensure the
+unit's state is properly initialized, as the unit might have been used
+by another context meantime.'''
+zh = '''
+执行用于禁用单元并使其进入 Off 状态的用户模式指令后，如果后续指令试图在重新开启该单元之前使用它，将引发非法指令异常。用于开启单元的用户模式指令还应确保该单元的状态已正确初始化，因为在此期间该单元可能已由其他上下文使用。'''

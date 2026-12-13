@@ -1,0 +1,36 @@
+unit_id = "e5013751ca07e33ef4f547bd4336e1a2"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.*Register: trTeTrigExtOutControl: External Trigger Output Control Register (trBaseEncoder+0x058)*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*Bit* |*Field* |*Description* |*RW* |*Reset*
+|3:0 |trTeTrigExtOutEvent0 a|
+Bitmap to select which event(s) cause external trigger #0 output to fire. If external trigger output #0 does not exist, then all bits are fixed at 0. Bits 2 and 3 may be fixed at 0 if the corresponding feature is not implemented. +
+*Bit 0:* +
+Start trace transition (`trTeInstTracing` 0 -> 1) will fire the trigger. +
+*Bit 1:* +
+Stop trace transition (`trTeInstTracing` 1 -> 0) will fire the trigger. +
+*Bit 2-3:* +
+Vendor-specific event (optional)
+|WARL|<<Undef,Undef>>
+|31:4 |trTeTrigExtOutEvent**N** |Select events for external trigger output #**N** (1..7). If an external trigger output does not exist, then its event bits are fixed at 0 |WARL|<<Undef,Undef>>
+|==='''
+zh = '''
+.*寄存器：trTeTrigExtOutControl：外部触发输出控制寄存器（trBaseEncoder+0x058）*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*位* |*字段* |*描述* |*RW* |*复位*
+|3:0 |trTeTrigExtOutEvent0 a|
+位图，用于选择导致外部触发器 #0 输出触发的事件。若外部触发输出 #0 不存在，则所有位固定为 0。若未实现相应功能，位 2 和位 3 可固定为 0。 +
+*位 0:* +
+发生启动跟踪的状态转换（`trTeInstTracing` 0 -> 1）时，将触发该触发器。 +
+*位 1:* +
+发生停止跟踪的状态转换（`trTeInstTracing` 1 -> 0）时，将触发该触发器。 +
+*位 2-3:* +
+厂商特定事件（可选）
+|WARL|<<Undef,Undef>>
+|31:4 |trTeTrigExtOutEvent**N** |选择外部触发输出 #**N**（1..7）的事件。若某个外部触发输出不存在，则其事件位固定为 0 |WARL|<<Undef,Undef>>
+|==='''

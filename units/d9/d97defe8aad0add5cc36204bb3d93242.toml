@@ -1,0 +1,13 @@
+unit_id = "d97defe8aad0add5cc36204bb3d93242"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If extension Smstateen is implemented together with Ssqosid, then Ssqosid also
+requires the bit 55 in `mstateen0` introduced by Priv 1.14 to be implemented. If
+bit 55 of `mstateen0` is 0, attempts to access `srmcfg` in privilege modes less
+privileged than M-mode raise an illegal-instruction exception. If bit 55 of
+`mstateen0` is 1 or if extension Smstateen is not implemented, attempts to
+access `srmcfg` when `V=1` raise a virtual-instruction exception.'''
+zh = '''
+若 Smstateen 扩展与 Ssqosid 一同实现，则 Ssqosid 还要求实现 Priv 1.14 引入的 `mstateen0` 中的第 55 位。若 `mstateen0` 的第 55 位为 0，则在特权级低于 M 模式的模式下访问 `srmcfg` 会触发非法指令异常。若 `mstateen0` 的第 55 位为 1，或未实现 Smstateen 扩展，则在 `V=1` 时访问 `srmcfg` 会触发虚拟指令异常。'''

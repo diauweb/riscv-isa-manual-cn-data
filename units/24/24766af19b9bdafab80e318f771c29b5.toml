@@ -1,0 +1,14 @@
+unit_id = "24766af19b9bdafab80e318f771c29b5"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Decoder (in most cases) must have access to code which is running on device either by reading it from device or from a file containing the code (binary/hex/srec/ELF).
+* The trace collected by trace probes can be read and decoded while a trace is being captured (this is called trace streaming mode).
+** There is no guarantee that the last trace packet is completed until the trace is properly flushed and disabled.
+* Decoding of the trace should never affect code being traced.'''
+zh = '''
+* 解码器（在大多数情况下）应能访问设备上运行的代码，可从设备读取这些代码，也可从包含代码的文件（binary/hex/srec/ELF）中获取。
+* 能在捕获跟踪数据的同时，读取并解码跟踪探针收集的数据（这称为跟踪流式传输模式）。
+** 在正确冲刷并禁用跟踪之前，无法保证最后一个跟踪数据包是完整的。
+* 对跟踪数据的解码绝不应影响正在被跟踪的代码。'''

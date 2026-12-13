@@ -1,0 +1,18 @@
+unit_id = "2c049f2827e64ba61aed62236c4582aa"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Bit `trTeInstTracing` must be implemented (to start/stop instruction trace output from Trace Encoder).
+* One of `trTeInstMode` = 3 (Baseline instruction trace) or 6 (Optimized instruction trace) must be implemented (can be a hard coded value).
+* At least one of the non-0 values of `trTeInstSyncMode` must be settable (or hard coded).
+* Field `trTeFormat` must correspond to implemented trace protocol (0 for E-Trace or 1 for N-Trace).
+* Fields `trTeProtocolMajor` and `trTeProtocolMinor` must return versions of implemented protocol.
+* All other registers/fields/bits may be tied to 0.'''
+zh = '''
+* 应实现 `trTeInstTracing` 位（用于启动/停止跟踪编码器的指令跟踪输出）。
+* 应实现 `trTeInstMode` = 3（基线指令跟踪）或 6（优化指令跟踪）之一（可硬编码为相应值）。
+* `trTeInstSyncMode` 的非 0 值中，应至少有一个可设置（或硬编码）。
+* `trTeFormat` 字段应与所实现的跟踪协议相对应（E-Trace 为 0，N-Trace 为 1）。
+* `trTeProtocolMajor` 和 `trTeProtocolMinor` 字段应返回所实现协议的版本号。
+* 所有其他寄存器/字段/位均可固定为 0。'''

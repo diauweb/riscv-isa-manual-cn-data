@@ -1,0 +1,20 @@
+unit_id = "d94d96b49b5e0e1d1e9daa43c85ec9bc"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The compressed instruction encodings are mostly common across RV32C and
+RV64C, but as shown in <<rvc-instr-table0, Table 34>>, a few opcodes are used for
+different purposes depending on base ISA. For example, the wider
+address-space RV64C variant requires additional opcodes to
+compress loads and stores of 64-bit integer values, while RV32C uses the
+same opcodes to compress loads and stores of single-precision
+floating-point values.
+If the C extension is implemented, the
+appropriate compressed floating-point load and store instructions must
+be provided whenever the relevant standard floating-point extension (F
+and/or D) is also implemented. In addition, RV32C includes a compressed
+jump and link instruction to compress short-range subroutine calls,
+where the same opcode is used to compress ADDIW for RV64C.'''
+zh = '''
+RV32C 和 RV64C 的压缩指令编码大多相同，但如 <<rvc-instr-table0, 表 34>> 所示，少数操作码会依基础 ISA 的不同而用于不同用途。例如，地址空间更宽的 RV64C 变体需要额外的操作码来压缩 64 位整数值的加载和存储，而 RV32C 使用相同的操作码来压缩单精度浮点值的加载和存储。若实现了 C 扩展，则在同时实现相关标准浮点扩展（F、D 或二者）时，应提供相应的压缩浮点加载和存储指令。此外，RV32C 包含一条压缩的跳转并链接指令，用于压缩短程子程序调用，而同一操作码在 RV64C 中用于压缩 ADDIW。'''

@@ -1,0 +1,13 @@
+unit_id = "4ea1d37e00610b05a5fcddd01c46607a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+C.LDSP is an RV64C/RV128C-only instruction that loads a 64-bit value
+from memory into register _rd_. It computes its effective address by
+adding the zero-extended offset, scaled by 8, to the stack pointer,
+`x2`. It expands to `ld rd, offset(x2)`. C.LDSP is only valid when
+_rd_&#x2260;x0 the code points with
+_rd_=x0 are reserved.'''
+zh = '''
+C.LDSP 是 RV64C/RV128C 专用指令，将内存中的一个 64 位值加载到寄存器 __rd__ 中。它将零扩展后的偏移量乘以 8，再与栈指针 `x2` 相加，得到有效地址。该指令展开为 `ld rd, offset(x2)`。C.LDSP 仅在 __rd__&#x2260;x0 时有效；__rd__=x0 的编码点保留。'''

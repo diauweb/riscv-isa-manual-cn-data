@@ -1,0 +1,19 @@
+unit_id = "0b82e979f7ede5613f070a0513456dd8"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The `rmem` tool records, for every register write, the set of register
+writes from other instructions that have been read by this instruction
+at the point of performing the write. By carefully arranging the
+pseudocode of the instructions covered by the tool we were able to make
+it so that this is exactly the set of register writes on which the write
+depends on.
+===='''
+zh = '''
+[NOTE]
+====
+`rmem` 工具为每次寄存器写入记录一个集合，其中包含执行该写入时，此指令已经读取过的、来自其他指令的寄存器写入。通过精心编排该工具所涵盖指令的伪代码，我们使这个集合恰好就是此次写入所依赖的寄存器写入集合。
+===='''

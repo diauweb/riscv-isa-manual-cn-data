@@ -1,0 +1,52 @@
+unit_id = "f25c4f48dc89168932185ddd2049c37e"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. if latexmath:[$i$] is a load instruction:
+.. all program-order-previous load-acquire instructions are finished;
+.. all program-order-previous `fence` instructions with `.sr` set are
+finished;
+.. for every program-order-previous `fence.tso` instruction,
+latexmath:[$f$], that is not finished, all load instructions that are
+program-order-before latexmath:[$f$] are finished; and
+.. it is guaranteed that the values read by the memory load operations
+of latexmath:[$i$] will not cause coherence violations, i.e., for any
+program-order-previous instruction instance latexmath:[$i'$], let
+latexmath:[$\textit{cfp}$] be the combined footprint of propagated
+memory store operations from store instructions program-order-between
+latexmath:[$i$] and latexmath:[$i'$], and _fixed memory store
+operations_ that were forwarded to latexmath:[$i$] from store
+instructions program-order-between latexmath:[$i$] and latexmath:[$i'$]
+including latexmath:[$i'$], and let
+latexmath:[$\overline{\textit{cfp}}$] be the complement of
+latexmath:[$\textit{cfp}$] in the memory footprint of latexmath:[$i$].
+If latexmath:[$\overline{\textit{cfp}}$] is not empty:
+... latexmath:[$i'$] has a fully determined memory footprint;
+... latexmath:[$i'$] has no unpropagated memory store operations that
+overlap with latexmath:[$\overline{\textit{cfp}}$]; and
+... if latexmath:[$i'$] is a load with a memory footprint that overlaps
+with latexmath:[$\overline{\textit{cfp}}$], then all the memory load
+operations of latexmath:[$i'$] that overlap with
+latexmath:[$\overline{\textit{cfp}}$] are satisfied and latexmath:[$i'$]
+is _non-restartable_ (see the <<prop_store, Propagate store operation>> transition for how to determined if an
+instruction is non-restartable).
++
+Here, a memory store operation is called fixed if the store instruction
+has fully determined data.
+. latexmath:[$i$] has a fully determined data; and
+. if latexmath:[$i$] is not a fence, all program-order-previous
+conditional branch and indirect jump instructions are finished.'''
+zh = '''
+. 若 latexmath:[$i$] 是加载指令：
+.. 程序顺序中先前的所有获取加载指令均已结束；
+.. 程序顺序中先前所有 `.sr` 置位的 `fence` 指令均已结束；
+.. 对于程序顺序中先前每条尚未结束的 `fence.tso` 指令 latexmath:[$f$]，程序顺序中位于 latexmath:[$f$] 之前的所有加载指令均已结束；以及
+.. 能够保证 latexmath:[$i$] 的内存加载操作所读取的值不会造成一致性违例，即对于程序顺序中位于 latexmath:[$i$] 之前的任何指令实例 latexmath:[$i'$]，令 latexmath:[$\textit{cfp}$] 为以下两部分组合而成的内存足迹：来自程序顺序中介于 latexmath:[$i$] 与 latexmath:[$i'$] 之间的存储指令的已传播内存存储操作，以及从程序顺序中介于 latexmath:[$i$] 与 latexmath:[$i'$] 之间（包括 latexmath:[$i'$]）的存储指令前递给 latexmath:[$i$] 的__固定内存存储操作__；并令 latexmath:[$\overline{\textit{cfp}}$] 为 latexmath:[$\textit{cfp}$] 在 latexmath:[$i$] 的内存足迹中的补集。若 latexmath:[$\overline{\textit{cfp}}$] 非空：
+... latexmath:[$i'$] 的内存足迹已完全确定；
+... latexmath:[$i'$] 没有与 latexmath:[$\overline{\textit{cfp}}$] 重叠的未传播内存存储操作；以及
+... 若 latexmath:[$i'$] 是加载指令，且其内存足迹与 latexmath:[$\overline{\textit{cfp}}$] 重叠，则 latexmath:[$i'$] 的所有与 latexmath:[$\overline{\textit{cfp}}$] 重叠的内存加载操作均已满足，并且 latexmath:[$i'$] 为 _non-restartable_（如何确定指令是否不可重启，见 <<prop_store, 传播存储操作>> 转换）。
++
+此处，若存储指令的数据已完全确定，则其内存存储操作称为固定操作。
+. latexmath:[$i$] 的数据已完全确定；以及
+. 若 latexmath:[$i$] 不是屏障指令，则程序顺序中先前的所有条件分支和间接跳转指令均已结束。'''

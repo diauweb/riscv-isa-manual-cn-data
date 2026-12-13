@@ -1,0 +1,20 @@
+unit_id = "39ee2566f25651f6ad4c9901a90cc6c2"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:mstatus_tw_warl]#The TW (Timeout Wait) bit is a *WARL* field that supports intercepting the WFI
+instruction (see <<wfi>>).#
+[#norm:mstatus_tw_op]#When TW=0, the WFI
+instruction may execute in modes less privileged than M when not prevented for
+some other reason. When TW=1, then if WFI is executed in any
+less-privileged mode, and it does not complete within an
+implementation-specific, bounded time limit, the WFI instruction causes
+an illegal-instruction exception.#
+[#norm:mstatus_tw_always_illegal]#An implementation may have WFI always
+raise an illegal-instruction exception in modes less privileged than M when
+TW=1, even if there are pending globally-disabled interrupts when the
+instruction is executed.#
+[#norm:mstatus_tw_acc]#TW is read-only 0 when there are no modes less privileged than M.#'''
+zh = '''
+'''

@@ -1,0 +1,30 @@
+unit_id = "aa6373ffe7fe6c7f8b22a535747932f9"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+[circle]
+* <<reg_write, Register write>>: This is a write of a register value.
+
+* <<reg_read, Register read>>: This is a read of a register value from the most recent
+program-order-predecessor instruction instance that writes to that
+register.
+
+* <<sail_interp, Pseudocode internal step>>: This covers pseudocode internal computation: arithmetic, function
+calls, etc.
+
+* <<finish, Finish instruction>>: At this point the instruction pseudocode is done, the instruction cannot be restarted, memory accesses cannot be discarded, and all memory
+effects have taken place. For conditional branch and indirect jump
+instructions, any program order successors that were fetched from an
+address that is not the one that was written to the _pc_ register are
+discarded, together with the sub-tree of instruction instances below
+them.'''
+zh = '''
+[circle]
+* <<reg_write, 寄存器写>>：此转换写入一个寄存器值。
+
+* <<reg_read, 寄存器读>>：此转换从对该寄存器执行写入、且在程序顺序上最近的前驱指令实例中读取寄存器值。
+
+* <<sail_interp, 伪代码内部步骤>>：此转换涵盖伪代码内部计算，如算术运算、函数调用等。
+
+* <<finish, 完成指令>>：此时，指令伪代码已执行完毕，该指令不能再重启，内存访问不能再丢弃，且所有内存效应均已发生。对于条件分支和间接跳转指令，如果某些程序顺序后继的取指地址并非写入 __pc__ 寄存器的地址，则丢弃这些后继及其下方的指令实例子树。'''

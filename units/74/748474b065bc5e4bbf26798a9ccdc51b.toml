@@ -1,0 +1,23 @@
+unit_id = "748474b065bc5e4bbf26798a9ccdc51b"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* A core with an instruction trace interface that outputs all relevant
+information to allow the successful creation of a processor branch trace
+and more. This is a high bandwidth interface: in most implementations,
+it will supply a large amount of data (instruction address, instruction
+type, context information, ...) for each core execution clock cycle;
+* A hardware encoder that connects to this instruction trace interface
+and compresses the information into lower bandwidth trace packets;
+* A transmission channel to transmit or a memory to store these trace
+packets;
+* A decoder, usually software on an external PC, that takes in the trace
+packets and, with knowledge of the program binary that’s running on the
+originating hart, reconstructs the program flow. This decoding step can
+be done off-line or in real-time while the hart is executing.'''
+zh = '''
+* 带有指令跟踪接口的处理器核，该接口输出所有相关信息，以便成功生成处理器分支跟踪信息并支持更多用途。这是一个高带宽接口：在大多数实现中，它会在处理器核的每个执行时钟周期提供大量数据（指令地址、指令类型、上下文信息等）；
+* 硬件编码器，连接到此指令跟踪接口，并将信息压缩为带宽需求较低的跟踪数据包；
+* 传输信道或存储器，分别用于传输或存储这些跟踪数据包；
+* 解码器，通常是外部 PC 上运行的软件，它接收跟踪数据包，并结合对产生跟踪的硬件线程所运行程序二进制文件的了解，重建程序流。此解码步骤可离线完成，也可在硬件线程执行期间实时完成。'''

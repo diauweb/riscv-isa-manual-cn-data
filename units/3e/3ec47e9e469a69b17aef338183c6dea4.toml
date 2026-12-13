@@ -1,0 +1,16 @@
+unit_id = "3ec47e9e469a69b17aef338183c6dea4"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+In such cases, the `ELP` prior to the trap, the previous `ELP`, must be
+preserved by the trap delivery such that it can be restored on a return from the
+trap. [#norm:cfi_mstatus_mpelp_op]#To store the previous `ELP` state on trap delivery to M-mode, an
+csr::[mpelp] bit is provided in the csr:mstatus[] CSR.# [#norm:cfi_mstatus_spelp_op]#To store the previous `ELP` state on trap
+delivery to S/HS-mode, an csr::[spelp] bit is provided in the csr:mstatus[] CSR.# [#norm:cfi_sstatus_spelp_op]#The
+csr::[spelp] bit in `mstatus` can be accessed through the csr:sstatus[] CSR.# [#norm:vsstatus_spelp_op2]#To store
+the previous `ELP` state on traps to VS-mode, a csr::[spelp] bit is defined in the
+csr:vsstatus[] (VS-modes version of csr:sstatus[]).# [#norm:dcsr_pelp_op]#To store the previous `ELP` state on
+transition to Debug Mode, a csr::[pelp] bit is defined in the csr:dcsr[] register.#'''
+zh = '''
+'''

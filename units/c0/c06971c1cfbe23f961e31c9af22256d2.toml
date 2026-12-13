@@ -1,0 +1,57 @@
+unit_id = "c06971c1cfbe23f961e31c9af22256d2"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For instance, it is illegal for both non-speculative and speculative
+executions of the translation algorithm to begin, read the level 2 page
+table, pause while the hart executes an SFENCE.VMA with
+_rs1_=_rs2_=`x0`, then resume using the now-stale level 2 PTE, as
+subsequent implicit reads could populate the address-translation cache
+with stale PTEs.
+
+In many implementations, an SFENCE.VMA instruction with _rs1_=`x0` will
+therefore either terminate all previously-launched speculative
+executions of the address-translation algorithm (for the specified ASID,
+if applicable), or simply wait for them to complete (in which case any
+address-translation cache entries created will be invalidated by the
+SFENCE.VMA as appropriate). Likewise, an SFENCE.VMA instruction with
+__rs1__≠``x0`` generally must either ensure that
+previously-launched speculative executions of the address-translation
+algorithm (for the specified ASID, if applicable) are prevented from
+creating new address-translation cache entries mapping leaf PTEs, or
+wait for them to complete.
+
+A consequence of implementations being permitted to read the translation
+data structures arbitrarily early and speculatively is that at any time,
+all page table entries reachable by executing the algorithm may be
+loaded into the address-translation cache.
+
+Although it would be uncommon to place page tables in non-idempotent
+memory, there is no explicit prohibition against doing so. Since the
+algorithm may only touch page tables reachable from the root page table
+indicated in `satp`, the range of addresses that an implementation's
+page table walker will touch is fully under supervisor control.
+
+***
+
+The algorithm does not admit the possibility of ignoring high-order PPN
+bits for implementations with narrower physical addresses.
+===='''
+zh = '''
+[NOTE]
+====
+例如，无论非推测执行还是推测执行，转换算法均不得采用以下过程：开始执行并读取 2 级页表，在硬件线程执行 _rs1_=_rs2_=`x0` 的 SFENCE.VMA 期间暂停，随后恢复并继续使用现已陈旧的 2 级 PTE，因为后续隐式读取可能将陈旧 PTE 填入地址转换缓存。
+
+因此，在许多实现中，_rs1_=`x0` 的 SFENCE.VMA 指令会终止此前启动的所有地址转换算法推测执行（如适用，针对指定的 ASID），或者只是等待其完成（此时，SFENCE.VMA 将按需使所创建的地址转换缓存表项失效）。同样，__rs1__≠``x0`` 的 SFENCE.VMA 指令通常应确保此前启动的地址转换算法推测执行（如适用，针对指定的 ASID）不会创建用于映射叶 PTE 的新地址转换缓存表项，或者等待这些推测执行完成。
+
+实现可任意提前并以推测方式读取转换数据结构，其结果是：任何时候，执行该算法可达的所有页表项都可能装入地址转换缓存。
+
+尽管将页表置于非幂等内存中并不常见，但规范并未明确禁止这种做法。由于该算法只能访问从 `satp` 指示的根页表可达的页表，因此实现的页表遍历器会访问的地址范围完全由监管级软件控制。
+
+***
+
+对于物理地址较窄的实现，该算法不允许忽略 PPN 的高位。
+===='''

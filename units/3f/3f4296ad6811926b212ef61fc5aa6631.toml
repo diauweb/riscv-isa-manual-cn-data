@@ -1,0 +1,10 @@
+unit_id = "3f4296ad6811926b212ef61fc5aa6631"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+Description::
+[#norm:inst:c-sdsp:operation]#Stores a stack-pointer relative 64-bit value from registers `rs2'` and `rs2'+1`. It computes an effective address by adding the _zero_-extended offset, scaled by 8, to the stack pointer, `x2`. It expands to `sd rs2, offset(x2)`.#'''
+zh = '''
+Description::
+[#norm:inst:c-sdsp:operation]##使用栈指针相对寻址，将寄存器 `rs2'` 和 `rs2'+1` 中的 64 位值存入内存。将经过__零__扩展的偏移量乘以 8，再与栈指针 `x2` 相加，得到有效地址。该指令扩展为 `sd rs2, offset(x2)`。##'''

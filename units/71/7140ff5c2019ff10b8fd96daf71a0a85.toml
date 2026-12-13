@@ -1,0 +1,16 @@
+unit_id = "7140ff5c2019ff10b8fd96daf71a0a85"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The fields within the csr:fcsr[] can also be accessed individually through
+different CSR addresses, and separate assembler pseudoinstructions are defined
+for these accesses. The insn:frrm[] instruction reads the Rounding Mode field
+csr:frm[] (csr:fcsr[] bits 7--5) and copies it into the least-significant three bits of
+integer register _rd_, with zero in all other bits. insn:fsrm[] swaps the value in
+csr:frm[] by copying the original value into integer register _rd_, and then
+writing a new value obtained from the three least-significant bits of integer
+register _rs1_ into csr:frm[]. insn:frflags[] and insn:fsflags[] are defined analogously for the
+Accrued Exception Flags field csr:fflags[] (csr:fcsr[] bits 4--0).'''
+zh = '''
+csr:fcsr[] 中的各个字段还可通过不同的 CSR 地址分别访问，针对这些访问定义了相应的汇编器伪指令。insn:frrm[] 指令读取舍入模式字段 csr:frm[]（csr:fcsr[] 的第 7--5 位），将其复制到整数寄存器 __rd__ 的最低 3 位，其他所有位均为零。insn:fsrm[] 交换 csr:frm[] 中的值：先将原值复制到整数寄存器 __rd__，再将从整数寄存器 __rs1__ 的最低 3 位获得的新值写入 csr:frm[]。insn:frflags[] 和 insn:fsflags[] 针对累计异常标志字段 csr:fflags[]（csr:fcsr[] 的第 4--0 位）的定义与此类似。'''

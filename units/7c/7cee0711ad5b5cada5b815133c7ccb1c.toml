@@ -1,0 +1,21 @@
+unit_id = "7cee0711ad5b5cada5b815133c7ccb1c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zicond extension was defined to solve the same problem as conditional
+select and conditional move, but with very little incremental cost for complex
+microarchitectures.
+It provides conditional-zero instructions, which read two source operands and,
+based upon the zeroness of the second operand, produce either the first operand
+or zero.
+These instructions can be used as part of a three-instruction sequence to
+synthesize conditional select.
+Several common conditional-execution idioms require only two instructions,
+as would be the case with conditional select or move, including
+conditional addition, subraction, and bitwise AND, OR, and XOR.'''
+zh = '''
+定义 Zicond 扩展旨在解决与条件选择和条件传送相同的问题，但给复杂微架构带来的额外代价很小。
+该扩展提供条件置零指令：读取 2 个源操作数，并根据第 2 个操作数是否为零，输出第 1 个操作数或 0。
+可将这些指令用在由 3 条指令组成的序列中，以组合实现条件选择。
+一些常见的条件执行惯用写法只需 2 条指令，与采用条件选择或条件传送时一样，包括条件加法、减法以及按位与、或和异或操作。'''

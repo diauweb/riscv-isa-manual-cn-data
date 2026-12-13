@@ -1,0 +1,17 @@
+unit_id = "de5bd01b082985a23aa8b6097571bdfe"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Each bit of a `stateen` CSR controls less-privileged access to an extension's
+state, for an extension that was not deemed "worthy" of a full XS field in
+`sstatus` like the FS and VS fields for the F and V extensions. The number of
+registers provided at each level is four because it is believed that 4 * 64 =
+256 bits for machine and hypervisor levels, and 4 * 32 = 128 bits for
+supervisor level, will be adequate for many years to come, perhaps for as long
+as the RISC-V ISA is in use. The exact number four is an attempted compromise
+between providing too few bits on the one hand and going overboard with CSRs
+that will never be used on the other. A possible future doubling of the number
+of `stateen` CSRs is covered later.'''
+zh = '''
+`stateen` CSR 的每一位都控制较低特权级对某个扩展状态的访问。这类扩展未被认定“值得”在 `sstatus` 中拥有完整的 XS 字段，而 F 和 V 扩展则分别拥有 FS 和 VS 字段。每个级别提供 4 个寄存器，是因为据信，机器级和虚拟机监控器级的 4 * 64 = 256 位，以及监管级的 4 * 32 = 128 位，足以满足未来多年的需求，也许在 RISC-V ISA 的整个使用期内都足够。之所以恰好定为 4 个，是试图在提供的位过少与过度设置永远用不到的 CSR 之间取得折中。后文将介绍未来可能将 `stateen` CSR 数量翻倍的情况。'''

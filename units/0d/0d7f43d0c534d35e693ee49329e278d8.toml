@@ -1,0 +1,8 @@
+unit_id = "0d7f43d0c534d35e693ee49329e278d8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Setting `trRamRP` and reading `trRamData` may be attempted while trace is active, but support for reading SRAM trace while trace is active may not always be implemented. In such a case write to `trRamRP` must be ignored and `trRamData` read must not advance `trRamRP`. Reading the trace in the SMEM mode via normal memory reads is always allowed.'''
+zh = '''
+可在跟踪处于活动状态时尝试设置 `trRamRP` 并读取 `trRamData`，但实现未必支持在跟踪处于活动状态时读取 SRAM 跟踪数据。在这种情况下，实现应忽略对 `trRamRP` 的写入，且读取 `trRamData` 不得使 `trRamRP` 递增。在 SMEM 模式下，始终可通过普通内存读取操作来读取跟踪数据。'''

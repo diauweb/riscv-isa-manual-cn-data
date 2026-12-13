@@ -1,0 +1,16 @@
+unit_id = "752fec6eae67f684cca2cd5d22fe38f3"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Register `hedeleg` is a 64-bit read/write register, formatted as shown in
+<<hedelegreg>>.
+Register `hideleg` is an HSXLEN-bit read/write register, formatted as shown in
+<<hidelegreg>>.
+By default, all traps at
+any privilege level are handled in M-mode, though M-mode usually uses
+the `medeleg` and `mideleg` CSRs to delegate some traps to HS-mode. The
+`hedeleg` and `hideleg` CSRs allow these traps to be further delegated
+to a VS-mode guest; their layout is the same as `medeleg` and `mideleg`.'''
+zh = '''
+'''

@@ -1,0 +1,17 @@
+unit_id = "f70ecec47811ebead0631e842fcee05d"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+Description::
+The insn:xperm4[] instruction operates on nibbles.
+The _rs1_ register contains a vector of XLEN/4 4-bit elements.
+The _rs2_ register contains a vector of XLEN/4 4-bit indexes.
+The result is each element in _rs2_ replaced by the indexed element in _rs1_,
+or zero if the index into _rs2_ is out of bounds.'''
+zh = '''
+描述::
+insn:xperm4[] 指令以半字节为单位进行操作。
+__rs1__ 寄存器包含一个由 XLEN/4 个 4 位元素组成的向量。
+__rs2__ 寄存器包含一个由 XLEN/4 个 4 位索引组成的向量。
+结果是：将 __rs2__ 中的每个元素替换为 __rs1__ 中索引对应的元素；若对 __rs2__ 的索引越界，则替换为零。'''

@@ -1,0 +1,18 @@
+unit_id = "cb0b31a60b81beeac499742a4380f0a5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+PMP checks are applied to all accesses whose effective privilege mode is
+S or U, including instruction fetches and data accesses in S and U mode,
+and data accesses in M-mode when the MPRV bit in `mstatus` is set and
+the MPP field in `mstatus` contains S or U. PMP checks are also applied
+to page-table accesses for virtual-address translation, for which the
+effective privilege mode is S. Optionally, PMP checks may additionally
+apply to M-mode accesses, in which case the PMP registers themselves are
+locked, so that even M-mode software cannot change them until the hart
+is reset. In effect, PMP can _grant_ permissions to S and U modes, which
+by default have none, and can _revoke_ permissions from M-mode, which by
+default has full permissions.'''
+zh = '''
+PMP 检查适用于有效特权模式为 S 或 U 的所有访问，包括 S 和 U 模式下的取指和数据访问，以及 `mstatus` 中的 MPRV 位置位且 `mstatus` 中的 MPP 字段值为 S 或 U 时的 M 模式数据访问。PMP 检查也适用于虚拟地址转换的页表访问，其有效特权模式为 S。PMP 检查还可选择适用于 M 模式访问，此时 PMP 寄存器自身也会锁定，即使 M 模式软件也无法更改，直至硬件线程复位。实际上，PMP 可向默认没有任何权限的 S 和 U 模式__授予__权限，也可从默认拥有全部权限的 M 模式__撤销__权限。'''

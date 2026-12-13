@@ -1,0 +1,16 @@
+unit_id = "506bb72d9fbfe16a00be6d8b7ce0279b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+To help implement multiprocessor synchronization, the AMOs optionally
+provide release consistency semantics. [#norm:amo_release_consistency]#If the _aq_ bit is set, then no
+later memory operations in this RISC-V hart can be observed to take
+place before the AMO. Conversely, if the _rl_ bit is set, then other
+RISC-V harts will not observe the AMO before memory accesses preceding
+the AMO in this RISC-V hart. Setting both the _aq_ and the _rl_ bit on
+an AMO makes the sequence sequentially consistent, meaning that it
+cannot be reordered with earlier or later memory operations from the
+same hart.#'''
+zh = '''
+为帮助实现多处理器同步，AMO 可选地提供释放一致性语义。[#norm:amo_release_consistency]##若 __aq__ 位置位，则不会观察到此 RISC-V 硬件线程中后续的内存操作先于该 AMO 发生。反之，若 __rl__ 位置位，则其他 RISC-V 硬件线程不会观察到该 AMO 先于此 RISC-V 硬件线程中位于其前的内存访问发生。在 AMO 上同时设置 __aq__ 和 __rl__ 位会使该操作序列具有顺序一致性，即该 AMO 不能与同一硬件线程中较早或较晚的内存操作重排序。##'''

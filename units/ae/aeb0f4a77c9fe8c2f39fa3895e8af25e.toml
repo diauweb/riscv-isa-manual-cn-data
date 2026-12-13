@@ -1,0 +1,17 @@
+unit_id = "aeb0f4a77c9fe8c2f39fa3895e8af25e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Rule<<overlapping-ordering, 13>> makes a similar observation to the
+previous rule: a store cannot be performed at memory until all previous
+loads that might access the same address have themselves been performed.
+Such a load must appear to execute before the store, but it cannot do so
+if the store were to overwrite the value in memory before the load had a
+chance to read the old value. Likewise, a store generally cannot be
+performed until it is known that preceding instructions will not cause
+an exception due to failed address resolution, and in this sense,
+rule 13 can be seen as somewhat of a special case
+of rule <<overlapping-ordering, 11>>.'''
+zh = '''
+规则 <<overlapping-ordering, 13>> 的观察与上一条规则类似：只有在所有可能访问同一地址的先前加载均已执行之后，存储才能在内存中执行。此类加载应表现为先于存储执行；但若存储在加载有机会读取旧值之前就覆盖了内存中的值，加载便不可能表现为先执行。同样，通常只有确定先前指令不会因地址解析失败而引发异常后，才能执行存储；从这个意义上说，规则 13 可视为规则 <<overlapping-ordering, 11>> 的一种特例。'''

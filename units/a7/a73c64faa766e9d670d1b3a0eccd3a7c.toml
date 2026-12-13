@@ -1,0 +1,15 @@
+unit_id = "a73c64faa766e9d670d1b3a0eccd3a7c"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Prior to v0.9, when these flags were not specified on a
+insn:vsetvli[], they defaulted to mask-undisturbed/tail-undisturbed.  The
+use of insn:vsetvli[] without these flags is deprecated, however, and
+specifying a flag setting is now mandatory.  The default should
+perhaps be tail-agnostic/mask-agnostic, so software has to specify
+when it cares about the non-participating elements, but given the
+historical meaning of the instruction prior to introduction of these
+flags, it was decided to always require them in future assembly code.'''
+zh = '''
+NOTE: 在 v0.9 之前，若 insn:vsetvli[] 中未指定这些标志，则默认采用掩码保持不变/尾部保持不变。不过，使用 insn:vsetvli[] 而不指定这些标志的做法已弃用，现在指定标志设置是强制要求。默认值或许采用尾部无关/掩码无关会更合理，这样软件在关心不参与操作的元素时就需明确指定；但鉴于引入这些标志之前该指令的历史含义，已决定在今后的汇编代码中始终要求指定这些标志。'''

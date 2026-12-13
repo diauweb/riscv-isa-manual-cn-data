@@ -1,0 +1,13 @@
+unit_id = "8b764befa80fe85c689acf8b7ed415d0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The csr:fcsr[] register can be read and written with the insn:frcsr[] and
+insn:fscsr[] instructions, which are assembler pseudoinstructions built on the
+underlying CSR access instructions. insn:frcsr[] reads csr:fcsr[] by copying it
+into integer register _rd_. insn:fscsr[] swaps the value in csr:fcsr[] by copying
+the original value into integer register _rd_, and then writing a new
+value obtained from integer register _rs1_ into csr:fcsr[].'''
+zh = '''
+可使用 insn:frcsr[] 和 insn:fscsr[] 指令读写 csr:fcsr[] 寄存器，这两条指令是以底层 CSR 访问指令为基础实现的汇编器伪指令。insn:frcsr[] 通过将 csr:fcsr[] 复制到整数寄存器 __rd__ 来读取该寄存器。insn:fscsr[] 交换 csr:fcsr[] 中的值：先将原值复制到整数寄存器 __rd__，再将从整数寄存器 __rs1__ 获得的新值写入 csr:fcsr[]。'''

@@ -1,0 +1,19 @@
+unit_id = "7609bff83461b513407ee75b0566873e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The csr::[sum] (permit Supervisor User Memory access) bit modifies the
+privilege with which S-mode loads and stores access virtual memory.
+[#norm:mstatus_sum_op]#When csr::[sum]=0, S-mode memory accesses to pages that are accessible by U-mode
+(U=1 in <<sv32pte>>) will fault. When csr::[sum]=1, these accesses are permitted.#
+[#norm:mstatus_sum_op_no-vm]#csr::[sum] has no effect when page-based virtual memory is not in effect.#
+Note that, [#norm:mstatus_sum_op_mprv_mpp]#while csr::[sum] is ordinarily ignored when not
+executing in S-mode, it _is_ in effect when csr::[mprv]=1 and csr::[mpp]=S.#
+[#norm:mstatus_sum_rdonly0]#csr::[sum] is read-only 0 if S-mode is not supported or if csr:satp[mode] is read-only 0; otherwise, it must be writable.#'''
+zh = '''
+csr::[sum]（permit Supervisor User Memory access）位用于修改 S 模式加载和存储访问虚拟内存时所采用的特权。
+[#norm:mstatus_sum_op]##csr::[sum]=0 时，S 模式访问 U 模式可访问的页（<<sv32pte>> 中 U=1）将产生错误。csr::[sum]=1 时，允许这些访问。##
+[#norm:mstatus_sum_op_no-vm]##基于页的虚拟内存未生效时，csr::[sum] 不起作用。##
+注意，[#norm:mstatus_sum_op_mprv_mpp]##未在 S 模式下执行时通常会忽略 csr::[sum]，但当 csr::[mprv]=1 且 csr::[mpp]=S 时，csr::[sum] __确实__会生效。##
+[#norm:mstatus_sum_rdonly0]##若不支持 S 模式，或 csr:satp[mode] 只读为 0，则 csr::[sum] 只读为 0；否则，该位应可写。##'''

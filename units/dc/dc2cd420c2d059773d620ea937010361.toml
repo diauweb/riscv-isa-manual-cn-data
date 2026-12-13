@@ -1,0 +1,21 @@
+unit_id = "dc2cd420c2d059773d620ea937010361"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+This is a behavior that debug users must be aware of. If they have a
+breakpoint set between an `lr` and `sc` pair, or are stepping through
+such code, the `sc` may never succeed. Fortunately in general use there
+will be very few instructions in such a sequence, and anybody debugging
+it will quickly notice that the reservation is not occurring. The
+solution in that case is to set a breakpoint on the first instruction
+after the `sc` and run to it. A higher level debugger may choose to
+automate this.
+===='''
+zh = '''
+[NOTE]
+====
+调试用户必须注意这一行为。如果在 `lr` 与 `sc` 指令对之间设置了断点，或正在单步执行此类代码，`sc` 可能永远不会成功。幸运的是，通常情况下这类序列中的指令很少，调试此类代码的人会很快注意到保留未建立。此时的解决办法是在 `sc` 之后的第一条指令上设置断点，并运行至该断点。高层调试器可选择将这一过程自动化。
+===='''

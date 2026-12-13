@@ -1,0 +1,19 @@
+unit_id = "d6383206454cd82b459300bbb1dcc6fc"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: This choice of behavior for csr:vl[]=0 reduces implementation
+complexity as it is consistent with other operations on vector
+register state.  For the common case that the source and destination
+scalar operand are the same vector register, this behavior also
+produces the expected result.  For the uncommon case that the source
+and destination scalar operand are in different vector registers, this
+instruction will not copy the source into the destination when csr:vl[]=0.
+However, it is expected that in most of these cases it will be
+statically known that csr:vl[] is not zero.  In other cases, a check for
+csr:vl[]=0 will have to be added to ensure that the source scalar is
+copied to the destination (e.g., by explicitly setting csr:vl[]=1 and
+performing a register-register copy).'''
+zh = '''
+NOTE: 为 csr:vl[]=0 选择此种行为可降低实现复杂度，因为它与其他向量寄存器状态操作一致。对于源标量操作数和目的标量操作数位于同一向量寄存器的常见情形，此行为也能产生预期结果。对于二者位于不同向量寄存器的少见情形，当 csr:vl[]=0 时，该指令不会将源操作数复制到目的操作数。不过，预计这类情形大多可在静态分析时确定 csr:vl[] 不为零。在其他情况下，则需增加对 csr:vl[]=0 的检查，以确保将源标量复制到目的标量（例如，显式设置 csr:vl[]=1 并执行寄存器间复制）。'''

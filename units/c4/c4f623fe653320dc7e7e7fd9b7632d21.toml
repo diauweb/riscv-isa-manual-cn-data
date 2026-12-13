@@ -1,0 +1,20 @@
+unit_id = "c4f623fe653320dc7e7e7fd9b7632d21"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* The encoder may skip any number of most significant identical bits in the U-ADDR/F-ADDR fields. However, it must ensure that if any bits are skipped, then the number of transmitted bits is a multiple of the MDO size. Additionally, the most significant transmitted bit must have the same value as the skipped bits.
+
+* If F-ADDR/U-ADDR field is received by decoder, then the last (most significant) bit of the very last MDO record must be extended up to bit#63 or bit#31 (depending on XLEN of the core). It is like sign-extension, but it is NOT a sign bit.
+
+* This method does NOT require a trace decoder to know what a virtual memory system mode is or if an address is physical or virtual. The decoder must look at the most significant bit of the last MDO in F-ADDR/U-ADDR field and either extend or not.
+
+* Simple implementations may not implement an enable bit and always send full address. Benefits of using it on 32-bit cores is small, so it may not be implemented.'''
+zh = '''
+* 编码器可跳过 U-ADDR/F-ADDR 字段中最高有效端任意数量的连续相同位。但若跳过了任何位，编码器应确保所传输的位数是 MDO 位宽的整数倍。此外，所传输的最高有效位应与被跳过的位具有相同值。
+
+* 解码器接收到 F-ADDR/U-ADDR 字段时，应将最后一个 MDO 记录的最后一位（最高有效位）扩展至第 63 位或第 31 位（取决于处理器核的 XLEN）。这类似于符号扩展，但该位并非符号位。
+
+* 此方法不要求跟踪解码器了解虚拟内存系统采用何种模式，也不要求其判断地址是物理地址还是虚拟地址。解码器应查看 F-ADDR/U-ADDR 字段最后一个 MDO 的最高有效位，并据此确定是否扩展。
+
+* 简单实现可以不设置使能位，并始终发送完整地址。在 32 位处理器核上使用此方法收益很小，因此可以不实现此功能。'''

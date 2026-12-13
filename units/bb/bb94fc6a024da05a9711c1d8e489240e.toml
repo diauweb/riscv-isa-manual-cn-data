@@ -1,0 +1,13 @@
+unit_id = "bb94fc6a024da05a9711c1d8e489240e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:c-fsw_op]#insn:c.fsw[] is an RV32FC-only instruction that stores a single-precision
+floating-point value in floating-point register `_rs2′_` to
+memory. It computes an effective address by adding the _zero_-extended
+offset, scaled by 4, to the base address in register
+`_rs1′_`. It expands to
+insn:fsw[rs2′,offset(rs1′)].#'''
+zh = '''
+[#norm:c-fsw_op]##insn:c.fsw[] 是 RV32FC 专用指令，将浮点寄存器 `_rs2′_` 中的单精度浮点值存储到内存。该指令将经__零__扩展的偏移量乘以 4，再与寄存器 `_rs1′_` 中的基址相加，得到有效地址。它展开为 insn:fsw[rs2′,offset(rs1′)]。##'''

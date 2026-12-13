@@ -1,0 +1,27 @@
+unit_id = "6875790aa2f2246ee7af4b77db8bab16"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. `vl = AVL` if `AVL {le} VLMAX`
+. `ceil(AVL / 2) {le} vl {le} VLMAX` if `AVL < (2 * VLMAX)`
+. `vl = VLMAX` if `AVL {ge} (2 * VLMAX)`
+. Deterministic on any given implementation for same input AVL and VLMAX values
+. These specific properties follow from the prior rules:
+.. `vl = 0` if  `AVL = 0`
+.. `vl > 0` if `AVL > 0`
+.. `vl {le} VLMAX`
+.. `vl {le} AVL`
+.. a value read from `vl` when used as the AVL argument to `vset{i}vl{i}` results in the same
+value in `vl`, provided the resultant VLMAX equals the value of VLMAX at the time that `vl` was read'''
+zh = '''
+. 若 `AVL {le} VLMAX`，则 `vl = AVL`；
+. 若 `AVL < (2 * VLMAX)`，则 `ceil(AVL / 2) {le} vl {le} VLMAX`；
+. 若 `AVL {ge} (2 * VLMAX)`，则 `vl = VLMAX`；
+. 对于任一给定实现，在输入 AVL 和 VLMAX 值相同时，结果具有确定性；
+. 由上述规则可得出以下具体性质：
+.. 若 `AVL = 0`，则 `vl = 0`；
+.. 若 `AVL > 0`，则 `vl > 0`；
+.. `vl {le} VLMAX`；
+.. `vl {le} AVL`；
+.. 将从 `vl` 读取的值用作 `vset{i}vl{i}` 的 AVL 参数时，若所得 VLMAX 等于读取 `vl` 时的 VLMAX 值，则 `vl` 中得到相同的值。'''

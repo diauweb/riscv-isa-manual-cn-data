@@ -1,0 +1,85 @@
+unit_id = "27018aba278c4264470b6a5a86533ec5"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Variable-length instruction sets have long been used to improve code
+density. For example, the IBM Stretch cite:[stretch], developed in the late 1950s, had
+an ISA with 32-bit and 64-bit instructions, where some of the 32-bit
+instructions were compressed versions of the full 64-bit instructions.
+Stretch also employed the concept of limiting the set of registers that
+were addressable in some of the shorter instruction formats, with short
+branch instructions that could only refer to one of the index registers.
+The later IBM 360 architecture cite:[ibm360] supported a simple variable-length
+instruction encoding with 16-bit, 32-bit, or 48-bit instruction formats.
+
+In 1963, CDC introduced the Cray-designed CDC 6600 cite:[cdc6600], a precursor to RISC
+architectures, that introduced a register-rich load-store architecture
+with instructions of two lengths, 15-bits and 30-bits. The later Cray-1
+design used a very similar instruction format, with 16-bit and 32-bit
+instruction lengths.
+
+The initial RISC ISAs from the 1980s all picked performance over code
+size, which was reasonable for a workstation environment, but not for
+embedded systems. Hence, both ARM and MIPS subsequently made versions of
+the ISAs that offered smaller code size by offering an alternative
+16-bit wide instruction set instead of the standard 32-bit wide
+instructions. The compressed RISC ISAs reduced code size relative to
+their starting points by about 25-30%, yielding code that was
+significantly smaller than 80x86. This result surprised some, as their
+intuition was that the variable-length CISC ISA should be smaller than
+RISC ISAs that offered only 16-bit and 32-bit formats.
+
+Since the original RISC ISAs did not leave sufficient opcode space free
+to include these unplanned compressed instructions, they were instead
+developed as complete new ISAs. This meant compilers needed different
+code generators for the separate compressed ISAs. The first compressed
+RISC ISA extensions (e.g., ARM Thumb and MIPS16) used only a fixed
+16-bit instruction size, which gave good reductions in static code size
+but caused an increase in dynamic instruction count, which led to lower
+performance compared to the original fixed-width 32-bit instruction
+size. This led to the development of a second generation of compressed
+RISC ISA designs with mixed 16-bit and 32-bit instruction lengths (e.g.,
+ARM Thumb2, microMIPS, PowerPC VLE), so that performance was similar to
+pure 32-bit instructions but with significant code size savings.
+Unfortunately, these different generations of compressed ISAs are
+incompatible with each other and with the original uncompressed ISA,
+leading to significant complexity in documentation, implementations, and
+software tools support.
+
+Of the commonly used 64-bit ISAs, only PowerPC and microMIPS currently
+supports a compressed instruction format. It is surprising that the most
+popular 64-bit ISA for mobile platforms (ARM v8) does not include a
+compressed instruction format given that static code size and dynamic
+instruction fetch bandwidth are important metrics. Although static code
+size is not a major concern in larger systems, instruction fetch
+bandwidth can be a major bottleneck in servers running commercial
+workloads, which often have a large instruction working set.
+
+Benefiting from 25 years of hindsight, RISC-V was designed to support
+compressed instructions from the outset, leaving enough opcode space for
+RVC to be added as a simple extension on top of the base ISA (along with
+many other extensions). The philosophy of RVC is to reduce code size for
+embedded applications _and_ to improve performance and energy-efficiency
+for all applications due to fewer misses in the instruction cache.
+Waterman shows that RVC fetches 25%-30% fewer instruction bits, which
+reduces instruction cache misses by 20%-25%, or roughly the same
+performance impact as doubling the instruction cache size. cite:[waterman-ms]
+===='''
+zh = '''
+[NOTE]
+====
+长期以来，人们一直使用变长指令集来提高代码密度。例如，20 世纪 50 年代末研制的 IBM Stretch cite:[stretch] 采用包含 32 位和 64 位指令的 ISA，其中一些 32 位指令是完整 64 位指令的压缩版本。Stretch 还采用了限制某些较短指令格式可寻址寄存器集合的做法，其短分支指令只能引用变址寄存器之一。后来的 IBM 360 体系结构 cite:[ibm360] 支持一种简单的变长指令编码，指令格式可为 16 位、32 位或 48 位。
+
+1963 年，CDC 推出了由 Cray 设计的 CDC 6600 cite:[cdc6600]。它是 RISC 体系结构的先驱，采用寄存器丰富的加载-存储体系结构，指令长度有 15 位和 30 位两种。后来的 Cray-1 设计采用了非常相似的指令格式，指令长度为 16 位和 32 位。
+
+20 世纪 80 年代最初的 RISC ISA 都重视性能甚于代码大小。这对工作站环境而言是合理的，但对嵌入式系统则不然。因此，ARM 和 MIPS 随后都推出了相应 ISA 的版本，以另一种 16 位宽指令集替代标准的 32 位宽指令，从而减小程序代码大小。这些压缩 RISC ISA 相较于各自的原版将代码大小减少了约 25%～30%，生成的代码比 80x86 的代码小得多。这一结果令一些人大感意外，因为他们直觉认为，变长 CISC ISA 生成的代码应当比仅提供 16 位和 32 位格式的 RISC ISA 更小。
+
+由于最初的 RISC ISA 没有预留足够的操作码空间来容纳这些计划外的压缩指令，因此只能将其开发为全新的完整 ISA。这意味着编译器需要为独立的压缩 ISA 使用不同的代码生成器。第一批压缩 RISC ISA 扩展（如 ARM Thumb 和 MIPS16）仅采用固定的 16 位指令长度，虽然显著减少了静态代码大小，却增加了动态指令条数，因而性能低于原来采用固定 32 位指令长度的版本。这促成了第二代压缩 RISC ISA 设计的诞生，它们混用 16 位和 32 位指令长度（如 ARM Thumb2、microMIPS、PowerPC VLE），使性能与纯 32 位指令相近，同时显著节省代码空间。遗憾的是，这些不同代际的压缩 ISA 彼此不兼容，也与原始的非压缩 ISA 不兼容，显著增加了文档、实现和软件工具支持的复杂性。
+
+在常用的 64 位 ISA 中，目前只有 PowerPC 和 microMIPS 支持压缩指令格式。鉴于静态代码大小和动态取指带宽都是重要指标，移动平台上最流行的 64 位 ISA（ARM v8）竟然不包含压缩指令格式，令人惊讶。尽管在较大系统中，静态代码大小并非主要问题，但在运行商业工作负载的服务器中，取指带宽可能成为主要瓶颈，因为这类工作负载通常具有很大的指令工作集。
+
+在总结 25 年经验的基础上，RISC-V 从设计之初就支持压缩指令，为基础 ISA 预留了足够的操作码空间，以便在基础 ISA 之上以简单扩展的形式添加 RVC（以及许多其他扩展）。RVC 的设计理念是减少嵌入式应用的代码大小，__同时__通过减少指令缓存缺失来提高所有应用的性能和能效。Waterman 表明，RVC 可使取指的指令位数减少 25%～30%，并使指令缓存缺失减少 20%～25%，其性能影响大致相当于将指令缓存容量加倍。cite:[waterman-ms]
+===='''

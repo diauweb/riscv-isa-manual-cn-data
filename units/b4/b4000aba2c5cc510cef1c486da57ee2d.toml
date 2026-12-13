@@ -1,0 +1,21 @@
+unit_id = "b4000aba2c5cc510cef1c486da57ee2d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The insn:vsha2ch[] version of this instruction uses the two most significant message schedule
+words from the element group in _vs1_
+while the insn:vsha2cl[] version uses the two least significant message schedule words.
+Otherwise, these versions of the instruction are identical.
+Having a high and low version of this instruction typically improves performance when
+interleaving independent hashing operations (i.e., when hashing several files at once).
+===='''
+zh = '''
+[NOTE]
+====
+insn:vsha2ch[] 版本使用 _vs1_ 元素组中最高有效的 2 个消息调度字，而 insn:vsha2cl[] 版本使用最低有效的 2 个消息调度字。
+除此之外，这两个版本完全相同。
+在交错执行相互独立的杂凑运算时（即同时对多个文件进行杂凑运算），提供该指令的高位和低位版本通常能提高性能。
+===='''

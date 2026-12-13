@@ -1,0 +1,65 @@
+unit_id = "197693f535698769f9adf7a10478fc73"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+A consequence of this specification is that an implementation may use
+any translation for an address that was valid at any time since the most
+recent SFENCE.VMA that subsumes that address.
+
+For example, if a leaf PTE is modified and the corresponding virtual address
+is accessed without a subsuming SFENCE.VMA having been executed in between,
+then either the new translation or any older translation since the last
+subsuming SFENCE.VMA was executed will be used.
+It is unpredictable which translation will be chosen from that set, and
+subsequent accesses to the same virtual address might use different
+translations from that set.
+But the behavior of such accesses is otherwise well defined.
+
+This property applies even if the virtual-address width for that translation
+differs from the width currently specified by `satp`.MODE.
+For a given virtual address and ASID, any translation since the last subsuming
+SFENCE.VMA might be used, even if that translation used a virtual address of a
+different width.
+Similarly, for a given virtual address, any global translation since the
+last subsuming SFENCE.VMA might be used, regardless of both ASID and
+virtual-address width.
+
+In a conventional TLB design, it is possible for multiple entries to
+match a single address if, for example, a page is upgraded to a
+superpage without first clearing the original non-leaf PTE’s valid bit
+and executing an SFENCE.VMA with __rs1__=`x0`. In this case, a similar
+remark applies: it is unpredictable whether the old non-leaf PTE or the
+new leaf PTE is used, but the behavior is otherwise well defined.
+
+Another consequence of this specification is that it is generally unsafe
+to update a PTE using a set of stores of a width less than the width of
+the PTE, as it is legal for the implementation to read the PTE at any
+time, including when only some of the partial stores have taken effect.
+
+***
+
+This specification permits the caching of PTEs whose V (Valid) bit is
+clear. Operating systems must be written to cope with this possibility,
+but implementers are reminded that eagerly caching invalid PTEs will
+reduce performance by causing additional page faults.
+===='''
+zh = '''
+[NOTE]
+====
+本规范的一个推论是，实现可使用自最近一次涵盖某地址的 SFENCE.VMA 以来，在任何时刻对该地址有效的任一转换结果。
+
+例如，若修改了某个叶 PTE，而在访问其对应虚拟地址之前并未执行涵盖该地址的 SFENCE.VMA，则会使用新的转换结果，或自上次执行涵盖该地址的 SFENCE.VMA 以来的任一旧转换结果。具体从该集合中选择哪个转换结果无法预测，后续访问同一虚拟地址时可能选用该集合中不同的转换结果。但除此之外，此类访问的行为均有明确定义。
+
+即使某转换结果所用的虚拟地址宽度与 `satp`.MODE 当前规定的宽度不同，此性质仍然适用。对于给定的虚拟地址和 ASID，可能使用自上次涵盖该地址的 SFENCE.VMA 以来的任一转换结果，即使该转换结果使用了不同宽度的虚拟地址。同样，对于给定的虚拟地址，可能使用自上次涵盖该地址的 SFENCE.VMA 以来的任一全局转换结果，无论 ASID 和虚拟地址宽度为何。
+
+在传统的 TLB 设计中，例如，若在未先将原非叶 PTE 的有效位清零并执行 __rs1__=`x0` 的 SFENCE.VMA 的情况下，将页升级为超级页，则可能存在多个表项同时匹配一个地址。此情况下也有类似的说明：无法预测使用旧非叶 PTE 还是新叶 PTE，但除此之外，其行为均有明确定义。
+
+本规范的另一个推论是，用一组宽度小于 PTE 宽度的存储操作更新 PTE 通常并不安全，因为实现在任何时刻读取 PTE 都属于合法行为，包括仅有一部分存储操作已经生效时。
+
+***
+
+本规范允许缓存 V（有效）位已清零的 PTE。操作系统在编写时必须能够应对这种可能性，但也提醒实现者，主动缓存无效 PTE 会因产生额外页错误而降低性能。
+===='''

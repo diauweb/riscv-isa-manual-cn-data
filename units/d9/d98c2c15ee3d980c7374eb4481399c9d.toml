@@ -1,0 +1,22 @@
+unit_id = "d98c2c15ee3d980c7374eb4481399c9d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Trap handlers must be designed to neither enable interrupts nor cause exceptions
+during the phase of handling where the trap handler preserves the critical state
+information required to handle and resume from the trap. An exception or
+interrupt in this critical phase of trap handling may lead to a trap that can
+overwrite such critical state. This could result in the loss of data needed to
+recover from the initial trap. Further, if an exception occurs in the code path
+needed to handle traps, then such a situation may lead to an infinite loop of
+traps. To prevent this, trap handlers must be meticulously designed to identify
+and safely manage exceptions within their operational flow.
+===='''
+zh = '''
+[NOTE]
+====
+在设计陷阱处理程序时，应确保其在保存处理和恢复陷阱所需关键状态信息的阶段，既不使能中断，也不引发异常。在此关键阶段发生异常或中断，可能导致后续陷阱覆盖此类关键状态，进而丢失从初始陷阱恢复所需的数据。此外，若处理陷阱所需的代码路径中发生异常，还可能导致陷阱无休止地重复发生。为防止这种情况，应精心设计陷阱处理程序，以便在其操作流程中识别异常并安全地加以管理。
+===='''

@@ -1,0 +1,20 @@
+unit_id = "4d1f096264a310c2613e35603c0c4801"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+It is always legal to over-fence, e.g., by fencing only based on a
+subset of the bits in _rs1_ and/or _rs2_, and/or by simply treating all
+SFENCE.VMA instructions as having _rs1_=`x0` and/or _rs2_=`x0`. For
+example, simpler implementations can ignore the virtual address in _rs1_
+and the ASID value in _rs2_ and always perform a global fence. The
+choice not to raise an exception when an invalid virtual address is held
+in _rs1_ facilitates this type of simplification.
+===='''
+zh = '''
+[NOTE]
+====
+扩大屏障范围始终合法，例如，仅依据 __rs1__、__rs2__ 或二者中的部分位执行屏障操作，或者直接将所有 SFENCE.VMA 指令都视为 __rs1__=`x0`、__rs2__=`x0` 或二者同时成立。例如，较简单的实现可忽略 __rs1__ 中的虚拟地址和 __rs2__ 中的 ASID 值，始终执行全局屏障。选择在 __rs1__ 中保存无效虚拟地址时不引发异常，有助于实现此类简化。
+===='''

@@ -1,0 +1,20 @@
+unit_id = "0fd4879e643811af91d8e44f4bc7548b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_Because the `sctrstatus` register is updated by hardware, writes should be performed with caution.  If a multi-instruction read-modify-write to `sctrstatus` is performed while CTR is active, and between the read and write a qualified transfer or trap that causes CTR freeze completes, a hardware update could be lost.  Software may wish to ensure that CTR is inactive before performing a read-modify-write, by ensuring that either `sctrstatus`.FROZEN=1, or that the current privilege mode is not enabled for recording._
+
+_When restoring CTR state, `sctrstatus` should be written before CTR entry state is restored.  This ensures that the software writes to logical CTR entries modify the proper physical entries._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__由于 `sctrstatus` 寄存器由硬件更新，写入时需谨慎。若 CTR 处于活动状态时，通过多条指令对 `sctrstatus` 执行读-改-写，且在读取与写入之间，有符合条件的转移完成或导致 CTR 冻结的陷阱完成，则硬件更新可能丢失。软件可能希望在执行读-改-写之前，通过确保 `sctrstatus`.FROZEN=1 或当前特权模式未使能记录，来确保 CTR 处于非活动状态。__
+
+__恢复 CTR 状态时，应先写入 `sctrstatus`，再恢复 CTR 表项状态。这样可确保软件对逻辑 CTR 表项的写入会修改正确的物理表项。__
+===='''

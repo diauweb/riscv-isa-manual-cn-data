@@ -1,0 +1,14 @@
+unit_id = "3ee0a8682c24d59038ebbc6f60883611"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Some CSRs, such as the instructions-retired counter, `instret`, may be
+modified as side effects of instruction execution. In these cases, if a
+CSR access instruction reads a CSR, it reads the value prior to the
+execution of the instruction. If a CSR access instruction writes such a
+CSR, the write is done instead of the increment. In particular, a value
+written to `instret` by one instruction will be the value read by the
+following instruction.'''
+zh = '''
+某些 CSR（例如已退休指令计数器 `instret`）的值可能会在指令执行时因副作用而改变。在这些情况下，若 CSR 访问指令读取某个 CSR，则读取的是该指令执行前的值。若 CSR 访问指令写入此类 CSR，则执行写入，而不执行递增。尤其是，一条指令写入 `instret` 的值，将是紧随其后的指令读取到的值。'''

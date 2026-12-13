@@ -1,0 +1,16 @@
+unit_id = "12ae442fc9a0b35a7dd57c895329d47d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Privileged Spec says that breakpoint exceptions that occur on
+instruction fetches, loads, or stores update the `tval` CSR
+with either zero or the faulting virtual address.  The faulting
+virtual address for an mcontrol trigger with {mcontrol-action}=0 is the
+address being accessed and which caused that trigger to fire.
+If multiple mcontrol triggers are chained then the faulting
+virtual address is the address which caused any of the chained
+triggers to fire.'''
+zh = '''
+特权级规范规定，取指、加载或存储过程中发生的断点异常会将 `tval` CSR 更新为 0 或出错虚拟地址。对于 {mcontrol-action}=0 的 mcontrol 触发器，出错虚拟地址就是正在访问且导致该触发器触发的地址。
+若多个 mcontrol 触发器组成链，则出错虚拟地址是导致链中任一触发器触发的地址。'''

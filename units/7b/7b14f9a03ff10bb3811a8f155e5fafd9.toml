@@ -1,0 +1,8 @@
+unit_id = "7b14f9a03ff10bb3811a8f155e5fafd9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This is caused by the desire to provide compatibility with initial versions of Arm trace. These older versions used these 4 pins to denote idle state. Modern trace probes ignore these signals, but just in case they do not, it is better and safer to provide logic level as above. As `*TRC_CTL*` is not used, it should be tied to 0 on PCB but may be optionally used as an extra external trace trigger (from target to probe).'''
+zh = '''
+这是为了兼容 Arm 跟踪的早期版本。这些旧版本使用这 4 个引脚表示空闲状态。现代跟踪探针会忽略这些信号，但为防某些探针并非如此，按上述方式提供逻辑电平更好、更安全。由于不使用 `*TRC_CTL*`，在 PCB 上宜将其接至 0，但也可选择将其用作额外的外部跟踪触发（从目标端到探针）。'''

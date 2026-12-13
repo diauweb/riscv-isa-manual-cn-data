@@ -1,0 +1,12 @@
+unit_id = "2e266955b960ee89b02eb963516d0095"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The TSR (Trap SRET) bit is a *WARL* field that supports intercepting the
+supervisor exception return instruction, SRET. When TSR=1, attempts to
+execute SRET while executing in S-mode will raise an illegal-instruction
+exception. When TSR=0, this operation is permitted in S-mode. TSR is
+read-only 0 when S-mode is not supported.'''
+zh = '''
+TSR（Trap SRET）位是 *WARL* 字段，支持拦截监管级异常返回指令 SRET。TSR=1 时，在 S 模式下尝试执行 SRET 将引发非法指令异常。TSR=0 时，S 模式下允许执行此操作。不支持 S 模式时，TSR 只读为 0。'''

@@ -1,0 +1,53 @@
+unit_id = "2034654a24fb277484fd737338015759"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[tmexttrigger-hit]] `((hit))`
+a|If this bit is implemented, the hardware sets it when this
+trigger matches. The trigger's user can set or clear it at any
+time. It is used to determine which
+trigger(s) matched.  If the bit is not implemented, it is always 0
+and writing it has no effect.
+a|*WARL*
+a|0
+|[[tmexttrigger-intctl]] `((intctl))`
+a|This optional bit, when set, causes this trigger to fire whenever an attached
+interrupt controller signals a trigger.
+a|*WARL*
+a|0
+|[[tmexttrigger-select]] `((select))`
+a|Selects any combination of up to 16 TM external trigger inputs
+that cause this trigger to fire.
+a|*WARL*
+a|0
+|[[tmexttrigger-action]] `((action))`
+a|The action to take when the trigger fires. The values are explained
+in xref:tab:action[].
+a|*WARL*
+a|0
+|==='''
+zh = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |说明 |访问 |复位
+|[[tmexttrigger-hit]] `((hit))`
+a|若实现此位，则当此触发器匹配时，硬件将其置位。此触发器的用户可随时将其置位或清零。该位用于确定哪些触发器发生了匹配。若未实现此位，则其恒为 0，写入该位不起作用。
+a|*WARL*
+a|0
+|[[tmexttrigger-intctl]] `((intctl))`
+a|此可选位置位时，只要所连接的中断控制器发出触发信号，此触发器就会触发。
+a|*WARL*
+a|0
+|[[tmexttrigger-select]] `((select))`
+a|选择最多 16 个 TM 外部触发器输入的任意组合，用于使此触发器触发。
+a|*WARL*
+a|0
+|[[tmexttrigger-action]] `((action))`
+a|触发器触发时采取的操作。各取值的说明见 xref:tab:action[]。
+a|*WARL*
+a|0
+|==='''

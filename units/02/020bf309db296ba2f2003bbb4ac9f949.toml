@@ -1,0 +1,14 @@
+unit_id = "020bf309db296ba2f2003bbb4ac9f949"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The L bit indicates that the PMP entry is locked, i.e., writes to the
+configuration register and associated address registers are ignored.
+Locked PMP entries remain locked until the hart is reset. If PMP entry
+_i_ is locked, writes to ``pmp``__i__``cfg`` and ``pmpaddr``__i__ are ignored. Additionally, if PMP
+entry _i_ is locked and ``pmp``__i__``cfg.A`` is set
+to TOR, writes to ``pmpaddr``__i__-1 are ignored.'''
+zh = '''
+L 位表示 PMP 表项已锁定，即硬件忽略对配置寄存器和相关地址寄存器的写入。
+锁定的 PMP 表项保持锁定，直至硬件线程复位。若 PMP 表项__i__已锁定，硬件将忽略对 ``pmp``__i__``cfg`` 和 ``pmpaddr``__i__ 的写入。此外，若 PMP 表项__i__已锁定且 ``pmp``__i__``cfg.A`` 设为 TOR，硬件还会忽略对 ``pmpaddr``__i__-1 的写入。'''

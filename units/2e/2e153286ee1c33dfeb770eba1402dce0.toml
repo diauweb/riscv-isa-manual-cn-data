@@ -1,0 +1,19 @@
+unit_id = "2e153286ee1c33dfeb770eba1402dce0"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+{abstractcs-cmderr} inhibits starting a new command to accommodate debuggers
+that, for performance reasons, send several commands to be executed
+in a row without checking {abstractcs-cmderr} in between. They can safely do
+so and check {abstractcs-cmderr} at the end without worrying that one command
+failed but then a later command (which might have depended on the
+previous one succeeding) passed.
+===='''
+zh = '''
+[NOTE]
+====
+{abstractcs-cmderr} 会阻止启动新命令，以兼顾这类调试器：出于性能考虑，它们会连续发送多条命令执行，而不在各命令之间检查 {abstractcs-cmderr}。这些调试器可以安全地这样做，并在末尾检查 {abstractcs-cmderr}，不必担心出现一条命令失败、而后面的命令（可能依赖前一条命令成功）却通过的情况。
+===='''

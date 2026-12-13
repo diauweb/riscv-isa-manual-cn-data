@@ -1,0 +1,13 @@
+unit_id = "921d40f2d0351310174c41b3bb512743"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `WRS.NTO` and `WRS.STO` instructions cause the hart to temporarily stall
+execution in a low-power state as long as the reservation set is valid and no
+pending interrupts, even if disabled, are observed. For `WRS.STO` the stall
+duration is bounded by an implementation defined short timeout. These
+instructions are available in all privilege modes. These instructions are not
+supported in a constrained `LR`/`SC` loop.'''
+zh = '''
+只要保留集有效，且未观察到待处理中断（即使中断处于禁用状态），`WRS.NTO` 和 `WRS.STO` 指令就会使硬件线程的执行在低功耗状态下暂时停顿。对于 `WRS.STO`，停顿时长受实现定义的短超时时间限制。这些指令在所有特权模式下均可用。这些指令不支持在受限的 `LR`/`SC` 循环中使用。'''

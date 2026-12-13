@@ -1,0 +1,18 @@
+unit_id = "9dc52399c7b3fe73d716bda3f612db0b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:pma_mag_op_amo]#If a misaligned AMO accesses a region that does not specify a misaligned
+atomicity granule PMA, or if not all accessed bytes lie within the same
+misaligned atomicity granule, then an exception is raised.#
+[#norm:pma_mag_op_ldst]#For regular loads and stores that access such a region or for which not all
+accessed bytes lie within the same atomicity granule, then either an exception
+is raised, or the access proceeds but is not guaranteed to be atomic.#
+[#norm:pma_mag_exc]#Implementations may raise access-fault exceptions instead of
+address-misaligned exceptions for some misaligned accesses, indicating the
+instruction should not be emulated by a trap handler.#'''
+zh = '''
+[#norm:pma_mag_op_amo]##若非对齐 AMO 访问的区域未指定非对齐原子性粒度 PMA，或者所访问的字节并非全部位于同一个非对齐原子性粒度内，则引发异常。##
+[#norm:pma_mag_op_ldst]##对于访问此类区域的常规加载和存储，或者所访问的字节并非全部位于同一个原子性粒度内的常规加载和存储，要么引发异常，要么继续执行访问但不保证原子性。##
+[#norm:pma_mag_exc]##实现可对某些非对齐访问引发访问故障异常，而非地址非对齐异常，以表明陷阱处理程序不应模拟该指令。##'''

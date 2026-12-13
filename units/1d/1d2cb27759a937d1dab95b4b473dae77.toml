@@ -1,0 +1,9 @@
+unit_id = "1d2cb27759a937d1dab95b4b473dae77"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+For the csr:instret[] counter, most instructions do not affect mode transitions, so for those the behavior is clear: [#norm:instret_non_inhibited]#instructions that retire in a non-inhibited mode increment csr:instret[], and instructions that retire in an inhibited mode do not.#
+There are two types of instructions that can affect a privilege mode change: instructions that cause synchronous exceptions to a more privileged mode, and xRET instructions that return to a less privileged mode. [#norm:instret_exception]#The former are not considered to retire, and hence do not increment csr:instret[].# [#norm:instret_xret]#The latter do retire, and should increment csr:instret[] only if the originating privilege mode is not inhibited.#'''
+zh = '''
+'''

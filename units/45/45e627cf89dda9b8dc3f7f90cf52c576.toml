@@ -1,0 +1,31 @@
+unit_id = "45e627cf89dda9b8dc3f7f90cf52c576"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The insn:lr[]/insn:sc[] sequence can be given acquire semantics by setting the
+_aq_ bit on the insn:lr[] instruction. The insn:lr[]/insn:sc[] sequence can be
+given release semantics by setting the _rl_ bit on the insn:sc[] instruction.
+Assuming suitable mappings for other atomic operations, setting the _aq_ bit on
+the insn:lr[] instruction, and setting the _rl_ bit on the insn:sc[] instruction
+makes the insn:lr[]/insn:sc[] sequence sequentially consistent in the {cpp}
+`memory_order_seq_cst` sense. Such a sequence does not act as a fence for
+ordering ordinary load and store instructions before and after the sequence.
+Specific instruction mappings for other {cpp} atomic operations,
+or stronger notions of sequential consistency, may require both
+bits to be set on either or both of the insn:lr[] or insn:sc[] instruction.
+
+If neither bit is set on either insn:lr[] or insn:sc[], the insn:lr[]/insn:sc[] sequence can be
+observed to occur before or after surrounding memory operations from the
+same RISC-V hart. This can be appropriate when the insn:lr[]/insn:sc[] sequence is
+used to implement a parallel reduction operation.
+===='''
+zh = '''
+[NOTE]
+====
+通过设置 insn:lr[] 指令的 __aq__ 位，可为 insn:lr[]/insn:sc[] 序列赋予获取语义。通过设置 insn:sc[] 指令的 __rl__ 位，可为 insn:lr[]/insn:sc[] 序列赋予释放语义。假设其他原子操作采用合适的映射，设置 insn:lr[] 指令的 __aq__ 位并设置 insn:sc[] 指令的 __rl__ 位，会使 insn:lr[]/insn:sc[] 序列符合 {cpp} `memory_order_seq_cst` 意义上的顺序一致性。此类序列并不充当屏障，不能对其前后的普通加载和存储指令排序。其他 {cpp} 原子操作的具体指令映射，或更强的顺序一致性形式，可能要求在 insn:lr[] 或 insn:sc[] 中的 1 条或 2 条指令上同时设置这两个位。
+
+若 insn:lr[] 和 insn:sc[] 上均未设置这两个位，则可能会观察到 insn:lr[]/insn:sc[] 序列发生在同一 RISC-V 硬件线程周围内存操作之前或之后。将 insn:lr[]/insn:sc[] 序列用于实现并行归约操作时，这种行为可能是合适的。
+===='''

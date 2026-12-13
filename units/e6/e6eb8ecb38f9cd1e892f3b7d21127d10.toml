@@ -1,0 +1,12 @@
+unit_id = "e6eb8ecb38f9cd1e892f3b7d21127d10"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The shadow stack, similar to the regular stack, grows downwards, from
+higher addresses to lower addresses. Each entry on the shadow stack is `XLEN`
+wide and holds the link register value. The csr:ssp[] points to the top of the
+shadow stack, which is the address of the last element stored on the shadow
+stack.'''
+zh = '''
+与常规栈类似，影子栈向下增长，即从较高地址向较低地址增长。影子栈的每个表项宽为 `XLEN` 位，用于保存链接寄存器的值。csr:ssp[] 指向影子栈栈顶，即影子栈上最后存入元素的地址。'''

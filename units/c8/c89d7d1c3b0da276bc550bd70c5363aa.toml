@@ -1,0 +1,14 @@
+unit_id = "c89d7d1c3b0da276bc550bd70c5363aa"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: The csr:vmmv.m[] instruction was previously called csr:vmcpy.m[], but
+with new layout it is more consistent to name as a "mv" because bits
+are copied without interpretation.  The csr:vmcpy.m[] assembler
+pseudoinstruction can be retained for compatibility.  For
+implementations that internally rearrange bits according to EEW, a
+csr:vmmv.m[] instruction with same source and destination can be used as
+idiom to force an internal reformat into a mask vector.'''
+zh = '''
+NOTE: csr:vmmv.m[] 指令此前称为 csr:vmcpy.m[]，但采用新布局后，命名为“mv”更为一致，因为这里仅复制位而不解释其含义。为保持兼容性，可保留 csr:vmcpy.m[] 汇编器伪指令。对于按 EEW 在内部重排各位的实现，可将源寄存器与目的寄存器相同的 csr:vmmv.m[] 指令用作惯用写法，强制在内部重新格式化为掩码向量。'''

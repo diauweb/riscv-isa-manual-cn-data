@@ -1,0 +1,22 @@
+unit_id = "795798dd7096a916d269140ab564912a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The terms in <<mem-dependencies>> work as follows. Instructions
+are said to carry dependencies from their
+source register(s) to their destination register(s) whenever the value
+written into each destination register is a function of the source
+register(s). For most instructions, this means that the destination
+register(s) carry a dependency from all source register(s). However,
+there are a few notable exceptions. In the case of memory instructions,
+the value written into the destination register ultimately comes from
+the memory system rather than from the source register(s) directly, and
+so this breaks the chain of dependencies carried from the source
+register(s). In the case of unconditional jumps, the value written into
+the destination register comes from the current `pc` (which is never
+considered a source register by the memory model), and so likewise, JALR
+(the only jump with a source register) does not carry a dependency from
+_rs1_ to _rd_.'''
+zh = '''
+<<mem-dependencies>> 中的术语含义如下。如果写入每个目的寄存器的值是源寄存器的函数，则称指令将依赖关系从其源寄存器传递到其目的寄存器。对大多数指令而言，这意味着目的寄存器承载来自所有源寄存器的依赖关系。不过，有几个值得注意的例外。对于内存指令，写入目的寄存器的值最终来自内存系统，而不是直接来自源寄存器，因此会中断从源寄存器传递下来的依赖链。对于无条件跳转，写入目的寄存器的值来自当前 `pc`（内存模型从不将其视为源寄存器）；因此，JALR（唯一具有源寄存器的跳转指令）同样不会将依赖关系从 __rs1__ 传递到 __rd__。'''

@@ -1,0 +1,14 @@
+unit_id = "d7ca3166fa19ccbe6982ddbae1f681e1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The complete definition of preserved program order is as follows (and
+note that AMOs are simultaneously both loads and stores): memory
+operation _a_ precedes memory operation _b_ in
+preserved program order (and hence also in the global memory order) if
+_a_ precedes _b_ in program order,
+_a_ and _b_ both access regular main memory
+(rather than I/O regions), and any of the following hold:'''
+zh = '''
+保留程序顺序的完整定义如下（注意，AMO 同时既是加载又是存储）：若 __a__ 在程序顺序中先于 __b__，__a__ 和 __b__ 均访问常规主内存（而非 I/O 区域），且满足以下任一条件，则内存操作 __a__ 在保留程序顺序中先于内存操作 __b__（因而也在全局内存顺序中先于 __b__）：'''

@@ -1,0 +1,17 @@
+unit_id = "5846d34416ef58445fc127e295efac2c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `nf` field encodes how many vector registers to load and store using the NFIELDS encoding (Figure <<fig-nf>>).
+The encoded number of registers must be a power of 2 and the vector
+register numbers must be aligned as with a vector register group,
+otherwise the instruction encoding is reserved.  NFIELDS
+indicates the number of vector registers to transfer, numbered
+successively after the base.  Only NFIELDS values of 1, 2, 4, 8 are
+supported, with other values reserved.  When multiple registers are
+transferred, the lowest-numbered vector register is held in the
+lowest-numbered memory addresses and successive vector register
+numbers are placed contiguously in memory.'''
+zh = '''
+`nf` 字段采用 NFIELDS 编码（图 <<fig-nf>>）指明要加载和存储的向量寄存器数量。编码的寄存器数量应为 2 的幂，向量寄存器编号应按向量寄存器组的要求对齐，否则该指令编码为保留编码。NFIELDS 表示要传送的向量寄存器数量，这些寄存器从基准寄存器开始连续编号。仅支持 NFIELDS 值 1、2、4、8，其他值保留。传送多个寄存器时，编号最小的向量寄存器保存在内存地址最低的位置，后续编号的向量寄存器连续存放于内存中。'''

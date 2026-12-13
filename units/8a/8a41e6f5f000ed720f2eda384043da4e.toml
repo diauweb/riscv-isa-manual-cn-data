@@ -1,0 +1,20 @@
+unit_id = "8a41e6f5f000ed720f2eda384043da4e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The csr::[mprv] (Modify PRiVilege) bit modifies the _effective privilege mode_,
+i.e., the privilege level at which explicit memory accesses execute.
+[#norm:mstatus_mprv_ldst_op]#When csr::[mprv]=0, explicit memory accesses
+behave as normal, using the translation and
+protection mechanisms of the current privilege mode. When csr::[mprv]=1, load
+and store memory addresses are translated and protected, and endianness
+is applied, as though the current privilege mode were set to csr::[mpp].#
+[#norm:mstatus_mprv_inst_xlat_op]#Instruction address-translation and protection are unaffected by the
+setting of csr::[mprv].#
+[#norm:mstatus_mprv_rdonly0_no_umode]#csr::[mprv] is read-only 0 if U-mode is not supported; otherwise, it must be writable.#'''
+zh = '''
+csr::[mprv]（Modify PRiVilege）位用于修改 __有效特权模式__，即显式内存访问执行时采用的特权级别。
+[#norm:mstatus_mprv_ldst_op]##csr::[mprv]=0 时，显式内存访问按正常方式执行，使用当前特权模式的地址转换和保护机制。csr::[mprv]=1 时，对加载和存储的内存地址进行转换和保护，并应用字节序，就如同当前特权模式已设为 csr::[mpp]。##
+[#norm:mstatus_mprv_inst_xlat_op]##指令地址转换和保护不受 csr::[mprv] 设置的影响。##
+[#norm:mstatus_mprv_rdonly0_no_umode]##若不支持 U 模式，csr::[mprv] 只读为 0；否则，该位应可写。##'''

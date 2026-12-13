@@ -1,0 +1,12 @@
+unit_id = "be113f4da58604e7af9aa3d273ae41a4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a debugger writes 1 to {dmcontrol-resumereq}, each selected hart's resume ack bit is
+cleared and each selected, halted hart is sent a resume request. Harts
+respond by resuming, clearing their halted signal, and asserting their
+running signal. At the end of this process the resume ack bit is set.
+These status signals of all selected harts are reflected in {dmstatus-allresumeack}, {dmstatus-anyresumeack}, {dmstatus-allrunning}, and {dmstatus-anyrunning}. Resume requests are ignored by running harts.'''
+zh = '''
+当调试器向 {dmcontrol-resumereq} 写入 1 时，每个选定硬件线程的恢复运行确认位都会清零，并向每个选定且已暂停的硬件线程发送恢复运行请求。硬件线程通过恢复运行、清零其 halted 信号并将 running 信号置有效来响应。此过程结束时，恢复运行确认位置位。所有选定硬件线程的这些状态信号均反映在 {dmstatus-allresumeack}、{dmstatus-anyresumeack}、{dmstatus-allrunning} 和 {dmstatus-anyrunning} 中。运行中的硬件线程忽略恢复运行请求。'''

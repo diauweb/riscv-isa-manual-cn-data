@@ -1,0 +1,94 @@
+unit_id = "265521389adddc74205160a0bfd0d7fe"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+A common operation performed on stacks is to unwind them to support constructs
+like `setjmp`/`longjmp`, C++ exception handling, etc. A program that uses shadow
+stacks must unwind the shadow stack in addition to the stack used to store data.
+The unwind function must verify that it does not accidentally unwind past the
+bounds of the shadow stack. Shadow stacks are expected to be bounded on each end
+using guard pages. A guard page for a stack is a page that is not accessible by
+the process that owns the stack. To detect if the unwind occurs past the bounds
+of the shadow stack, the unwind may be done in maximal increments of 4 KiB,
+testing whether the `ssp` is still pointing to a shadow stack page or has
+unwound into the guard page. The following examples illustrate the use of shadow
+stack instructions to unwind a shadow stack. This example assumes that the
+`setjmp` function itself does not push on to the shadow stack (being a leaf
+function, it is not required to).
+
+[source,c]
+----
+setjmp() {
+    :
+    :
+    // read and save the shadow stack pointer to jmp_buf
+    asm("ssrdp %0" : "=r"(cur_ssp):);
+    jmp_buf->saved_ssp = cur_ssp;
+    :
+    :
+}
+longjmp() {
+    :
+    // Read current shadow stack pointer and
+    // compute number of call frames to unwind
+    asm("ssrdp %0" : "=r"(cur_ssp):);
+    // Skip the unwind if backward-edge CFI not active
+    asm("beqz %0, back_cfi_not_active" : "=r"(cur_ssp):);
+    // Unwind the frames in a loop
+    while ( jmp_buf->saved_ssp > cur_ssp ) {
+        // advance by a maximum of 4K at a time to avoid
+        // unwinding past bounds of the shadow stack
+        cur_ssp = ( (jmp_buf->saved_ssp - cur_ssp) >= 4096 ) ?
+                  (cur_ssp + 4096) : jmp_buf->saved_ssp;
+        asm("csrw ssp, %0" : :  "r" (cur_ssp));
+        // Test if unwound past the shadow stack bounds
+        asm("sspush x5");
+        asm("sspopchk x5");
+    }
+back_cfi_not_active:
+    :
+}
+----
+===='''
+zh = '''
+[NOTE]
+====
+对栈的常见操作是栈展开，以支持 `setjmp`/`longjmp`、C++ 异常处理等结构。使用影子栈的程序除展开用于存储数据的栈外，还应展开影子栈。展开函数应确认不会意外展开越过影子栈的边界。影子栈两端预期使用保护页限定边界。栈的保护页是指拥有该栈的进程无法访问的页面。为检测展开是否越过影子栈的边界，可按每次至多 4 KiB 的步长展开，并测试 `ssp` 是否仍指向影子栈页面，或是否已展开到保护页中。以下示例说明了如何使用影子栈指令展开影子栈。本示例假定 `setjmp` 函数本身不向影子栈压入数据（作为叶函数，它无须这样做）。
+
+[source,c]
+----
+setjmp() {
+    :
+    :
+    // 读取影子栈指针并保存到 jmp_buf
+    asm("ssrdp %0" : "=r"(cur_ssp):);
+    jmp_buf->saved_ssp = cur_ssp;
+    :
+    :
+}
+longjmp() {
+    :
+    // 读取当前影子栈指针并
+    // 计算需展开的调用帧数
+    asm("ssrdp %0" : "=r"(cur_ssp):);
+    // 若后向边 CFI 未激活，则跳过展开
+    asm("beqz %0, back_cfi_not_active" : "=r"(cur_ssp):);
+    // 循环展开各帧
+    while ( jmp_buf->saved_ssp > cur_ssp ) {
+        // 每次最多前进 4K，以避免
+        // 展开越过影子栈的边界
+        cur_ssp = ( (jmp_buf->saved_ssp - cur_ssp) >= 4096 ) ?
+                  (cur_ssp + 4096) : jmp_buf->saved_ssp;
+        asm("csrw ssp, %0" : :  "r" (cur_ssp));
+        // 测试是否已展开越过影子栈的边界
+        asm("sspush x5");
+        asm("sspopchk x5");
+    }
+back_cfi_not_active:
+    :
+}
+----
+===='''

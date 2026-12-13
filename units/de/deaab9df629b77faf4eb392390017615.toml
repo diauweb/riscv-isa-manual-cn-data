@@ -1,0 +1,17 @@
+unit_id = "deaab9df629b77faf4eb392390017615"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The page-based G-stage address translation scheme for RV32, Sv32x4, is
+defined to support a 34-bit guest physical address so that an RV32
+hypervisor need not be limited in its ability to virtualize real 32-bit
+RISC-V machines, even those with 33-bit or 34-bit physical addresses.
+This may include the possibility of a machine virtualizing itself, if it
+happens to use 33-bit or 34-bit physical addresses. Multiplying the size
+and alignment of the root page table by a factor of four is the cheapest
+way to extend Sv32 to cover a 34-bit address. The possible wastage of
+12 KiB for an unnecessarily large root page table is expected to be of
+negligible consequence for most (maybe all) real uses.'''
+zh = '''
+为 RV32 定义的基于页的 G 阶段地址转换方案 Sv32x4 支持 34 位客户机物理地址，因此，RV32 虚拟机监控器在虚拟化真实的 32 位 RISC-V 机器时，其能力不必受到限制，即使这些机器具有 33 位或 34 位物理地址也不例外。如果机器恰好使用 33 位或 34 位物理地址，这还可能包括机器对自身进行虚拟化。将根页表的大小和对齐要求均扩大为 4 倍，是扩展 Sv32 以覆盖 34 位地址成本最低的方法。因根页表过大而不必要地浪费 12 KiB，预计对大多数（也许是全部）实际用途的影响都可忽略不计。'''

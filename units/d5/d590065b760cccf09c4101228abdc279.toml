@@ -1,0 +1,15 @@
+unit_id = "d590065b760cccf09c4101228abdc279"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Because the ecall is known to the hart's fetch unit and can be
+predicted, it may be possible for block 2 to occur the cycle after block
+1. However, it is reasonable to assume that the other exception or
+interrupt will not be predictable, and as a result there will be several
+cycles between blocks 2 and 3, which will allow the encoder to 'catch
+up'. It is recommended that encoders implement sufficient elastic
+buffering to handle this case, and if for some reason the elastic buffer
+overflows, it should issue a support packet indicating trace lost.'''
+zh = '''
+由于硬件线程的取指单元能够识别并预测 ecall，块 2 可能紧随块 1，在下一周期出现。但是，可以合理假设其他异常或中断无法预测，因此块 2 与块 3 之间会有若干个周期，使编码器能够“赶上进度”。编码器宜实现足够的弹性缓冲来处理这种情况；若弹性缓冲区因某种原因溢出，则宜发出指示跟踪丢失的支持数据包。'''

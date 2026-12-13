@@ -1,0 +1,20 @@
+unit_id = "4fd1a18d204915001a22292c8bc47731"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_Requiring intervening modes to be enabled for external traps simplifies software management of CTR.  Consider a scenario where S-mode software is configuring CTR for U-mode contexts A and B, such that external traps (to any mode) are enabled for A but not for B.  When switching between the two contexts, S-mode can simply toggle `sctrctl`.STE, rather than requiring a trap to M-mode to additionally toggle `mctrctl`.MTE._
+
+_This method does not provide the flexibility to record external traps to a more privileged mode but not to all intervening mode(s).  Because it is expected that profiling tools generally wish to observe all external traps or none, this is not considered a meaningful limitation._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__要求中间模式也使能外部陷阱，可简化 CTR 的软件管理。考虑如下场景：S 模式软件为 U 模式上下文 A 和 B 配置 CTR，其中 A 使能了外部陷阱（可陷入任何模式），而 B 未使能。在两个上下文之间切换时，S 模式软件只需切换 `sctrctl`.STE，而无须陷入 M 模式来额外切换 `mctrctl`.MTE。__
+
+__此方法无法灵活地记录陷入某个特权级更高模式的外部陷阱，而不记录陷入所有中间模式的外部陷阱。由于预计性能剖析工具通常希望观察全部外部陷阱或完全不观察，因此这不构成实质性限制。__
+===='''

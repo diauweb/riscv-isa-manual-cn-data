@@ -1,0 +1,19 @@
+unit_id = "462bf0ee6b88d818f6930ada4b4417db"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This approach can be extended to cope with small sections of
+deterministically dynamic code by arranging for the decoder to request
+instruction memory from the target. Memory lookups generally lead to a
+prohibitive reduction in performance, although they are suitable for
+examining modest jump tables, such as the exception/interrupt vector
+pointers of an operating system which may be adjusted at boot up and
+when services are registered. Both static and dynamically linked
+programs can be traced using this approach. Statically linked programs
+are straightforward as they generally operate in a known address space,
+often mapping directly to physical memory. Dynamically linked programs
+require the debugger to keep track of memory allocation operations using
+either trace or stop-mode debugging.'''
+zh = '''
+通过让解码器向目标端请求指令内存的内容，可以扩展此方法，以处理少量以确定性方式动态变化的代码。内存查询通常会大幅降低性能，令人难以接受，但它适合检查规模不大的跳转表，例如操作系统的异常/中断向量指针；这些指针可能在启动时和登记服务时进行调整。静态链接程序和动态链接程序均可使用这种方法进行跟踪。静态链接程序的处理较为直接，因为它们通常在已知地址空间中运行，且往往直接映射到物理内存。动态链接程序则要求调试器利用跟踪或停止模式调试来跟踪内存分配操作。'''

@@ -1,0 +1,18 @@
+unit_id = "9f6db97a794e3ad5154041217e721c73"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Existing conditional branch instructions, such as insn:beq[] and insn:bne[],
+compare two integer registers.
+When a branch compares against a constant, software must otherwise materialize
+that constant in an integer register before branching, which can increase
+register pressure and potentially cause register spills and reloads.
+===='''
+zh = '''
+[NOTE]
+====
+现有的条件分支指令（如 insn:beq[] 和 insn:bne[]）比较两个整数寄存器。若分支要与常量比较，软件原本必须先将该常量装入整数寄存器，再执行分支，这会增加寄存器压力，并可能导致寄存器换出和重新加载。
+===='''

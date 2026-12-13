@@ -1,0 +1,15 @@
+unit_id = "5cfbdf6b88abd233b11734e8b79eb2d4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The csr::[mxr] (Make eXecutable Readable) bit modifies the privilege with which loads access virtual memory.
+[#norm:mstatus_mxr_op]#When csr::[mxr]=0, only loads from pages marked readable (R=1 in <<sv32pte>>) will succeed.
+When csr::[mxr]=1, loads from pages marked either readable or executable (R=1 or
+X=1) will succeed.
+csr::[mxr] only affects loads whose effective privilege mode is less than M.#
+[#norm:mstatus_mxr_rdonly0_no_smode]#csr::[mxr] is read-only 0 if S-mode is not supported or if csr:satp[mode] is read-only 0; otherwise, it must be writable.#'''
+zh = '''
+csr::[mxr]（Make eXecutable Readable）位用于修改加载访问虚拟内存时所采用的特权。
+[#norm:mstatus_mxr_op]##csr::[mxr]=0 时，只有从标记为可读的页（<<sv32pte>> 中 R=1）加载才会成功。csr::[mxr]=1 时，从标记为可读或可执行的页（R=1 或 X=1）加载均会成功。csr::[mxr] 仅影响有效特权模式低于 M 模式的加载。##
+[#norm:mstatus_mxr_rdonly0_no_smode]##若不支持 S 模式，或 csr:satp[mode] 只读为 0，则 csr::[mxr] 只读为 0；否则，该位应可写。##'''

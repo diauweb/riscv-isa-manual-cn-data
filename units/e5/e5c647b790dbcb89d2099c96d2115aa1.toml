@@ -1,0 +1,17 @@
+unit_id = "e5c647b790dbcb89d2099c96d2115aa1"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+Only in contrived scenarios will a given memory-management data
+structure be interpreted as both little-endian and big-endian. In
+practice, SBE will only be changed at runtime on world switches, in
+which case neither the old nor new memory-management data structure will
+be reinterpreted in a different endianness. In this case, no additional
+SFENCE.VMA is necessary, beyond what would ordinarily be required for a
+world switch.
+===='''
+zh = '''
+'''

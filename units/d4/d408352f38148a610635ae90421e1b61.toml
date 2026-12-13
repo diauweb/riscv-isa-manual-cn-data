@@ -1,0 +1,31 @@
+unit_id = "d408352f38148a610635ae90421e1b61"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Sign extension is one of the most critical operations on immediates
+(particularly for XLEN>32), and in RISC-V the sign bit for
+all immediates is always held in bit 31 of the instruction to allow
+sign extension to proceed in parallel with instruction decoding.
+
+Although more complex implementations might have separate adders for
+branch and jump calculations and so would not benefit from keeping the
+location of immediate bits constant across types of instruction, we
+wanted to reduce the hardware cost of the simplest implementations. By
+rotating bits in the instruction encoding of B and J immediates instead
+of using dynamic hardware multiplexers to multiply the immediate by 2, we
+reduce instruction signal fanout and immediate multiplexer costs by around a
+factor of 2. The scrambled immediate encoding will add negligible time
+to static or ahead-of-time compilation. For dynamic generation of
+instructions, there is some small additional overhead, but the most
+common short forward branches have straightforward immediate encodings.
+===='''
+zh = '''
+[NOTE]
+====
+对立即数而言，符号扩展是最关键的操作之一（尤其是 XLEN>32 时）。在 RISC-V 中，所有立即数的符号位始终保存在指令的第 31 位，使符号扩展能与指令译码并行进行。
+
+尽管更复杂的实现可能分别为分支和跳转计算设置加法器，因而不会因不同类型指令的立即数位保持位置不变而获益，但我们希望降低最简单实现的硬件成本。通过循环移动 B 和 J 型立即数的指令编码位，而不是使用动态硬件多路复用器将立即数乘以 2，指令信号扇出和立即数多路复用器成本约降低一半。这种打乱的立即数编码给静态编译或预编译增加的时间可忽略不计。动态生成指令会产生少量额外开销，但最常见的短前向分支具有简单直接的立即数编码。
+===='''

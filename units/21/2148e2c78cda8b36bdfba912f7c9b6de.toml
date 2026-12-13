@@ -1,0 +1,23 @@
+unit_id = "2148e2c78cda8b36bdfba912f7c9b6de"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+Normally, only reset sequences will explicitly set the NMIE bit.
+
+***
+
+That the NMIE bit is settable does not suffice to support the nesting of
+RNMIs. To support this feature in a direct manner would have required
+allowing software to clear the NMIE bit—a design choice that would have
+contravened the concept of non-maskability.
+
+Software that wishes to minimize the latency until the next RNMI is
+taken can follow the top-half/bottom-half model, where the RNMI handler
+itself only enqueues a task to a task queue then returns. The bulk of
+the interrupt servicing is performed later, with RNMIs enabled.
+===='''
+zh = '''
+'''

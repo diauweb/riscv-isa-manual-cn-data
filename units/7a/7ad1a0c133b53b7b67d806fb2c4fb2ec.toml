@@ -1,0 +1,30 @@
+unit_id = "7ad1a0c133b53b7b67d806fb2c4fb2ec"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. all program-order-previous `fence` instructions with `.sr` and `.pw`
+set are finished;
+. for every program-order-previous `fence` instruction, _f_,
+with `.sr` and `.pr` set, and `.pw` not set, if _f_ is not
+finished then all load instructions that are program-order-before
+_f_ are entirely satisfied;
+. for every program-order-previous `fence.tso` instruction,
+_f_, that is not finished, all load instructions that are
+program-order-before _f_ are entirely satisfied;
+. if _i_ is a load-acquire-RCsc, all program-order-previous
+store-releases-RCsc are finished;
+. if _i_ is a load-acquire-release, all
+program-order-previous instructions are finished;
+. all non-finished program-order-previous load-acquire instructions are
+entirely satisfied; and
+. all program-order-previous store-acquire-release instructions are
+finished;'''
+zh = '''
+. 程序顺序中先前所有 `.sr` 和 `.pw` 均置位的 `fence` 指令均已结束；
+. 对于程序顺序中先前每条 `.sr` 和 `.pr` 置位而 `.pw` 未置位的 `fence` 指令 _f_，若 _f_ 尚未结束，则程序顺序中位于 _f_ 之前的所有加载指令均已完全满足；
+. 对于程序顺序中先前每条尚未结束的 `fence.tso` 指令 _f_，程序顺序中位于 _f_ 之前的所有加载指令均已完全满足；
+. 若 _i_ 是 RCsc 获取加载，则程序顺序中先前的所有 RCsc 释放存储均已结束；
+. 若 _i_ 是获取-释放加载，则程序顺序中先前的所有指令均已结束；
+. 程序顺序中先前所有尚未结束的获取加载指令均已完全满足；以及
+. 程序顺序中先前的所有获取-释放存储指令均已结束；'''

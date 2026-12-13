@@ -1,0 +1,15 @@
+unit_id = "1c3fc9f876cfa9229fa36cee9122575e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A _write_ pseudoinstruction (`0x00002020` or `0x00003020`) is used for
+the case that the machine is attempting automatically to update bits A
+and/or D in VS-level page tables. All other implicit memory accesses for
+VS-stage address translation will be reads. If a machine never
+automatically updates bits A or D in VS-level page tables (leaving this
+to software), the _write_ case will never arise. The fact that such a
+page table update must actually be atomic, not just a simple write, is
+ignored for the pseudoinstruction.'''
+zh = '''
+当机器尝试自动更新 VS 级页表中的 A 位、D 位或二者时，使用 __写入__ 伪指令（`0x00002020` 或 `0x00003020`）。VS 阶段地址转换的所有其他隐式内存访问均为读取。若机器从不自动更新 VS 级页表中的 A 位或 D 位（而将此项工作交给软件），则不会出现 __写入__ 情况。伪指令不考虑此类页表更新实际上必须具有原子性、而非仅是简单写入这一事实。'''

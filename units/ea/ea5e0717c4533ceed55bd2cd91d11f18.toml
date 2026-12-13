@@ -1,0 +1,15 @@
+unit_id = "ea5e0717c4533ceed55bd2cd91d11f18"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If the Sscofpmf extension is implemented, bits `mip`.LCOFIP and `mie`.LCOFIE
+are the interrupt-pending and interrupt-enable bits for local counter-overflow
+interrupts.
+LCOFIP is read-write in `mip` and reflects the occurrence of a local
+counter-overflow overflow interrupt request resulting from any of the
+`mhpmevent__n__`.OF bits being set.
+If the Sscofpmf extension is not implemented, `mip`.LCOFIP and `mie`.LCOFIE are
+read-only zeros.'''
+zh = '''
+若实现 Sscofpmf 扩展，`mip`.LCOFIP 和 `mie`.LCOFIE 位分别是本地计数器溢出中断的中断待处理位和中断使能位。LCOFIP 在 `mip` 中可读写，并反映本地计数器溢出中断请求的发生；该请求由任一 `mhpmevent__n__`.OF 位置位引起。若未实现 Sscofpmf 扩展，`mip`.LCOFIP 和 `mie`.LCOFIE 均为只读 0。'''

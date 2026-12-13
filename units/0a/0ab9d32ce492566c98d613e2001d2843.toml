@@ -1,0 +1,12 @@
+unit_id = "0ab9d32ce492566c98d613e2001d2843"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Four round keys are read in as a 4-element group from `vs2`. Each of the next four round keys are generated
+by iteratively XORing the last three round keys with a constant that is indexed by the Round Group Number,
+performing a byte-wise substitution, and then performing XORs between rotated versions of this value
+and the corresponding current round key.'''
+zh = '''
+从 `vs2` 中以 4 元素组的形式读入 4 个轮密钥。
+通过以下迭代过程生成接下来的 4 个轮密钥：将最近 3 个轮密钥与由轮组编号索引的常数进行异或，执行逐字节替换，然后将该值的各个循环移位版本与对应的当前轮密钥进行异或。'''

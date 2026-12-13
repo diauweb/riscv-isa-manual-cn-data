@@ -1,0 +1,12 @@
+unit_id = "227ae2758ad93bf7f4a505382ee709bf"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: In particular, all XLEN bits of the register csr:vtype[] argument to
+the insn:vsetvl[] instruction must be checked.  Implementations cannot
+ignore fields they do not implement. All bits must be checked to
+ensure that new code assuming unsupported vector features in csr:vtype[]
+traps instead of executing incorrectly on an older implementation.'''
+zh = '''
+NOTE: 特别是，应检查作为 insn:vsetvl[] 指令参数的 csr:vtype[] 寄存器的全部 XLEN 位。实现不能忽略自身未实现的字段。应检查所有位，以确保新代码在 csr:vtype[] 中指定不受支持的向量特性时会触发陷阱，而不是在旧实现上错误执行。'''

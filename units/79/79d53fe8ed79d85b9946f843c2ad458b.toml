@@ -1,0 +1,13 @@
+unit_id = "79d53fe8ed79d85b9946f843c2ad458b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Idempotency PMAs describe whether reads and writes to an address region
+are idempotent. [#norm:pma_idp_mm]#Main memory regions are assumed to be idempotent.#
+For I/O regions, idempotency on reads and writes can be specified separately
+(e.g., reads are idempotent but writes are not). [#norm:pma_idp_no_spec]#If accesses are
+non-idempotent, i.e., there is potentially a side effect on any read or
+write access, then speculative or redundant accesses must be avoided.#'''
+zh = '''
+幂等性 PMA 描述对地址区域的读取和写入是否幂等。[#norm:pma_idp_mm]##主内存区域假定为幂等。##对于 I/O 区域，可分别指定读取和写入的幂等性（例如，读取具有幂等性，而写入不具有）。[#norm:pma_idp_no_spec]##若访问具有非幂等性，即任何读取或写入访问都可能产生副作用，则应避免推测或冗余访问。##'''

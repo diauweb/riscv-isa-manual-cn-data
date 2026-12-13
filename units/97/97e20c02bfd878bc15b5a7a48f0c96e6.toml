@@ -1,0 +1,36 @@
+unit_id = "97e20c02bfd878bc15b5a7a48f0c96e6"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Capturing the faulting instruction in `mtval` reduces the overhead of
+instruction emulation, potentially avoiding several partial instruction
+loads if the instruction is misaligned, and likely data cache misses or
+slow uncached accesses when loads are used to fetch the instruction into
+a data register. There is also a problem of atomicity if another agent
+is manipulating the instruction memory, as might occur in a dynamic
+translation system.
+
+A requirement is that the entire instruction (or at least the first
+MXLEN bits) are fetched into `mtval` before taking the trap. This should
+not constrain implementations, which would typically fetch the entire
+instruction before attempting to decode the instruction, and avoids
+complicating software handlers.
+
+A value of zero in `mtval` signifies either that the feature is not
+supported, or an illegal zero instruction was fetched. A load from the
+instruction memory pointed to by `mepc` can be used to distinguish these
+two cases (or alternatively, the system configuration information can be
+interrogated to install the appropriate trap handling before runtime).
+===='''
+zh = '''
+[NOTE]
+====
+在 `mtval` 中捕获出错指令可降低指令模拟的开销：若指令非对齐，可能避免多次加载指令片段；若通过加载将指令取入数据寄存器，还很可能避免数据缓存缺失或缓慢的非缓存访问。此外，若另一个代理正在修改指令内存，还会出现原子性问题，动态翻译系统就可能发生这种情况。
+
+一项要求是，在触发陷阱之前，必须已将整条指令（或至少前 MXLEN 位）取入 `mtval`。这通常不会约束实现，因为实现通常会在尝试译码前取入整条指令；这一要求还避免使软件处理程序复杂化。
+
+`mtval` 中的值为零表示不支持此功能，或者取到了一条非法的全零指令。从 `mepc` 指向的指令内存加载，可区分这两种情况（或者，也可查询系统配置信息，以便在运行前安装合适的陷阱处理例程）。
+===='''

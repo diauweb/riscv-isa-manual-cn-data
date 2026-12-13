@@ -1,0 +1,18 @@
+unit_id = "5b375f9f7bca912500acd9ef9a20a541"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:lr_reservation_set_size]#An implementation can register an arbitrarily large reservation set on
+each insn:lr[], provided the reservation set includes all bytes of the
+addressed data word or doubleword.# [#norm:sc_pairs_latest_lr]#An insn:sc[] can only pair with the most
+recent insn:lr[] in program order.# [#norm:sc_success_conditions]#An insn:sc[] may succeed only if no store from
+another hart to the reservation set can be observed to have occurred
+between the insn:lr[] and the insn:sc[], and if there is no other insn:sc[] between the
+insn:lr[] and itself in program order.# [#norm:sc_device_write_failure]#An insn:sc[] may succeed only if no write from a
+device other than a hart to the bytes accessed by the insn:lr[] instruction can
+be observed to have occurred between the insn:lr[] and insn:sc[].# Note this insn:lr[] might
+have had a different effective address and data size, but reserved the
+insn:sc[]'s address as part of the reservation set.'''
+zh = '''
+[#norm:lr_reservation_set_size]##实现在每次执行 insn:lr[] 时能登记任意大的保留集，前提是保留集包含所寻址数据字或双字的全部字节。##[#norm:sc_pairs_latest_lr]##insn:sc[] 只能与程序顺序中最近的 insn:lr[] 配对。##[#norm:sc_success_conditions]##只有在 insn:lr[] 和 insn:sc[] 之间未观察到其他硬件线程对保留集的存储操作发生，且程序顺序中该 insn:lr[] 与此 insn:sc[] 之间不存在其他 insn:sc[] 时，此 insn:sc[] 才可成功。##[#norm:sc_device_write_failure]##只有在 insn:lr[] 与 insn:sc[] 之间未观察到硬件线程之外的设备对 insn:lr[] 指令所访问字节的写入发生时，insn:sc[] 才可成功。##注意，该 insn:lr[] 可能具有不同的有效地址和数据大小，但已将 insn:sc[] 的地址纳入保留集。'''

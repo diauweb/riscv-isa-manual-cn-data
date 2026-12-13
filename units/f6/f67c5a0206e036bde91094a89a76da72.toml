@@ -1,0 +1,15 @@
+unit_id = "f67c5a0206e036bde91094a89a76da72"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Sometimes the program waiting on a memory update may also need to carry out a
+task at a future time or otherwise place an upper bound on the wait. To support
+such use cases a second instruction [#norm:Zawrs_wrs-sto_stall_duration]#insn:wrs.sto[] (WRS-with-short-timeout) is
+provided that works like insn:wrs.nto[] but bounds the stall duration to an
+implementation-defined short timeout such that the stall is terminated on the
+timeout if no other conditions have occurred to terminate the stall.# The
+program using this instruction may then determine if its deadline has been
+reached.'''
+zh = '''
+等待内存更新的程序有时还需要在将来的某个时刻执行任务，或以其他方式为等待设置上限。[#norm:Zawrs_wrs-sto_stall_duration]##为支持此类使用场景，还提供了第二条指令 insn:wrs.sto[]（WRS 短超时）。该指令的工作方式与 insn:wrs.nto[] 类似，但停顿时长受实现定义的短超时时间限制；若未发生其他可终止停顿的条件，则在超时后终止停顿。##使用该指令的程序随后可确定是否已到达其截止期限。'''

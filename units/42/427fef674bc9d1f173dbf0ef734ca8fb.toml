@@ -1,0 +1,17 @@
+unit_id = "427fef674bc9d1f173dbf0ef734ca8fb"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Indirect and direct calls are recorded as normal
+* Function returns pop the most recent call, by decrementing the WRPTR then invalidating the WRPTR entry (by setting ctrsource.V=0).  As a result, logical entry 0 is invalidated and moves to logical entry depth-1, while logical entries 1..depth-1 move to 0..depth-2.
+* Co-routine swaps affect both a return and a call. Logical entry 0 is
+overwritten, and WRPTR is not modified.
+* Other transfer types are inhibited
+* Transfer type filtering bits (`__x__ctrctl`[47:32]) and external trap enable bits (`__x__ctrctl`.__x__TE) are ignored'''
+zh = '''
+* 间接调用和直接调用按常规记录；
+* 函数返回会弹出最近一次调用：先将 WRPTR 减 1，再使 WRPTR 指向的记录项无效（通过设置 ctrsource.V=0）。因此，逻辑记录项 0 会失效并移至逻辑记录项 depth-1，而逻辑记录项 1..depth-1 会移至 0..depth-2；
+* 协程交换同时涉及一次返回和一次调用。覆写逻辑记录项 0，且不修改 WRPTR；
+* 不记录其他转移类型；
+* 忽略转移类型过滤位（`__x__ctrctl`[47:32]）和外部陷阱使能位（`__x__ctrctl`.__x__TE）。'''

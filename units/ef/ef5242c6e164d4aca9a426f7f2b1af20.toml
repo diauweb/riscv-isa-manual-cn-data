@@ -1,0 +1,12 @@
+unit_id = "ef5242c6e164d4aca9a426f7f2b1af20"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This bit is encoded so that most of the time it will take the same value
+as the MSB of the *address* field, and will therefore compress away,
+having no impact on the encoding efficiency. It is required in order to
+cover the case where an address is reported as a result of a
+notification request, signalled by setting the *trigger[2]* input to 1.'''
+zh = '''
+对此位编码时，使其大多数时间与 *address* 字段的最高有效位取值相同，因而可在压缩时消除，不影响编码效率。需要此位来处理以下情况：通过将 *trigger[2]* 输入置为 1 发出通知请求，并因此报告地址。'''

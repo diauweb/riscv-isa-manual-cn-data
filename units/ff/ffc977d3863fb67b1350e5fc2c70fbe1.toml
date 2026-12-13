@@ -1,0 +1,25 @@
+unit_id = "ffc977d3863fb67b1350e5fc2c70fbe1"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* An invalidate operation makes data from store operations performed by a set of
+  non-coherent agents visible to the set of coherent agents at a point common to
+  both sets by deallocating all copies of a cache block from the set of coherent
+  caches up to that point
+
+* A clean operation makes data from store operations performed by the set of
+  coherent agents visible to a set of non-coherent agents at a point common to
+  both sets by performing a write transfer of a copy of a cache block to that
+  point provided a coherent agent performed a store operation that modified the
+  data in the cache block since the previous invalidate, clean, or flush
+  operation on the cache block
+
+* A flush operation atomically performs a clean operation followed by an
+  invalidate operation'''
+zh = '''
+* 使无效操作在两个集合共有的某个点上，使非一致性代理集合执行存储操作所产生的数据对一致性代理集合可见，其实现方式是解除分配一致性缓存集合中截至该点的一个缓存块的所有副本
+
+* 清理操作通过将缓存块的一个副本写传输至两个集合共有的某个点，使一致性代理集合执行存储操作所产生的数据在该点对非一致性代理集合可见；前提是自上一次对该缓存块执行使无效、清理或冲刷操作以来，某个一致性代理执行了修改该缓存块中数据的存储操作
+
+* 冲刷操作以原子方式先执行清理操作，再执行使无效操作'''

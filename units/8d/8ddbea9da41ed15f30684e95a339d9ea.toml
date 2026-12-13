@@ -1,0 +1,25 @@
+unit_id = "8ddbea9da41ed15f30684e95a339d9ea"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+For most purposes, it is simpler to think of the shared memory as an
+array, i.e., a map from memory locations to memory store operation
+slices, where each memory location is mapped to a one-byte slice of the
+most recent memory store operation to that location. However, this
+abstraction is not detailed enough to properly handle the `sc`
+instruction. The RVWMO <<ax-atom, Atomicity Axiom>> allows store operations from the same hart as the
+`sc` to intervene between the store operation of the `sc` and the store
+operations the paired `lr` read from. To allow such store operations to
+intervene, and forbid others, the array abstraction must be extended to
+record more information. Here, we use a list as it is very simple, but a
+more efficient and scalable implementations should probably use
+something better.
+===='''
+zh = '''
+[NOTE]
+====
+在多数情况下，将共享内存简单地视为一个数组更方便，即从内存位置到内存存储操作片段的映射，其中每个内存位置都映射到最近一次面向该位置的内存存储操作中的一个字节片段。然而，这种抽象不够详细，无法妥善处理 `sc` 指令。RVWMO 的 <<ax-atom, 原子性公理>>允许与 `sc` 位于同一硬件线程的存储操作，插入 `sc` 的存储操作与配对 `lr` 的读取来源存储操作之间。为允许此类存储操作介入并禁止其他存储操作介入，必须扩展数组抽象以记录更多信息。这里采用列表是因为它非常简单，但更高效且可扩展的实现大概需要采用更好的方案。
+===='''

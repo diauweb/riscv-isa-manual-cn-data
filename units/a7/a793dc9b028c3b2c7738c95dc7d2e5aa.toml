@@ -1,0 +1,20 @@
+unit_id = "a793dc9b028c3b2c7738c95dc7d2e5aa"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+.Note to software developers
+====
+The NIST standard (see <<zvknh>>) requires the final hash to be in big-endian byte ordering
+within SEW-sized words. Since this instruction treats all words as little-endian,
+software needs to perform an endian swap on the final output of this instruction
+after all of the message blocks have been processed.
+===='''
+zh = '''
+[NOTE]
+.软件开发者注意事项
+====
+NIST 标准（见 <<zvknh>>）要求最终杂凑值在 SEW 位宽的字内采用大端字节序。
+由于该指令将所有字视为小端序，在处理完所有消息分组后，软件需要对该指令的最终输出进行字节序交换。
+===='''

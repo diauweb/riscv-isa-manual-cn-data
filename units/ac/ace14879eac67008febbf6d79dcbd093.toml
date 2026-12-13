@@ -1,0 +1,22 @@
+unit_id = "ace14879eac67008febbf6d79dcbd093"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.*Register: trRamWPLow: Trace RAM Sink Write Pointer Register (trBaseRamSink+0x020)*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*Bit* |*Field* |*Description* |*RW* |*Reset*
+|0 |trRamWrap |Set to 1 by hardware when `trRamWP` wraps. It is only set to 0 if `trRamWPLow` is written|WARL|<<Undef,Undef>>
+|1 |--|Always 0 (bit B1 of 32-bit address)|RO|0
+|31:2 |trRamWPLow |Absolute 32-bit part of address in trace sink memory where next trace message will be written. Fixed to a natural boundary. After a trace word write occurs while `trRamWP` = `trRamLimit`, `trRamWP` is set to `trRamStart`.|WARL|<<Undef,Undef>>
+|==='''
+zh = '''
+.*寄存器：trRamWPLow：跟踪 RAM 接收器写指针寄存器（trBaseRamSink+0x020）*
+[cols="6%,24%,~,7%,7%",options="header"]
+|===
+|*位* |*字段* |*说明* |*读写* |*复位值*
+|0 |trRamWrap |当 `trRamWP` 回绕时，硬件将此位置 1。只有写入 `trRamWPLow` 才会将其清零|WARL|<<Undef,Undef>>
+|1 |--|始终为 0（32 位地址的 B1 位）|RO|0
+|31:2 |trRamWPLow |下一条跟踪消息在跟踪接收器内存中的写入地址，其绝对 32 位部分由此字段给出。地址按自然边界对齐。若在 `trRamWP` = `trRamLimit` 时写入跟踪字，写入后将 `trRamWP` 设为 `trRamStart`。|WARL|<<Undef,Undef>>
+|==='''

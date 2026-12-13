@@ -1,0 +1,27 @@
+unit_id = "dc11e0a85f5c7c99a00e110fae15f0a8"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Typically, PTEs are marked as Valid by the operating system following a
+page-fault exception or during system calls for memory mapping. In such cases,
+the trap handler commonly employs an `SRET` instruction to return from the trap.
+When Svvptc is implemented, the stores it executes to change the Valid bit
+of the PTEs from 0 to 1 then become visible to implicit references to those PTEs
+within a bounded timeframe. This visibility pertains to the instructions like
+the one causing the page-fault or those accessing new memory regions. A
+memory-management fence can be used to force immediate visibility of these PTE
+updates to all implicit references associated with instructions following the
+memory-management fence. However, when Svvptc is implemented, visibility (in a
+bounded amount of time) is guaranteed and use of a memory-management fence is
+not required in these scenarios. While this approach might lead to an occasional
+gratuitous page-fault, the performance benefit of omitting the memory-management
+fence instructions outweighs the occasional cost of a gratuitous page-fault.
+===='''
+zh = '''
+[NOTE]
+====
+通常，操作系统会在页错误异常之后或内存映射系统调用期间将 PTE 标记为有效。在这些情况下，陷阱处理程序通常使用 `SRET` 指令从陷阱返回。实现 Svvptc 时，陷阱处理程序为将 PTE 的有效位从 0 改为 1 而执行的存储，随后会在有界时间范围内对这些 PTE 的隐式引用可见。这种可见性涉及引发页错误的指令或访问新内存区域的指令等。可使用内存管理屏障，强制使这些 PTE 更新对该屏障之后的指令所关联的所有隐式引用立即可见。然而，实现 Svvptc 时，可保证在有界时间内可见，因此在这些场景中无须使用内存管理屏障。尽管这种方法可能导致偶尔发生无谓的页错误，但省略内存管理屏障指令所带来的性能收益大于偶尔发生无谓页错误的代价。
+===='''

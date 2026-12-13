@@ -1,0 +1,16 @@
+unit_id = "ded345d24876b926a2b65be3698575ba"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+For example, a coprocessor might require to be configured before use and
+can be "unconfigured" after use. The unconfigured state would be
+represented as the Initial state for context save. If the same
+application remains running between the unconfigure and the next
+configure (which would set status to Dirty), there is no need to
+actually reinitialize the state at the unconfigure instruction, as all
+state is local to the user process, i.e., the Initial state may only
+cause the coprocessor state to be initialized to a constant value at
+context restore, not at every unconfigure.'''
+zh = '''
+'''

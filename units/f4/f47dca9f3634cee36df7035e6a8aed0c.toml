@@ -1,0 +1,14 @@
+unit_id = "f47dca9f3634cee36df7035e6a8aed0c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The SINVAL.VMA instruction invalidates any address-translation cache
+entries that an SFENCE.VMA instruction with the same values of _rs1_ and
+_rs2_ would invalidate.
+[#norm:Svinval_sinval_vma_invalidates_same_as_sfence_vma]#However, unlike SFENCE.VMA, SINVAL.VMA
+instructions are only ordered with respect to SFENCE.VMA,
+SFENCE.W.INVAL, and SFENCE.INVAL.IR instructions as defined below.#'''
+zh = '''
+SINVAL.VMA 指令会使相应地址转换缓存项无效，其范围与使用相同 _rs1_ 和 _rs2_ 值的 SFENCE.VMA 指令相同。
+[#norm:Svinval_sinval_vma_invalidates_same_as_sfence_vma]##但与 SFENCE.VMA 不同，SINVAL.VMA 指令仅按下文规定与 SFENCE.VMA、SFENCE.W.INVAL 和 SFENCE.INVAL.IR 指令排序。##'''

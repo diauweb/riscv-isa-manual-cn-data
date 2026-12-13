@@ -1,0 +1,64 @@
+unit_id = "1ca44d8a9e26b3a2d4d96f9513670a00"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+====
+
+For guest-page faults, the trap instruction register is written with a
+special pseudoinstruction value if: (a) the fault is caused by an
+implicit memory access for VS-stage address translation, and (b) a
+nonzero value (the faulting guest physical address) is written to
+`mtval2` or `htval`. If both conditions are met, the value written to
+`mtinst` or `htinst` must be taken from
+<<pseudoinsts>>; zero is not allowed.
+
+[[pseudoinsts]]
+.Special pseudoinstruction values for guest-page faults.  The RV32 values are used when VSXLEN=32, and the RV64 values when VSXLEN=64.
+[%autowidth,float="center",align="center",cols="<,<",options="header"]
+|===
+|Value |Meaning
+|`0x00002000` +
+`0x00002020`
+|32-bit read for VS-stage address translation (RV32) +
+32-bit write for VS-stage address translation (RV32)
+
+|`0x00003000` +
+`0x00003020`
+|64-bit read for VS-stage address translation (RV64) +
+64-bit write for VS-stage address translation (RV64)
+|===
+
+The defined pseudoinstruction values are designed to correspond closely
+with the encodings of basic loads and stores, as illustrated by
+<<pseudoinsts-basis>>.
+
+[[pseudoinsts-basis]]
+.Standard instructions corresponding to the special psudoinstructions of <<pseudoinsts>>.
+[%autowidth,float="center",align="center",cols="<,<",options="header"]
+|===
+|Encoding |Instruction
+|`0x00002003` +
+`0x00002023`
+|`lw x0,0(x0)` +
+`sw x0,0(x0)`
+
+|`0x00003003` +
+`0x00003023`
+|`ld x0,0(x0)` +
+`sd x0,0(x0)`
+|===
+
+A _write_ pseudoinstruction (`0x00002020` or `0x00003020`) is used for
+the case that the machine is attempting automatically to update bits A
+and/or D in VS-level page tables. All other implicit memory accesses for
+VS-stage address translation will be reads. If a machine never
+automatically updates bits A or D in VS-level page tables (leaving this
+to software), the _write_ case will never arise. The fact that such a
+page table update must actually be atomic, not just a simple write, is
+ignored for the pseudoinstruction.
+
+[NOTE]
+===='''
+zh = '''
+'''

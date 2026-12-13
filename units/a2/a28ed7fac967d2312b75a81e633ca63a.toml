@@ -1,0 +1,20 @@
+unit_id = "a28ed7fac967d2312b75a81e633ca63a"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+.Non-normative
+====
+There are not separate overflow status and overflow interrupt enable bits. In
+practice, enabling overflow interrupt generation (by clearing the OF bit) is
+done in conjunction with initializing the counter to a starting value. Once a
+counter has overflowed, it and the OF bit must be reinitialized before another
+overflow interrupt can be generated.
+===='''
+zh = '''
+[NOTE]
+.非规范性
+====
+不存在独立的上溢状态位和上溢中断使能位。实际中，使能上溢中断生成（通过清除 OF 位）通常与将计数器初始化为起始值同时进行。计数器上溢后，需要重新初始化该计数器和 OF 位，才能再次生成上溢中断。
+===='''

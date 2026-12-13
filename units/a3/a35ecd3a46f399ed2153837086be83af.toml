@@ -1,0 +1,16 @@
+unit_id = "a35ecd3a46f399ed2153837086be83af"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For example, a coprocessor might require to be configured before use and
+can be "`unconfigured`" after use. The unconfigured state would be
+represented as the Initial state for context save. If the same
+application remains running between the unconfigure and the next
+configure (which would set status to Dirty), there is no need to
+actually reinitialize the state at the unconfigure instruction, as all
+state is local to the user process, i.e., the Initial state may only
+cause the coprocessor state to be initialized to a constant value at
+context restore, not at every unconfigure.'''
+zh = '''
+例如，协处理器可能需要在使用前进行配置，并可在使用后“取消配置”。对于上下文保存，取消配置后的状态将表示为 Initial 状态。若同一应用程序从取消配置到下次配置（下次配置会将状态设置为 Dirty）之间一直在运行，则无须在执行取消配置指令时实际重新初始化状态，因为所有状态均为用户进程本地状态。也就是说，Initial 状态可能仅在上下文恢复时使协处理器状态初始化为常量值，而不是每次取消配置时都进行初始化。'''

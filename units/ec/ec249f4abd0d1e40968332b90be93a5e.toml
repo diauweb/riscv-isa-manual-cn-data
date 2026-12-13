@@ -1,0 +1,14 @@
+unit_id = "ec249f4abd0d1e40968332b90be93a5e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:inst:mul:operation]#MUL performs an XLEN-bit×XLEN-bit multiplication of
+`rs1` by `rs2` and places the lower XLEN bits in the destination
+register.# [#norm:insts:mulh-mulhu-mulhsu:operation]#MULH, MULHU, and MULHSU perform the same multiplication but
+return the upper XLEN bits of the full 2×XLEN-bit
+product, for signed×signed,
+unsigned×unsigned, and `rs1`×unsigned `rs2` multiplication.#
+If both the high and low bits of the same product are required, then the recommended code sequence is: `MULH[[S]U] rdh, rs1, rs2; MUL rdl, rs1, rs2` (source register specifiers must be in same order and `rdh` cannot be the same as `rs1` or `rs2`). Microarchitectures can then fuse these into a single multiply operation instead of performing two separate multiplies.'''
+zh = '''
+[#norm:inst:mul:operation]##MUL 将 `rs1` 与 `rs2` 相乘，执行 XLEN 位×XLEN 位乘法，并将低 XLEN 位写入目的寄存器。##[#norm:insts:mulh-mulhu-mulhsu:operation]##MULH、MULHU 和 MULHSU 执行相同的乘法，但返回完整 2×XLEN 位乘积的高 XLEN 位，分别用于有符号数×有符号数、无符号数×无符号数以及有符号数 `rs1`×无符号数 `rs2` 的乘法。##若同时需要同一乘积的高位和低位，推荐的代码序列为：`MULH[[S]U] rdh, rs1, rs2; MUL rdl, rs1, rs2`（源寄存器指定符应按相同顺序排列，且 `rdh` 不得与 `rs1` 或 `rs2` 相同）。这样，微架构就能将这些指令融合为一次乘法运算，而无需执行两次独立乘法。'''

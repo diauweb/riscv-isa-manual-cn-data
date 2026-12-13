@@ -1,0 +1,15 @@
+unit_id = "5ee3db00fdb18c6a3160d83923bf7893"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If the Zfh or Zvfh extension is implemented, FLI.H performs the
+analogous operation, but loads a half-precision floating-point value
+into register _rd_. Note that entry 1 (corresponding to the minimum
+positive normal value) has a numerically different value for
+half-precision. Furthermore, since latexmath:[$2^{16}$] is not
+representable in half-precision floating-point, entry 29 in the table
+instead loads positive infinity—i.e., it is redundant with entry 30.
+FLI.H is encoded like FLI.S, but with _fmt_=H.'''
+zh = '''
+若实现 Zfh 或 Zvfh 扩展，FLI.H 会执行类似操作，但加载到寄存器 __rd__ 中的是半精度浮点值。注意，条目 1（对应最小正规格化值）在半精度下具有不同的数值。此外，由于半精度浮点无法表示 latexmath:[$2^{16}$]，表中的条目 29 改为加载正无穷，即与条目 30 重复。FLI.H 的编码方式与 FLI.S 相同，但 __fmt__=H。'''

@@ -1,0 +1,8 @@
+unit_id = "01a45d24a6ece4802b89312ab8fd7019"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Note that pointer masking is purely an arithmetic operation on the address that makes no assumption about the meaning of the addresses it is applied to. [#norm:pm_deterministic_effect]#Pointer masking with the same value of PMLEN always has the same effect for the same type of address (virtual or physical).# This ensures that code that relies on pointer masking does not need to be aware of the environment it runs in once pointer masking has been enabled, as long as the value of PMLEN is known, and whether or not addresses are virtual or physical. For example, the same application or library code can run in user mode, supervisor mode or M-mode (with different address translation modes) without modification.'''
+zh = '''
+请注意，指针掩码只是对地址执行的纯算术操作，不对所作用地址的含义作任何假设。[#norm:pm_deterministic_effect]##对于相同类型的地址（虚拟地址或物理地址），PMLEN 值相同时，指针掩码始终产生相同的效果。##这确保了，只要知道 PMLEN 的值以及地址是虚拟地址还是物理地址，依赖指针掩码的代码在启用指针掩码后便无须了解其运行环境。例如，同一应用程序或库代码无须修改即可在用户模式、监管模式或 M 模式下运行（可采用不同的地址转换模式）。'''

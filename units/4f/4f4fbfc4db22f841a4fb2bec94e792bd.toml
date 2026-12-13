@@ -1,0 +1,14 @@
+unit_id = "4f4fbfc4db22f841a4fb2bec94e792bd"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: There is no single instruction that can saturate a signed value
+into an unsigned destination.  A sequence of two vector instructions
+that first removes negative numbers by performing a max against 0
+using `vmax` then clips the resulting unsigned value into the
+destination using `vnclipu` can be used if setting `vxsat` value for
+negative numbers is not required.  A `vsetvli` is required between
+these two instructions to change SEW.'''
+zh = '''
+NOTE: 没有单条指令可将有符号值饱和到无符号目的操作数中。若不需要为负数设置 `vxsat` 值，可使用由 2 条向量指令组成的序列：先用 `vmax` 与 0 求最大值以去除负数，再用 `vnclipu` 将所得无符号值裁剪到目的操作数中。这 2 条指令之间需要一条 `vsetvli` 来更改 SEW。'''

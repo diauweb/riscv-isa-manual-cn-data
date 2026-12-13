@@ -1,0 +1,16 @@
+unit_id = "68d82f36f891d92e47b448e0b1097d45"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Implementation techniques such as speculative execution or hardware prefetching
+may cause a given cache to allocate or deallocate a copy of a cache block at any
+time, provided the corresponding physical addresses are accessible according to
+the supported access type PMA and are cacheable according to the cacheability
+PMA. Allocating a copy of a cache block results in a read transfer from another
+cache or from memory, while deallocating a copy of a cache block may result in a
+write transfer to another cache or to memory depending on whether the data in
+the copy were modified by a store operation. Additional details are discussed in
+<<#coherent-agents-caches>>.'''
+zh = '''
+推测执行或硬件预取等实现技术可能导致给定缓存随时分配或解除分配缓存块副本，前提是按所支持访问类型的 PMA，相应物理地址可访问，并且按可缓存性 PMA，这些地址可缓存。分配缓存块副本会引起从另一个缓存或内存进行读传输；解除分配缓存块副本则可能向另一个缓存或内存进行写传输，具体取决于存储操作是否修改过该副本中的数据。更多细节见 <<#coherent-agents-caches>>。'''

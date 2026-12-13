@@ -1,0 +1,31 @@
+unit_id = "b4cc686e03dfe29965f10d5541ce0976"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* interpret all fences as if they were FENCE RW,RW (or FENCE IORW,IORW,
+if I/O is involved), regardless of the bits actually set
+* implement all fences with PW and SR as if they were FENCE RW,RW (or
+FENCE IORW,IORW, if I/O is involved), as PW with SR is the most
+expensive of the four possible main memory ordering components anyway
+* emulate _aq_ and _rl_ as described in <<memory_porting>>
+* enforcing all same-address load-load ordering, even in the presence of
+patterns such as `fri-rfi` and `RSW`
+* forbid any forwarding of a value from a store in the store buffer to a
+subsequent AMO or LR to the same address
+* forbid any forwarding of a value from an AMO or SC in the store buffer
+to a subsequent load to the same address
+* implement TSO on all memory accesses, and ignore any main memory
+fences that do not include PW and SR ordering (e.g., as Ztso
+implementations will do)
+* implement all atomics to be RCsc or even fully ordered, regardless of
+annotation'''
+zh = '''
+* 无论实际置位哪些位，均将所有屏障按 FENCE RW,RW（若涉及 I/O，则按 FENCE IORW,IORW）解释；
+* 将所有带 PW 和 SR 的屏障实现为 FENCE RW,RW（若涉及 I/O，则为 FENCE IORW,IORW），因为带有 PW 和 SR 的组合本来就是 4 种可能的主内存排序组件中开销最大的；
+* 按 <<memory_porting>> 所述模拟 __aq__ 和 __rl__；
+* 强制执行所有同地址加载-加载排序，即使存在 `fri-rfi` 和 `RSW` 等模式也不例外；
+* 禁止将存储缓冲器中某个存储的值前递给后续访问同一地址的 AMO 或 LR；
+* 禁止将存储缓冲器中某个 AMO 或 SC 的值前递给后续访问同一地址的加载；
+* 对所有内存访问实现 TSO，并忽略任何不包含 PW 和 SR 排序的主内存屏障（例如 Ztso 实现将会这样做）；
+* 无论标注如何，均将所有原子操作实现为 RCsc，甚至实现为完全排序操作。'''

@@ -1,0 +1,20 @@
+unit_id = "ee5751c68637ca2d85589cc63d504354"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_When CCE>1, the granularity of the reported cycle count is reduced. For example, when CCE=3, the bottom 2 bits of the cycle counter are not reported, and thus the reported value increments only every 4 cycles.  As a result, the reported value represents an undercount of elapsed cycles for most cases (when the unreported bits are non-zero).  On average, the undercount will be (2^CCE-1^-1)/2.  Software can reduce the average undercount to 0 by adding (2^CCE-1^-1)/2 to each computed cycle count value when CCE>1._
+
+_Though this compressed method of representation results in some imprecision for larger cycle count values, it produces meaningful area savings, reducing storage per entry from 27 bits to 16._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__CCE>1 时，所报告周期计数的粒度会变粗。例如，CCE=3 时，不报告周期计数器的最低 2 位，因此报告值每 4 个周期才递增一次。因此，在大多数情况下（未报告的位非零时），报告值会少于实际经过的周期数。平均少计数为 (2^CCE-1^-1)/2。CCE>1 时，软件可将每个计算得到的周期计数值都加上 (2^CCE-1^-1)/2，使平均少计数降至 0。__
+
+__尽管这种压缩表示方法会使较大的周期计数值产生一定的不精确性，但它可显著节省面积，将每个记录项的存储开销从 27 位降至 16 位。__
+===='''

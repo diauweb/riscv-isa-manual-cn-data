@@ -1,0 +1,18 @@
+unit_id = "8416335e495f66e71c82a4e5036616a5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:lr_reservation_set_size]#An implementation can register an arbitrarily large reservation set on
+each LR, provided the reservation set includes all bytes of the
+addressed data word or doubleword.# [#norm:sc_pairs_latest_lr]#An SC can only pair with the most
+recent LR in program order.# [#norm:sc_success_conditions]#An SC may succeed only if no store from
+another hart to the reservation set can be observed to have occurred
+between the LR and the SC, and if there is no other SC between the LR
+and itself in program order.# [#norm:sc_device_write_failure]#An SC may succeed only if no write from a
+device other than a hart to the bytes accessed by the LR instruction can
+be observed to have occurred between the LR and SC.# Note this LR might
+have had a different effective address and data size, but reserved the
+SC's address as part of the reservation set.'''
+zh = '''
+[#norm:lr_reservation_set_size]##实现在每次执行 LR 时能登记任意大的保留集，前提是保留集包含所寻址数据字或双字的全部字节。##[#norm:sc_pairs_latest_lr]##SC 只能与程序顺序中最近的 LR 配对。##[#norm:sc_success_conditions]##只有在 LR 和 SC 之间未观察到其他硬件线程对保留集的存储操作发生，且程序顺序中该 LR 与此 SC 之间不存在其他 SC 时，此 SC 才可成功。##[#norm:sc_device_write_failure]##只有在 LR 与 SC 之间未观察到硬件线程之外的设备对 LR 指令所访问字节的写入发生时，SC 才可成功。##注意，该 LR 可能具有不同的有效地址和数据大小，但已将 SC 的地址纳入保留集。'''

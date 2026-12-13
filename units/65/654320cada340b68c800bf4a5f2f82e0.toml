@@ -1,0 +1,8 @@
+unit_id = "654320cada340b68c800bf4a5f2f82e0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+In a system with Funnels, typically all the Funnels are built with a Timestamp Unit. The top-level Funnel is the source of the timestamp (Internal System or External) and all the Encoders and other Funnels have a Shared timestamp. This assures that all timestamps in the system are the same and trace from different harts may be time-correlated. To perform the forwarding function, the mid-level Funnels must be programmed with `trFunnelActive` = 1 (which is natural as all trace messages must pass through that funnel).'''
+zh = '''
+在包含汇聚器的系统中，通常所有汇聚器都构建有时间戳单元。顶层汇聚器是时间戳源（内部系统或外部），所有编码器和其他汇聚器均使用共享时间戳。这样可确保系统中的所有时间戳相同，并使来自不同硬件线程的跟踪数据能够在时间上相互关联。为实现转发功能，中间层汇聚器应配置为 `trFunnelActive` = 1（这很自然，因为所有跟踪消息都必须经过该汇聚器）。'''

@@ -1,0 +1,14 @@
+unit_id = "d311303953b410e9de6c3d6699ab1619"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+An implementation could mask those two bits on the TLB access path, but this can have a significant timing impact. Alternatively, an implementation may choose to "waste" TLB capacity by having up to 4 duplicate entries for each page. In this case, the pointer masking operation can be applied on the TLB refill path, where it is unlikely to affect timing. To support this approach, some TLB entries need to be flushed when PMLEN changes in a way that may affect these duplicate entries.
+===='''
+zh = '''
+[NOTE]
+====
+实现可在 TLB 访问路径上屏蔽这 2 位，但这可能对时序产生显著影响。或者，实现可让每个页最多保留 4 个重复 TLB 表项，以此“浪费”TLB 容量。此时，可在 TLB 重填路径上执行指针掩码操作，该路径不大可能影响时序。为支持这种方法，当 PMLEN 的变化可能影响这些重复表项时，需要冲刷一些 TLB 表项。
+===='''

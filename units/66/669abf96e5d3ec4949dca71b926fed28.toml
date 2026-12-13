@@ -1,0 +1,30 @@
+unit_id = "669abf96e5d3ec4949dca71b926fed28"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+.Supervisor Control Transfer Records Depth Register Field Definitions
+[%unbreakable]
+[width="100%",cols="15%,85%",options="header",]
+|===
+|Field |Description
+|DEPTH |[#norm:sctrdepth_depth_op0]#WARL field that selects the depth of the CTR buffer.# Encodings:
+
+‘000 - 16
+
+‘001 - 32
+
+‘010 - 64
+
+‘011 - 128
+
+‘100 - 256
+
+'11x - reserved
+
+[#norm:sctrdepth_depth_op1]#The depth of the CTR buffer dictates the number of entries to which the hardware records transfers. For a depth of N, the hardware records transfers to entries 0..N-1. All <<_entry_registers, Entry Registers>> read as '0' and are read-only when the selected entry is in the range N to 255.  When the depth is increased, the newly accessible entries contain unspecified but legal values.#
+
+[#norm:sctrdepth_depth]#It is implementation-specific which DEPTH value(s) are supported.#
+|==='''
+zh = '''
+'''

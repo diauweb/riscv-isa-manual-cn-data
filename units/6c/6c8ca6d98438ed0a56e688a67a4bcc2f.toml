@@ -1,0 +1,91 @@
+unit_id = "6c8ca6d98438ed0a56e688a67a4bcc2f"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* Moved description to *Ratified* for the ISA modules ratified by the
+board in early 2019.
+* Removed the A extension from ratification.
+* Changed document version scheme to avoid confusion with versions of
+the ISA modules.
+* Incremented the version numbers of the base integer ISA to 2.1,
+reflecting the presence of the ratified RVWMO memory model and exclusion
+of FENCE.I, counters, and CSR instructions that were in previous base
+ISA.
+* Incremented the version numbers of the F and D extensions to 2.2,
+reflecting that version 2.1 changed the canonical NaN, and version 2.2
+defined the NaN-boxing scheme and changed the definition of the FMIN and
+FMAX instructions.
+* Changed name of document to refer to "unprivileged" instructions as
+part of move to separate ISA specifications from platform profile
+mandates.
+* Added clearer and more precise definitions of execution environments,
+harts, traps, and memory accesses.
+* Defined instruction-set categories: _standard_, _reserved_, _custom_,
+_non-standard_, and _non-conforming_.
+* Removed text implying operation under alternate endianness, as
+alternate-endianness operation has not yet been defined for RISC-V.
+* Changed description of misaligned load and store behavior. The
+specification now allows visible misaligned address traps in execution
+environment interfaces, rather than just mandating invisible handling of
+misaligned loads and stores in user mode. Also, now allows access-fault
+exceptions to be reported for misaligned accesses (including atomics)
+that should not be emulated.
+* Moved FENCE.I out of the mandatory base and into a separate extension,
+with Zifencei ISA name. FENCE.I was removed from the Linux user ABI and
+is problematic in implementations with large incoherent instruction and
+data caches. However, it remains the only standard instruction-fetch
+coherence mechanism.
+* Removed prohibitions on using RV32E with other extensions.
+* Removed platform-specific mandates that certain encodings produce
+illegal-instruction exceptions in RV32E and RV64I chapters.
+* Counter/timer instructions are now not considered part of the
+mandatory base ISA, and so CSR instructions were moved into separate
+chapter and marked as version 2.0, with the unprivileged counters moved
+into another separate chapter. The counters are not ready for
+ratification as there are outstanding issues, including counter
+inaccuracies.
+* A CSR-access ordering model has been added.
+* Explicitly defined the 16-bit half-precision floating-point format for
+floating-point instructions in the 2-bit _fmt field._
+* Defined the signed-zero behavior of FMIN._fmt_ and FMAX._fmt_, and
+changed their behavior on signaling-NaN inputs to conform to the
+minimumNumber and maximumNumber operations in the proposed IEEE 754-201x
+specification.
+* The memory consistency model, RVWMO, has been defined.
+* The "Zam" extension, which permits misaligned AMOs and specifies
+their semantics, has been defined.
+* The "Ztso" extension, which enforces a stricter memory consistency
+model than RVWMO, has been defined.
+* Improvements to the description and commentary.
+* Defined the term `IALIGN` as shorthand to describe the
+instruction-address alignment constraint.
+* Removed text of `P` extension chapter as now superseded by active task
+group documents.
+* Removed text of `V` extension chapter as now superseded by separate
+vector extension draft document.'''
+zh = '''
+* 将董事会于 2019 年初批准的 ISA 模块的说明改为**已批准**。
+* 取消了对 A 扩展的批准。
+* 更改了文档版本编号方案，以避免与 ISA 模块的版本混淆。
+* 将基础整数 ISA 的版本号升至 2.1，以反映对已批准 RVWMO 内存模型的纳入，以及对先前基础 ISA 所含 FENCE.I、计数器和 CSR 指令的移除。
+* 将 F 和 D 扩展的版本号升至 2.2，以反映以下变更：2.1 版更改了规范 NaN，2.2 版定义了 NaN 装箱方案，并更改了 FMIN 和 FMAX 指令的定义。
+* 更改了文档名称，使其指称“非特权”指令，这是将 ISA 规范与平台配置集强制要求分离的一项举措。
+* 更清楚、更精确地定义了执行环境、硬件线程、陷阱和内存访问。
+* 定义了指令集类别：__标准__、__保留__、__自定义__、__非标准__和__不符合规范__。
+* 由于 RISC-V 尚未定义其他字节序下的操作，删除了暗示可在其他字节序下运行的文字。
+* 更改了对非对齐加载和存储行为的描述。规范现在允许非对齐地址陷阱在执行环境接口中可见，而不再只是强制要求在用户模式下以不可见方式处理非对齐加载和存储。此外，现在还允许对不适合模拟的非对齐访问（包括原子访问）报告访问错误异常。
+* 将 FENCE.I 从强制基础部分移至独立扩展，其 ISA 名称为 Zifencei。FENCE.I 已从 Linux 用户 ABI 中移除，并且在指令缓存与数据缓存容量大且彼此不一致的实现中会引发问题。不过，它仍是唯一的标准取指一致性机制。
+* 取消了禁止将 RV32E 与其他扩展结合使用的规定。
+* 删除了 RV32E 和 RV64I 章节中针对特定平台的强制要求，这些要求规定某些编码应产生非法指令异常。
+* 计数器/定时器指令不再视为强制基础 ISA 的一部分，因此将 CSR 指令移至独立章节并标为 2.0 版，同时将非特权计数器移至另一独立章节。计数器尚不具备批准条件，因为仍有未决问题，包括计数器不准确的问题。
+* 新增了 CSR 访问排序模型。
+* 在浮点指令的 2 位 _fmt field._ 中，明确定义了 16 位半精度浮点格式。
+* 定义了 FMIN._fmt_ 和 FMAX._fmt_ 的有符号零行为，并更改了它们对信号 NaN 输入的行为，以符合拟议的 IEEE 754-201x 规范中的 minimumNumber 和 maximumNumber 操作。
+* 定义了内存一致性模型 RVWMO。
+* 定义了“Zam”扩展，该扩展允许非对齐 AMO 并规定其语义。
+* 定义了“Ztso”扩展，该扩展强制采用比 RVWMO 更严格的内存一致性模型。
+* 改进了描述和评注。
+* 定义了术语 `IALIGN`，作为描述指令地址对齐约束的简写。
+* 删除了 `P` 扩展章节的正文，因为其内容已由任务组的现行文档取代。
+* 删除了 `V` 扩展章节的正文，因为其内容已由单独的向量扩展草案文档取代。'''

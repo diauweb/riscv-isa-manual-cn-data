@@ -1,0 +1,43 @@
+unit_id = "98091057f35177b01faa2aeabda34ec0"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Given the code size and energy savings of a compressed format, we wanted
+to build in support for a compressed format to the ISA encoding scheme
+rather than adding this as an afterthought, but to allow simpler
+implementations we didn't want to make the compressed format mandatory.
+We also wanted to optionally allow longer instructions to support
+experimentation and larger instruction-set extensions. Although our
+encoding convention required a tighter encoding of the core RISC-V ISA,
+this has several beneficial effects.
+(((IMAFD)))
+
+An implementation of the standard IMAFD ISA need only hold the
+most-significant 30 bits in instruction caches (a 6.25% saving). On
+instruction cache refills, any instructions encountered with either low
+bit clear should be recoded into illegal 30-bit instructions before
+storing in the cache to preserve illegal-instruction exception behavior.
+
+Perhaps more importantly, by condensing our base ISA into a subset of
+the 32-bit instruction word, we leave more space available for
+non-standard and custom extensions. In particular, the base RV32I ISA
+uses less than 1/8 of the encoding space in the 32-bit instruction word.
+As described in <<extending>>, an implementation that does not require support
+for the standard compressed instruction extension can map 3 additional non-conforming
+30-bit instruction spaces into the 32-bit fixed-width format, while preserving
+support for standard &#8805;32-bit instruction-set
+extensions.
+===='''
+zh = '''
+[NOTE]
+====
+考虑到压缩格式可节省代码空间和能耗，我们希望在 ISA 编码方案中内置对压缩格式的支持，而不是事后补充；但为了支持更简单的实现，我们又不希望将压缩格式设为强制要求。我们还希望允许选用更长的指令，以支持实验和更大的指令集扩展。尽管我们的编码约定要求对核心 RISC-V ISA 采用更紧凑的编码，但这带来了若干益处。
+(((IMAFD)))
+
+标准 IMAFD ISA 的实现只需在指令缓存中保存指令的高 30 位（可节省 6.25%）。指令缓存重填时，遇到的指令只要低 2 位中有任一位为 0，在存入缓存前就需重新编码为非法 30 位指令，以保持非法指令异常行为。
+
+或许更重要的是，将基础 ISA 压缩到 32 位指令字的子集中，可为非标准和自定义扩展留出更多空间。具体而言，基础 RV32I ISA 占用的编码空间不到 32 位指令字总编码空间的 1/8。如 <<extending>> 所述，无需支持标准压缩指令扩展的实现，能将另外 3 个不合规的 30 位指令空间映射到 32 位定宽格式中，同时保留对标准 &#8805;32 位指令集扩展的支持。
+===='''

@@ -1,0 +1,15 @@
+unit_id = "396d4100a67999f10eaa6ad1d909b6b7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:veccrypto_vsins_vs2]#In the case of the insn:*.vs[] instructions defined in this specification, _vs2_ holds a 128-bit scalar element group.#
+[#norm:veccrypto_vsins_vdvs2overlap]#For implementations with VLEN ≥ 128, _vs2_ refers to a single register. Thus, the _vd_ register group must not
+overlap the _vs2_ register.
+However, in implementations where VLEN < 128, _vs2_ refers to a register group comprised of the number
+of registers needed to hold the 128-bit scalar element group. In this case, the _vd_ register group must not
+overlap this _vs2_ register group.#'''
+zh = '''
+[#norm:veccrypto_vsins_vs2]##对于本规范定义的 insn:*.vs[] 指令，__vs2__ 保存一个 128 位标量元素组。##
+[#norm:veccrypto_vsins_vdvs2overlap]##对于 VLEN 大于或等于 128 的实现，__vs2__ 指单个寄存器。因此，__vd__ 寄存器组不得与 __vs2__ 寄存器重叠。
+然而，在 VLEN 小于 128 的实现中，__vs2__ 指一个寄存器组，该组由保存 128 位标量元素组所需数量的寄存器组成。在这种情况下，__vd__ 寄存器组不得与此 __vs2__ 寄存器组重叠。##'''

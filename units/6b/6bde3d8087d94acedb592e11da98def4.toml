@@ -1,0 +1,13 @@
+unit_id = "6bde3d8087d94acedb592e11da98def4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The usual property that no elements are written if csr:vstart[] {ge} csr:vl[]
+does not apply to these instructions.
+Similarly, the property that the instructions are reserved if csr:vstart[]
+exceeds the largest element index for the current csr:vtype[] setting
+does not apply.
+Instead, the instructions are reserved if csr:vstart[] {ge} `evl`.'''
+zh = '''
+csr:vstart[] {ge} csr:vl[] 时不写入任何元素这一通常性质不适用于这些指令。同样，若 csr:vstart[] 超出当前 csr:vtype[] 设置下的最大元素索引，则指令为保留指令这一性质也不适用。相反，若 csr:vstart[] {ge} `evl`，则这些指令为保留指令。'''

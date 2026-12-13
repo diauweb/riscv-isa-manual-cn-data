@@ -1,0 +1,22 @@
+unit_id = "5131817faa5adb5ee7396394b98db03d"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* _s_ is the same as _r_, and no instruction
+program-ordered between _i_ and _j_ has
+_r_ as a destination register
+* There is an instruction _m_ program-ordered between
+_i_ and _j_ such that all of the following hold:
+. _j_ has a syntactic dependency on _m_ via
+destination register _q_ and source register _r_
+. _m_ has a syntactic dependency on _i_ via
+destination register _s_ and source register _p_
+. _m_ carries a dependency from _p_ to
+_q_'''
+zh = '''
+* __s__ 与 __r__ 相同，且程序顺序中介于 __i__ 和 __j__ 之间的指令均不将 __r__ 作为目的寄存器；
+* 存在程序顺序中介于 __i__ 和 __j__ 之间的指令 __m__，且以下所有条件均成立：
+. __j__ 通过目的寄存器 __q__ 和源寄存器 __r__ 对 __m__ 具有语法依赖；
+. __m__ 通过目的寄存器 __s__ 和源寄存器 __p__ 对 __i__ 具有语法依赖；
+. __m__ 将依赖从 __p__ 传递到 __q__。'''

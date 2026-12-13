@@ -1,0 +1,13 @@
+unit_id = "c96ecd446e9441522e9ed895b344d4c4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+In addition to side effects that occur as a consequence of reading or
+writing a CSR, individual fields within a CSR might have side effects
+when written.  The CSRRW[I] instructions action side effects for all
+such fields within the written CSR.  [#norm:csr_rs1_uimm_side_effect]#The CSRRS[I] and CSRRC[I] instructions
+only action side effects for fields for which the _rs1_ or _uimm_ argument
+has at least one bit set corresponding to that field.#'''
+zh = '''
+除读取或写入 CSR 所引发的副作用外，CSR 中的各个字段在写入时还可能产生副作用。CSRRW[I] 指令会引发所写入 CSR 中所有此类字段的副作用。[#norm:csr_rs1_uimm_side_effect]##仅当 _rs1_ 或 _uimm_ 参数中至少有一个与某字段对应的位被置位时，CSRRS[I] 和 CSRRC[I] 指令才引发该字段的副作用。##'''

@@ -1,0 +1,15 @@
+unit_id = "e70c972494310ebd9f4e049351282126"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:pte_g_op]#The G bit designates a _global_ mapping. Global mappings are those that
+exist in all address spaces. For non-leaf PTEs, the global setting
+implies that all mappings in the subsequent levels of the page table are
+global.# Note that failing to mark a global mapping as global merely
+reduces performance, whereas marking a non-global mapping as global is a
+software bug that, after switching to an address space with a different
+non-global mapping for that address range, can unpredictably result in
+either mapping being used.'''
+zh = '''
+[#norm:pte_g_op]##G 位指定一个__全局__映射。全局映射存在于所有地址空间中。对于非叶 PTE，全局设置意味着页表后续各级中的所有映射均为全局映射。##需要注意，未将全局映射标记为全局只会降低性能；而将非全局映射标记为全局则是软件缺陷。切换到对同一地址范围采用不同非全局映射的地址空间后，可能会不可预测地使用其中任一映射。'''

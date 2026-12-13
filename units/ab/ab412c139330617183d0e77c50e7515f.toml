@@ -1,0 +1,17 @@
+unit_id = "ab412c139330617183d0e77c50e7515f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Executions of the test in <<litmus-rsw>> in
+which `a1` does not equal `a2` do in fact require that (g) appears
+before (h) in the global memory order. Allowing (h) to appear before (g)
+in the global memory order would in that case result in a violation of
+CoRR, because then (h) would return an older value than that returned by
+(g). Therefore, <<overlapping-ordering, rule 2>> forbids this CoRR violation
+from occurring. As such, <<overlapping-ordering, rule 2>> strikes a careful
+balance between enforcing CoRR in all cases while simultaneously being
+weak enough to permit "RSW" and "fri-rfi" patterns that commonly
+appear in real microarchitectures.'''
+zh = '''
+对于 <<litmus-rsw>> 中 `a1` 不等于 `a2` 的测试执行，实际上要求 (g) 在全局内存顺序中位于 (h) 之前。在这种情况下，如果允许 (h) 在全局内存顺序中位于 (g) 之前，就会违反 CoRR，因为此时 (h) 返回的值比 (g) 返回的值更旧。因此，<<overlapping-ordering, 规则 2>> 禁止出现这种 CoRR 违例。这样一来，<<overlapping-ordering, 规则 2>> 在所有情况下强制实施 CoRR 的同时，又保持足够弱，允许真实微体系结构中常见的“RSW”和“fri-rfi”模式，从而实现了审慎的平衡。'''

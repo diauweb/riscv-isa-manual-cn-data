@@ -1,0 +1,31 @@
+unit_id = "6aeee2ec89da7e7d9187fa25c30beeaf"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+NOPs can be used to align code segments to microarchitecturally
+significant address boundaries, or to leave space for inline code
+modifications. Although there are many possible ways to encode a NOP, we
+define a canonical NOP encoding to allow microarchitectural
+optimizations as well as for more readable disassembly output. The other
+NOP encodings are made available for <<rv32i-hints>>.
+
+ADDI was chosen for the NOP encoding as this is most likely to take
+fewest resources to execute across a range of systems (if not optimized
+away in decode). In particular, the instruction only reads one register.
+Also, an ADDI functional unit is more likely to be available in a
+superscalar design as adds are the most common operation. In particular,
+address-generation functional units can execute ADDI using the same
+hardware needed for base+offset address calculations, while
+register-register ADD or logical/shift operations require additional
+hardware.
+===='''
+zh = '''
+[NOTE]
+====
+NOP 可用于将代码段对齐到在微架构上有重要意义的地址边界，或为内联代码修改预留空间。尽管 NOP 有多种可能的编码方式，我们仍定义了一种规范 NOP 编码，以支持微架构优化，并使反汇编输出更易读。其他 NOP 编码则供 <<rv32i-hints>> 使用。
+
+选择 ADDI 作为 NOP 的编码，是因为若未在译码阶段优化掉，它在各类系统中执行时最有可能占用最少资源。具体而言，该指令只读取一个寄存器。此外，由于加法是最常见的运算，超标量设计中更有可能提供 ADDI 功能单元。具体而言，地址生成功能单元能使用基址加偏移量地址计算所需的同一硬件执行 ADDI，而寄存器-寄存器 ADD 或逻辑/移位运算则需要额外的硬件。
+===='''

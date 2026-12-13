@@ -1,0 +1,18 @@
+unit_id = "d45fba5aebf78c66810e748500320c0c"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The _rl_ bit is mandatory because the two encodings that would be produced are not seen as useful at this time.
+The version with neither the _aq_ nor the _rl_ bit set would correspond to a store with no ordering annotations that was guaranteed to be performed atomically.
+This can be achieved with ordinary store instructions by suitably aligned pointers.
+The version with only the _aq_ bit would correspond to store-acquire.
+Store-acquire has theoretical applications in seqlocks, but is not supported in language-level memory models and so is not included.
+===='''
+zh = '''
+[NOTE]
+====
+__rl__ 位为必设位，因为否则会产生的两种编码目前被认为没有实用价值。不设置 __aq__ 和 __rl__ 位的版本对应于一种无顺序标注但保证以原子方式执行的存储。通过使用正确对齐的指针，普通存储指令即可实现这一点。仅设置 __aq__ 位的版本对应于存储-获取。存储-获取在顺序锁中具有理论应用价值，但语言级内存模型并不支持它，因此未将其纳入。
+===='''

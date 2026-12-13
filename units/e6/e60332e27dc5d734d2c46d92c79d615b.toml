@@ -1,0 +1,55 @@
+unit_id = "e60332e27dc5d734d2c46d92c79d615b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Some algorithms may load the previous data value of a memory location into the
+register used as the compare data value source by a Zacas instruction. When
+using a Zacas instruction that uses a register pair to source the compare value,
+the two registers may be loaded using two individual loads. The two individual
+loads may read an inconsistent pair of values but that is not an issue since the
+`AMOCAS` operation itself uses an atomic load-pair from memory to obtain the
+data value for its comparison.
+
+The following example code sequence illustrates the use of `AMOCAS.D` in a RV32
+implementation to atomically increment a 64-bit counter.
+[listing]
+# a0 - address of the counter.
+increment:
+  lw   a2, (a0)      # Load current counter value using
+  lw   a3, 4(a0)     # two individual loads.
+retry:
+  mv   a6, a2        # Save the low 32 bits of the current value.
+  mv   a7, a3        # Save the high 32 bits of the current value.
+  addi a4, a2, 1     # Increment the low 32 bits.
+  sltu a1, a4, a2    # Determine if there is a carry out.
+  add  a5, a3, a1    # Add the carry if any to high 32 bits.
+  amocas.d.aqrl a2, a4, (a0)
+  bne  a2, a6, retry # If amocas.d failed then retry
+  bne  a3, a7, retry # using current values loaded by amocas.d.
+  ret
+===='''
+zh = '''
+[NOTE]
+====
+某些算法可将内存位置的先前数据值加载到寄存器中，供 Zacas 指令用作比较数据值的来源。当所用的 Zacas 指令通过寄存器对提供比较值时，可通过两次单独的加载来加载这两个寄存器。这两次单独的加载可能读到一对不一致的值，但这并不会造成问题，因为 `AMOCAS` 操作本身以原子方式从内存加载一对值，以获取用于比较的数据值。
+
+下面的示例代码序列展示了如何在 RV32 实现中使用 `AMOCAS.D`，以原子方式递增 64 位计数器。
+[listing]
+# a0 - 计数器地址。
+increment:
+  lw   a2, (a0)      # 使用两次单独的加载
+  lw   a3, 4(a0)     # 获取当前计数器值。
+retry:
+  mv   a6, a2        # 保存当前值的低 32 位。
+  mv   a7, a3        # 保存当前值的高 32 位。
+  addi a4, a2, 1     # 低 32 位加 1。
+  sltu a1, a4, a2    # 确定是否产生进位。
+  add  a5, a3, a1    # 将进位（若有）加到高 32 位。
+  amocas.d.aqrl a2, a4, (a0)
+  bne  a2, a6, retry # 若 amocas.d 失败则重试，
+  bne  a3, a7, retry # 重试时使用 amocas.d 加载的当前值。
+  ret
+===='''

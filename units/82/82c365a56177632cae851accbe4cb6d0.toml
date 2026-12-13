@@ -1,0 +1,8 @@
+unit_id = "82c365a56177632cae851accbe4cb6d0"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: `trFunnelDisInput` register is optional. When not implemented (or never set) it will read as 0, which means that all inputs are always enabled. When implemented, it can be set to 0xFFFF to detect which inputs may be disabled in that trace funnel. Disabling inputs is needed when a single trace encoder may provide output to more than one possible active destination/sink. This register can be also used by trace tools to easily configure a trace in complex systems. Without the ability to disable individual funnel inputs, the trace tool must assure all trace sources which should not be traced are disabled.'''
+zh = '''
+NOTE: `trFunnelDisInput` 寄存器是可选的。未实现（或从未设置）时，该寄存器读为 0，表示所有输入始终启用。实现该寄存器时，可将其设为 0xFFFF，以检测该跟踪汇聚器中的哪些输入可禁用。当单个跟踪编码器可能向多个潜在的活动目标/接收器提供输出时，需要禁用输入。跟踪工具也可使用此寄存器，方便地配置复杂系统中的跟踪。如果无法禁用各个汇聚器输入，跟踪工具就需要确保禁用所有不需要跟踪的跟踪源。'''

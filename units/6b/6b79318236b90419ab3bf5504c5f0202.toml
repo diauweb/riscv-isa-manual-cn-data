@@ -1,0 +1,10 @@
+unit_id = "6b79318236b90419ab3bf5504c5f0202"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Correct execution requires that _sp_ refers to idempotent memory (also see <<pushpop_non-idem-mem>>), because the core must be able to
+handle traps detected during the sequence.
+The entire insn:push[]/insn:pop[] sequence is re-executed after returning from the trap handler, and multiple traps are possible during the sequence.'''
+zh = '''
+要正确执行，__sp__ 应指向幂等内存（另见 <<pushpop_non-idem-mem>>），因为处理器核应能处理在该序列执行期间检测到的陷阱。从陷阱处理程序返回后，会重新执行整个 insn:push[]/insn:pop[] 序列，且在该序列执行期间可能发生多次陷入。'''

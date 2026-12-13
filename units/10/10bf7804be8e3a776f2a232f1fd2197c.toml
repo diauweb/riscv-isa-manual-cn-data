@@ -1,0 +1,20 @@
+unit_id = "10bf7804be8e3a776f2a232f1fd2197c"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: With only integer LMUL values, a loop operating on a range of
+sizes would have to allocate at least one whole vector register
+(LMUL=1) for the narrowest data type and then would consume multiple
+vector registers (LMUL>1) to form a vector register group for each
+wider vector operand.  This can limit the number of vector register groups
+available.  With fractional LMUL, the widest values need occupy only a
+single vector register while narrower values can occupy a fraction of
+a single vector register, allowing all 32 architectural vector
+register names to be used for different values in a vector loop even
+when handling mixed-width values.  Fractional LMUL implies portions of
+vector registers are unused, but in some cases, having more shorter
+register-resident vectors improves efficiency relative to fewer longer
+register-resident vectors.'''
+zh = '''
+NOTE: 若只有整数 LMUL 值，处理一系列数据宽度的循环将不得不为最窄数据类型分配至少 1 个完整的向量寄存器（LMUL=1），随后还要为每个更宽的向量操作数占用多个向量寄存器（LMUL>1）来组成向量寄存器组。这会限制可用的向量寄存器组数量。采用分数 LMUL 时，最宽的值只需占用 1 个向量寄存器，较窄的值则可只占用单个向量寄存器的一部分，因此即使处理混合宽度值，也能在向量循环中将全部 32 个架构向量寄存器名用于不同的值。分数 LMUL 意味着向量寄存器的部分空间未使用，但在某些情况下，与较少但更长的寄存器常驻向量相比，较多但更短的寄存器常驻向量能提高效率。'''

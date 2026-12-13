@@ -1,0 +1,14 @@
+unit_id = "4ad5fa4e653768c4d3acbb9c9170d985"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+<<tab:hwbp_timing>> suggests timings for the best user experience.
+The underlying principle is that firing just before the instruction
+gives a user more insight, so is preferable. However, depending on the
+instruction and conditions, it might not be possible to evaluate the
+trigger until the instruction has partially executed. In that case it is
+better to let the instruction retire before the trigger fires, to avoid
+extra memory accesses which might affect the state of the system.'''
+zh = '''
+为获得最佳用户体验，<<tab:hwbp_timing>> 给出了建议的触发时机。其基本原则是，在指令即将执行前触发能让用户了解更多信息，因此更为可取。但是，视指令和条件而定，可能只有等指令部分执行后才能对触发条件求值。在这种情况下，让指令先退休再触发更为妥当，以避免可能影响系统状态的额外访存操作。'''

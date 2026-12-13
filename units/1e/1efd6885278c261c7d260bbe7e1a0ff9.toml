@@ -1,0 +1,22 @@
+unit_id = "1efd6885278c261c7d260bbe7e1a0ff9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Another use-case is to build a research prototype for a new type of
+instruction-set extension. The researchers might not want to expend the
+effort to implement a variable-length instruction-fetch unit, and so
+would like to prototype their extension using a simple 32-bit
+fixed-width instruction encoding. However, this new extension might be
+too large to coexist with standard extensions in the 32-bit space. If
+the research experiments do not need all of the standard extensions, a
+standard-compatible global encoding might drop the unused standard
+extensions and reuse their prefixes to place the proposed extension in a
+non-standard location to simplify engineering of the research prototype.
+Standard tools will still be able to target the base and any standard
+extensions that are present to reduce development time. Once the
+instruction-set extension has been evaluated and refined, it could then
+be made available for packing into a larger variable-length encoding
+space to avoid conflicts with all standard extensions.'''
+zh = '''
+另一种用例是为新型指令集扩展构建研究原型。研究人员可能不愿投入精力实现可变长度取指单元，因此希望采用简单的 32 位定宽指令编码来制作扩展原型。然而，这一新扩展可能过大，无法在 32 位空间中与标准扩展共存。若研究实验不需要全部标准扩展，标准兼容全局编码便可舍弃未使用的标准扩展并复用其前缀，将拟议的扩展放在非标准位置，从而简化研究原型的工程实现。标准工具仍能支持基础 ISA 和任何保留的标准扩展，以缩短开发时间。待该指令集扩展经过评估和改进后，便可将其置入更大的可变长度编码空间进行打包，以避免与所有标准扩展冲突。'''

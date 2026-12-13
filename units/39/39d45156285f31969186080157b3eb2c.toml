@@ -1,0 +1,14 @@
+unit_id = "39d45156285f31969186080157b3eb2c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+An insn:lr[] instruction and an insn:sc[] instruction are said to be _paired_ if the
+insn:lr[] precedes the insn:sc[] in program order and if there are no other insn:lr[] or
+insn:sc[] instructions in between; the corresponding memory operations are said to
+be paired as well (except in case of a failed insn:sc[], where no store
+operation is generated). The complete list of conditions determining
+whether an insn:sc[] must succeed, may succeed, or must fail is defined in
+extlink:zalrsc[].'''
+zh = '''
+若程序顺序中一条 insn:lr[] 指令位于一条 insn:sc[] 指令之前，且二者之间不存在其他 insn:lr[] 或 insn:sc[] 指令，则称该 insn:lr[] 指令与该 insn:sc[] 指令__配对__；相应的内存操作也称为配对，但 insn:sc[] 失败时除外，因为此时不产生存储操作。判定 insn:sc[] 必然成功、可能成功或必然失败的完整条件列表由 extlink:zalrsc[] 定义。'''

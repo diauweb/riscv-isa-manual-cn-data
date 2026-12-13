@@ -1,0 +1,19 @@
+unit_id = "8f6f44a678e5e237ede02c65326d9e45"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This bit indicates the taken/not taken status in the case where the
+reported address points to a branch instruction. Overall efficiency
+would be slightly improved if this bit was removed, and the branch
+status was instead "carried over" and reported in the next _te_inst_
+packet. This was considered, but there are several pathological cases
+where this approach fails. Consider for example the situation where the
+first traced instruction is a branch, and this is then followed
+immediately by an exception. This results in format 3 packets being
+generated on two consecutive instructions. The second packet does not
+contain a branch map, so there is no way to report the branch status of
+the 1st branch, apart from by inserting a format 1 packet in between.
+There are two issues with this:'''
+zh = '''
+当所上报地址指向分支指令时，此位指示该分支是否跳转。若移除该位，改为将分支状态“结转”到下一个 _te_inst_ 数据包中上报，总体效率会略有提高。我们曾考虑过这种方案，但在若干极端场景下会失效。例如，第一条被跟踪的指令是分支指令，随后立即发生异常。这会导致针对连续两条指令生成格式 3 数据包。第 2 个数据包不含分支映射，因此除非在两者之间插入一个格式 1 数据包，否则无法报告第 1 条分支指令的状态。这存在两个问题：'''

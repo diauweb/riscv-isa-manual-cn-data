@@ -1,0 +1,18 @@
+unit_id = "40109e49999481f4694671bf7ce40cd4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Any AMO can be emulated by an LR/SC pair, but care must be taken to
+ensure that any PPO orderings that originate from the LR are also made
+to originate from the SC, and that any PPO orderings that terminate at
+the SC are also made to terminate at the LR. For example, the LR must
+also be made to respect any data dependencies that the AMO has, given
+that load operations do not otherwise have any notion of a data
+dependency. Likewise, the effect a FENCE R,R elsewhere in the same hart
+must also be made to apply to the SC, which would not otherwise respect
+that fence. The emulator may achieve this effect by simply mapping AMOs
+onto `lr.aq; <op>; sc.aqrl`, matching the mapping used elsewhere for
+fully ordered atomics.'''
+zh = '''
+任何 AMO 都可由一对 LR/SC 模拟，但应谨慎确保：所有以 LR 为起点的 PPO 排序，也应以 SC 为起点；所有以 SC 为终点的 PPO 排序，也应以 LR 为终点。例如，加载操作在其他情况下并不涉及数据依赖的概念，因此还应使 LR 遵循 AMO 具有的所有数据依赖。同样，同一硬件线程中其他位置的 FENCE R,R 的效果也应作用于 SC，否则 SC 不会遵循该屏障。模拟器只需将 AMO 映射为 `lr.aq; <op>; sc.aqrl` 即可达到这一效果，这与其他地方对完全排序的原子操作采用的映射一致。'''

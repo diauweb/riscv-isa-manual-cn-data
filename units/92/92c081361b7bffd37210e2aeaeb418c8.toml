@@ -1,0 +1,18 @@
+unit_id = "92c081361b7bffd37210e2aeaeb418c8"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+As allowed by IEEE 754-2008, we do not support traps on floating-point
+exceptions in the F extension, but instead require explicit checks of
+the flags in software. We considered adding branches controlled directly
+by the contents of the floating-point accrued exception flags, but
+ultimately chose to omit these instructions to keep the ISA simple.
+===='''
+zh = '''
+[NOTE]
+====
+按照 IEEE 754-2008 的许可，F 扩展不支持浮点异常陷阱，而是要求由软件显式检查这些标志。我们曾考虑添加由浮点累计异常标志的内容直接控制的分支指令，但最终为保持 ISA 简洁而决定不加入这些指令。
+===='''

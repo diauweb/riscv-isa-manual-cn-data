@@ -1,0 +1,12 @@
+unit_id = "1632214821c4ae59811419ef09db374a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:Zicsr_warl]#Implementations will not raise an exception on writes of unsupported
+values to a *WARL* field.# Implementations can return any legal value on the
+read of a *WARL* field when the last write was of an illegal value, but the
+legal value returned should deterministically depend on the illegal
+written value and the architectural state of the hart.'''
+zh = '''
+[#norm:Zicsr_warl]##向 **WARL** 字段写入不支持的值时，实现不会引发异常。##当最后一次写入的是非法值时，读取 **WARL** 字段可返回任意合法值，但返回的合法值宜确定性地取决于所写入的非法值和硬件线程的架构状态。'''

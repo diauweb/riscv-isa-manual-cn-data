@@ -1,0 +1,14 @@
+unit_id = "c8cf2ff9457469c2b4c05cb14dc3e471"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+In VM environments, hypervisors usually manage resource allocations, keeping
+the Guest OS out of QoS flows. If needed, the hypervisor can virtualize
+`srmcfg` CSR for a VM using the virtual-instruction exceptions triggered upon
+Guest access. If the direct selection of `RCID` and `MCID` by the VM becomes
+common and emulation overhead is an issue, future extensions may allow VS-mode
+to use a selector for a hypervisor-configured set of CSRs holding `RCID` and
+`MCID` values designated for that Guest OS use.'''
+zh = '''
+在 VM 环境中，虚拟机监控器通常管理资源分配，使客户机 OS 不参与 QoS 流程。若需要，虚拟机监控器可利用客户机访问时触发的虚拟指令异常，为 VM 虚拟化 `srmcfg` CSR。若 VM 直接选择 `RCID` 和 `MCID` 的做法变得普遍，且模拟开销成为问题，未来扩展可允许 VS 模式使用选择器，从虚拟机监控器配置的一组 CSR 中进行选择；这组 CSR 保存指定供该客户机 OS 使用的 `RCID` 和 `MCID` 值。'''

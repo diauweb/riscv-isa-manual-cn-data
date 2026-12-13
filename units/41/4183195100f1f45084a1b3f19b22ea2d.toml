@@ -1,0 +1,41 @@
+unit_id = "4183195100f1f45084a1b3f19b22ea2d"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Conceptually, an implementation might contain two address-translation
+caches: one that maps guest virtual addresses to guest physical
+addresses, and another that maps guest physical addresses to supervisor
+physical addresses. HFENCE.GVMA need not flush the former cache, but it
+must flush entries from the latter cache that match the HFENCE.GVMA’s
+address and VMID arguments.
+
+More commonly, implementations contain address-translation caches that
+map guest virtual addresses directly to supervisor physical addresses,
+removing a level of indirection. For such implementations, any entry
+whose guest virtual address maps to a guest physical address that
+matches the HFENCE.GVMA’s address and VMID arguments must be flushed.
+Selectively flushing entries in this fashion requires tagging them with
+the guest physical address, which is costly, and so a common technique
+is to flush all entries that match the HFENCE.GVMA’s VMID argument,
+regardless of the address argument.
+
+***
+
+Like for a guest physical address written to `htval` on a trap, a guest
+physical address specified in _rs1_ is shifted right by 2 bits to
+accommodate addresses wider than the current XLEN.
+===='''
+zh = '''
+[NOTE]
+====
+概念上，实现可能包含 2 个地址转换缓存：一个将客户机虚拟地址映射到客户机物理地址，另一个将客户机物理地址映射到监管级物理地址。HFENCE.GVMA 不必冲刷前一个缓存，但应冲刷后一个缓存中与 HFENCE.GVMA 的地址和 VMID 参数匹配的条目。
+
+更常见的是，实现包含将客户机虚拟地址直接映射到监管级物理地址的地址转换缓存，从而消除一级间接映射。对于这类实现，若条目的客户机虚拟地址所映射的客户机物理地址与 HFENCE.GVMA 的地址和 VMID 参数匹配，则应冲刷该条目。以这种方式选择性地冲刷条目，需要使用客户机物理地址为条目添加标记，开销很大，因此常用技术是冲刷所有与 HFENCE.GVMA 的 VMID 参数匹配的条目，而不考虑地址参数。
+
+***
+
+与发生陷入时写入 `htval` 的客户机物理地址一样，_rs1_ 中指定的客户机物理地址也右移 2 位，以容纳宽于当前 XLEN 的地址。
+===='''

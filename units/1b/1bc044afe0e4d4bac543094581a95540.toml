@@ -1,0 +1,32 @@
+unit_id = "1bc044afe0e4d4bac543094581a95540"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Since the insn:wrs.sto[] and insn:wrs.nto[] instructions can complete execution for
+reasons other than stores to the reservation set, software will likely need
+a means of looping until the required stores have occurred.
+
+The duration of a insn:wrs.sto[] instruction's timeout may vary significantly within
+and among implementations. In typical implementations this duration should be
+roughly in the range of 10 to 100 times an on-chip cache miss latency or a
+cacheless access to main memory.
+
+insn:wrs.nto[], unlike insn:wfi[], is not specified to cause an illegal-instruction
+exception if executed in U-mode when the governing csr::[tw] bit is 0. insn:wfi[] is
+typically not expected to be used in U-mode and on many systems may promptly
+cause an illegal-instruction exception if used at U-mode. Unlike insn:wfi[],
+insn:wrs.nto[] is expected to be used by software in U-mode when waiting on
+memory but without a deadline for that wait.
+===='''
+zh = '''
+[NOTE]
+====
+由于 insn:wrs.sto[] 和 insn:wrs.nto[] 指令可能因对保留集的存储操作以外的原因完成执行，软件很可能需要通过循环等待，直到所需的存储操作发生。
+
+insn:wrs.sto[] 指令的超时时长在同一实现内以及不同实现之间都可能有显著差异。在典型实现中，该时长通常应约为片上缓存缺失延迟或无缓存主存访问延迟的 10～100 倍。
+
+与 insn:wfi[] 不同，规范并未规定：当起控制作用的 csr::[tw] 位为 0 时，在 U 模式下执行 insn:wrs.nto[] 会引发非法指令异常。通常并不预期会在 U 模式下使用 insn:wfi[]，并且在许多系统上，若在 U 模式下使用该指令，可能立即引发非法指令异常。与 insn:wfi[] 不同，insn:wrs.nto[] 则预期供 U 模式软件在等待内存更新且该等待没有截止期限时使用。
+===='''

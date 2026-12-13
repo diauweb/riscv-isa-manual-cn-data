@@ -1,0 +1,8 @@
+unit_id = "ed9149cb2cb5805515a993b6f23f7893"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+From an implementation perspective, ignoring bits is deeply connected to the maximum virtual and physical address space supported by the processor (e.g., Bare, Sv48, Sv57). In particular, applying the above transformation is cheap if it covers only bits that are not used by **any** supported address translation mode (as it is equivalent to switching off validity checks). Masking NVBITS beyond those bits is more expensive as it requires ignoring them in the TLB tag, and even more expensive if the masked bits extend into the VBITS portion of the address (as it requires performing the actual sign extension). Similarly, when running in Bare or M mode, it is common for implementations to not use a particular number of bits at the top of the physical address range and fix them to zero. Applying the ignore transformation to those bits is cheap as well, since it will result in a valid physical address with all the upper bits fixed to 0.'''
+zh = '''
+从实现角度看，忽略位与处理器支持的最大虚拟地址空间和物理地址空间（例如 Bare、Sv48、Sv57）密切相关。具体而言，若上述转换仅涉及**任何**受支持地址转换模式都不使用的位，则应用该转换的成本很低（因为这相当于关闭有效性检查）。若要对超出这些位范围的 NVBITS 进行掩码，成本则更高，因为需要在 TLB 标签中忽略这些位；若掩码位延伸到地址的 VBITS 部分，成本还会更高（因为需要实际执行符号扩展）。同样，在 Bare 或 M 模式下运行时，实现通常不使用物理地址范围顶部的一定数量的位，并将其固定为零。对这些位应用忽略转换的成本也很低，因为这样会得到一个所有高位均固定为 0 的有效物理地址。'''

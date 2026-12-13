@@ -1,0 +1,18 @@
+unit_id = "1d57c7349757e765b5f1d57f78ec81bd"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The _aq_ bit is mandatory because the two encodings that would be produced are not seen as useful at this time.
+The version with neither the _aq_ nor the _rl_ bit set would correspond to a load with no ordering annotations that was guaranteed to be performed atomically.
+This can be achieved with ordinary load instructions by suitably aligning pointers.
+The version with only the _rl_ bit would correspond to load-release.
+Load-release has theoretical applications in seqlocks, but is not supported in language-level memory models and so is not included.
+===='''
+zh = '''
+[NOTE]
+====
+__aq__ 位为必设位，因为否则会产生的两种编码目前被认为没有实用价值。不设置 __aq__ 和 __rl__ 位的版本对应于一种无顺序标注但保证以原子方式执行的加载。通过将指针正确对齐，使用普通加载指令即可实现这一点。仅设置 __rl__ 位的版本对应于加载-释放。加载-释放在顺序锁中具有理论应用价值，但语言级内存模型并不支持它，因此未将其纳入。
+===='''

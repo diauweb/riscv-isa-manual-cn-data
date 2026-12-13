@@ -1,0 +1,14 @@
+unit_id = "9ed619c18828d18c1c368b767fb2c03c"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+_If privileged software is configuring CTR on behalf of less privileged software, it should ensure that its privilege mode enable bit (e.g., `sctrctl`.S for Supervisor software) is cleared before a trap return to the less privileged mode.  Otherwise the trap return will be recorded, leaking the privileged source `pc`._
+===='''
+zh = '''
+[NOTE]
+====
+__若特权软件代表特权级较低的软件配置 CTR，则在陷阱返回至较低特权的模式之前，需清零其自身特权模式的使能位（例如，监管软件使用 `sctrctl`.S）。否则，CTR 会记录该陷阱返回，从而泄露特权软件一侧的源 `pc`。__
+===='''

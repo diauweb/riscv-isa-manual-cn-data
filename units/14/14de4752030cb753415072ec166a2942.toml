@@ -1,0 +1,33 @@
+unit_id = "14de4752030cb753415072ec166a2942"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+(((PAUSE, encoding)))
+insn:pause[] is encoded as a hint within the insn:fence[] opcode because some
+implementations are expected to deliberately stall the insn:pause[] instruction
+until outstanding memory transactions have completed. Because the
+successor set is null, however, insn:pause[] does not _mandate_ any particular
+memory ordering—hence, it truly is a HINT.
+
+(((PAUSE, LR/RC sequences)))
+Like other insn:fence[] instructions, insn:pause[] cannot be used within LR/SC
+sequences without voiding the forward-progress guarantee.
+
+The choice of a predecessor set of W is arbitrary, since the successor
+set is null. Other HINTs similar to insn:pause[] might be encoded with other
+predecessor sets.
+===='''
+zh = '''
+[NOTE]
+====
+(((PAUSE, encoding)))
+insn:pause[] 在 insn:fence[] 操作码内编码为提示，因为预计某些实现会有意使 insn:pause[] 指令停顿，直至未完成的内存事务全部完成。不过，由于后继集为空，insn:pause[] 并不__强制规定__任何特定的内存排序，因此它确实是一条 HINT。
+
+(((PAUSE, LR/RC sequences)))
+与其他 insn:fence[] 指令一样，insn:pause[] 不能在 LR/SC 序列中使用，否则会使前向进度保证失效。
+
+前驱集选择 W 是任意的，因为后继集为空。其他类似于 insn:pause[] 的 HINT 可能使用其他前驱集编码。
+===='''

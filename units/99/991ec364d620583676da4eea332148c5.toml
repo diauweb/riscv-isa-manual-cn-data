@@ -1,0 +1,14 @@
+unit_id = "991ec364d620583676da4eea332148c5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Note: not all exceptions and interrupts cause traps (see
+<<sec:terminology>> for definitions). Most
+notably, floating point exceptions and disabled interrupts do not trap.
+If an exception or interrupt doesn't trap, the program counter does not
+change. So, there is no need to trace all exceptions/interrupts, just
+traps. For the purposes of trace, interrupts and exceptions are only
+traced when they cause traps to be taken.'''
+zh = '''
+注意：并非所有异常和中断都会导致陷阱（相关定义见 <<sec:terminology>>）。最典型的是，浮点异常和处于禁用状态的中断不会导致陷阱。如果异常或中断不导致陷阱，程序计数器就不会改变。因此，无须跟踪所有异常和中断，只需跟踪陷阱。就跟踪而言，仅在中断和异常引发陷阱时才对其进行跟踪。'''

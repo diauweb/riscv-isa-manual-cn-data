@@ -1,0 +1,33 @@
+unit_id = "a352b35e4351d87afa31bcd45000ce31"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+It is sometimes desirable to define instruction-set extensions whose
+instructions, rather than raising illegal-instruction exceptions when the extension is
+not implemented, take no useful action (beyond writing `x[rd]`).
+For example, programs with control-flow integrity checks can
+execute correctly on implementations without the corresponding extension,
+provided the checks are simply ignored.  Implementing these checks as MOPs
+allows the same programs to run on implementations with or without the
+corresponding extension.
+
+Although similar in some respects to HINTs, MOPs cannot be encoded as HINTs,
+because unlike HINTs, MOPs are allowed to alter architectural state.
+
+Because MOPs may be redefined by later extensions, standard software should
+not execute a MOP unless it is deliberately targeting an extension that has
+redefined that MOP.
+===='''
+zh = '''
+[NOTE]
+====
+有时需要定义这样的指令集扩展：未实现该扩展时，其指令不引发非法指令异常，而是除了写入 `x[rd]` 外不执行任何有用操作。
+例如，只要直接忽略控制流完整性检查，带有此类检查的程序就能在未实现相应扩展的实现上正确运行。将这些检查实现为 MOP，可使同一程序在实现或未实现相应扩展的实现上均能运行。
+
+尽管 MOP 在某些方面与 HINT 相似，但 MOP 不能编码为 HINT，因为与 HINT 不同，MOP 可更改架构状态。
+
+由于后续扩展可重新定义 MOP，标准软件不应执行 MOP，除非其明确以重新定义了该 MOP 的扩展为目标。
+===='''

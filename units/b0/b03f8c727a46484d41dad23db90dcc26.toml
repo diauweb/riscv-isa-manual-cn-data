@@ -1,0 +1,34 @@
+unit_id = "b03f8c727a46484d41dad23db90dcc26"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Early versions of the RISC-V ISA had additional instructions to allow
+RV32 systems to transfer between the upper and lower portions of a
+64-bit floating-point register and an integer register. However, these
+would be the only instructions with partial register writes and would
+add complexity in implementations with recoded floating-point or
+register renaming, requiring a pipeline read-modify-write sequence.
+Scaling up to handling quad-precision for RV32 and RV64 would also
+require additional instructions if they were to follow this pattern. The
+ISA was defined to reduce the number of explicit int-float register
+moves, by having conversions and comparisons write results to the
+appropriate register file, so we expect the benefit of these
+instructions to be lower than for other ISAs.
+
+We note that for systems that implement a 64-bit floating-point unit
+including fused multiply-add support and 64-bit floating-point loads and
+stores, the marginal hardware cost of moving from a 32-bit to a 64-bit
+integer datapath is low, and a software ABI supporting 32-bit wide
+address-space and pointers can be used to avoid growth of static data
+and dynamic memory traffic.
+===='''
+zh = '''
+[NOTE]
+====
+RISC-V ISA 的早期版本提供了额外指令，使 RV32 系统能在 64 位浮点寄存器的高、低两部分与整数寄存器之间传送数据。然而，它们将是唯一进行寄存器部分写入的指令，并会增加采用浮点重编码或寄存器重命名的实现复杂度，因为需要在流水线中执行读-改-写序列。若沿用这种模式，扩展到让 RV32 和 RV64 处理四倍精度时也需要额外指令。该 ISA 在定义时让转换和比较指令将结果写入相应的寄存器堆，以减少整数与浮点寄存器之间的显式传送次数，因此，我们预计这些指令在 RISC-V 中的收益不如在其他 ISA 中大。
+
+我们注意到，对于实现 64 位浮点单元（包括融合乘加支持以及 64 位浮点加载和存储）的系统，从 32 位整数数据通路升级到 64 位整数数据通路的边际硬件成本较低；还可使用支持 32 位宽地址空间和指针的软件 ABI，避免静态数据规模和动态内存流量增长。
+===='''

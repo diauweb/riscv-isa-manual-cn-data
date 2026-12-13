@@ -1,0 +1,10 @@
+unit_id = "f5e0d9cffa8fb931fc5a1ce897e18338"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The registers below divide the filter logic into filters and comparators to provide maximum flexibility at low cost. The number of filters and comparators depends on the system. Each filter unit can specify filtering against instruction and optionally against data trace inputs from the hart. When filter __i__ is implemented, the registers `trTeFilter__i__Control` and `trTeInstFilters` must be implemented to enable it. And to apply filter __i__ to the data trace, the `trTeDataFilters` register must also be present. And if a match bit in the `trTeFilter__i__Control` register can be set to 1 (= enabling a filter option), the corresponding register from the bit's description must have a correct value already set as otherwise the trigger may fire unintentionally. Each of the mentioned comparator units is a pair of comparators (primary and secondary, or P and S), so a limited range can be matched with a single comparator unit if needed.
+Each enabled filter define independent condition where trace is enabled - if several filters are enabled they act as `logical OR`. Several conditions for single filter act as `logical AND`.'''
+zh = '''
+下列寄存器将过滤逻辑划分为过滤器和比较器，以便以较低成本提供最大灵活性。过滤器和比较器的数量取决于系统。每个过滤器单元均可指定对来自硬件线程的指令跟踪输入进行过滤，并可选择对数据跟踪输入进行过滤。实现过滤器 __i__ 时，应实现 `trTeFilter__i__Control` 和 `trTeInstFilters` 寄存器，以使能该过滤器。若要将过滤器 __i__ 应用于数据跟踪，还应提供 `trTeDataFilters` 寄存器。此外，若 `trTeFilter__i__Control` 寄存器中的某个匹配位可设置为 1（即使能某个过滤选项），则该位描述中对应的寄存器应事先设置为正确的值，否则触发器可能意外触发。上述每个比较器单元均由一对比较器（主比较器和次比较器，即 P 和 S）组成，因此需要时可使用单个比较器单元匹配一个有限范围。
+每个已使能的过滤器都定义一个独立的跟踪使能条件；若使能多个过滤器，它们按 `logical OR`（逻辑或）组合。单个过滤器的多个条件按 `logical AND`（逻辑与）组合。'''

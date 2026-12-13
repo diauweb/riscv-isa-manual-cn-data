@@ -1,0 +1,8 @@
+unit_id = "064e13e2361a6452d2b51f749017644c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:smepmp_attack_surface]#Without being able to protect less-privileged modes from Machine mode, it is not possible to prevent the mentioned attack vector.#  This becomes even more important for RISC-V than on other architectures, since implementations are allowed where a hart only has Machine and User modes available, so the whole OS will run on Machine mode instead of the non-existent Supervisor mode. In such implementations the attack surface is greatly increased, and the same kind of attacks performed on Supervisor mode and mitigated through the virtual-memory system, can be performed on Machine mode without any available mitigations. Even on implementations with Supervisor mode present attacks are still possible against the Firmware and/or the Secure Monitor running on Machine mode.'''
+zh = '''
+[#norm:smepmp_attack_surface]##若无法保护较低特权模式免受机器模式威胁，就无法阻止上述攻击途径。##对 RISC-V 而言，这一点比其他架构更为重要，因为实现可让硬件线程仅提供机器模式和用户模式，整个 OS 将运行在机器模式而非不存在的监管模式上。在这类实现中，攻击面大幅增加；针对监管模式发起、可通过虚拟内存系统缓解的同类攻击，可以针对机器模式发起，却没有任何可用的缓解措施。即使实现中具有监管模式，仍可能攻击在机器模式下运行的固件、安全监控器或二者。'''

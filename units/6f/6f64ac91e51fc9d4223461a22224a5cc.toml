@@ -1,0 +1,24 @@
+unit_id = "6f64ac91e51fc9d4223461a22224a5cc"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Notice that if condition
+<<commit_stores, 8>> is satisfied
+the conditions
+<<commit_stores, 9>> and
+<<commit_stores, 10>> are also
+satisfied, or will be satisfied after taking some eager transitions.
+Hence, requiring them does not strengthen the model. By requiring them,
+we guarantee that previous memory access instructions have taken enough
+transitions to make their memory operations visible for the condition
+check of , which is the next transition the instruction will take,
+making that condition simpler.
+===='''
+zh = '''
+[NOTE]
+====
+请注意，若满足条件 <<commit_stores, 8>>，则条件 <<commit_stores, 9>> 和 <<commit_stores, 10>> 也会满足，或将在执行若干即时转换后满足。因此，要求这些条件并不会强化模型。通过要求这些条件，我们保证先前的访存指令已执行足够多的转换，使其内存操作在条件检查中可见；该转换是指令接下来将执行的转换，而这简化了该转换的条件。
+===='''

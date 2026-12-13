@@ -1,0 +1,19 @@
+unit_id = "6c1d79a8a924c477996b25983335e9dd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Release orderings work exactly the same as acquire orderings, just in
+the opposite direction. Release semantics require all loads and stores
+preceding the release operation in program order to also precede the
+release operation in the global memory order. This ensures, for example,
+that memory accesses in a critical section appear before the
+lock-releasing store in the global memory order. Just as for acquire
+semantics, release semantics can be enforced using release annotations
+or with a FENCE RW,W operation. Using the same examples, the ordering
+between the loads and stores in the critical section and the "`Arbitrary
+unrelated store`" at the end of the code snippet is enforced only by the
+FENCE RW,W in <<spinlock_fences, Example 2>>, not by
+the _rl_ in <<spinlock_atomics, Example 1>>.'''
+zh = '''
+释放排序的工作方式与获取排序完全相同，只是方向相反。释放语义要求，程序顺序中位于释放操作之前的所有加载和存储，在全局内存顺序中也位于该释放操作之前。例如，这确保临界区内的内存访问在全局内存顺序中位于释放锁的存储之前。与获取语义一样，释放语义可通过释放标注或 FENCE RW,W 操作来实现。沿用相同的示例，临界区内的加载和存储与代码片段末尾的“任意无关存储”之间的排序，仅由 <<spinlock_fences, 示例 2>> 中的 FENCE RW,W 实施，而不是由 <<spinlock_atomics, 示例 1>> 中的 __rl__ 实施。'''

@@ -1,0 +1,17 @@
+unit_id = "346140ab43a3e219b72dee0299d2b667"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `satp` register is an SXLEN-bit read/write register, formatted as
+shown in <<rv32satp>> for SXLEN=32 and
+<<rv64satp>> for SXLEN=64, which controls
+supervisor-mode address translation and protection. This register holds
+the physical page number (PPN) of the root page table, i.e., its
+supervisor physical address divided by 4 KiB; an address space identifier
+(ASID), which facilitates address-translation fences on a
+per-address-space basis; and the MODE field, which selects the current
+address-translation scheme. Further details on the access to this
+register are described in <<virt-control>>.'''
+zh = '''
+`satp` 寄存器是一个 SXLEN 位读写寄存器，SXLEN=32 和 SXLEN=64 时的格式分别如 <<rv32satp>> 和 <<rv64satp>> 所示，用于控制监管模式下的地址转换与保护。该寄存器保存根页表的物理页号（PPN），即根页表的监管级物理地址除以 4 KiB；还保存地址空间标识符（ASID）和 MODE 字段，前者便于按地址空间执行地址转换屏障，后者选择当前的地址转换方案。有关访问此寄存器的更多细节，见 <<virt-control>>。'''

@@ -1,0 +1,13 @@
+unit_id = "ec6660d4044d5b04c98ff758e6ee64a8"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+The csr:instret[] definition above is intended to ensure that the counter increments in a predictable fashion.  For example, consider a scenario where csr:minstretcfg[] is configured such that all modes other than U-mode are inhibited.  A user mode load should increment only once, even if it takes a page fault or other exception.  With this definition, the faulting execution of the load will not increment (it does not retire), the handler instructions will not increment (they execute in an inhibited mode), including the xRET (it arguably retires in a non-inhibited mode, but it originates in an inhibited mode).  Only once the load is re-executed and retires will it increment csr:instret[].
+
+In cases where an instruction is emulated by software running in a privilege mode that is inhibited in csr:minstretcfg[], the emulation routine must emulate the csr:instret[] increment.
+===='''
+zh = '''
+'''

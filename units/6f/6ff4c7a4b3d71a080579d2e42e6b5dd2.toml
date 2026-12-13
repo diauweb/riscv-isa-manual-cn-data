@@ -1,0 +1,15 @@
+unit_id = "6ff4c7a4b3d71a080579d2e42e6b5dd2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Alternatively, the encoder can maintain a stack of expected return
+addresses, and only treat a return as inferable if the actual return
+address matches the prediction. This is fully robust for all programs,
+but is more expensive to implement. In this case, if a return address
+does not match the prediction, it must be reported explicitly via a
+packet, along with the number of return addresses currently on the
+stack. This ensures that the decoder can determine which return is being
+reported.'''
+zh = '''
+或者，编码器可以维护一个预期返回地址栈，并且仅当实际返回地址与预测值匹配时，才将返回视为可推断。这种方式对所有程序都完全可靠，但实现成本更高。在这种情况下，如果返回地址与预测值不匹配，就应通过数据包显式报告该地址，同时报告当前栈中的返回地址数量。这样可确保解码器能够确定所报告的是哪一次返回。'''

@@ -1,0 +1,23 @@
+unit_id = "ac3da3f83182fb4e5854e04bcc61f735"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+This extension primarily provides instructions that consume
+half-precision operands and produce half-precision results. However, it
+is also common to compute on half-precision data using higher
+intermediate precision. Although this extension provides explicit
+conversion instructions that suffice to implement that pattern, future
+extensions might further accelerate such computation with additional
+instructions that implicitly widen their operands—e.g.,
+halflatexmath:[$\times$]halflatexmath:[$+$]singlelatexmath:[$\rightarrow$]single—or
+implicitly narrow their results—e.g.,
+halflatexmath:[$+$]singlelatexmath:[$\rightarrow$]half.
+===='''
+zh = '''
+[NOTE]
+====
+该扩展主要提供使用半精度操作数并产生半精度结果的指令。不过，采用更高的中间精度对半精度数据进行运算也很常见。虽然该扩展提供的显式转换指令足以实现这种模式，但未来扩展可能会通过额外指令进一步加速此类运算：这些指令可隐式拓宽操作数，例如 halflatexmath:[$\times$]halflatexmath:[$+$]singlelatexmath:[$\rightarrow$]single；也可隐式收窄结果，例如 halflatexmath:[$+$]singlelatexmath:[$\rightarrow$]half。
+===='''

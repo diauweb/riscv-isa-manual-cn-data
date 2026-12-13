@@ -1,0 +1,20 @@
+unit_id = "b75a2adc781915bf54c5e7c8a1b4729c"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+The MPRV and MXR mechanisms were conceived to improve the efficiency of
+M-mode routines that emulate missing hardware features, e.g., misaligned
+loads and stores. MPRV obviates the need to perform address translation
+in software. MXR allows instruction words to be loaded from pages marked
+execute-only.
+
+The current privilege mode and the privilege mode specified by MPP might
+have different XLEN settings. When MPRV=1, load and store memory
+addresses are treated as though the current XLEN were set to MPP’s XLEN,
+following the rules in <<xlen-control>>.
+===='''
+zh = '''
+'''

@@ -1,0 +1,16 @@
+unit_id = "1e5702f1ddb74cbd9a6faaeeee7da9d9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Let _msoss_ be the set of all unpropagated memory store
+operation slices from non-`sc` store instruction instances that are
+program-order-before _i_ and have already calculated the
+value to be stored, that overlap with the unsatisfied slices of
+_mlo_, and which are not superseded by intervening store
+operations or store operations that are read from by an intervening
+load. The last condition requires, for each memory store operation slice
+_msos_ in _msoss_ from instruction
+_i'_:'''
+zh = '''
+令 _msoss_ 为所有满足以下条件的未传播内存存储操作分片组成的集合：它们来自程序顺序中位于 _i_ 之前且已计算出待存储值的非 `sc` 存储指令实例，与 _mlo_ 的未满足分片重叠，并且未被介于其间的存储操作或介于其间的加载所读取的存储操作取代。最后一个条件要求，对于 _msoss_ 中来自指令 _i'_ 的每个内存存储操作分片 _msos_：'''

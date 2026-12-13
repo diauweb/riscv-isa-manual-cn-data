@@ -1,0 +1,41 @@
+unit_id = "1d22be59c78b9d616fb8b2e5ac527c0b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Double-precision loads and stores are a significant fraction of static
+and dynamic instructions, hence the motivation to include them in the
+RV32C and RV64C encoding.
+
+Although single-precision loads and stores are not a significant source
+of static or dynamic compression for benchmarks compiled for the
+currently supported ABIs, for microcontrollers that only provide
+hardware single-precision floating-point units and have an ABI that only
+supports single-precision floating-point numbers, the single-precision
+loads and stores will be used at least as frequently as double-precision
+loads and stores in the measured benchmarks. Hence, the motivation to
+provide compressed support for these in RV32C.
+
+Short-range subroutine calls are more likely in small binaries for
+microcontrollers, hence the motivation to include these in RV32C.
+
+Although reusing opcodes for different purposes for different base ISAs
+adds some complexity to documentation, the impact on implementation
+complexity is small even for designs that support multiple base ISAs.
+The compressed floating-point load and store variants use the same
+instruction format with the same register specifiers as the wider
+integer loads and stores.
+===='''
+zh = '''
+[NOTE]
+====
+双精度加载和存储在静态指令和动态指令中都占很大比例，这正是将其纳入 RV32C 和 RV64C 编码的动因。
+
+尽管对于针对当前支持的 ABI 编译的基准程序，单精度加载和存储对静态或动态压缩的贡献并不显著，但对于仅提供硬件单精度浮点单元、且其 ABI 仅支持单精度浮点数的微控制器，在实测基准程序中，其单精度加载和存储的使用频率至少与双精度加载和存储相当。这正是要在 RV32C 中为这些指令提供压缩支持的动因。
+
+微控制器的小型二进制程序更可能使用短程子程序调用，这正是将这类调用纳入 RV32C 的动因。
+
+尽管针对不同基础 ISA 将操作码重用于不同用途会增加一些文档复杂性，但即使对于支持多种基础 ISA 的设计，其对实现复杂性的影响也很小。压缩浮点加载和存储变体与较宽的整数加载和存储指令采用相同的指令格式及相同的寄存器指定符。
+===='''

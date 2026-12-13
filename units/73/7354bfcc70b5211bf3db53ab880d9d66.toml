@@ -1,0 +1,16 @@
+unit_id = "7354bfcc70b5211bf3db53ab880d9d66"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* _reg_list_ is a list containing 1 to 13 registers (ra and 0 to 12 s registers)
+** valid values: {ra}, {ra, s0}, {ra, s0-s1}, {ra, s0-s2}, ..., {ra, s0-s8}, {ra, s0-s9}, {ra, s0-s11}
+** note that {ra, s0-s10} is _not_ valid, giving 12 lists not 13 for better encoding
+* _stack_adj_ is the total size of the stack frame.
+** valid values vary with register list length and the specific encoding, see the instruction pages for details.'''
+zh = '''
+* __reg_list__ 是包含 1 至 13 个寄存器的列表（ra 和 0 至 12 个 s 寄存器）
+** 有效值：{ra}、{ra, s0}、{ra, s0-s1}、{ra, s0-s2}、...、{ra, s0-s8}、{ra, s0-s9}、{ra, s0-s11}
+** 请注意，{ra, s0-s10} __不__是有效值；为改善编码，列表数量为 12 个而非 13 个
+* __stack_adj__ 是栈帧的总大小。
+** 有效值随寄存器列表长度和具体编码而异，详见各指令页面。'''

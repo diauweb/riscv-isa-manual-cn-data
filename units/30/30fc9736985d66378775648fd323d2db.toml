@@ -1,0 +1,31 @@
+unit_id = "30fc9736985d66378775648fd323d2db"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Decoding register specifiers is usually on the critical paths in
+implementations, and so the instruction format was chosen to keep all
+register specifiers at the same position in all formats at the expense
+of having to move immediate bits across formats (a property shared with
+RISC-IV aka. SPUR cite:[spur-jsscc1989]).
+
+In practice, most immediates are either small or require all XLEN bits.
+We chose an asymmetric immediate split (12 bits in regular instructions
+plus a special load-upper-immediate instruction with 20 bits) to
+increase the opcode space available for regular instructions.
+
+Immediates are sign-extended because we did not observe a benefit to
+using zero extension for some immediates as in the MIPS ISA and wanted
+to keep the ISA as simple as possible.
+===='''
+zh = '''
+[NOTE]
+====
+寄存器指定符的译码通常位于实现的关键路径上，因此，所选指令格式将所有寄存器指定符在所有格式中保持在相同位置，代价是必须跨格式移动立即数位（RISC-IV，即 SPUR，也具有这一特性 cite:[spur-jsscc1989]）。
+
+实际上，大多数立即数要么很小，要么需要占用全部 XLEN 位。我们选择非对称的立即数划分方式（常规指令中为 12 位，另有一条提供 20 位立即数的专用加载高位立即数指令），以增加常规指令可用的操作码空间。
+
+对立即数采用符号扩展，是因为我们没有观察到像 MIPS ISA 那样对某些立即数使用零扩展的益处，并且希望尽可能保持 ISA 简单。
+===='''

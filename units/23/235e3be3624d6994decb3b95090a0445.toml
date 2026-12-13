@@ -1,0 +1,25 @@
+unit_id = "235e3be3624d6994decb3b95090a0445"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+{mcontrol6-uncertain} and {mcontrol6-uncertainen} exist to
+accommodate systems where not every memory access is fully observed by
+the Trigger Module. Possible examples include data values in far AMOs,
+and the address/data/size of accesses by instructions that perform
+multiple memory accesses, such as vector, push, and pop instructions.
+
+While the uncertain mechanism exists to deal with these situations, it
+can lead to an unusable number of false positives. Users will get a much
+better debug experience if the TM does have perfect visibility into the
+details of every memory access.
+===='''
+zh = '''
+[NOTE]
+====
+设置 {mcontrol6-uncertain} 和 {mcontrol6-uncertainen} 是为了适应并非每次访存都能被触发模块完整观测的系统。例如，远端 AMO 中的数据值，以及执行多次访存的指令（如向量、压栈和弹栈指令）所执行访问的地址、数据和大小。
+
+虽然不确定机制用于处理这些情况，但它导致的误报数量可能多到使其无法使用。若 TM 能完整观测每次访存的细节，用户将获得好得多的调试体验。
+===='''

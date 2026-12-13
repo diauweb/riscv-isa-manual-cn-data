@@ -1,0 +1,17 @@
+unit_id = "a6678c886f5f670f77d2e39c67d668a9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Load instructions may overwrite active destination vector register
+group elements past the element index at which the trap is reported.
+Similarly, fault-only-first load instructions may update active destination
+elements past the element that causes trimming of the vector length
+(but not past the original vector length).  The values of these
+spurious updates do not have to correspond to the values in memory at
+the addressed memory locations.  Non-idempotent memory locations can
+only be accessed when it is known the corresponding element load
+operation will not be restarted due to a trap or vector-length
+trimming.'''
+zh = '''
+加载指令可覆盖目标向量寄存器组中位于所报告陷阱的元素索引之后的活跃元素。同样，仅首元素故障加载指令可更新导致向量长度截短的元素之后的活跃目标元素，但更新范围不超出原向量长度。这些额外更新的值不必与所寻址内存位置中的值相对应。只有在已知对应元素的加载操作不会因陷阱或向量长度截短而重新执行时，才可访问非幂等内存位置。'''

@@ -1,0 +1,11 @@
+unit_id = "a38cf923d3610996e1e1a8c5a9cebe37"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+While the doubling of LMUL for these instructions is _safe_ for implementations with VLEN{ge}256, it may be less
+optimal as it will result in unnecessary register pressure and might exact a performance penalty in
+some microarchitectures. Therefore, we suggest that in addition to providing portable code for SHA-512 and SM3,
+libraries should also include more optimal code for these instructions when VLEN{ge}256.'''
+zh = '''
+虽然对于这些指令，在 VLEN{ge}256 的实现上将 LMUL 加倍是__安全__的，但这样做可能并非最优，因为会造成不必要的寄存器压力，且在某些微体系结构中可能降低性能。因此，我们建议库除了提供可移植的 SHA-512 和 SM3 代码外，还包含 VLEN{ge}256 时针对这些指令的更优代码。'''

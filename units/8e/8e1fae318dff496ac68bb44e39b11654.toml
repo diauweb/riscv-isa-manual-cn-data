@@ -1,0 +1,15 @@
+unit_id = "8e1fae318dff496ac68bb44e39b11654"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+As generating multiple packets per cycle would significatly complicate
+the encoder, and as situations such as this will only occur
+infrequently, some elastic buffering in the encoder is the preferred
+approach. This will allow subsequent blocks to be queued whilst the
+encoder generates two successive packets from a block. The encoder can
+drain the elastic buffer any time there is a cycle when the hart doesn't
+report anything, or if there is a block with *itype* = 0 (which is
+uninteresting to the encoder).'''
+zh = '''
+由于每周期生成多个数据包会显著增加编码器的复杂性，而此类情况只会偶尔发生，因此首选方案是在编码器内设置一定的弹性缓冲。这样，在编码器根据一个块连续生成 2 个数据包时，后续块便可排队等待。只要出现硬件线程未报告任何信息的周期，或出现 *itype* = 0 的块（该块对编码器而言无关紧要），编码器就可排空弹性缓冲区。'''

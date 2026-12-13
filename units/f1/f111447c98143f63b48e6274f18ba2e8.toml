@@ -1,0 +1,15 @@
+unit_id = "f111447c98143f63b48e6274f18ba2e8"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+. {dmcontrol-haltreq} is cleared, potentially preventing a halt request made by a previous debugger from taking effect.
+. {dmcontrol-resumereq} is cleared, potentially preventing a resume request made by a previous debugger from taking effect.
+. {dmcontrol-ndmreset} is deasserted, releasing the hardware platform from reset if a previous debugger had set it.
+. {dmcontrol-dmactive} is asserted, releasing the DM from reset. This in itself is not
+observable by any harts.'''
+zh = '''
+. 将 {dmcontrol-haltreq} 清零，可能导致先前的调试器发出的暂停请求无法生效。
+. 将 {dmcontrol-resumereq} 清零，可能导致先前的调试器发出的恢复运行请求无法生效。
+. 将 {dmcontrol-ndmreset} 置无效；若先前的调试器已将其置位，硬件平台将退出复位。
+. 将 {dmcontrol-dmactive} 置有效，使 DM 退出复位。任何硬件线程都无法观测到这一动作本身。'''

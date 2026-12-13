@@ -1,0 +1,15 @@
+unit_id = "f9a79007ddf612343a0b82a389afbb9b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:egs_lmul_emul]#The csr:vtype[] LMUL setting can be used to indicate or calculate the
+effective length multiplier (EMUL) for one or more operands.  Element
+group instructions tend to exhibit a much wider range of relationships
+between various operand EEW/EMUL values.  For example, an instruction
+might take a vector of length N of 4-element groups with EEW=8b and
+reduce each group to produce a vector length N of 1-element groups
+with EEW=32b. In this case, the input and output EMUL values are equal
+even though the EEW settings differ by a factor of 4.#'''
+zh = '''
+[#norm:egs_lmul_emul]##可使用 csr:vtype[] 的 LMUL 设置来指示或计算一个或多个操作数的有效长度倍率（EMUL）。元素组指令中，不同操作数的 EEW/EMUL 值之间往往具有更为多样的关系。例如，某条指令的输入可能是长度为 N 的向量，其中每个元素组包含 4 个 EEW=8b 的元素；该指令对每个元素组进行归约，输出长度为 N 的向量，其中每个元素组包含 1 个 EEW=32b 的元素。此时，尽管 EEW 设置相差 4 倍，输入和输出的 EMUL 值仍相等。##'''

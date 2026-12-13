@@ -1,0 +1,13 @@
+unit_id = "e81836763674ac15c242232ad9613f17"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:vsstatus-mxr_vm]#The `vsstatus` field MXR, which makes execute-only pages readable by explicit loads, only
+overrides VS-stage page protection. Setting MXR at VS-level does not
+override guest-physical page protections.#
+[#norm:sstatus-mxr_vm]#Setting MXR at HS-level,
+however, overrides both VS-stage and G-stage execute-only permissions.#'''
+zh = '''
+[#norm:vsstatus-mxr_vm]##`vsstatus` 的 MXR 字段使显式加载能够读取仅可执行页，但该字段仅覆盖 VS 阶段的页保护。将 VS 级 MXR 置位不会覆盖客户机物理页保护。##
+[#norm:sstatus-mxr_vm]##但是，将 HS 级 MXR 置位会同时覆盖 VS 阶段和 G 阶段的只执行权限。##'''

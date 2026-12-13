@@ -1,0 +1,16 @@
+unit_id = "d87507f3c9ed97fa3e2fcf1034050e5a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+RISC-V contains two types of atomics: AMOs and LR/SC pairs. These
+conceptually behave differently, in the following way. LR/SC behave as
+if the old value is brought up to the core, modified, and written back
+to memory, all while a reservation is held on that memory location. AMOs
+on the other hand conceptually behave as if they are performed directly
+in memory. AMOs are therefore inherently atomic, while LR/SC pairs are
+atomic in the slightly different sense that the memory location in
+question will not be modified by another hart during the time the
+original hart holds the reservation.'''
+zh = '''
+RISC-V 包含两类原子操作：AMO 和 LR/SC 对。二者在概念上的行为有所不同，具体如下。LR/SC 的行为犹如先将旧值取到核中修改，再写回内存，并且在此期间一直持有对该内存位置的保留。AMO 在概念上的行为则犹如直接在内存中执行。因此，AMO 天然具有原子性，而 LR/SC 对的原子性含义略有不同：在原硬件线程持有保留期间，其他硬件线程不会修改所涉内存位置。'''

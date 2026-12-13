@@ -1,0 +1,12 @@
+unit_id = "e2a1eb4d67022eb461443f2c9b6b2b36"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Field GVA (Guest Virtual Address) is written by the implementation
+whenever a trap is taken into M-mode. For any trap (breakpoint, address
+misaligned, access fault, page fault, or guest-page fault) that writes a
+guest virtual address to `mtval`, GVA is set to 1. For any other trap
+into M-mode, GVA is set to 0.'''
+zh = '''
+每当陷入 M 模式时，实现都会写入 GVA 字段（客户机虚拟地址）。对于会向 `mtval` 写入客户机虚拟地址的任何陷阱（断点、地址非对齐、访问错误、页错误或客户机页错误），GVA 均设为 1。对于进入 M 模式的其他任何陷阱，GVA 均设为 0。'''

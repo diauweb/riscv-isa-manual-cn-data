@@ -1,0 +1,32 @@
+unit_id = "5131816f120e593d6707ece1164a1d12"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+
+The SPV bit (Supervisor Previous Virtualization mode) is written by the
+implementation whenever a trap is taken into HS-mode. Just as the SPP
+bit in `sstatus` is set to the (nominal) privilege mode at the time of
+the trap, the SPV bit in `hstatus` is set to the value of the
+virtualization mode V at the time of the trap. When an SRET instruction
+is executed when V=0, V is set to SPV.
+
+When V=1 and a trap is taken into HS-mode, bit SPVP (Supervisor Previous
+Virtual Privilege) is set to the nominal privilege mode at the time of
+the trap, the same as `sstatus`.SPP. But if V=0 before a trap, SPVP is
+left unchanged on trap entry. SPVP controls the effective privilege of
+explicit memory accesses made by the virtual-machine load/store
+instructions, HLV, HLVX, and HSV.
+
+[NOTE]
+===='''
+zh = '''
+====
+
+每当陷阱陷入 HS 模式时，实现都会写入 SPV（监管先前虚拟化模式）位。正如 `sstatus` 中的 SPP 位会置为陷阱发生时的（名义）特权模式，`hstatus` 中的 SPV 位也会置为陷阱发生时虚拟化模式 V 的值。在 V=0 时执行 SRET 指令会将 V 置为 SPV。
+
+V=1 且陷阱陷入 HS 模式时，SPVP（监管先前虚拟特权）位会置为陷阱发生时的名义特权模式，与 `sstatus`.SPP 相同。但是，若陷阱发生前 V=0，则进入陷阱时 SPVP 保持不变。SPVP 控制虚拟机加载/存储指令 HLV、HLVX 和 HSV 在显式访存时的有效特权级。
+
+[NOTE]
+===='''

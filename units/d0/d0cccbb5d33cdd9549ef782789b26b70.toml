@@ -1,0 +1,13 @@
+unit_id = "d0cccbb5d33cdd9549ef782789b26b70"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If bit FIOM (Fence of I/O implies Memory) is set to one in `senvcfg`,
+FENCE instructions executed in U-mode are modified so the requirement to
+order accesses to device I/O implies also the requirement to order main
+memory accesses. <<senvcfg-FIOM>> details the modified
+interpretation of FENCE instruction bits PI, PO, SI, and SO in U-mode
+when FIOM=1.'''
+zh = '''
+若 `senvcfg` 中的 FIOM（I/O 屏障蕴含内存排序）位置为 1，则会修改在 U 模式下执行的 FENCE 指令，使设备 I/O 访问的排序要求也蕴含主存访问的排序要求。<<senvcfg-FIOM>> 详述了 FIOM=1 时，U 模式下 FENCE 指令位 PI、PO、SI 和 SO 经修改后的解释。'''

@@ -1,0 +1,19 @@
+unit_id = "472f58e6a380ab151f8c6fefae7e5ec5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The CSRRWI, CSRRSI, and CSRRCI variants are similar to CSRRW, CSRRS, and
+CSRRC respectively, except they update the CSR using an XLEN-bit value
+obtained by zero-extending a 5-bit unsigned immediate (uimm[4:0]) field
+encoded in the _rs1_ field instead of a value from an integer register.
+For CSRRSI and CSRRCI, if the uimm[4:0] field is zero, then these
+instructions will not write to the CSR, and shall not cause any of the
+side effects that might otherwise occur on a CSR write, nor raise
+illegal-instruction exceptions on accesses to read-only CSRs. For
+CSRRWI, if _rd_=`x0`, then the instruction shall not read the CSR and
+shall not cause any of the side effects that might occur on a CSR read.
+Both CSRRSI and CSRRCI will always read the CSR and cause any read side
+effects regardless of _rd_ and _rs1_ fields.'''
+zh = '''
+CSRRWI、CSRRSI 和 CSRRCI 变体分别与 CSRRW、CSRRS 和 CSRRC 类似，区别在于它们使用 XLEN 位值更新 CSR，该值由编码在 _rs1_ 字段中的 5 位无符号立即数字段（uimm[4:0]）零扩展而来，而非取自整数寄存器。对于 CSRRSI 和 CSRRCI，若 uimm[4:0] 字段为 0，这些指令不会写入 CSR，也不应引发 CSR 写入本可能产生的任何副作用，还不应在访问只读 CSR 时引发非法指令异常。对于 CSRRWI，若 _rd_=`x0`，则该指令不应读取 CSR，也不应引发读取 CSR 时可能产生的任何副作用。无论 _rd_ 和 _rs1_ 字段为何，CSRRSI 和 CSRRCI 都始终读取 CSR，并引发任何读取副作用。'''

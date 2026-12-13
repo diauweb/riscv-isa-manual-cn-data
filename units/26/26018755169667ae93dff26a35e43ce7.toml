@@ -1,0 +1,30 @@
+unit_id = "26018755169667ae93dff26a35e43ce7"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* A coherent cache is permitted to allocate and deallocate copies of a cache
+  block and perform read and write transfers as described in <<#memory-caches>>
+
+* A coherent cache is permitted to perform a write transfer to memory provided
+  that a store operation has modified the data in the cache block since the most
+  recent invalidate, clean, or flush operation on the cache block
+
+* At least one coherent cache is responsible for performing a write transfer to
+  memory once a store operation has modified the data in the cache block until
+  the next invalidate, clean, or flush operation on the cache block, after which
+  no coherent cache is responsible (or permitted) to perform a write transfer to
+  memory until the next store operation has modified the data in the cache block
+
+* A coherent cache is required to perform a write transfer to memory if a store
+  operation has modified the data in the cache block since the most recent
+  invalidate, clean, or flush operation on the cache block and if the next clean
+  or flush operation requires a write transfer to memory'''
+zh = '''
+* 一致性缓存可分配和解除分配缓存块副本，并按 <<#memory-caches>> 所述执行读传输和写传输；
+
+* 若自最近一次对缓存块执行失效、清理或冲刷操作以来，存储操作已修改缓存块中的数据，则一致性缓存可向内存执行写传输；
+
+* 从存储操作修改缓存块中的数据开始，到对该缓存块执行下一次失效、清理或冲刷操作为止，至少有一个一致性缓存负责向内存执行写传输；此后，直到存储操作下一次修改缓存块中的数据，任何一致性缓存均不负责（也不得）向内存执行写传输；
+
+* 若自最近一次对缓存块执行失效、清理或冲刷操作以来，存储操作已修改缓存块中的数据，且下一次清理或冲刷操作要求向内存执行写传输，则一致性缓存应向内存执行写传输。'''

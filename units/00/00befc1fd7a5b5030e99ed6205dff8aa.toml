@@ -1,0 +1,22 @@
+unit_id = "00befc1fd7a5b5030e99ed6205dff8aa"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="^1,^1,<3",options="header"]
+.Fence mode encoding
+|===
+|_fm_ field |Mnemonic suffix|Meaning
+|0000 |_none_ |Normal Fence
+|1000 |.TSO |With insn:fence[RW,RW]: exclude write-to-read ordering; otherwise: _Reserved for future use._
+|_other_|_other_ |_Reserved for future use._
+|==='''
+zh = '''
+[float="center",align="center",cols="^1,^1,<3",options="header"]
+.屏障模式编码
+|===
+|_fm_ 字段 |助记符后缀|含义
+|0000 |__无__ |普通屏障
+|1000 |.TSO |用于 insn:fence[RW,RW] 时：排除写操作到读操作的排序；否则：__保留供将来使用__
+|__其他__|__其他__ |__保留供将来使用__
+|==='''

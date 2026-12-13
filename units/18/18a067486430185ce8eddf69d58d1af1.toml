@@ -1,0 +1,29 @@
+unit_id = "18a067486430185ce8eddf69d58d1af1"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+These HINT encodings have been chosen so that simple implementations can
+ignore HINTs altogether, and instead execute a HINT as a regular
+instruction that happens not to mutate the architectural state. For
+example, insn:add[] is a HINT if the destination register is `x0`; the five-bit
+_rs1_ and _rs2_ fields encode arguments to the HINT. However, a simple
+implementation can simply execute the HINT as an insn:add[] of _rs1_ and _rs2_
+that writes `x0`, which has no architecturally visible effect.
+
+As another example, a insn:fence[] instruction with a zero _pred_ field and a
+zero _fm_ field is a HINT; the _succ_, _rs1_, and _rd_ fields encode the
+arguments to the HINT. A simple implementation can simply execute the
+HINT as a insn:fence[] that orders the null set of prior memory accesses before
+whichever subsequent memory accesses are encoded in the _succ_ field.
+Because the predecessor set is empty, this insn:fence[] imposes no memory ordering.
+===='''
+zh = '''
+[NOTE]
+====
+选择这些 HINT 编码，是为了让简单实现能够完全忽略 HINT，转而将 HINT 当作恰好不改变架构状态的普通指令执行。例如，若目标寄存器为 `x0`，insn:add[] 就是 HINT；5 位的 __rs1__ 和 __rs2__ 字段编码 HINT 的参数。不过，简单实现可以直接将该 HINT 作为对 __rs1__ 和 __rs2__ 执行并写入 `x0` 的 insn:add[] 来处理，这不会产生任何架构可见的影响。
+
+再例如，__pred__ 字段和 __fm__ 字段均为零的 insn:fence[] 指令是 HINT；__succ__、__rs1__ 和 __rd__ 字段编码 HINT 的参数。简单实现可以直接将该 HINT 作为一条 insn:fence[] 来执行，这条 insn:fence[] 将先前访存的空集合排在 __succ__ 字段所编码的后续访存之前。由于前驱集合为空，该 insn:fence[] 不施加任何内存排序约束。
+===='''

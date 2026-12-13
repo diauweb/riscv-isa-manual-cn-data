@@ -1,0 +1,16 @@
+unit_id = "3b5ccb7e3f7d3efc3ebf44b9236cb737"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The insn:fclass.s[] instruction examines the value in floating-point register
+_rs1_ and writes to integer register _rd_ a 10-bit mask that indicates
+the class of the floating-point number. The format of the mask is
+described in <<fclass>>. The corresponding bit in _rd_ will
+be set if the property is true and clear otherwise. All other bits in
+_rd_ are cleared. Note that exactly one bit in _rd_ will be set.
+insn:fclass.s[] does not set the floating-point exception flags.
+(((floating-point, classification)))'''
+zh = '''
+insn:fclass.s[] 指令检查浮点寄存器 __rs1__ 中的值，并向整数寄存器 __rd__ 写入一个 10 位掩码，用于指示该浮点数的类别。掩码格式见 <<fclass>>。若属性成立，__rd__ 中的相应位将置位，否则清零。__rd__ 的所有其他位均清零。请注意，__rd__ 中恰好有一位置位。insn:fclass.s[] 不会将浮点异常标志置位。
+(((floating-point, classification)))'''

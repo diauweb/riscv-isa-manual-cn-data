@@ -1,0 +1,16 @@
+unit_id = "2dfb75dbeaca9caffddb1dbf2487e7ed"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_Implementations that support Smctr/Ssctr but not Smstateen/Ssstateen may observe reduced performance.  Because Smctr/Ssctr introduces a significant number of new CSRs, it is desirable to avoid save/restore of CTR state when possible.  A hypervisor is likely to leverage State Enable to trap on the initial guest access to CTR state, delegating CTR and enabling save/restore of guest CTR state only once the guest has begun to use it.  Without Smstateen/Ssstateen, a hypervisor is required to save/restore guest CTR state on every context switch._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__支持 Smctr/Ssctr 但不支持 Smstateen/Ssstateen 的实现可能会出现性能下降。由于 Smctr/Ssctr 引入了大量新的 CSR，理想情况是尽可能避免保存/恢复 CTR 状态。虚拟机监控器很可能利用状态使能，让客户机首次访问 CTR 状态时触发陷阱，从而将 CTR 委托给客户机，并且仅在客户机开始使用 CTR 状态后才使能对客户机 CTR 状态的保存/恢复。若没有 Smstateen/Ssstateen，虚拟机监控器就需要在每次上下文切换时保存/恢复客户机 CTR 状态。__
+===='''

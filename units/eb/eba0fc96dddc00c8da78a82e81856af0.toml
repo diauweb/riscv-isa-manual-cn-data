@@ -1,0 +1,13 @@
+unit_id = "eba0fc96dddc00c8da78a82e81856af0"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+When a new shadow stack is created by the supervisor, it needs to store a
+checkpoint at the highest address on that stack. This enables the shadow stack
+pointer to be switched using the process outlined in this note. The
+`SSAMOSWAP.W/D` instruction can be used to store this checkpoint. When the old
+value at the memory location operated on by `SSAMOSWAP.W/D` is not required,
+`rd` can be set to `x0`.'''
+zh = '''
+'''

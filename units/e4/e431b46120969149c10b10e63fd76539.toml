@@ -1,0 +1,22 @@
+unit_id = "e431b46120969149c10b10e63fd76539"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Correct decoder behavior could have been achieved by
+implementing the *notify* bit only, setting it to the inverse of
+*address[MSB]* whenever an address is reported and it is not the
+instruction following an uninferable discontinuity. However, this would
+have been much less efficient, as this would have required *notify* to
+be different from *address[MSB]* the majority of the time when
+outputting a format 1/2 before an exception, interrupt or resync (as the
+probability of this instruction being the target of an uninferable jump
+is low). Using 2 separate bits results in superior compression.
+===='''
+zh = '''
+[NOTE]
+====
+仅实现 *notify* 位也能使解码器正确工作：每当报告地址且该地址对应的指令并非不可推断不连续之后的指令时，将该位设置为 *address[MSB]* 的反值。然而，这种方式的效率会低得多，因为在异常、中断或再同步之前输出格式 1/2 数据包时，大多数情况下都会要求 *notify* 与 *address[MSB]* 不同（因为该指令成为不可推断跳转目标的概率较低）。使用 2 个独立位可实现更优的压缩。
+===='''

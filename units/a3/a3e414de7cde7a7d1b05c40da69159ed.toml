@@ -1,0 +1,8 @@
+unit_id = "a3e414de7cde7a7d1b05c40da69159ed"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+RISC-V Pointer Masking (PM) is a feature that, when enabled, causes the CPU to ignore the upper bits of the effective address (these terms will be defined more precisely in the Background section). This allows these bits to be used in whichever way the application chooses. The version of the extension being described here specifically targets **tag checks**: When an address is accessed, the tag stored in the masked bits can be compared against a range-based tag. This is used for dynamic safety checkers such as HWASAN cite:[HWASAN]. Such tools can be applied in all privilege modes (U, S, and M).'''
+zh = '''
+RISC-V 指针掩码（PM）是一种特性，启用后会使 CPU 忽略有效地址的高位（这些术语将在“背景”一节中给出更精确的定义）。这样，应用程序便可按自身需要使用这些位。此处所述扩展版本专门针对**标签检查**：访问地址时，可将存储在被屏蔽位中的标签与基于范围的标签进行比较。这用于 HWASAN cite:[HWASAN] 等动态安全检查工具。此类工具可用于所有特权模式（U、S 和 M）。'''

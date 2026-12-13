@@ -1,0 +1,20 @@
+unit_id = "0d32a222c1a5c1cb6ec159a3904078e6"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_Exposing the WRPTR provides a more efficient means for synthesizing CTR entries.  If a qualified control transfer is emulated, the emulator can simply increment the WRPTR, then write the synthesized record to logical entry 0.  If a qualified function return is emulated while RASEMU=1, the emulator can clear `ctrsource`.V for logical entry 0, then decrement the WRPTR._
+
+_Exposing the WRPTR may also allow support for Linux perf's https://lwn.net/Articles/802821[[.underline]#stack stitching#] capability._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__向软件公开 WRPTR 为合成 CTR 表项提供了一种更高效的方法。若模拟了符合条件的控制转移，模拟器只需递增 WRPTR，然后将合成的记录写入逻辑表项 0。若在 RASEMU=1 时模拟符合条件的函数返回，模拟器可将逻辑表项 0 的 `ctrsource`.V 清零，然后递减 WRPTR。__
+
+__向软件公开 WRPTR 还可能有助于支持 Linux perf 的 https://lwn.net/Articles/802821[[.underline]#栈拼接#] 功能。__
+===='''

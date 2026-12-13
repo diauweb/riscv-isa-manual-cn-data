@@ -1,0 +1,27 @@
+unit_id = "8602b191f5b1ccfa0af189ab37c680d3"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The standard RV64 calling convention cite:[riscv-elf-psabi] sign-extends
+32-bit scalar integer arguments and return values to 64 bits, including
+those of unsigned type.
+With the sign-extended representation, conversion between unsigned and
+signed 32-bit integers is a no-op, as is conversion from a signed 32-bit
+integer to a signed 64-bit integer. The 64-bit insn:sltu[] and unsigned
+branch comparisons correctly order unsigned 32-bit integers when both
+operands are sign-extended. Similarly, existing 64-bit wide logical
+operations on 32-bit sign-extended integers preserve the sign-extension
+property.
+The insn:addw[], insn:addiw[], insn:subw[], insn:sllw[], insn:slliw[],
+insn:srlw[], insn:srliw[], insn:sraw[], and insn:sraiw[] instructions are
+required for addition and shifts to
+ensure reasonable performance for 32-bit values.
+===='''
+zh = '''
+[NOTE]
+====
+标准 RV64 调用约定 cite:[riscv-elf-psabi] 将 32 位标量整数参数和返回值符号扩展到 64 位，其中包括无符号类型的参数和返回值。采用符号扩展表示时，无符号与有符号 32 位整数之间的转换是空操作，有符号 32 位整数到有符号 64 位整数的转换同样如此。当两个操作数均经过符号扩展时，64 位 insn:sltu[] 和无符号分支比较能正确排列无符号 32 位整数的顺序。同样，对 32 位符号扩展整数执行现有的 64 位宽逻辑运算，也会保持符号扩展特性。为确保对 32 位值进行加法和移位时具有合理的性能，需要 insn:addw[]、insn:addiw[]、insn:subw[]、insn:sllw[]、insn:slliw[]、insn:srlw[]、insn:srliw[]、insn:sraw[] 和 insn:sraiw[] 指令。
+===='''

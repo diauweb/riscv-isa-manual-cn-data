@@ -1,0 +1,15 @@
+unit_id = "f729f15d45b0b5e06861256e914161bc"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Support for non-POT EGS was considered but causes many practical
+complications and so has been dropped.  Error checking for `vl` is a
+little more difficult.  For LMUL>1, non-POT EGSs will result in groups
+straddling the individual vector registers in a vector register
+group. Non-POT EGS can also cause large increases in the
+lowest-common-multiple of element group sizes, which adds constraints
+to `vl` setting in order to avoid splitting an element group across
+strip-mine iterations in vector-length-agnostic code.'''
+zh = '''
+NOTE: 曾考虑支持非 POT 的 EGS，但这会引发许多实际复杂问题，因此已放弃。对 `vl` 的错误检查也会稍微复杂一些。当 LMUL>1 时，非 POT 的 EGS 会使元素组横跨向量寄存器组中的各个向量寄存器。非 POT 的 EGS 还可能使各元素组大小的最小公倍数大幅增大，这会给 `vl` 的设置增加约束，以避免在向量长度无关代码的条带挖掘迭代之间拆分元素组。'''

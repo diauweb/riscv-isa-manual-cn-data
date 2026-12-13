@@ -1,0 +1,29 @@
+unit_id = "4cfed8b3d00eb3127e4491722e710e42"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+A guest physical address written to csr:htval[] is shifted right by qty:2[bits]
+to accommodate addresses wider than the current XLEN. For RV32, the
+hypervisor extension permits guest physical addresses as wide as qty:34[bits],
+and csr:htval[] reports bits 33:2 of the address. This shift-by-two
+encoding of guest physical addresses matches the encoding of physical
+addresses in PMP address registers (<<pmp>>) and in
+page table entries (<<sv32>>, <<sv39>>, <<sv48>>, and <<sv57>>).
+
+If the least-significant two bits of a faulting guest physical address
+are needed, these bits are ordinarily the same as the least-significant
+two bits of the faulting virtual address in csr:stval[]. For faults due to
+implicit memory accesses for VS-stage address translation, the
+least-significant two bits are instead zeros. These cases can be
+distinguished using the value provided in register csr:htinst[].
+===='''
+zh = '''
+[NOTE]
+====
+写入 csr:htval[] 的客户机物理地址右移 qty:2[bits]，以容纳宽于当前 XLEN 的地址。对于 RV32，虚拟机监控器扩展允许客户机物理地址的宽度达到 qty:34[bits]，csr:htval[] 报告地址的位 33:2。客户机物理地址的这种右移 2 位编码与 PMP 地址寄存器（<<pmp>>）和页表项（<<sv32>>、<<sv39>>、<<sv48>> 和 <<sv57>>）中的物理地址编码一致。
+
+若需要发生错误的客户机物理地址的 2 个最低有效位，这些位通常与 csr:stval[] 中发生错误的虚拟地址的 2 个最低有效位相同。对于因 VS 阶段地址转换的隐式访存而导致的错误，2 个最低有效位则为零。可利用 csr:htinst[] 寄存器提供的值区分这些情况。
+===='''

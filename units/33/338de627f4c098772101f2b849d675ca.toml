@@ -1,0 +1,21 @@
+unit_id = "338de627f4c098772101f2b849d675ca"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:mtvec_mandatory]#The csr:mtvec[] register must always be implemented#, but
+[#norm:mtvec_rdonly]#can contain a read-only value.#
+If csr:mtvec[] is writable, the set of values the register
+may hold can vary by implementation.
+[#norm:mtvec_base_align_4B]#The value in the csr::[base] field must
+always be aligned on a 4-byte boundary#, and
+[#norm:mtvec_base_align_func_mode]#the csr::[mode] setting may impose
+additional alignment constraints on the value in the csr::[base] field.#
+Note that the CSR contains only bits XLEN-1 through 2 of the address csr::[base].
+When used as an address, the lower two bits are filled with zeroes to obtain
+an XLEN-bit address that is always aligned on a 4-byte boundary.'''
+zh = '''
+[#norm:mtvec_mandatory]##应始终实现 csr:mtvec[] 寄存器##，但[#norm:mtvec_rdonly]##其可包含只读值##。
+若 csr:mtvec[] 可写，则该寄存器可保存的值集合可因实现而异。
+[#norm:mtvec_base_align_4B]##csr::[base] 字段中的值应始终按 4 字节边界对齐##，且[#norm:mtvec_base_align_func_mode]##csr::[mode] 的设置可对 csr::[base] 字段中的值施加额外的对齐约束##。
+注意，该 CSR 仅包含地址 csr::[base] 的位 XLEN-1 至位 2。用作地址时，将低 2 位填零，得到始终按 4 字节边界对齐的 XLEN 位地址。'''

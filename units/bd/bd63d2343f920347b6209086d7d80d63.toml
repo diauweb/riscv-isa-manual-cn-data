@@ -1,0 +1,14 @@
+unit_id = "bd63d2343f920347b6209086d7d80d63"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Because in-register byte layouts are identical to in-memory byte
+layouts, the same data is written to the destination register group
+regardless of EEW.
+Hence, it would have sufficed to provide only EEW=8 variants.
+The full set of EEW variants is provided so that the encoded EEW can be used
+as a hint to indicate the destination register group will next be accessed
+with this EEW, which aids implementations that rearrange data internally.'''
+zh = '''
+NOTE: 由于寄存器内字节布局与内存中字节布局相同，因此无论 EEW 为何，写入目的寄存器组的数据都相同。所以，只提供 EEW=8 的变体便已足够。提供完整的 EEW 变体集合，是为了能将编码的 EEW 作为提示，表明接下来将以该 EEW 访问目的寄存器组，这有助于在内部重排数据的实现。'''

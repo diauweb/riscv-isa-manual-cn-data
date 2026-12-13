@@ -1,0 +1,18 @@
+unit_id = "21b3489e1169ec4a27b1568b0f36da35"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+In RV64, MUL can be used to obtain the upper 32 bits of the 64-bit
+product, but signed arguments must be proper 32-bit signed values,
+whereas unsigned arguments must have their upper 32 bits clear. If the
+arguments are not known to be sign- or zero-extended, an alternative is
+to shift both arguments left by 32 bits, then use MULH[[S]U].
+===='''
+zh = '''
+[NOTE]
+====
+在 RV64 中，可使用 MUL 获得 64 位乘积的高 32 位，但有符号操作数须为正确的 32 位有符号值，而无符号操作数的高 32 位须清零。若无法确定操作数是否已经过符号扩展或零扩展，另一种方法是将两个操作数均左移 32 位，然后使用 MULH[[S]U]。
+===='''

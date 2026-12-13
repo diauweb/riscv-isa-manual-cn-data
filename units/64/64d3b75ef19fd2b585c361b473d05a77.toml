@@ -1,0 +1,16 @@
+unit_id = "64d3b75ef19fd2b585c361b473d05a77"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+More commonly, implementations contain address-translation caches that
+map guest virtual addresses directly to supervisor physical addresses,
+removing a level of indirection. For such implementations, any entry
+whose guest virtual address maps to a guest physical address that
+matches the HFENCE.GVMA’s address and VMID arguments must be flushed.
+Selectively flushing entries in this fashion requires tagging them with
+the guest physical address, which is costly, and so a common technique
+is to flush all entries that match the HFENCE.GVMA’s VMID argument,
+regardless of the address argument.'''
+zh = '''
+更常见的是，实现包含将客户机虚拟地址直接映射到监管级物理地址的地址转换缓存，从而省去一级间接映射。对于此类实现，任何这样的表项都应冲刷：其客户机虚拟地址映射到的客户机物理地址与 HFENCE.GVMA 的地址和 VMID 参数匹配。以这种方式选择性地冲刷表项，需要为表项添加客户机物理地址标签，代价较高；因此，常见做法是冲刷所有与 HFENCE.GVMA 的 VMID 参数匹配的表项，而不考虑地址参数。'''

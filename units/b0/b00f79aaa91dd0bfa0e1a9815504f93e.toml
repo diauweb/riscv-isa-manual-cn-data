@@ -1,0 +1,26 @@
+unit_id = "b00f79aaa91dd0bfa0e1a9815504f93e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+DIEL helps protect against side-channel timing attacks that are used
+to determine data values that are intended to be kept secret. Such
+values include cryptographic keys, plain text, and partially encrypted
+text. DIEL is not intended to keep software (and cryptographic
+algorithms contained therein) secret as it is assumed that an adversary
+would already know these. This is why DIEL doesn't apply to constants
+embedded in instruction encodings.
+
+It is important that the _values_ of elements that are not in the body or that are masked off do not affect the execution
+latency of the instruction. Sometimes such elements contain data that
+also needs to be kept secret.
+===='''
+zh = '''
+[NOTE]
+====
+DIEL 有助于防范侧信道计时攻击，此类攻击用于确定需要保密的数据值。这些值包括密钥、明文和部分加密的文本。DIEL 并非用于对软件（及其中包含的密码算法）保密，因为假定攻击者已经知晓这些内容。这正是 DIEL 不适用于嵌入指令编码中的常量的原因。
+
+至关重要的一点是，位于主体之外或被掩码屏蔽的元素的__值__不影响指令的执行延迟。此类元素有时也会包含需要保密的数据。
+===='''

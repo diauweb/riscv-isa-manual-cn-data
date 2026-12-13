@@ -1,0 +1,13 @@
+unit_id = "ca583011857565a9c24c1759738ea693"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If instead of using LMUL=1 for the 8-bit computation, the compiler is allowed
+to use a fractional LMUL=1/2, then the 64-bit computations can be performed
+using LMUL=4 (note that the same ratio of 64-bit elements and 8-bit elements is
+preserved as in the previous example). Now the compiler has 8 available
+registers to perform register allocation, resulting in no spill code, as
+shown in the loop below:'''
+zh = '''
+如果编译器可在 8 位计算中使用分数 LMUL=1/2，而非 LMUL=1，那么 64 位计算就可采用 LMUL=4（请注意，64 位元素与 8 位元素的数量之比仍与上一示例相同）。此时，编译器有 8 个寄存器可用于寄存器分配，因此不会生成寄存器溢出代码，如下面的循环所示：'''

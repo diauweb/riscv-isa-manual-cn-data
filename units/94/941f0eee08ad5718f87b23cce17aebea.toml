@@ -1,0 +1,13 @@
+unit_id = "941f0eee08ad5718f87b23cce17aebea"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Matching VS CSRs exist only for the supervisor CSRs that must be
+duplicated, which are mainly those that get automatically written by
+traps or that impact instruction execution immediately after trap entry
+and/or right before SRET, when software alone is unable to swap a CSR at
+exactly the right moment. Currently, most supervisor CSRs fall into this
+category, but future ones might not.'''
+zh = '''
+只有必须复制的监管 CSR 才有对应的 VS CSR。这类 CSR 主要包括会由陷阱自动写入的 CSR，以及会在陷阱进入后立即影响指令执行、在 SRET 执行前一刻影响指令执行或兼有两种影响的 CSR；在这些时刻，仅靠软件无法在恰当时机交换 CSR。目前，大多数监管 CSR 都属于此类，但未来的监管 CSR 可能并非如此。'''

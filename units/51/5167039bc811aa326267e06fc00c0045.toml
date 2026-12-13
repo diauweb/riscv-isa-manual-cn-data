@@ -1,0 +1,15 @@
+unit_id = "5167039bc811aa326267e06fc00c0045"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Such use cases involve polling on memory locations, and such busy loops can be a
+wasteful expenditure of energy. To mitigate the wasteful looping in such usages,
+a insn:wrs.nto[] (WRS-with-no-timeout) instruction is provided. Instead of polling
+for a store to a specific memory location, software registers a reservation set
+that includes all the bytes of the memory location using the insn:lr[] instruction.
+[#norm:Zawrs_wrs-nto_stall_exec]#Then a subsequent insn:wrs.nto[] instruction would cause the hart to temporarily
+stall execution in a low-power state until a store occurs to the reservation set
+or an interrupt is observed.#'''
+zh = '''
+此类使用场景涉及对内存位置的轮询，而这种忙循环会浪费能量。为减少这类用法中循环造成的浪费，提供了 insn:wrs.nto[]（WRS 无超时）指令。软件不再通过轮询等待对特定内存位置的存储操作，而是使用 insn:lr[] 指令登记一个保留集，其中包含该内存位置的所有字节。[#norm:Zawrs_wrs-nto_stall_exec]##随后执行 insn:wrs.nto[] 指令，会使硬件线程在低功耗状态下暂时停顿，直至出现对保留集的存储操作或观察到中断。##'''

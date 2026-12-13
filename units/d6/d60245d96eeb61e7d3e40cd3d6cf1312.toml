@@ -1,0 +1,18 @@
+unit_id = "d60245d96eeb61e7d3e40cd3d6cf1312"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* If timestamps are enabled, ALL <<Synchronizing Messages,Synchronizing Messages>> must include an absolute TSTAMP value.
+* It is not required for all non-synchronizing messages to always report a timestamp. Doing so may be opted for saving trace bandwidth or in the case of sending back-to-back messages.
+* The absolute timestamp cannot exceed 64 bits (even with 1ps resolution, 64-bit counters will overflow in about 584 years).
+** Implementations may choose a smaller counter. Trace tools may assume timestamp will not overflow in a single session, although adding support for overflow is not significantly challenging.
+* It is suggested that in multi-hart systems, all Trace Encoders use a shared timestamp (for better trace correlation), but it is not mandatory.
+* In all cases, when an address is provided, the timestamp should reflect the time when an event leading to that address occurred.'''
+zh = '''
+* 若使能时间戳，所有 <<Synchronizing Messages,同步消息>>均应包含绝对 TSTAMP 值。
+* 不要求所有非同步消息始终报告时间戳。为节省跟踪带宽或在连续发送消息时，可选择不报告时间戳。
+* 绝对时间戳不能超过 64 位（即使分辨率为 1ps，64 位计数器也会在约 584 年后溢出）。
+** 实现可选择较小的计数器。跟踪工具可假定时间戳在单个会话中不会溢出，不过增加溢出支持也并不十分困难。
+* 建议在多硬件线程系统中，所有跟踪编码器使用共享时间戳（以便更好地关联跟踪数据），但这并非强制要求。
+* 在所有情况下，提供地址时，时间戳宜反映产生该地址的事件发生时刻。'''

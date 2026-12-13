@@ -1,0 +1,36 @@
+unit_id = "69da5a113c0aa1608560109b34ddcc58"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[TIP]
+====
+We consider it a feature that any length of instruction containing all
+zero bits is not legal, as this quickly traps erroneous jumps into
+zeroed memory regions. Similarly, we also reserve the instruction
+encoding containing all ones to be an illegal instruction, to catch the
+other common pattern observed with unprogrammed non-volatile memory
+devices, disconnected memory buses, or broken memory devices.
+
+Software can rely on a naturally aligned 32-bit word containing zero to
+act as an illegal instruction on all RISC-V implementations, to be used
+by software where an illegal instruction is explicitly desired. Defining
+a corresponding known illegal value for all ones is more difficult due
+to the variable-length encoding. Software cannot generally use the
+illegal value of ILEN bits of all 1s, as software might not know ILEN
+for the eventual target machine (e.g., if software is compiled into a
+standard binary library used by many different machines). Defining a
+32-bit word of all ones as illegal was also considered, as all machines
+must support a 32-bit instruction size, but this requires the
+instruction-fetch unit on machines with ILEN >32 report an
+illegal-instruction exception rather than an access-fault exception when
+such an instruction borders a protection boundary, complicating
+variable-instruction-length fetch and decode.
+===='''
+zh = '''
+[TIP]
+====
+我们认为，所有位均为 0 的任意长度指令均不合法是一项有益特性，因为这能使错误跳入清零内存区域的情况迅速触发陷阱。同样，我们还将各位全为 1 的指令编码保留为非法指令，以捕获未编程非易失性存储器件、内存总线断开或存储器件损坏等情况下出现的另一种常见模式。
+
+在所有 RISC-V 实现上，自然对齐且值为 0 的 32 位字都能用作非法指令，软件可在明确需要非法指令时使用它。由于采用可变长编码，为全 1 位定义对应的已知非法值则更为困难。软件通常不能使用 ILEN 位全为 1 的非法值，因为软件可能不知道最终目标机器的 ILEN（例如，软件编译为供多种不同机器使用的标准二进制库时）。也曾考虑过将所有位均为 1 的 32 位字定义为非法指令，因为所有机器都应支持 32 位指令长度；但若此类指令与保护边界相邻，就要求 ILEN >32 机器上的取指单元报告非法指令异常，而不是访问故障异常，从而使可变长指令的取指和译码更加复杂。
+===='''

@@ -1,0 +1,146 @@
+unit_id = "6b5e9265e01b3edf71bcaa85141744a5"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+.RV32I HINT instructions.
+[float="center",align="center",cols="<,<,^,<",options="header"]
+|===
+|Instruction |Constraints |Code Points |Purpose
+
+|LUI |_rd_=`x0` |2^20^ .8+<.^m|_Designated for future standard use_
+
+|AUIPC |_rd_=`x0` |2^20^
+
+|ADDI |_rd_=`x0`, and either _rs1_{ne}``x0`` or _imm_{ne}0 |2^17^−1
+
+|ANDI |_rd_=`x0` |2^17^
+
+|ORI |_rd_=`x0` |2^17^
+
+|XORI |_rd_=`x0` |2^17^
+
+|ADD |_rd_=`x0`, _rs1_{ne}``x0`` |2^10^−32
+
+|ADD |_rd_=`x0`, _rs1_=`x0`, _rs2_{ne}``x2-x5`` | 28
+
+|ADD |_rd_=`x0`, _rs1_=`x0`, _rs2_=`x2-x5` |4|(_rs2_=`x2`) NTL.P1 +
+(_rs2_=`x3`) NTL.PALL +
+(_rs2_=`x4`) NTL.S1 +
+(_rs2_=`x5`) NTL.ALL
+
+|SLLI |_rd_=`x0`, _rs1_=`x0`, _shamt_=31 |1|Semihosting entry marker
+
+|SRAI |_rd_=`x0`, _rs1_=`x0`, _shamt_=7 |1|Semihosting exit marker
+
+|SUB |_rd_=`x0` |2^10^ .11+<.^m|_Designated for future standard use_
+
+|AND |_rd_=`x0` |2^10^
+
+|OR |_rd_=`x0` |2^10^
+
+|XOR |_rd_=`x0` |2^10^
+
+|SLL |_rd_=`x0` |2^10^
+
+|SRL |_rd_=`x0` |2^10^
+
+|SRA |_rd_=`x0` |2^10^
+
+|FENCE|_rd_=`x0`, _rs1_{ne}``x0``, _fm_=0, and either _pred_=0 or _succ_=0| 2^10^−63
+
+|FENCE|_rd_{ne}``x0``, _rs1_=`x0`, _fm_=0, and either _pred_=0 or _succ_=0| 2^10^−63
+
+|FENCE |_rd_=_rs1_=`x0`, _fm_=0, _pred_=0, _succ_{ne}0 |15
+
+|FENCE |_rd_=_rs1_=`x0`, _fm_=0, _pred_{ne}W, _succ_=0 |15
+
+|FENCE |_rd_=_rs1_=`x0`, _fm_=0, _pred_=W, _succ_=0 |1 |PAUSE
+
+4+|
+
+|SLTI |_rd_=`x0` |2^17^ .7+<.^m|_Designated for custom use_
+
+|SLTIU|_rd_=`x0` |2^17^
+
+|SLLI |_rd_=`x0`, and either _rs1_{ne}``x0`` or _shamt_{ne}31 |2^10^−1
+
+|SRLI |_rd_=`x0` |2^10^
+
+|SRAI |_rd_=`x0`, and either _rs1_{ne}``x0`` or _shamt_{ne}7 |2^10^−1
+
+|SLT |_rd_=`x0` |2^10^
+
+|SLTU |_rd_=`x0` |2^10^
+|==='''
+zh = '''
+.RV32I HINT 指令
+[float="center",align="center",cols="<,<,^,<",options="header"]
+|===
+|指令 |约束 |编码点 |用途
+
+|LUI |__rd__=`x0` |2^20^ .8+<.^m|__指定供未来标准使用__
+
+|AUIPC |__rd__=`x0` |2^20^
+
+|ADDI |__rd__=`x0`，且__rs1__{ne}``x0``或__imm__{ne}0至少一项成立 |2^17^−1
+
+|ANDI |__rd__=`x0` |2^17^
+
+|ORI |__rd__=`x0` |2^17^
+
+|XORI |__rd__=`x0` |2^17^
+
+|ADD |__rd__=`x0`，__rs1__{ne}``x0`` |2^10^−32
+
+|ADD |__rd__=`x0`，__rs1__=`x0`，__rs2__{ne}``x2-x5`` | 28
+
+|ADD |__rd__=`x0`，__rs1__=`x0`，__rs2__=`x2-x5` |4|(_rs2_=`x2`) NTL.P1 +
+(_rs2_=`x3`) NTL.PALL +
+(_rs2_=`x4`) NTL.S1 +
+(_rs2_=`x5`) NTL.ALL
+
+|SLLI |__rd__=`x0`，__rs1__=`x0`，__shamt__=31 |1|半主机入口标记
+
+|SRAI |__rd__=`x0`，__rs1__=`x0`，__shamt__=7 |1|半主机出口标记
+
+|SUB |__rd__=`x0` |2^10^ .11+<.^m|__指定供未来标准使用__
+
+|AND |__rd__=`x0` |2^10^
+
+|OR |__rd__=`x0` |2^10^
+
+|XOR |__rd__=`x0` |2^10^
+
+|SLL |__rd__=`x0` |2^10^
+
+|SRL |__rd__=`x0` |2^10^
+
+|SRA |__rd__=`x0` |2^10^
+
+|FENCE |__rd__=`x0`，__rs1__{ne}``x0``，__fm__=0，且__pred__=0或__succ__=0至少一项成立| 2^10^−63
+
+|FENCE |__rd__{ne}``x0``，__rs1__=`x0`，__fm__=0，且__pred__=0或__succ__=0至少一项成立| 2^10^−63
+
+|FENCE |__rd__=__rs1__=`x0`，__fm__=0，__pred__=0，__succ__{ne}0 |15
+
+|FENCE |__rd__=__rs1__=`x0`，__fm__=0，__pred__{ne}W，__succ__=0 |15
+
+|FENCE |__rd__=__rs1__=`x0`，__fm__=0，__pred__=W，__succ__=0 |1 |PAUSE
+
+4+|
+
+|SLTI |__rd__=`x0` |2^17^ .7+<.^m|__指定供自定义使用__
+
+|SLTIU |__rd__=`x0` |2^17^
+
+|SLLI |__rd__=`x0`，且__rs1__{ne}``x0``或__shamt__{ne}31至少一项成立 |2^10^−1
+
+|SRLI |__rd__=`x0` |2^10^
+
+|SRAI |__rd__=`x0`，且__rs1__{ne}``x0``或__shamt__{ne}7至少一项成立 |2^10^−1
+
+|SLT |__rd__=`x0` |2^10^
+
+|SLTU |__rd__=`x0` |2^10^
+|==='''

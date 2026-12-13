@@ -1,0 +1,15 @@
+unit_id = "782b9ea07d5397294c9ae80097138833"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The SUM (permit Supervisor User Memory access) bit modifies the
+privilege with which S-mode loads and stores access virtual memory. When
+SUM=0, S-mode memory accesses to pages that are accessible by U-mode
+(U=1 in <<sv32pte>>) will fault. When SUM=1, these
+accesses are permitted. SUM has no effect when page-based virtual memory
+is not in effect, nor when executing in U-mode. Note that S-mode can
+never execute instructions from user pages, regardless of the state of
+SUM.'''
+zh = '''
+SUM（允许监管模式访问用户内存）位修改 S 模式加载和存储访问虚拟内存时的权限。SUM=0 时，S 模式访问 U 模式可访问的页（<<sv32pte>> 中 U=1）会发生页错误。SUM=1 时，允许这些访问。基于页的虚拟内存未生效时，以及在 U 模式下执行时，SUM 均不起作用。请注意，无论 SUM 的状态如何，S 模式都不能执行用户页中的指令。'''

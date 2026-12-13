@@ -1,0 +1,237 @@
+unit_id = "393d28ad813221def67c8437d36533ed"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[sbcs-sbversion]] `((sbversion))`
+a|
+
+0 (legacy): The System Bus interface conforms to mainline drafts of this
+spec older than 1 January, 2018.
+
+
+1 (1.0): The System Bus interface conforms to this version of the spec.
+
+Other values are reserved for future versions.
+a|*R*
+a|1
+|[[sbcs-sbbusyerror]] `((sbbusyerror))`
+a|Set when the debugger attempts to read data while a read is in
+progress, or when the debugger initiates a new access while one is
+already in progress (while {sbcs-sbbusy} is set). It remains set until
+it's explicitly cleared by the debugger.
+
+While this field is set, no more system bus accesses can be
+initiated by the Debug Module.
+a|*R/W1C*
+a|0
+|[[sbcs-sbbusy]] `((sbbusy))`
+a|When 1, indicates the system bus manager is busy. (Whether the
+system bus itself is busy is related, but not the same thing.) This
+bit goes high immediately when a read or write is requested for any
+reason, and does not go low until the access is fully completed.
+
+Writes to {dm-sbcs} while {sbcs-sbbusy} is high result in undefined
+behavior.  A debugger must not write to {dm-sbcs} until it reads
+{sbcs-sbbusy} as 0.
+a|*R*
+a|0
+|[[sbcs-sbreadonaddr]] `((sbreadonaddr))`
+a|When 1, every write to {dm-sbaddress0} automatically triggers a
+system bus read at the new address.
+a|*R/W*
+a|0
+|[[sbcs-sbaccess]] `((sbaccess))`
+a|Select the access size to use for system bus accesses.
+
+0 (8bit): 8-bit
+
+
+1 (16bit): 16-bit
+
+
+2 (32bit): 32-bit
+
+
+3 (64bit): 64-bit
+
+
+4 (128bit): 128-bit
+
+If {sbcs-sbaccess} has an unsupported value when the DM starts a bus
+access, the access is not performed and {sbcs-sberror} is set to 4.
+a|*R/W*
+a|2
+|[[sbcs-sbautoincrement]] `((sbautoincrement))`
+a|When 1, `sbaddress` is incremented by the access size (in
+bytes) selected in {sbcs-sbaccess} after every system bus access.
+a|*R/W*
+a|0
+|[[sbcs-sbreadondata]] `((sbreadondata))`
+a|When 1, every read from {dm-sbdata0} automatically triggers a
+system bus read at the (possibly auto-incremented) address.
+a|*R/W*
+a|0
+|[[sbcs-sberror]] `((sberror))`
+a|When the Debug Module's system bus
+manager encounters an error, this field gets set. The bits in this
+field remain set until they are cleared by writing 1 to them.
+While this field is non-zero, no more system bus accesses can be
+initiated by the Debug Module.
+
+An implementation may report ``Other'' (7) for any error condition.
+
+0 (none): There was no bus error.
+
+
+1 (timeout): There was a timeout.
+
+
+2 (address): A bad address was accessed.
+
+
+3 (alignment): There was an alignment error.
+
+
+4 (size): An access of unsupported size was requested.
+
+
+7 (other): Other.
+a|*R/W1C*
+a|0
+|[[sbcs-sbasize]] `((sbasize))`
+a|Width of system bus addresses in bits. (0 indicates there is no bus
+access support.)
+a|*R*
+a|Preset
+|[[sbcs-sbaccess128]] `((sbaccess128))`
+a|1 when 128-bit system bus accesses are supported.
+a|*R*
+a|Preset
+|[[sbcs-sbaccess64]] `((sbaccess64))`
+a|1 when 64-bit system bus accesses are supported.
+a|*R*
+a|Preset
+|[[sbcs-sbaccess32]] `((sbaccess32))`
+a|1 when 32-bit system bus accesses are supported.
+a|*R*
+a|Preset
+|[[sbcs-sbaccess16]] `((sbaccess16))`
+a|1 when 16-bit system bus accesses are supported.
+a|*R*
+a|Preset
+|[[sbcs-sbaccess8]] `((sbaccess8))`
+a|1 when 8-bit system bus accesses are supported.
+a|*R*
+a|Preset
+|==='''
+zh = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[sbcs-sbversion]] `((sbversion))`
+a|
+
+0（旧版）：系统总线接口符合本规范 2018 年 1 月 1 日之前的主线草案。
+
+
+1（1.0）：系统总线接口符合本规范的这一版本。
+
+其他值保留供未来版本使用。
+a|*R*
+a|1
+|[[sbcs-sbbusyerror]] `((sbbusyerror))`
+a|当调试器试图在读操作进行期间读取数据，或试图在另一次访问已在进行时（{sbcs-sbbusy} 置位时）发起新访问时，此位置位。此位保持置位状态，直到调试器显式将其清零。
+
+此字段置位期间，调试模块无法再发起系统总线访问。
+a|*R/W1C*
+a|0
+|[[sbcs-sbbusy]] `((sbbusy))`
+a|为 1 时，表示系统总线管理器忙。（系统总线本身是否忙与此相关，但并不相同。）无论出于何种原因，一旦请求读或写，此位都会立即变高，直到访问完全完成后才变低。
+
+{sbcs-sbbusy} 为高时写入 {dm-sbcs} 会导致未定义行为。在读到 {sbcs-sbbusy} 为 0 之前，调试器不应写入 {dm-sbcs}。
+a|*R*
+a|0
+|[[sbcs-sbreadonaddr]] `((sbreadonaddr))`
+a|为 1 时，每次写入 {dm-sbaddress0} 都会自动在新地址触发一次系统总线读取。
+a|*R/W*
+a|0
+|[[sbcs-sbaccess]] `((sbaccess))`
+a|选择系统总线访问所使用的访问大小。
+
+0（8bit）：8 位
+
+
+1（16bit）：16 位
+
+
+2（32bit）：32 位
+
+
+3（64bit）：64 位
+
+
+4（128bit）：128 位
+
+若 DM 开始总线访问时 {sbcs-sbaccess} 含有不支持的值，则不执行该访问，并将 {sbcs-sberror} 置为 4。
+a|*R/W*
+a|2
+|[[sbcs-sbautoincrement]] `((sbautoincrement))`
+a|为 1 时，每次系统总线访问后，`sbaddress` 增加 {sbcs-sbaccess} 所选的访问大小（以字节计）。
+a|*R/W*
+a|0
+|[[sbcs-sbreadondata]] `((sbreadondata))`
+a|为 1 时，每次读取 {dm-sbdata0} 都会在可能已自动递增的地址处自动触发一次系统总线读取。
+a|*R/W*
+a|0
+|[[sbcs-sberror]] `((sberror))`
+a|调试模块的系统总线管理器遇到错误时，此字段置位。此字段中的位保持置位状态，直到向其写入 1 将其清零。当此字段非零时，调试模块无法再发起系统总线访问。
+
+对于任何错误情况，实现均可报告“其他”（7）。
+
+0（无）：无总线错误。
+
+
+1（超时）：发生超时。
+
+
+2（地址）：访问了无效地址。
+
+
+3（对齐）：发生对齐错误。
+
+
+4（大小）：请求了访问大小不受支持的访问。
+
+
+7（其他）：其他。
+a|*R/W1C*
+a|0
+|[[sbcs-sbasize]] `((sbasize))`
+a|系统总线地址的宽度，以位计。（0 表示不支持总线访问。）
+a|*R*
+a|预置
+|[[sbcs-sbaccess128]] `((sbaccess128))`
+a|支持 128 位系统总线访问时为 1。
+a|*R*
+a|预置
+|[[sbcs-sbaccess64]] `((sbaccess64))`
+a|支持 64 位系统总线访问时为 1。
+a|*R*
+a|预置
+|[[sbcs-sbaccess32]] `((sbaccess32))`
+a|支持 32 位系统总线访问时为 1。
+a|*R*
+a|预置
+|[[sbcs-sbaccess16]] `((sbaccess16))`
+a|支持 16 位系统总线访问时为 1。
+a|*R*
+a|预置
+|[[sbcs-sbaccess8]] `((sbaccess8))`
+a|支持 8 位系统总线访问时为 1。
+a|*R*
+a|预置
+|==='''

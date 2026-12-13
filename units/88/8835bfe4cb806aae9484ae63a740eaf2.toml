@@ -1,0 +1,20 @@
+unit_id = "8835bfe4cb806aae9484ae63a740eaf2"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[%header]
+|===
+|Alignment |Word accesses guaranteed atomic? |Can cause misaligned trap?
+|8{nbsp}B |yes |no
+|4{nbsp}B not 8{nbsp}B |yes |yes
+|else |no | yes
+|==='''
+zh = '''
+[%header]
+|===
+|对齐 |是否保证字访问原子执行 |是否可能触发非对齐陷阱
+|8{nbsp}B |是 |否
+|按 4{nbsp}B 对齐而非按 8{nbsp}B 对齐 |是 |是
+|其他 |否 | 是
+|==='''

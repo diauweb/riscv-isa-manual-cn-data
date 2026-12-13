@@ -1,0 +1,30 @@
+unit_id = "51aaa49f78830036d94755799d63c410"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The value written to the trap instruction CSR serves two purposes. The
+first is to improve the speed of instruction emulation in a trap
+handler, partly by allowing the handler to skip loading the trapping
+instruction from memory, and partly by obviating some of the work of
+decoding and executing the instruction. The second purpose is to supply,
+via pseudoinstructions, additional information about guest-page-fault
+exceptions caused by implicit memory accesses done for VS-stage address
+translation.
+
+A _transformation_ of the trapping instruction is written instead of
+simply a copy of the original instruction in order to minimize the
+burden for hardware yet still provide to a trap handler the information
+needed to emulate the instruction. An implementation may at any time
+reduce its effort by substituting zero in place of the transformed
+instruction.
+===='''
+zh = '''
+[NOTE]
+====
+写入陷阱指令 CSR 的值有两个用途。第一个用途是提高陷阱处理程序模拟指令的速度：一方面，处理程序可无须从内存加载引发陷阱的指令；另一方面，可省去部分译码和执行该指令的工作。第二个用途是通过伪指令提供有关客户机页错误异常的附加信息，这些异常由 VS 阶段地址转换所进行的隐式内存访问引起。
+
+写入引发陷阱的指令的转换形式，而不是简单复制原始指令，是为了最大限度减轻硬件负担，同时仍向陷阱处理程序提供模拟该指令所需的信息。实现可随时用零代替转换后的指令，以减少自身工作量。
+===='''

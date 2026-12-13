@@ -1,0 +1,18 @@
+unit_id = "35b518f4aca9628de4ba8be03b608cdb"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+(((hartsel)))
+Throughout this document we refer to {hartsel}, which is {dmcontrol-hartselhi}
+combined with {dmcontrol-hartsello}. While the spec allows for 20 {hartsel} bits,
+an implementation may choose to implement fewer than that. The actual
+width of {hartsel} is called `HARTSELLEN`. It must be at least 0
+and at most 20. A debugger should discover `HARTSELLEN` by writing
+all ones to {hartsel} (assuming the maximum size) and reading back the
+value to see which bits were actually set. Debuggers must not change
+{hartsel} while an abstract command is executing. Hardware should enforce
+this by ignoring changes to {hartsel} while {abstractcs-busy} is set.'''
+zh = '''
+(((hartsel)))
+本文通篇使用 {hartsel} 指代 {dmcontrol-hartselhi} 与 {dmcontrol-hartsello} 的组合。虽然规范允许 {hartsel} 为 20 位，但实现可选择实现较少的位数。{hartsel} 的实际宽度称为 `HARTSELLEN`。其值应至少为 0，且至多为 20。调试器宜通过向 {hartsel} 写入全 1（假设采用最大宽度）并读回该值来探测 `HARTSELLEN`，以查看哪些位实际置位。抽象命令执行期间，调试器不得更改 {hartsel}。硬件宜通过在 {abstractcs-busy} 置位时忽略对 {hartsel} 的更改来保证遵守此限制。'''

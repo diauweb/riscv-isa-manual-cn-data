@@ -1,0 +1,16 @@
+unit_id = "a3340ea62cc8a7955ada0b0760194f81"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: This last form of the instructions allows the csr:vtype[] register to
+be changed while maintaining the current csr:vl[], provided VLMAX is not
+reduced.  This design was chosen to ensure csr:vl[] would always hold a
+legal value for current csr:vtype[] setting.  The current csr:vl[] value can
+be read from the csr:vl[] CSR.  The csr:vl[] value could be reduced by these
+instructions if the new SEW/LMUL ratio causes VLMAX to shrink, and so
+this case has been reserved as it is not clear this is a generally
+useful operation, and implementations can otherwise assume csr:vl[] is not
+changed by these instructions to optimize their microarchitecture.'''
+zh = '''
+NOTE: 这最后一种指令形式允许在保持当前 csr:vl[] 不变的同时更改 csr:vtype[] 寄存器，前提是不减小 VLMAX。选择此设计是为了确保对于当前 csr:vtype[] 设置，csr:vl[] 始终保存合法值。当前 csr:vl[] 值可从 csr:vl[] CSR 读取。如果新的 SEW/LMUL 比率使 VLMAX 缩小，这些指令可能会减小 csr:vl[] 值；由于尚不清楚这是否通常为有用的操作，因此保留了这种情况。否则，实现可假定这些指令不改变 csr:vl[]，以优化其微架构。'''

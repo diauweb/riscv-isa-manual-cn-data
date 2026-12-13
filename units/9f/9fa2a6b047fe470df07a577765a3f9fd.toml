@@ -1,0 +1,16 @@
+unit_id = "9fa2a6b047fe470df07a577765a3f9fd"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Standard vector load instructions access memory values that are
+the same size as the destination register elements.  Some application
+code needs to operate on a range of operand widths in a wider element,
+for example, loading a byte from memory and adding to an eight-byte
+element.  To avoid having to provide the cross-product of the number
+of vector load instructions by the number of data types (byte, word,
+halfword, and also signed/unsigned variants), we instead add explicit
+extension instructions that can be used if an appropriate widening
+arithmetic instruction is not available.'''
+zh = '''
+NOTE: 标准向量加载指令访问的内存值与目的寄存器元素大小相同。某些应用代码需要在较宽元素中处理多种操作数宽度，例如，从内存加载一个字节，并将其加到一个 8 字节元素上。为了避免必须提供向量加载指令数量与数据类型数量（字节、字、半字以及有符号/无符号变体）的交叉组合，我们改为添加显式扩展指令；若没有可用的扩宽算术指令，便可使用这些指令。'''

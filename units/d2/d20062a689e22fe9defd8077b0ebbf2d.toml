@@ -1,0 +1,19 @@
+unit_id = "d20062a689e22fe9defd8077b0ebbf2d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The hypervisor virtual-machine load and store instructions are valid
+only in M-mode or HS-mode, or in U-mode when `hstatus`.HU=1. Each
+instruction performs an explicit memory access as though V=1; i.e., with
+the address translation and protection, and the endianness, that apply
+to memory accesses in either VS-mode or VU-mode. Field SPVP of `hstatus`
+controls the privilege level of the access. The explicit memory access
+is done as though in VU-mode when SPVP=0, and as though in VS-mode when
+SPVP=1. As usual when V=1, two-stage address translation is applied, and
+the HS-level `sstatus`.SUM is ignored. HS-level `sstatus`.MXR makes
+execute-only pages readable by explicit loads for both stages of address translation
+(VS-stage and G-stage), whereas `vsstatus`.MXR affects only the first
+translation stage (VS-stage).'''
+zh = '''
+虚拟机监控器的虚拟机加载和存储指令仅在 M 模式或 HS 模式下有效，或者在 `hstatus`.HU=1 时的 U 模式下有效。每条指令都按 V=1 时的情况执行一次显式访存，即采用 VS 模式或 VU 模式访存所适用的地址转换、保护和字节序。`hstatus` 的 SPVP 字段控制该访问的特权级。SPVP=0 时，该显式访存视同于 VU 模式下进行；SPVP=1 时，视同于 VS 模式下进行。与 V=1 时的通常情况一样，采用两阶段地址转换，并忽略 HS 级 `sstatus`.SUM。HS 级 `sstatus`.MXR 使显式加载在两个地址转换阶段（VS 阶段和 G 阶段）均可读取仅可执行页，而 `vsstatus`.MXR 仅影响第一个转换阶段（VS 阶段）。'''

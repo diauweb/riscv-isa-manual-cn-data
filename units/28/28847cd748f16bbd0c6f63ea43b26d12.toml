@@ -1,0 +1,13 @@
+unit_id = "28847cd748f16bbd0c6f63ea43b26d12"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Whenever XLEN in any mode is set to a value less than the widest
+supported XLEN, all operations must ignore source operand register bits
+above the configured XLEN, and must sign-extend results to fill the
+entire widest supported XLEN in the destination register. Similarly,
+`pc` bits above XLEN are ignored, and when the `pc` is written, it is
+sign-extended to fill the widest supported XLEN.'''
+zh = '''
+只要将任一模式的 XLEN 设置为小于所支持最大 XLEN 的值，所有操作都应忽略源操作数寄存器中超出所配置 XLEN 的高位，并应将结果符号扩展至所支持的最大 XLEN，以填满整个目标寄存器。同样，`pc` 中超出 XLEN 的高位会被忽略；写入 `pc` 时，会将其符号扩展，以填满所支持的最大 XLEN。'''

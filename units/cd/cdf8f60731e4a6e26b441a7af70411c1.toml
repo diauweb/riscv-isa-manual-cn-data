@@ -1,0 +1,24 @@
+unit_id = "cdf8f60731e4a6e26b441a7af70411c1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The atomicity axiom forbids stores from other harts from being
+interleaved in global memory order between an LR and the SC paired with
+that LR. The atomicity axiom does not forbid loads from being
+interleaved between the paired operations in program order or in the
+global memory order, nor does it forbid stores from the same hart or
+stores to non-overlapping locations from appearing between the paired
+operations in either program order or in the global memory order. For
+example, the SC instructions in <<litmus_lrsdsc>> may (but are not
+guaranteed to) succeed. None of those successes would violate the
+atomicity axiom, because the intervening non-conditional stores are from
+the same hart as the paired load-reserved and store-conditional
+instructions. This way, a memory system that tracks memory accesses at
+cache line granularity (and which therefore will see the four snippets
+of <<litmus_lrsdsc>> as identical) will not
+be forced to fail a store-conditional instruction that happens to
+(falsely) share another portion of the same cache line as the memory
+location being held by the reservation.'''
+zh = '''
+原子性公理禁止在全局内存顺序中，将其他硬件线程的存储交错插入 LR 及与其配对的 SC 之间。原子性公理不禁止在程序顺序或全局内存顺序中，将加载交错插入这对操作之间；也不禁止同一硬件线程的存储或访问不重叠位置的存储，在程序顺序或全局内存顺序中出现在这对操作之间。例如，<<litmus_lrsdsc>> 中的 SC 指令可能成功（但不保证成功）。这些成功情形都不会违反原子性公理，因为夹在中间的非条件存储与配对的保留加载和条件存储指令来自同一硬件线程。这样，按缓存行粒度跟踪内存访问的内存系统（因此会将 <<litmus_lrsdsc>> 中的 4 个代码片段视为相同），就不必让碰巧与保留所针对的内存位置共用同一缓存行另一部分（即错误共享）的条件存储指令失败。'''

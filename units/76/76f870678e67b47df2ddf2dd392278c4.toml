@@ -1,0 +1,20 @@
+unit_id = "76f870678e67b47df2ddf2dd392278c4"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = """
+[NOTE]
+====
+The machine-level interrupt registers handle a few root interrupt
+sources which are assigned a fixed service priority for simplicity,
+while separate external interrupt controllers can implement a more
+complex prioritization scheme over a much larger set of interrupts that
+are then multiplexed into the machine-level interrupt sources.
+
+'''
+
+The non-maskable interrupt is not made visible via the csr:mip[] register as
+its presence is implicitly known when executing the NMI trap handler.
+===="""
+zh = '''
+'''

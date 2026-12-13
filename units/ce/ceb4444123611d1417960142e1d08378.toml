@@ -1,0 +1,15 @@
+unit_id = "ceb4444123611d1417960142e1d08378"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+In order to achieve best performance, actual packet lengths may be
+adjusted using 'sign based compression'. At the very minimum this should
+be applied to the address field of format 1 and 2 packets, but ideally
+will be applied to the whole packet, regardless of format. This
+technique eliminates identical bits from the most significant end of the
+packet, and adjusts the length of the packet accordingly. A decoder
+receiving this shortened packet can reconstruct the original full-length
+packet by sign-extending from the most significant received bit.'''
+zh = '''
+为获得最佳性能，可使用“基于符号的压缩”调整实际数据包长度。至少宜将其应用于格式 1 和格式 2 数据包的地址字段，但最好将其应用于整个数据包，而不论其格式为何。该技术从数据包的最高有效端删除相同的位，并相应调整数据包长度。接收到这种缩短数据包的解码器可从所接收的最高有效位开始进行符号扩展，从而重建原始全长数据包。'''

@@ -1,0 +1,19 @@
+unit_id = "53963abe813e388984081ac7db8aff5e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+One of the common approaches to handling a large number of elements is
+"strip mining" where each iteration of a loop handles some number of elements,
+and the iterations continue until all elements have been processed. The RISC-V
+vector specification provides direct, portable support for this approach.
+The application specifies the total number of elements to be processed (the application vector length or AVL) as a
+candidate value for `vl`, and the hardware responds via a general-purpose
+register with the (frequently smaller) number of elements that the hardware
+will handle per iteration (stored in `vl`), based on the microarchitectural
+implementation and the `vtype` setting. A straightforward loop structure,
+shown in <<example-stripmine-sew>>, depicts the ease with which the code keeps
+track of the remaining number of elements and the amount per iteration handled
+by hardware.'''
+zh = '''
+处理大量元素的一种常见方法是“条带挖掘”，即循环的每次迭代处理一定数量的元素，并持续迭代，直至处理完所有元素。RISC-V 向量规范为这种方法提供直接、可移植的支持。应用将待处理元素的总数（应用向量长度，AVL）指定为 `vl` 的候选值；硬件则根据微架构实现和 `vtype` 设置，通过通用寄存器返回硬件每次迭代将处理的元素数（通常更小，保存在 `vl` 中）。<<example-stripmine-sew>> 所示的简单循环结构表明，代码可以轻松地跟踪剩余元素数以及硬件每次迭代处理的元素数量。'''

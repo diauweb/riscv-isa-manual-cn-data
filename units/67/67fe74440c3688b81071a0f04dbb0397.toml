@@ -1,0 +1,16 @@
+unit_id = "67fe74440c3688b81071a0f04dbb0397"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+After the writable bits of the machine-level `mstateen` CSRs are initialized to
+zeros on reset, machine-level software can set bits in these registers to
+enable less-privileged access to the controlled state. This may be either
+because machine-level software knows how to swap the state or, more likely,
+because machine-level software isn't swapping supervisor-level environments.
+(Recall that the main reason the `mstateen` CSRs must exist is so machine level
+can emulate the hypervisor extension. When machine level isn't emulating the
+hypervisor extension, it is likely there will be no need to keep any
+implemented `mstateen` bits zero.)'''
+zh = '''
+机器级 `mstateen` CSR 的可写位在复位时初始化为零后，机器级软件可置位这些寄存器中的位，以使能较低特权级对受控状态的访问。这样做可能是因为机器级软件知道如何交换该状态，但更可能是因为机器级软件并不交换监管级环境。（回想一下，需要 `mstateen` CSR 的主要原因是让机器级能够模拟虚拟机监控器扩展。当机器级不模拟虚拟机监控器扩展时，很可能无须将任何已实现的 `mstateen` 位保持为零。）'''

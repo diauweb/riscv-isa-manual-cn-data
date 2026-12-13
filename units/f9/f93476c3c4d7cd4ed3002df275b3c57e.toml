@@ -1,0 +1,19 @@
+unit_id = "f93476c3c4d7cd4ed3002df275b3c57e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Although multi-copy atomicity does impose some restrictions on the
+microarchitecture, it is one of the key properties keeping the memory
+model from becoming extremely complicated. For example, a hart may not
+legally forward a value from a neighbor hart's private store buffer
+(unless of course it is done in such a way that no new illegal behaviors
+become architecturally visible). Nor may a cache coherence protocol
+forward a value from one hart to another until the coherence protocol
+has invalidated all older copies from other caches. Of course,
+microarchitectures may (and high-performance implementations likely
+will) violate these rules under the covers through speculation or other
+optimizations, as long as any non-compliant behaviors are not exposed to
+the programmer.'''
+zh = '''
+尽管多副本原子性确实对微体系结构施加了一些限制，但它是避免内存模型变得极其复杂的关键性质之一。例如，按规则，硬件线程不得从相邻硬件线程的私有存储缓冲器前递值（当然，除非实现方式使任何新的非法行为都不会在架构层面可见）。缓存一致性协议也不得在使其他缓存中的所有旧副本无效之前，将值从一个硬件线程前递给另一个硬件线程。当然，微体系结构可能会在内部通过推测或其他优化违反这些规则（高性能实现很可能这样做），只要不向程序员呈现任何不符合规则的行为即可。'''

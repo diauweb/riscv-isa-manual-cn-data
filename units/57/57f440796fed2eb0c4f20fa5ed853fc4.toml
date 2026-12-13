@@ -1,0 +1,73 @@
+unit_id = "57f440796fed2eb0c4f20fa5ed853fc4"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+====
+=== Explaining the RVWMO Rules
+
+In this section, we provide explanation and examples for all of the
+RVWMO rules and axioms.
+
+==== Preserved Program Order and Global Memory Order
+
+Preserved program order represents the subset of program order that must
+be respected within the global memory order. Conceptually, events from
+the same hart that are ordered by preserved program order must appear in
+that order from the perspective of other harts and/or observers. Events
+from the same hart that are not ordered by preserved program order, on
+the other hand, may appear reordered from the perspective of other harts
+and/or observers.
+
+Informally, the global memory order represents the order in which loads
+and stores perform. The formal memory model literature has moved away
+from specifications built around the concept of performing, but the idea
+is still useful for building up informal intuition. A load is said to
+have performed when its return value is determined. A store is said to
+have performed not when it has executed inside the pipeline, but rather
+only when its value has been propagated to globally visible memory. In
+this sense, the global memory order also represents the contribution of
+the coherence protocol and/or the rest of the memory system to
+interleave the (possibly reordered) memory accesses being issued by each
+hart into a single total order agreed upon by all harts.
+
+The order in which loads perform does not always directly correspond to
+the relative age of the values those two loads return. In particular, a
+load _b_ may perform before another load _a_ to
+the same address (i.e., _b_ may execute before
+_a_, and _b_ may appear before _a_
+in the global memory order), but _a_ may nevertheless return
+an older value than _b_. This discrepancy captures (among
+other things) the reordering effects of buffering placed between the
+core and memory. For example, _b_ may have returned a value
+from a store in the store buffer, while _a_ may have ignored
+that younger store and read an older value from memory instead. To
+account for this, at the time each load performs, the value it returns
+is determined by the load value axiom, not just strictly by determining
+the most recent store to the same address in the global memory order, as
+described below.
+
+[[loadvalueaxiom, Load value axiom]]
+==== Load value axiom
+
+[IMPORTANT]
+===='''
+zh = '''
+====
+=== RVWMO 规则释义
+
+本节解释所有 RVWMO 规则和公理，并给出示例。
+
+==== 保留程序顺序与全局内存顺序
+
+保留程序顺序是程序顺序的一个子集，全局内存顺序应遵循该子集。从概念上看，对于同一硬件线程中由保留程序顺序排序的事件，从其他硬件线程、观察者或二者的视角看，这些事件应按该顺序出现。反之，对于同一硬件线程中未由保留程序顺序排序的事件，从其他硬件线程、观察者或二者的视角看，它们可能看起来经过了重排序。
+
+非正式地说，全局内存顺序表示加载和存储生效的顺序。形式化内存模型文献已不再采用围绕“生效”概念构建的规范，但这一概念仍有助于建立直观认识。加载的返回值确定后，即称该加载已生效。存储并非在流水线内执行后即视为生效，而只有其值传播到全局可见内存后才视为生效。从这个意义上说，全局内存顺序还体现出一致性协议、内存系统其余部分或二者共同发挥的作用：把每个硬件线程发出的（可能已重排序的）内存访问交错排列为一个所有硬件线程都认可的单一全序。
+
+加载生效的顺序并不总是直接对应这些加载所返回值的新旧关系。具体而言，对同一地址的加载 _b_ 可能先于另一加载 _a_ 生效（即 _b_ 可能先于 _a_ 执行，且 _b_ 可能在全局内存顺序中位于 _a_ 之前），但 _a_ 返回的值仍可能比 _b_ 返回的值更旧。这种差异除其他因素外，还体现了核心与内存之间的缓冲机制带来的重排序效应。例如，_b_ 可能返回了存储缓冲区中某个存储操作的值，而 _a_ 可能忽略了这个较新的存储操作，转而读取内存中较旧的值。为处理这种情况，如下所述，每个加载生效时，其返回值由加载值公理确定，而不能仅仅通过找出全局内存顺序中对同一地址的最新存储来严格确定。
+
+[[loadvalueaxiom, 加载值公理]]
+==== 加载值公理
+
+[IMPORTANT]
+===='''

@@ -1,0 +1,15 @@
+unit_id = "de7c84b62d50c258c27510ba7530e5ae"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The set of guest external interrupts received and handled at one
+physical hart may differ from those received at other harts. Guest
+external interrupt number _i_ at one physical hart is typically expected
+not to be the same as guest external interrupt _i_ at any other hart.
+For any one physical hart, the maximum number of virtual harts that may
+directly receive guest external interrupts is limited by GEILEN. The
+maximum this number can be for any implementation is 31 for RV32 and 63
+for RV64, per physical hart.'''
+zh = '''
+在一个物理硬件线程上接收并处理的客户机外部中断集合，可能不同于其他硬件线程上接收的中断集合。一个物理硬件线程上编号为 _i_ 的客户机外部中断，通常与任何其他硬件线程上的客户机外部中断 _i_ 并不相同。对于任一物理硬件线程，可直接接收客户机外部中断的虚拟硬件线程数量上限由 GEILEN 限定。在任何实现中，每个物理硬件线程的该数量在 RV32 下至多为 31，在 RV64 下至多为 63。'''

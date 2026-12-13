@@ -1,0 +1,22 @@
+unit_id = "d5118528b34ebf26b128dec56d7effc2"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+_The `hvip` register is defined by the hypervisor (H) extension, while the `mvien` and `hvien` registers are defined by the Smaia/Ssaia extension._
+
+_By virtue of implementing `hvip`.LCOFI, it is implicit that the LCOFI bit (bit 13) in each of `vsie` and `vsip` is also implemented._
+
+_Requiring support for the LCOFI bits listed above ensures that virtual LCOFIs can be delivered to an OS running in S-mode, and to a guest OS running in VS-mode. It is optional whether the LCOFI bit (bit 13) in each of `mideleg` and `hideleg`, which allows all LCOFIs to be delegated to S-mode and VS-mode, respectively, is implemented and writable._
+===='''
+zh = '''
+[NOTE]
+====
+__`hvip` 寄存器由虚拟机监控器（H）扩展定义，而 `mvien` 和 `hvien` 寄存器由 Smaia/Ssaia 扩展定义。__
+
+__实现 `hvip`.LCOFI 意味着 `vsie` 和 `vsip` 中的 LCOFI 位（位 13）也已实现。__
+
+__要求支持上述 LCOFI 位可确保虚拟 LCOFI 能投递给在 S 模式下运行的 OS 和在 VS 模式下运行的客户机 OS。`mideleg` 和 `hideleg` 中的 LCOFI 位（位 13）是否实现并可写是可选的；这两个位分别允许将所有 LCOFI 委派给 S 模式和 VS 模式。__
+===='''

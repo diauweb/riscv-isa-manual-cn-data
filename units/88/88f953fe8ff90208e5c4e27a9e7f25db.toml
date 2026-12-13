@@ -1,0 +1,39 @@
+unit_id = "88f953fe8ff90208e5c4e27a9e7f25db"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Shadow stack loads and stores will trigger a store/AMO page-fault if the
+accessed page is read-only, to support copy-on-write (COW) of a shadow stack
+page. If the page has been marked read-only for COW tracking, the page fault
+handler responds by creating a copy of the page and updates the `pte.xwr` to
+`010b`, thereby designating each copy as a shadow stack page. Conversely, if
+the access targets a genuinely read-only page, the fault being reported as a
+store/AMO page-fault signals to the operating system that the fault is fatal
+and non-recoverable. Reporting the fault as a store/AMO page-fault, even for
+`SSPOPCHK` initiated memory access, aids in the determination of fatality; if
+these were reported as load page-faults, access to a truly read-only page
+might be mistakenly treated as a recoverable fault, leading to the faulting
+instruction being retried indefinitely. The PTE does not provide a read-only
+shadow stack encoding.
+
+Attempts by shadow stack instructions to access pages marked as read-write,
+read-write-execute, read-execute, or execute-only result in a store/AMO
+access-fault exception, similarly indicating a fatal condition.
+
+Shadow stacks should be bounded at each end by guard pages to prevent accidental
+underflows or overflows from one shadow stack into another. Conventionally, a
+guard page for a stack is a page that is not accessible by the process that owns
+the stack.
+===='''
+zh = '''
+[NOTE]
+====
+若所访问的页为只读页，影子栈加载和存储将触发存储/AMO 页错误，以支持影子栈页的写时复制（COW）。若为进行 COW 跟踪而将页标记为只读，页错误处理程序会创建该页的副本，并将 `pte.xwr` 更新为 `010b`，从而将每个副本指定为影子栈页。反之，若访问的目标是真正的只读页，则将错误报告为存储/AMO 页错误会向操作系统表明，该错误是致命的且不可恢复。即使是由 `SSPOPCHK` 发起的访存，也将错误报告为存储/AMO 页错误，这有助于判定错误是否致命；若将这些错误报告为加载页错误，则访问真正的只读页可能会被误视为可恢复错误，导致无限次重试出错指令。PTE 不提供只读影子栈编码。
+
+影子栈指令尝试访问标记为读写、读写执行、读执行或仅执行的页时，会引发存储/AMO 访问错误异常，同样表明发生了致命情况。
+
+建议在影子栈的两端设置保护页，以防一个影子栈因意外下溢或上溢而进入另一个影子栈。通常，栈的保护页是拥有该栈的进程无法访问的页。
+===='''

@@ -1,0 +1,16 @@
+unit_id = "09d21f26195aa7d2b03145a6f6265304"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The base floating-point ISA was defined so as to allow implementations
+to employ an internal recoding of the floating-point format in registers to simplify handling of subnormal values and possibly to reduce functional unit latency. To this end, the ext:f[] extension avoids
+representing integer values in the floating-point registers by defining conversion and comparison operations that read and write the integer register file directly. This also removes many of the common cases where explicit moves between integer and floating-point registers are required, reducing instruction count and critical paths for common mixed-format code sequences.
+===='''
+zh = '''
+[NOTE]
+====
+基础浮点 ISA 的设计允许实现对寄存器中的浮点格式采用内部重新编码，以简化对非规格化值的处理，并可能降低功能单元延迟。为此，ext:f[] 扩展通过定义直接读写整数寄存器堆的转换和比较运算，避免在浮点寄存器中表示整数值。这样还使许多常见情况不再需要在整数寄存器和浮点寄存器之间显式传送，从而减少了常见混合格式代码序列的指令数并缩短了关键路径。
+===='''

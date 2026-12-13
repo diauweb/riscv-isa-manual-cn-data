@@ -1,0 +1,40 @@
+unit_id = "6a32ffa3d795a8836360bea5b0f57433"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+====
+
+On an interrupt, the value written to the trap instruction register is
+always zero. On a synchronous exception, if a nonzero value is written,
+one of the following shall be true about the value:
+
+* Bit 0 is `1`, and replacing bit 1 with `1` makes the value into a
+valid encoding of a standard instruction.
++
+In this case, the instruction that trapped is the same kind as indicated
+by the register value, and the register value is the transformation of
+the trapping instruction, as defined later. For example, if bits 1:0 are
+binary `11` and the register value is the encoding of a standard LW
+(load word) instruction, then the trapping instruction is LW, and the
+register value is the transformation of the trapping LW instruction.
+* Bit 0 is `1`, and replacing bit 1 with `1` makes the value into an
+instruction encoding that is explicitly designated for a custom
+instruction (_not_ an unused reserved encoding).
++
+This is a _custom value_. The instruction that trapped is a non-standard
+instruction. The interpretation of a custom value is not otherwise
+specified by this standard.
+* The value is one of the special pseudoinstructions defined later, all
+of which have bits 1:0 equal to `00`.
+
+These three cases exclude a large number of other possible values, such
+as all those having bits 1:0 equal to binary `10`. A future standard or
+extension may define additional cases, thus allowing values that are
+currently excluded. Software may safely treat an unrecognized value in a
+trap instruction register the same as zero.
+
+[NOTE]
+===='''
+zh = '''
+'''

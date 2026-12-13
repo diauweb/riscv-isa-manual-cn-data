@@ -1,0 +1,44 @@
+unit_id = "02cc7ad01ce8f65855079d092feda927"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+An example of side effects for CSR accesses would be if reading from a
+specific CSR causes a light bulb to turn on, while writing an odd value
+to the same CSR causes the light to turn off. Assume writing an even
+value has no effect. In this case, both the read and write have side
+effects controlling whether the bulb is lit, as this condition is not
+determined solely from the CSR value. (Note that after writing an odd
+value to the CSR to turn off the light, then reading to turn the light
+on, writing again the same odd value causes the light to turn off again.
+Hence, on the last write, it is not a change in the CSR value that turns
+off the light.)
+
+On the other hand, if a bulb is rigged to light whenever the value of a
+particular CSR is odd, then turning the light on and off is not
+considered a side effect of writing to the CSR but merely an indirect
+effect of such writes.
+
+More concretely, the <<vol:priv,RISC-V privileged architecture>> specifies that
+certain combinations of CSR values cause a trap to occur.
+When an explicit write to a CSR creates the conditions that trigger the
+trap, the trap is not considered a side effect of the write but merely
+an indirect effect.
+
+Standard CSRs do not have any side effects on reads. Standard CSRs may
+have side effects on writes. Custom extensions might add CSRs for which
+accesses have side effects on either reads or writes.
+===='''
+zh = '''
+[NOTE]
+====
+CSR 访问副作用的一个例子是：读取某个特定 CSR 会使灯泡点亮，而向同一个 CSR 写入奇数值会使灯泡熄灭。假设写入偶数值没有影响。在这种情况下，读取和写入都具有控制灯泡是否点亮的副作用，因为这一状态并非仅由 CSR 值确定。（注意，先向 CSR 写入奇数值使灯熄灭，再读取使灯点亮，随后再次写入相同的奇数值，会使灯再次熄灭。因此，在最后一次写入时，使灯熄灭的并不是 CSR 值的变化。）
+
+另一方面，若将灯泡设置为只要某个特定 CSR 的值为奇数就点亮，那么灯的亮灭不视为写入 CSR 的副作用，而只是此类写入的间接效应。
+
+更具体地说，<<vol:priv,RISC-V 特权架构>>规定，某些 CSR 值组合会导致陷入。若显式写入 CSR 形成了触发陷入的条件，则该陷入不视为此次写入的副作用，而只是其间接效应。
+
+标准 CSR 的读取没有副作用，写入可能有副作用。自定义扩展可能添加这样的 CSR：其访问在读取或写入时具有副作用。
+===='''

@@ -1,0 +1,8 @@
+unit_id = "edeb125511c73db9e9688c31eaa7589c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Debug module triggers are signals from the hart that a trigger was hit, but the action associated with that trigger is a trace-related action. Action identifiers 2-5 are reserved for trace actions in the RISC-V Debug Specification, where triggers are defined. Actions 2-4 are defined by the Efficient Trace for RISC-V (E-Trace) Specification. The desired action is written to the `action` field of the Match Control `mcontrol` CSR (0x7a1). As not all harts may support all trace actions, the debugger should read back the `mcontrol` CSR after setting the desired trace action to verify that the option exists.'''
+zh = '''
+调试模块触发器是来自硬件线程的信号，表示某个触发器命中，但与该触发器关联的操作是跟踪相关操作。在定义触发器的 RISC-V 调试规范中，操作标识符 2-5 保留用于跟踪操作。操作 2-4 由 RISC-V 高效跟踪（E-Trace）规范定义。所需操作写入匹配控制 CSR `mcontrol`（0x7a1）的 `action` 字段。由于硬件线程未必支持全部跟踪操作，调试器宜在设置所需跟踪操作后回读 `mcontrol` CSR，以确认该选项存在。'''

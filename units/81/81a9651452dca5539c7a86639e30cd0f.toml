@@ -1,0 +1,13 @@
+unit_id = "81a9651452dca5539c7a86639e30cd0f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If control is transferred to a trap handler while executing the
+instruction, then Debug Mode is re-entered immediately after the PC is
+changed to the trap handler, and the appropriate `tval` and `cause`
+registers are updated. In this case none of the trap handler is
+executed, and if the cause was a pending interrupt no instructions might
+be executed at all.'''
+zh = '''
+若执行该指令期间控制权转移到陷阱处理程序，则在 PC 改为陷阱处理程序的入口地址后立即重新进入调试模式，并更新相应的 `tval` 和 `cause` 寄存器。此时不会执行陷阱处理程序的任何指令；若原因是待处理中断，则可能完全不执行任何指令。'''

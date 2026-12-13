@@ -1,0 +1,73 @@
+unit_id = "ece403f71219c0051fd1b76b15958b18"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+====
+
+When V=0, a write to `vsatp` with an unsupported MODE value is either
+ignored as it is for `satp`, or the fields of `vsatp` are treated as *WARL* in
+the normal way. However, when V=1, a write to `satp` with an unsupported
+MODE value _is_ ignored and no write to `vsatp` is effected.
+
+When V=0, `vsatp` does not directly affect the behavior of the machine,
+unless a virtual-machine load/store (HLV, HLVX, or HSV) or the MPRV
+feature in the `mstatus` register is used to execute a load or store _as
+though_ V=1.
+
+=== Hypervisor Instructions
+
+The hypervisor extension adds virtual-machine load and store
+instructions and two privileged fence instructions.
+
+==== Hypervisor Virtual-Machine Load and Store Instructions
+
+//hypv-virt-load-and-store.edn
+
+[wavedrom, ,svg]
+....
+{reg: [
+  {bits: 7, name: 'opcode',    type: 3, attr: ['7','SYSTEM', 'SYSTEM', 'SYSTEM']},
+  {bits: 5, name: 'rd',  type: 5, attr: ['5','dest', 'dest', '0']},
+  {bits: 3, name: 'funct3',    type: 5, attr: ['3','PRIVM', 'PRIVM', 'PRIVM']},
+  {bits: 5, name: 'rs1',    type: 4, attr: ['5','addr', 'addr', 'addr']},
+  {bits: 5, name: 'rs2',    type: 4, attr: ['5','[U]', 'HLVX', 'src']},
+  {bits: 7, name: 'funct7',        type: 5, attr: ['7','HLV.width', 'HLVX.HU/WU', 'HSV.width']},
+], config: {bits: 32}}
+....
+
+The hypervisor virtual-machine load and store instructions are valid
+only in M-mode or HS-mode, or in U-mode when `hstatus`.HU=1. Each
+instruction performs an explicit memory access as though V=1; i.e., with
+the address translation and protection, and the endianness, that apply
+to memory accesses in either VS-mode or VU-mode. Field SPVP of `hstatus`
+controls the privilege level of the access. The explicit memory access
+is done as though in VU-mode when SPVP=0, and as though in VS-mode when
+SPVP=1. As usual when V=1, two-stage address translation is applied, and
+the HS-level `sstatus`.SUM is ignored. HS-level `sstatus`.MXR makes
+execute-only pages readable for both stages of address translation
+(VS-stage and G-stage), whereas `vsstatus`.MXR affects only the first
+translation stage (VS-stage).
+
+For every RV32I or RV64I load instruction, LB, LBU, LH, LHU, LW, LWU,
+and LD, there is a corresponding virtual-machine load instruction:
+HLV.B, HLV.BU, HLV.H, HLV.HU, HLV.W, HLV.WU, and HLV.D. For every RV32I
+or RV64I store instruction, SB, SH, SW, and SD, there is a corresponding
+virtual-machine store instruction: HSV.B, HSV.H, HSV.W, and HSV.D.
+Instructions HLV.WU, HLV.D, and HSV.D are not valid for RV32, of course.
+
+Instructions HLVX.HU and HLVX.WU are the same as HLV.HU and HLV.WU,
+except that _execute_ permission takes the place of _read_ permission
+during address translation. That is, the memory being read must be
+executable in both stages of address translation, but read permission is
+not required. For the supervisor physical address that results from
+address translation, the supervisor physical memory attributes must
+grant both _execute_ and _read_ permissions. (The _supervisor physical
+memory attributes_ are the machine’s physical memory attributes as
+modified by physical memory protection, <<pmp>>, for
+supervisor level.)
+
+[NOTE]
+===='''
+zh = '''
+'''

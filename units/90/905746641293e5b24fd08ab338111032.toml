@@ -1,0 +1,9 @@
+unit_id = "905746641293e5b24fd08ab338111032"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:jvt_op]#If <<Zcmt>> is implemented then _jvt_ must also be implemented, but can contain a read-only value. If _jvt_ is writable, the set of values the register may hold can vary by implementation. The value in the BASE field must always be aligned on a 64-byte boundary.
+Note that the CSR contains only bits XLEN-1 through 6 of the address _base_. When computing jump-table accesses, the lower six bits of _base_ are filled with zeroes to obtain an XLEN-bit jump-table base address _jvt.base_ that is always aligned on a 64-byte boundary.#'''
+zh = '''
+[#norm:jvt_op]##若实现 <<Zcmt>>，则还应实现 __jvt__，但其可包含只读值。若 __jvt__ 可写，则该寄存器可保存的值集可因实现而异。BASE 字段中的值应始终按 64 字节边界对齐。注意，该 CSR 仅包含地址 __base__ 的第 XLEN-1 位至第 6 位。计算跳转表访问地址时，将 __base__ 的低 6 位填零，得到 XLEN 位跳转表基址 __jvt.base__，该基址始终按 64 字节边界对齐。##'''

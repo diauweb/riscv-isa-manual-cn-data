@@ -1,0 +1,18 @@
+unit_id = "bccb0d55fa2bf556ba3bb8fd982d7aee"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+PMAs must also be readable by software to correctly access certain
+devices or to correctly configure other hardware components that access
+memory, such as DMA engines. As PMAs are tightly tied to a given
+physical platform’s organization, many details are inherently
+platform-specific, as is the means by which software can learn the PMA
+values for a platform. Some devices, particularly legacy buses, do not
+support discovery of PMAs and so will give error responses or time out
+if an unsupported access is attempted. Typically, platform-specific
+machine-mode code will extract PMAs and ultimately present this
+information to higher-level less-privileged software using some standard
+representation.'''
+zh = '''
+软件还应能读取 PMA，以正确访问某些设备，或正确配置 DMA 引擎等访问内存的其他硬件组件。PMA 与给定物理平台的组织方式紧密相关，因此许多细节本质上因平台而异，软件获知平台 PMA 值的方式也是如此。某些设备，尤其是传统总线，不支持发现 PMA，因此在尝试进行不支持的访问时会返回错误响应或超时。通常，平台特定的机器模式代码会提取 PMA，并最终以某种标准表示形式将这些信息提供给更高层且特权级较低的软件。'''

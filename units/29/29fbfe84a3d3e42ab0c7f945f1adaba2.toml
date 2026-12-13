@@ -1,0 +1,20 @@
+unit_id = "29fbfe84a3d3e42ab0c7f945f1adaba2"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+To simplify the software model, any backward-compatible future
+definition of previously reserved fields within a CSR must cope with the
+possibility that a non-atomic read/modify/write sequence is used to
+update other fields in the CSR. Alternatively, the original CSR
+definition must specify that subfields can only be updated atomically,
+which may require a two-instruction clear bit/set bit sequence in
+general that can be problematic if intermediate values are not legal.
+===='''
+zh = '''
+[NOTE]
+====
+为简化软件模型，未来对 CSR 中先前保留字段作出的任何向后兼容定义，都必须考虑到可能使用非原子读/改/写序列来更新 CSR 中其他字段的情况。或者，原 CSR 定义必须规定只能以原子方式更新各子字段；通常这可能需要使用清位/置位的双指令序列，而如果中间值不合法，这种做法可能会产生问题。
+===='''

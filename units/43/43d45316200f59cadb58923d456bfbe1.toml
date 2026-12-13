@@ -1,0 +1,15 @@
+unit_id = "43d45316200f59cadb58923d456bfbe1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+There are pathological cases where consecutive blocks could require
+packets to be generated from both first and last instructions, but
+elastic buffering is only required if the blocks are also input on
+consecutive cycles. In practice there are very few cases where this can
+occur. The worst so far identified case is a variation on the example
+above, where the exception is an ecall, and that in turn encounters some
+other form of exception or interrupt in the first few instructions of
+the trap handler:'''
+zh = '''
+存在一些病态情况：连续块可能需要分别根据其首条和末条指令生成数据包，但只有这些块也在连续周期内输入时，才需要弹性缓冲。实际中很少出现这种情况。目前已识别的最坏情况是上述示例的一种变体：其中的异常为 ecall，而在陷阱处理程序的开头几条指令中，又遇到某种其他异常或中断：'''

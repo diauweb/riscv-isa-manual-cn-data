@@ -1,0 +1,8 @@
+unit_id = "50d2ef1668bd9cdb8d3e81cbfb7b0d76"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Having both `trRamStart/Limit??` registers set, the tool should try to set `trRamRP??` to the same value as `trRamLimit??`. If it is settable, it means that the `trRamData` register should be used to read the trace. Otherwise collected trace must be read using normal, physical memory accesses (in range defined by `trRamStart/Limit??` registers).'''
+zh = '''
+设置好 `trRamStart/Limit??` 寄存器后，工具宜尝试将 `trRamRP??` 设为与 `trRamLimit??` 相同的值。若该值可设置，则表示宜使用 `trRamData` 寄存器读取跟踪数据。否则，应通过普通的物理内存访问读取收集的跟踪数据（访问范围由 `trRamStart/Limit??` 寄存器定义）。'''

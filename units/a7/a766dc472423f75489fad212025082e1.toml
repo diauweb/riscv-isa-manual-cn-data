@@ -1,0 +1,27 @@
+unit_id = "a766dc472423f75489fad212025082e1"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+- <<mstandard,**M**>> Integer multiplication and division.
+- <<chap:a,**A**>> Atomic instructions.
+- <<single-float,**F**>> Single-precision floating-point instructions.
+- <<chap:d,**D**>> Double-precision floating-point instructions.
+- <<compressed,**C**>> Compressed Instructions.
+- <<csrinsts,**Zicsr**>>  CSR instructions.  These are implied by presence of Zicntr or F.
+- <<zicntr,**Zicntr**>> Basic counters.
+
+- <<ziccif,**Ziccif**>> Main memory regions with both the cacheability and
+  coherence PMAs must support instruction fetch, and any instruction
+  fetches of naturally aligned power-of-2 sizes up to min(ILEN,XLEN)
+  (i.e., 32 bits for RVA20) are atomic.'''
+zh = '''
+- <<mstandard,**M**>> 整数乘法和除法。
+- <<chap:a,**A**>> 原子指令。
+- <<single-float,**F**>> 单精度浮点指令。
+- <<chap:d,**D**>> 双精度浮点指令。
+- <<compressed,**C**>> 压缩指令。
+- <<csrinsts,**Zicsr**>>  CSR 指令。存在 Zicntr 或 F 即意味着已包含这些指令。
+- <<zicntr,**Zicntr**>> 基础计数器。
+
+- <<ziccif,**Ziccif**>> 同时具有可缓存性和一致性 PMA 的主存区域应支持取指；任何自然对齐的取指，只要其大小为不超过 min(ILEN,XLEN)（对 RVA20 而言即 32 位）的 2 的幂，就均为原子操作。'''

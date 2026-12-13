@@ -1,0 +1,24 @@
+unit_id = "fb9cacfed83bd9a22f9bec44a2daa644"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[TIP]
+.Note to software developers
+====
+The first 16 SEW-sized words of the message schedule come from the _message block_
+in big-endian byte order. Since this instruction treats all words as little endian,
+software is required to endian swap these words.
+
+All of the subsequent message schedule words are produced by this instruction and
+therefore do not require an endian swap.
+===='''
+zh = '''
+[TIP]
+.软件开发者注意事项
+====
+消息调度的前 16 个 SEW 位宽的字来自大端字节序的__消息分组__。
+由于该指令将所有字视为小端序，软件需要对这些字进行字节序交换。
+
+后续所有消息调度字均由该指令生成，因此无须进行字节序交换。
+===='''

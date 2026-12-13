@@ -1,0 +1,31 @@
+unit_id = "1097004d23f4c1c419e3ed84a6348319"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+insn:nop[]s can be used to align code segments to microarchitecturally
+significant address boundaries, or to leave space for inline code
+modifications. Although there are many possible ways to encode a insn:nop[], we
+define a canonical insn:nop[] encoding to allow microarchitectural
+optimizations as well as for more readable disassembly output. The other
+insn:nop[] encodings are made available for <<rv32i-hints>>.
+
+insn:addi[] was chosen for the insn:nop[] encoding as this is most likely to take
+fewest resources to execute across a range of systems (if not optimized
+away in decode). In particular, the instruction only reads one register.
+Also, an insn:addi[] functional unit is more likely to be available in a
+superscalar design as adds are the most common operation. In particular,
+address-generation functional units can execute insn:addi[] using the same
+hardware needed for base+offset address calculations, while
+register-register insn:add[] or logical/shift operations require additional
+hardware.
+===='''
+zh = '''
+[NOTE]
+====
+insn:nop[] 可用于将代码段对齐到在微架构上有重要意义的地址边界，或为内联代码修改预留空间。尽管 insn:nop[] 有多种可能的编码方式，我们仍定义了一种规范 insn:nop[] 编码，以支持微架构优化，并使反汇编输出更易读。其他 insn:nop[] 编码则供 <<rv32i-hints>> 使用。
+
+选择 insn:addi[] 作为 insn:nop[] 的编码，是因为若未在译码阶段优化掉，它在各类系统中执行时最有可能占用最少资源。具体而言，该指令只读取一个寄存器。此外，由于加法是最常见的运算，超标量设计中更有可能提供 insn:addi[] 功能单元。具体而言，地址生成功能单元能使用基址加偏移量地址计算所需的同一硬件执行 insn:addi[]，而寄存器-寄存器 insn:add[] 或逻辑/移位运算则需要额外的硬件。
+===='''

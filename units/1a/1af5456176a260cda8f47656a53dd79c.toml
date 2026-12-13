@@ -1,0 +1,18 @@
+unit_id = "1af5456176a260cda8f47656a53dd79c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+An entropy source, by itself, is not a cryptographically secure Random
+Bit Generator (RBG), but can be used to build standard (and nonstandard)
+RBGs of many types with the help of symmetric cryptography. Expected usage
+is to condition (typically with SHA-2/3) the output from an entropy source and
+use it to seed a cryptographically secure Deterministic Random Bit Generator
+(DRBG) such as AES-based `CTR_DRBG` cite:[BaKe15].
+The combination of an Entropy Source, Conditioning, and a DRBG can be used
+to create random bits securely cite:[BaKeMc:25].
+See <<crypto_scalar_appx_es>> for a non-normative description of a
+certification and self-certification procedures, design rationale, and more
+detailed suggestions on how the entropy source output can be used.'''
+zh = '''
+熵源本身并不是密码学安全的随机位生成器（RBG），但可借助对称密码技术，用其构建多种类型的标准（及非标准）RBG。预期用法是对熵源的输出进行调理（通常使用 SHA-2/3），再用所得结果为密码学安全的确定性随机位生成器（DRBG）提供种子，例如基于 AES 的 `CTR_DRBG` cite:[BaKe15]。熵源、调理和 DRBG 的组合可用于安全地生成随机位 cite:[BaKeMc:25]。有关认证和自我认证程序、设计依据的非规范性说明，以及关于如何使用熵源输出的更详细建议，见 <<crypto_scalar_appx_es>>。'''

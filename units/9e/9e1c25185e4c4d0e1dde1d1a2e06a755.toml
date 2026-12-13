@@ -1,0 +1,30 @@
+unit_id = "9e1c25185e4c4d0e1dde1d1a2e06a755"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Bit 0 of these registers is not custom state itself; it is a standard field of
+a standard CSR, either mstateen0, hstateen0, or sstateen0. The
+requirements that non-standard extensions must meet to be conforming are not
+relaxed due solely to changes in the value of this bit. In particular, if
+software sets this bit but does not execute any custom instructions or access
+any custom state, the software must continue to execute as specified by all
+relevant RISC-V standards, or the hardware is not standard-conforming.
+The FCSR bit controls access to fcsr for the case when floating-point
+instructions operate on x registers instead of f registers as specified by
+the Zfinx and related extensions (Zdinx, etc.). Whenever misa.F = 1, bit 1 of
+mstateen0 is read-only zero (and hence read-only zero in hstateen0 and
+sstateen0 too). For convenience, when the stateen CSRs are implemented and
+misa.F = 0, then if bit 1 of a controlling stateen0 CSR is zero, all
+floating-point instructions cause an illegal instruction trap (or virtual
+instruction trap, if relevant), as though they all access fcsr, regardless of
+whether they really do.
+===='''
+zh = '''
+[NOTE]
+====
+这些寄存器的第 0 位本身并不是自定义状态；它是标准 CSR（mstateen0、hstateen0 或 sstateen0）的标准字段。非标准扩展为符合规范而应满足的要求，不会仅因此位值的变化而放宽。具体而言，若软件将此位置位，但未执行任何自定义指令，也未访问任何自定义状态，则软件仍应按所有相关 RISC-V 标准的规定继续执行，否则硬件不符合标准。
+FCSR 位控制在以下情况下对 fcsr 的访问：浮点指令按 Zfinx 及相关扩展（Zdinx 等）的规定，对 x 寄存器而不是 f 寄存器进行操作。只要 misa.F = 1，mstateen0 的第 1 位就为只读零（因此 hstateen0 和 sstateen0 中的该位也为只读零）。为方便起见，在实现 stateen CSR 且 misa.F = 0 时，若起控制作用的 stateen0 CSR 的第 1 位为零，则所有浮点指令均引发非法指令陷阱（或虚拟指令陷阱，若适用），就如同它们全都访问 fcsr 一样，无论实际上是否如此。
+===='''

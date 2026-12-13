@@ -1,0 +1,12 @@
+unit_id = "41cc3736b8d727d491b7757092716a5b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If `stval` is written with a nonzero value when an instruction
+access-fault, page-fault, or hardware-error exception occurs on a hart with
+variable-length instructions, then `stval` will contain the virtual
+address of the portion of the instruction that caused the fault, while
+`sepc` will point to the beginning of the instruction.'''
+zh = '''
+在具有可变长度指令的硬件线程上，若发生指令访问故障、页错误或硬件错误异常，且写入 `stval` 的是非零值，则 `stval` 将保存该指令中导致故障部分的虚拟地址，而 `sepc` 将指向该指令的起始地址。'''

@@ -1,0 +1,28 @@
+unit_id = "43aa3c85ed175ac07cfae65a2924bea7"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* program-order-successors of _j_ that have data-flow
+dependency on a register write of _j_;
+* program-order-successors of _j_ that have a memory load
+operation that reads from a memory store operation of _j_
+(by forwarding);
+* if _j_ is a load-acquire, all the program-order-successors
+of _j_;
+* if _j_ is a load, for every `fence`, _f_, with
+`.sr` and `.pr` set, and `.pw` not set, that is a
+program-order-successor of _j_, all the load instructions
+that are program-order-successors of _f_;
+* if _j_ is a load, for every `fence.tso`, _f_,
+that is a program-order-successor of _j_, all the load
+instructions that are program-order-successors of _f_; and
+* (recursively) all the restart-dependents of all the instruction
+instances above.'''
+zh = '''
+* _j_ 的程序顺序后继中，对 _j_ 的寄存器写入存在数据流依赖的指令；
+* _j_ 的程序顺序后继中，具有通过前递从 _j_ 的内存存储操作读取数据的内存加载操作的指令；
+* 若 _j_ 是获取加载，则为 _j_ 的所有程序顺序后继；
+* 若 _j_ 是加载，则对于每条 `.sr` 和 `.pr` 置位而 `.pw` 未置位、且为 _j_ 的程序顺序后继的 `fence` 指令 _f_，包括 _f_ 的所有程序顺序后继加载指令；
+* 若 _j_ 是加载，则对于每条为 _j_ 的程序顺序后继的 `fence.tso` 指令 _f_，包括 _f_ 的所有程序顺序后继加载指令；以及
+* （递归地）上述所有指令实例的全部重启依赖指令。'''

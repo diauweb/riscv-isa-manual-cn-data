@@ -1,0 +1,54 @@
+unit_id = "e4763fad0dd82de7417eef6e64ff8556"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+*	*ISA Architectural Tests.* Verify, to the extent possible, that RISC-V ISA
+	requirements in this specification are correctly implemented. This includes
+	the state transitions (<<crypto_scalar_es>> and
+	<<crypto_scalar_es_getnoise>>), access control
+	(<<crypto_scalar_es_access>>), and that `seed` ES16 `entropy` words
+	can only be read destructively.
+	The scope of RISC-V ISA architectural tests are those behaviors that
+	are independent of the physical entropy source details. A smoke test ES
+	module may be helpful in design phase.
+*	*Technical justification for entropy.* This may take the form of a
+	stochastic model or a heuristic argument that explains why the noise
+	source output is from a random, rather than pseudorandom (deterministic)
+	process, and is not easily predictable or externally observable.
+	A complete physical model is not necessary; research literature can be
+	cited. For example, one can show that a good ring oscillator noise derives
+	an amount of physical entropy from local, spontaneously occurring
+	Johnson-Nyquist thermal noise cite:[Sa21], and is therefore not merely
+	"random-looking".
+*	*Entropy Source Design Review.* An entropy source is more than a noise
+	source, and must have features such as health tests
+	(<<crypto_scalar_es_security_controls>>),
+	a conditioner (<<crypto_scalar_appx_es_intro-cond>>), and a security
+	boundary with clearly defined interfaces. One may tabulate the SHALL
+	statements of SP 800-90B cite:[TuBaKe:18], FIPS 140-3 Implementation
+	Guidance cite:[NICC21], AIS-31 cite:[KiSc11] or other standards being
+	used. Official and non-official checklist tables are available:
+	https://github.com/usnistgov/90B-Shall-Statements
+*	*Experimental Tests.* The raw noise source is subjected to entropy
+	estimation as defined in NIST 800-90B, Section 3 cite:[TuBaKe:18].
+    The interface described in <<crypto_scalar_es_getnoise>> can used be to
+    record datasets for this purpose. One also needs to show experimentally
+    that the conditioner and health test components work appropriately to
+    meet the ES16 output entropy requirements of <<crypto_scalar_es_req>>.
+	For SP 800-90B, NIST has made a min-entropy estimation
+	package freely available:
+	https://github.com/usnistgov/SP800-90B_EntropyAssessment
+*	**Resilience.** Above physical engineering steps should consider the
+	operational environment of the device, which may be unexpected or
+	hostile (actively attempting to exploit vulnerabilities in the design).'''
+zh = '''
+* **ISA 体系结构测试。**在可能范围内验证本规范中的 RISC-V ISA 要求是否得到正确实现。这包括状态转换（<<crypto_scalar_es>> 和 <<crypto_scalar_es_getnoise>>）、访问控制（<<crypto_scalar_es_access>>），以及 `seed` 的 ES16 `entropy` 字只能以破坏性方式读取。RISC-V ISA 体系结构测试的范围是与物理熵源细节无关的行为。在设计阶段，冒烟测试 ES 模块可能会有所帮助。
+* **熵的技术论证。**这可采用随机模型或启发式论证的形式，说明噪声源输出为何来自随机过程而非伪随机（确定性）过程，以及为何既不易预测，也不易从外部观测。无须完整的物理模型，可引用研究文献。例如，可以表明，良好环形振荡器的噪声可从局部自发产生的约翰逊-奈奎斯特热噪声 cite:[Sa21] 中获得一定量的物理熵，因此并非只是“看似随机”。
+* **熵源设计评审。**熵源不仅是噪声源，还应具备健康测试（<<crypto_scalar_es_security_controls>>）、调理器（<<crypto_scalar_appx_es_intro-cond>>）和接口定义清晰的安全边界等特性。可将所采用的 SP 800-90B cite:[TuBaKe:18]、FIPS 140-3 实施指南 cite:[NICC21]、AIS-31 cite:[KiSc11] 或其他标准中的“SHALL”语句汇总成表。官方和非官方的检查清单表格均可从以下地址获取：
+https://github.com/usnistgov/90B-Shall-Statements
+* **实验测试。**按照 NIST 800-90B 第 3 章 cite:[TuBaKe:18] 中的定义，对原始噪声源进行熵估计。
+    为此，可使用 <<crypto_scalar_es_getnoise>> 所述接口记录数据集。还需通过实验表明，调理器和健康测试组件能够正常工作，以满足 <<crypto_scalar_es_req>> 的 ES16 输出熵要求。
+ 对于 SP 800-90B，NIST 已免费发布最小熵估计软件包：
+ https://github.com/usnistgov/SP800-90B_EntropyAssessment
+* **韧性。**上述物理工程步骤需考虑设备的运行环境，该环境可能难以预料或具有敌意（主动试图利用设计中的漏洞）。'''

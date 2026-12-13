@@ -1,0 +1,13 @@
+unit_id = "2a551aaa3788c021708b9f87e80a37d0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The number of bits implemented in `hgeip` and `hgeie` for guest external
+interrupts is UNSPECIFIED and may be zero. This number is known as _GEILEN_. The
+least-significant bits are implemented first, apart from bit 0. Hence,
+if GEILEN is nonzero, bits GEILEN:1 shall be writable in `hgeie`, and
+all other bit positions shall be read-only zeros in both `hgeip` and
+`hgeie`.'''
+zh = '''
+`hgeip` 和 `hgeie` 中为客户机外部中断实现的位数未作规定，且可为 0。该位数称为 __GEILEN__。除位 0 外，从最低有效位开始实现。因此，若 GEILEN 非零，则 `hgeie` 中的位 GEILEN:1 应可写，且在 `hgeip` 和 `hgeie` 中，其他所有位均应为只读零。'''

@@ -1,0 +1,11 @@
+unit_id = "106c4ffd8110683eb9c8060de6187fbe"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Note that <<do_amo, Satisfy memory operation by forwarding from unpropagates stores>> might leave some slices of the memory load operation
+unsatisfied, those will have to be satisfied by taking the transition
+again, or taking <<sat_from_mem, Satisfy memory load operation from memory>>. <<sat_from_mem, Satisfy memory load operation from memory>>, on the other hand, will always satisfy all the
+unsatisfied slices of the memory load operation.'''
+zh = '''
+注意，<<do_amo, 通过前递未传播的存储操作来满足内存操作>> 可能会使内存加载操作的某些分片仍未得到满足；这些分片需要再次进行该转换，或进行 <<sat_from_mem, 从内存满足内存加载操作>>，才能得到满足。另一方面，<<sat_from_mem, 从内存满足内存加载操作>> 始终会使内存加载操作的所有未满足分片得到满足。'''

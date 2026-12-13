@@ -1,0 +1,105 @@
+unit_id = "04bfc6b01792dd66bc8cdfadb0da928d"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|Field |Description
+|[[accessmemory-cmdtype]] `((cmdtype))`
+a|This is 2 to indicate Access Memory Command.
+|[[accessmemory-aamvirtual]] `((aamvirtual))`
+a|An implementation does not have to implement both virtual and
+physical accesses, but it must fail accesses that it doesn't
+support.
+
+0 (physical): Addresses are physical (to the hart they are performed on).
+
+
+1 (virtual): Addresses are virtual, and translated the way they would be from
+M-mode, with `MPRV` set.
+
+Debug Modules on systems without address translation (i.e. virtual addresses equal physical)
+may optionally allow {accessmemory-aamvirtual} set to 1, which would produce the same result as
+that same abstract command with {accessmemory-aamvirtual} cleared.
+|[[accessmemory-aamsize]] `((aamsize))`
+a|
+
+0 (8bit): Access the lowest 8 bits of the memory location.
+
+
+1 (16bit): Access the lowest 16 bits of the memory location.
+
+
+2 (32bit): Access the lowest 32 bits of the memory location.
+
+
+3 (64bit): Access the lowest 64 bits of the memory location.
+
+
+4 (128bit): Access the lowest 128 bits of the memory location.
+|[[accessmemory-aampostincrement]] `((aampostincrement))`
+a|After a memory access has completed, if this bit is 1, increment
+`arg1` (which contains the address used) by the number of bytes
+encoded in {accessmemory-aamsize}.
+
+Supporting this variant is optional, but highly recommended for
+performance reasons.
+|[[accessmemory-write]] `((write))`
+a|
+
+0 (arg0): Copy data from the memory location specified in `arg1` into
+the low bits of `arg0`. The value of the remaining bits of
+`arg0` is UNSPECIFIED.
+
+
+1 (memory): Copy data from the low bits of `arg0` into the memory
+location specified in `arg1`.
+|[[accessmemory-target-specific]] `((target-specific))`
+a|These bits are reserved for target-specific uses.
+|==='''
+zh = '''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|字段 |说明
+|[[accessmemory-cmdtype]] `((cmdtype))`
+a|该值为 2，表示访问内存命令。
+|[[accessmemory-aamvirtual]] `((aamvirtual))`
+a|实现不必同时实现虚拟访问和物理访问，但应使不支持的访问失败。
+
+0（物理）：地址为物理地址（对于执行访问的硬件线程而言）。
+
+
+1（虚拟）：地址为虚拟地址，并按在 M 模式下且 `MPRV` 置位时的方式进行地址转换。
+
+在没有地址转换的系统（即虚拟地址等于物理地址）中，调试模块可选择允许将 {accessmemory-aamvirtual} 设置为 1；此时，其执行结果与清零 {accessmemory-aamvirtual} 后执行同一抽象命令的结果相同。
+|[[accessmemory-aamsize]] `((aamsize))`
+a|
+
+0（8 位）：访问内存位置的最低 8 位。
+
+
+1（16 位）：访问内存位置的最低 16 位。
+
+
+2（32 位）：访问内存位置的最低 32 位。
+
+
+3（64 位）：访问内存位置的最低 64 位。
+
+
+4（128 位）：访问内存位置的最低 128 位。
+|[[accessmemory-aampostincrement]] `((aampostincrement))`
+a|内存访问完成后，若此位为 1，则将 `arg1`（其中包含所使用的地址）增加 {accessmemory-aamsize} 编码的字节数。
+
+此变体为可选支持，但出于性能原因，强烈建议支持。
+|[[accessmemory-write]] `((write))`
+a|
+
+0（arg0）：将 `arg1` 指定的内存位置中的数据复制到 `arg0` 的低位。`arg0` 其余位的值未作规定。
+
+
+1（内存）：将 `arg0` 低位中的数据复制到 `arg1` 指定的内存位置。
+|[[accessmemory-target-specific]] `((target-specific))`
+a|这些位保留用于目标端特定用途。
+|==='''

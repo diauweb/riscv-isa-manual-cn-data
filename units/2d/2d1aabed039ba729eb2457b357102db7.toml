@@ -1,0 +1,15 @@
+unit_id = "2d1aabed039ba729eb2457b357102db7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A debugger can write a small program to the Program Buffer, and then
+execute it exactly once with the Access Register Abstract Command,
+setting the {accessregister-postexec} bit in {dm-command}. The debugger can write whatever program it likes
+(including jumps out of the Program Buffer), but the program must end
+with `ebreak` or `c.ebreak`. An implementation may support an implicit
+`ebreak` that is executed when a hart runs off the end of the Program
+Buffer. This is indicated by {dmstatus-impebreak}. With this feature, a Program Buffer of
+just 2 32-bit words can offer efficient debugging.'''
+zh = '''
+调试器可向程序缓冲区写入一个小型程序，然后设置 {dm-command} 中的 {accessregister-postexec} 位，通过访问寄存器抽象命令将其恰好执行一次。调试器可写入任意程序（包括跳出程序缓冲区的程序），但程序应以 `ebreak` 或 `c.ebreak` 结尾。实现可支持隐式 `ebreak`，当硬件线程执行超出程序缓冲区末尾时，执行该隐式指令。此特性由 {dmstatus-impebreak} 指示。借助此特性，仅含 2 个 32 位字的程序缓冲区即可实现高效调试。'''

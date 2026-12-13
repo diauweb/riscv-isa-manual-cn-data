@@ -1,0 +1,12 @@
+unit_id = "c762676d1a192c23e57be017b1f5a2f5"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: We do not provide an equivalent fractional multiply where one
+input is unsigned, as these would retain all upper SEW bits and would
+not need to saturate.  This operation is partly covered by the
+`vmulhu` and `vmulhsu` instructions, for the case where rounding is
+simply truncation (`rdn`).'''
+zh = '''
+NOTE: 未提供其中一项输入为无符号数的等价小数乘法指令，因为这类运算会保留所有较高的 SEW 位，不需要饱和处理。对于舍入仅为截断（`rdn`）的情况，`vmulhu` 和 `vmulhsu` 指令部分涵盖了此操作。'''

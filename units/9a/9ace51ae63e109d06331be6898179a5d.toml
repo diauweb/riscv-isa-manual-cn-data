@@ -1,0 +1,21 @@
+unit_id = "9ace51ae63e109d06331be6898179a5d"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+For example, if we name the software-writable csr::[seip] bit `B` and the
+signal from the external interrupt controller `E`, then if
+insn:csrrs[t0,mip,t1] is executed, `t0`[9] is written with `B` || `E`, then
+`B` is written with `B` || `t1`[9]. If insn:csrrw[t0,mip,t1] is executed,
+then `t0`[9] is written with `B` || `E`, and `B` is simply written with
+`t1`[9]. In neither case does `B` depend upon `E`.
+
+The csr::[seip] field behavior is designed to allow a higher privilege layer to
+mimic external interrupts cleanly, without losing any real external
+interrupts. The behavior of the CSR instructions is slightly modified
+from regular CSR accesses as a result.
+===='''
+zh = '''
+'''

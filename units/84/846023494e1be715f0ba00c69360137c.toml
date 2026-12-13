@@ -1,0 +1,147 @@
+unit_id = "846023494e1be715f0ba00c69360137c"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+====
+
+<<<
+
+[[HSyncExcPrio]]
+.Synchronous exception priority when the hypervisor extension is implemented.
+[%autowidth,float="center",align="center",cols="<,>,<",options="header"]
+|===
+|Priority |Exc.Code |Description
+|_Highest_ |3 |Instruction address breakpoint
+
+| .>|12, 20, 1 |During instruction address translation: +
+&#160;&#160;&#160;First encountered page fault, guest-page fault, or access
+fault
+
+| .>|1 |With physical address for instruction: +
+&#160;&#160;&#160;Instruction access fault
+
+| |2 +
+22 +
+0 +
+8, 9, 10, 11 +
+3 +
+3|Illegal instruction +
+Virtual instruction +
+Instruction address misaligned +
+Environment call +
+Environment break +
+&#160;&#160;&#160;Load/store/AMO address breakpoint
+
+| .>|4,6 |Optionally: +
+&#160;&#160;&#160;Load/store/AMO address misaligned
+
+| .>|13, 15, 21, 23, 5, 7 |During address translation for an explicit memory access: +
+&#160;&#160;&#160;First encountered page fault, guest-page fault,
+or access fault
+
+| .>|5, 7 |With physical address for an explicit memory access: +
+&#160;&#160;&#160;Load/store/AMO access fault
+
+.>|_Lowest_ .>|4, 6 |If not higher priority: +
+&#160;&#160;&#160;Load/store/AMO address misaligned
+|===
+
+If an instruction may raise multiple synchronous exceptions, the
+decreasing priority order of <<HSyncExcPrio>>
+indicates which exception is taken and reported in `mcause` or `scause`.
+
+==== Trap Entry
+
+When a trap occurs in HS-mode or U-mode, it goes to M-mode, unless
+delegated by `medeleg` or `mideleg`, in which case it goes to HS-mode.
+When a trap occurs in VS-mode or VU-mode, it goes to M-mode, unless
+delegated by `medeleg` or `mideleg`, in which case it goes to HS-mode,
+unless further delegated by `hedeleg` or `hideleg`, in which case it
+goes to VS-mode.
+
+When a trap is taken into M-mode, virtualization mode V gets set to 0,
+and fields MPV and MPP in `mstatus` (or `mstatush`) are set according to
+<<h-mpp>>. A trap into M-mode also writes fields GVA,
+MPIE, and MIE in `mstatus`/`mstatush` and writes CSRs `mepc`, `mcause`,
+`mtval`, `mtval2`, and `mtinst`.
+
+[[h-mpp]]
+.Value of `mstatus`/`mstatush` fields MPV and MPP after a trap into M-mode.  Upon trap return, MPV is ignored when MPP=3.
+[%autowidth,float="center",align="center",cols="<,^,^",options="header"]
+|===
+|Previous Mode |MPV |MPP
+|U-mode +
+HS-mode +
+M-mode|0 +
+0 +
+0|0 +
+1 +
+3
+|VU-mode +
+VS-mode|1 +
+1|0 +
+1
+|===
+
+When a trap is taken into HS-mode, virtualization mode V is set to 0,
+and `hstatus`.SPV and `sstatus`.SPP are set according to
+<<h-spp>>. If V was 1 before the trap, field SPVP in
+`hstatus` is set the same as `sstatus`.SPP; otherwise, SPVP is left
+unchanged. A trap into HS-mode also writes field GVA in `hstatus`,
+fields SPIE and SIE in `sstatus`, and CSRs `sepc`, `scause`, `stval`,
+`htval`, and `htinst`.
+
+[[h-spp]]
+.Value of `hstatus` field SPV and `sstatus` field SPP after a trap into HS-mode.
+[%autowidth,float="center",align="center",cols="<,^,^",options="header"]
+|===
+|Previous Mode |SPV |SPP
+|U-mode +
+HS-mode + |0 +
+0 |0 +
+1
+|VU-mode +
+VS-mode|1 +
+1 |0 +
+1
+|===
+
+When a trap is taken into VS-mode, `vsstatus`.SPP is set according to
+<<h-vspp>>. Register `hstatus` and the HS-level
+`sstatus` are not modified, and the virtualization mode V remains 1. A
+trap into VS-mode also writes fields SPIE and SIE in `vsstatus` and
+writes CSRs `vsepc`, `vscause`, and `vstval`.
+
+[[h-vspp]]
+.Value of `vsstatus` field SPP after a trap into VS-mode.
+[%autowidth,float="center",align="center",cols="<,^",options="header"]
+|===
+|Previous Mode |SPP
+|VU-mode +
+VS-mode |0 +
+1
+|===
+
+[[tinst-vals]]
+==== Transformed Instruction or Pseudoinstruction for `mtinst` or `htinst`
+
+On any trap into M-mode or HS-mode, one of these values is written
+automatically into the appropriate trap instruction CSR, `mtinst` or
+`htinst`:
+
+* zero;
+* a transformation of the trapping instruction;
+* a custom value (allowed only if the trapping instruction is
+non-standard); or
+* a special pseudoinstruction.
+
+Except when a pseudoinstruction value is required (described later), the
+value written to `mtinst` or `htinst` may always be zero, indicating
+that the hardware is providing no information in the register for this
+particular trap.
+
+[NOTE]
+===='''
+zh = '''
+'''

@@ -1,0 +1,18 @@
+unit_id = "3fcc30ef450f208fa19eea330dc8c28b"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We considered but did not include a _store instruction word_ instruction as in
+cite:[majc]. JIT compilers may generate a large trace of instructions before a
+single insn:fence.i[], and amortize any instruction cache snooping or
+invalidation overhead by writing translated instructions to memory regions that
+are known not to reside in the instruction cache.
+===='''
+zh = '''
+[NOTE]
+====
+我们考虑过引入 cite:[majc] 中的__存储指令字__指令，但最终未予纳入。JIT 编译器可能在一条 insn:fence.i[] 之前生成很长的指令轨迹，并将转换后的指令写入已知不驻留在指令缓存中的内存区域，从而分摊指令缓存窥探或失效操作的开销。
+===='''

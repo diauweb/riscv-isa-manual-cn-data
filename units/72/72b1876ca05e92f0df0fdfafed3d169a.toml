@@ -1,0 +1,18 @@
+unit_id = "72b1876ca05e92f0df0fdfafed3d169a"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We store the ASID and the page table base address in the same CSR to
+allow the pair to be changed atomically on a context switch. Swapping
+them non-atomically could pollute the old virtual address space with new
+translations, or vice-versa. This approach also slightly reduces the
+cost of a context switch.
+===='''
+zh = '''
+[NOTE]
+====
+我们将 ASID 和页表基址存放在同一个 CSR 中，以便上下文切换时能原子地更改这两个值。若非原子地更换二者，新的地址转换结果可能污染旧的虚拟地址空间，反之亦然。这种方法还略微降低了上下文切换的开销。
+===='''

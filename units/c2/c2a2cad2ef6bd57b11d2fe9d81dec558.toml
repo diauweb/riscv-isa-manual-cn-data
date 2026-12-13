@@ -1,0 +1,12 @@
+unit_id = "c2a2cad2ef6bd57b11d2fe9d81dec558"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `ctrtarget` register contains the target (destination) program counter
+of the recorded transfer. For a not-taken branch, `ctrtarget` holds the PC of the next sequential instruction following the branch. The optional MISP bit is set by the hardware
+when the recorded transfer is an instruction whose target or
+taken/not-taken direction was mispredicted by the branch predictor. MISP
+is read-only 0 when not implemented.'''
+zh = '''
+`ctrtarget` 寄存器包含所记录转移的目标（目的地）程序计数器。对于未发生跳转的分支，`ctrtarget` 保存该分支之后下一条顺序指令的 PC。若所记录的转移对应一条指令，且分支预测器错误预测了该指令的目标或是否发生跳转，硬件会将可选的 MISP 位置位。未实现 MISP 时，该位为只读 0。'''

@@ -1,0 +1,20 @@
+unit_id = "4ac983d33adb36b38e3600a76fb64feb"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+Cache Management Operations (CMOs) must respect and take into account pointer masking. Otherwise, a few serious security problems can appear, including:
+
+* CBO.ZERO may work as a STORE operation. If pointer masking is not respected, it would be possible to write to memory bypassing the mask enforcement.
+* If CMOs did not respect pointer masking, it would be possible to weaponize this in a side-channel attack. For example, U-mode would be able to flush a physical address (without masking) that it should not be permitted to.
+===='''
+zh = '''
+[NOTE]
+====
+缓存管理操作（CMO）应遵循指针掩码，并考虑其影响。否则，可能出现一些严重的安全问题，包括：
+
+* CBO.ZERO 的作用可能相当于 STORE 操作。若不遵循指针掩码，就可能绕过掩码限制写入内存。
+* 如果 CMO 不遵循指针掩码，攻击者就可能利用这一点发起侧信道攻击。例如，U 模式将能冲刷其本无权限冲刷的物理地址（未应用掩码）。
+===='''

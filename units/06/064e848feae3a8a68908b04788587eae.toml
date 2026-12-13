@@ -1,0 +1,24 @@
+unit_id = "064e848feae3a8a68908b04788587eae"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+[%unbreakable]
+====
+_As described in <<Cycle Counting>>,
+when CCV=1, the CC field provides the elapsed cycles since the prior CTR
+entry was recorded. This introduces implementation challenges when
+RASEMU=1 because, for each recorded call, there may have been several
+recorded calls (and returns which “popped” them) since the prior
+remaining call entry was recorded (see <<RAS (Return Address Stack) Emulation Mode>>). The implication is that returns that
+pop a call entry not only do not reset the cycle counter, but instead
+add the CC field from the popped entry to the counter. For simplicity,
+an implementation may opt to record CCV=0 for all calls, or those whose parent call was popped, when RASEMU=1._
+===='''
+zh = '''
+[NOTE]
+[%unbreakable]
+====
+__如 <<Cycle Counting>> 所述，当 CCV=1 时，CC 字段提供自记录前一 CTR 记录项以来经过的周期数。RASEMU=1 时，这会带来实现挑战：对于每次记录的调用，自上一个仍然保留的调用记录项被记录以来，可能已经记录了多次调用（以及将这些调用“弹出”的返回）（见 <<RAS (Return Address Stack) Emulation Mode>>）。这意味着，弹出调用记录项的返回非但不复位周期计数器，反而会将已弹出记录项的 CC 字段加到该计数器中。为简单起见，RASEMU=1 时，实现可选择将所有调用的 CCV 都记录为 0，或仅将父调用已弹出的调用的 CCV 记录为 0。__
+===='''

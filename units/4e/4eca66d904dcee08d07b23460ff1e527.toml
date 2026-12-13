@@ -1,0 +1,42 @@
+unit_id = "4eca66d904dcee08d07b23460ff1e527"
+kind = "list"
+translatable = true
+status = "machine"
+en = '''
+* `00` - `BIST`
+indicates that Built-In Self-Test "`on-demand`" (BIST) testing is being
+performed. If csr::[opst] returns temporarily to `BIST` from any other
+state, this signals a non-fatal self-test alarm,
+which is non-actionable, apart from being logged.
+[#norm:seed_bist_latch]#Such a `BIST` alarm must be latched until polled at least once to enable
+software to record its occurrence.#
+
+* `01` - `WAIT`
+means that a sufficient amount of entropy is not yet available. This
+is not an error condition and may (in fact) be more frequent than `ES16`
+since physical entropy sources often have low bandwidth.
+
+* `10` - `ES16`
+indicates success; the low bits csr:seed[][15:0] will have 16 bits of
+randomness (csr::[entropy]), which is guaranteed to meet certain minimum entropy
+requirements, regardless of implementation.
+
+* `11` - `DEAD`
+is an unrecoverable self-test error. This may indicate a hardware
+fault, a security issue, or (extremely rarely) a type-1 statistical
+false positive in the continuous testing procedures. In case of a fatal
+failure, an immediate lockdown may also be an appropriate response in
+dedicated security devices.'''
+zh = '''
+* `00` - `BIST`
+表示正在执行“按需”内置自测试（BIST）。若 csr::[opst] 从任何其他状态暂时返回 `BIST`，则表示发生非致命自测试报警；除记录该报警外，软件无须采取其他处理。
+[#norm:seed_bist_latch]##此类 `BIST` 报警应锁存，直至至少轮询一次，以便软件记录其发生。##
+
+* `01` - `WAIT`
+表示尚无可用的足量熵。这不是错误状态，并且实际上可能比 `ES16` 更常见，因为物理熵源的带宽通常较低。
+
+* `10` - `ES16`
+表示成功；低位 csr:seed[][15:0] 将包含 16 位随机数据（csr::[entropy]），无论采用何种实现，均保证其满足特定的最低熵要求。
+
+* `11` - `DEAD`
+表示不可恢复的自测试错误。这可能表示硬件故障、安全问题，或（极其罕见地）连续测试程序中的 1 类统计假阳性。发生致命故障时，对于专用安全设备，立即锁定也可能是恰当的响应。'''

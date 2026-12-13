@@ -1,0 +1,16 @@
+unit_id = "53188bd4f275b0a70b4b779396bd0d8d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The benefit of using dependencies as a lightweight synchronization
+mechanism is that the ordering enforcement requirement is limited only
+to the specific two instructions in question. Other non-dependent
+instructions may be freely reordered by aggressive implementations. One
+alternative would be to use a load-acquire, but this would enforce
+ordering for the first load with respect to _all_ subsequent
+instructions. Another would be to use a FENCE R,R, but this would
+include all previous and all subsequent loads, making this option more
+expensive.'''
+zh = '''
+使用依赖关系作为轻量同步机制的好处在于，排序实施要求仅限于所讨论的特定两条指令。采用激进优化的实现可自由地对其他无依赖关系的指令重排序。一种替代方案是使用获取加载，但这会实施第一个加载与__所有__后续指令之间的排序。另一种方案是使用 FENCE R,R，但这会将所有先前和后续的加载都纳入排序范围，因此这种方案的开销更大。'''

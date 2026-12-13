@@ -1,0 +1,128 @@
+unit_id = "fe46799c4f1115cb4cffc3fa0a04e7c7"
+kind = "table"
+translatable = true
+status = "machine"
+en = '''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|Field |Description
+|[[accessregister-cmdtype]] `((cmdtype))`
+a|This is 0 to indicate Access Register Command.
+|[[accessregister-aarsize]] `((aarsize))`
+a|
+
+2 (32bit): Access the lowest 32 bits of the register.
+
+
+3 (64bit): Access the lowest 64 bits of the register.
+
+
+4 (128bit): Access the lowest 128 bits of the register.
+
+If {accessregister-aarsize} specifies a size larger than the register's actual size,
+then the access must fail. If a register is accessible, then reads of {accessregister-aarsize}
+less than or equal to the register's actual size must be supported.
+Writing less than the full register may be supported, but what
+happens to the high bits in that case is UNSPECIFIED.
+
+This field controls the Argument Width as referenced in
+xref:tab:datareg[].
+|[[accessregister-aarpostincrement]] `((aarpostincrement))`
+a|
+
+0 (disabled): No effect. This variant must be supported.
+
+
+1 (enabled): After a successful register access, {accessregister-regno} is
+incremented. Incrementing past the highest supported value
+causes {accessregister-regno} to become UNSPECIFIED.  Supporting
+this variant is optional. It is undefined whether the increment
+happens when {accessregister-transfer} is 0.
+|[[accessregister-postexec]] `((postexec))`
+a|
+
+0 (disabled): No effect. This variant must be supported, and is the only
+supported one if {abstractcs-progbufsize} is 0.
+
+
+1 (enabled): Execute the program in the Program Buffer exactly once after
+performing the transfer, if any. Supporting this variant is
+optional.
+|[[accessregister-transfer]] `((transfer))`
+a|
+
+0 (disabled): Don't do the operation specified by {accessregister-write}.
+
+
+1 (enabled): Do the operation specified by {accessregister-write}.
+
+This bit can be used to just execute the Program Buffer without
+having to worry about placing valid values into {accessregister-aarsize} or {accessregister-regno}.
+|[[accessregister-write]] `((write))`
+a|When {accessregister-transfer} is set:
+
+0 (arg0): Copy data from the specified register into `arg0` portion
+of `data`.
+
+
+1 (register): Copy data from `arg0` portion of `data` into the
+specified register.
+|[[accessregister-regno]] `((regno))`
+a|Number of the register to access, as described in
+xref:tab:regno[].
+{csr-dpc} may be used as an alias for PC if this command is
+supported on a non-halted hart.
+|==='''
+zh = '''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|字段 |说明
+|[[accessregister-cmdtype]] `((cmdtype))`
+a|该值为 0，表示访问寄存器命令。
+|[[accessregister-aarsize]] `((aarsize))`
+a|
+
+2（32 位）：访问寄存器的最低 32 位。
+
+
+3（64 位）：访问寄存器的最低 64 位。
+
+
+4（128 位）：访问寄存器的最低 128 位。
+
+若 {accessregister-aarsize} 指定的访问大小大于寄存器的实际大小，则访问应失败。若寄存器可访问，则应支持使用小于或等于该寄存器实际大小的 {accessregister-aarsize} 值进行读取。可支持不足整个寄存器宽度的写入，但此时高位的值如何变化未作规定。
+
+此字段控制 xref:tab:datareg[] 中所述的参数宽度。
+|[[accessregister-aarpostincrement]] `((aarpostincrement))`
+a|
+
+0（禁用）：无影响。应支持此变体。
+
+
+1（使能）：成功访问寄存器后，将 {accessregister-regno} 加 1。若递增后超过最高受支持值，则 {accessregister-regno} 的值未作规定。此变体为可选支持。当 {accessregister-transfer} 为 0 时是否执行递增，尚未定义。
+|[[accessregister-postexec]] `((postexec))`
+a|
+
+0（禁用）：无影响。应支持此变体；若 {abstractcs-progbufsize} 为 0，则此变体是唯一受支持的变体。
+
+
+1（使能）：执行传输（若有）后，恰好执行一次程序缓冲区中的程序。此变体为可选支持。
+|[[accessregister-transfer]] `((transfer))`
+a|
+
+0（禁用）：不执行 {accessregister-write} 指定的操作。
+
+
+1（使能）：执行 {accessregister-write} 指定的操作。
+
+利用此位可仅执行程序缓冲区，无须确保 {accessregister-aarsize} 或 {accessregister-regno} 中的值有效。
+|[[accessregister-write]] `((write))`
+a|当 {accessregister-transfer} 置位时：
+
+0（arg0）：将指定寄存器中的数据复制到 `data` 的 `arg0` 部分。
+
+
+1（寄存器）：将 `data` 的 `arg0` 部分中的数据复制到指定寄存器。
+|[[accessregister-regno]] `((regno))`
+a|要访问的寄存器编号，如 xref:tab:regno[] 所述。若此命令支持在未暂停的硬件线程上执行，则 {csr-dpc} 可用作 PC 的别名。
+|==='''

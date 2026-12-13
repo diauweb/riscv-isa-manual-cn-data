@@ -1,0 +1,15 @@
+unit_id = "a558cd446abf321c429bd1d60a6e0637"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:trap_never_trans_lower]#Traps never transition from a more-privileged mode to a less-privileged mode.
+For example, if M-mode has delegated illegal-instruction
+exceptions to S-mode, and M-mode software later executes an illegal
+instruction, the trap is taken in M-mode, rather than being delegated to S-mode.#
+By contrast, [#norm:trap_horiz]#traps may be taken horizontally. Using the same
+example, if M-mode has delegated illegal-instruction exceptions to
+S-mode, and S-mode software later executes an illegal instruction, the
+trap is taken in S-mode.#'''
+zh = '''
+'''

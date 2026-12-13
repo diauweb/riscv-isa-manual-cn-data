@@ -1,0 +1,37 @@
+unit_id = "bf236f5eca8b3c97e7cf82642f99dfa7"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+In a system for which endianness is byte-address invariant, the
+following property holds: if a byte is stored to memory at some address
+in some endianness, then a byte-sized load from that address in any
+endianness returns the stored value.
+
+[[norm:ldst_little_endian_op]]
+In a little-endian configuration, multibyte stores write the
+least-significant register byte at the lowest memory byte address,
+followed by the other register bytes in ascending order of their
+significance. Loads similarly transfer the contents of the lesser memory
+byte addresses to the less-significant register bytes.
+
+[[norm:ldst_big_endian_op]]
+In a big-endian configuration, multibyte stores write the
+most-significant register byte at the lowest memory byte address,
+followed by the other register bytes in descending order of their
+significance. Loads similarly transfer the contents of the greater
+memory byte addresses to the less-significant register bytes.
+===='''
+zh = '''
+[NOTE]
+====
+在字节序具有字节地址不变性的系统中，以下性质成立：若以某种字节序将一个字节存入内存中的某个地址，则以任意字节序从该地址加载一个字节，都会返回所存储的值。
+
+[[norm:ldst_little_endian_op]]
+在小端序配置中，多字节存储将寄存器的最低有效字节写入最低的内存字节地址，其余寄存器字节按权值递增的顺序依次写入。加载也同样将较低内存字节地址的内容传送到寄存器中权值较低的字节。
+
+[[norm:ldst_big_endian_op]]
+在大端序配置中，多字节存储将寄存器的最高有效字节写入最低的内存字节地址，其余寄存器字节按权值递减的顺序依次写入。加载也同样将较高内存字节地址的内容传送到寄存器中权值较低的字节。
+===='''

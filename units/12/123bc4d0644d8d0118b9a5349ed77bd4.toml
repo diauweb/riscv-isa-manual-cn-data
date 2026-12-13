@@ -1,0 +1,16 @@
+unit_id = "123bc4d0644d8d0118b9a5349ed77bd4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For implementations that conform to the RISC-V Unix Platform
+Specification, I/O devices and DMA operations are required to access
+memory coherently and via strongly ordered I/O channels. Therefore,
+accesses to regular main memory regions that are concurrently accessed
+by external devices can also use the standard synchronization
+mechanisms. Implementations that do not conform to the Unix Platform
+Specification and/or in which devices do not access memory coherently
+will need to use mechanisms (which are currently platform-specific or
+device-specific) to enforce coherency.'''
+zh = '''
+对于符合 RISC-V Unix 平台规范的实现，I/O 设备和 DMA 操作应以一致方式访问内存，并通过强排序 I/O 通道进行访问。因此，普通主内存区域被外部设备并发访问时，对这类区域的访问也可使用标准同步机制。若实现不符合 Unix 平台规范，或其中的设备未以一致方式访问内存，则需要使用机制来确保一致性，这类机制目前因平台或设备而异。'''

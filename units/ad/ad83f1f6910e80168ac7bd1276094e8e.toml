@@ -1,0 +1,25 @@
+unit_id = "ad83f1f6910e80168ac7bd1276094e8e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+The base width can be quickly ascertained using branches on the sign of
+the returned `misa` value, and possibly a shift left by one and a second
+branch on the sign. These checks can be written in assembly code without
+knowing the register width (MXLEN) of the hart. The base width is
+given by __MXLEN=2^MXL+4^__.
+
+The base width can also be found if `misa` is zero, by placing the
+immediate 4 in a register, then shifting the register left by 31 bits at
+a time. If zero after one shift, then the hart is RV32. If zero after
+two shifts, then the hart is RV64, else RV128.
+===='''
+zh = '''
+[NOTE]
+====
+根据返回的 `misa` 值的符号进行分支，即可快速确定基础宽度；必要时还可先左移 1 位，再根据符号进行第二次分支。无需知道硬件线程的寄存器宽度（MXLEN），即可用汇编代码编写这些检查。基础宽度由 __MXLEN=2^MXL+4^__ 给出。
+
+若 `misa` 为零，也可通过以下方法确定基础宽度：将立即数 4 放入一个寄存器，再将该寄存器每次左移 31 位。若左移 1 次后结果为零，则硬件线程为 RV32。若左移 2 次后结果为零，则硬件线程为 RV64，否则为 RV128。
+===='''

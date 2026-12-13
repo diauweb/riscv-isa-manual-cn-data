@@ -1,0 +1,24 @@
+unit_id = "92f29cdc58ef53d272290fafe3a24900"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+This feature is intended to be used as a debug mechanism, or as a temporary
+workaround during the boot process for simplifying software, and optimizing the
+allocation of memory and PMP rules. Using this functionality under normal
+operation, after the boot process is completed, should be avoided since it
+weakens the protection of _M-mode-only_ rules. Vendors who don’t need this
+functionality may hardwire this field to 0.
+
+The terminology used to specify the fields introduced by the Smepmp extension
+is listed in Section <<smepmp_terms>>.
+===='''
+zh = '''
+[NOTE]
+====
+此功能旨在用作调试机制，或用作引导过程中的临时权宜措施，以简化软件并优化内存和 PMP 规则的分配。引导过程完成后，在正常运行中使用此功能会削弱__仅 M 模式__规则的保护，因此应当避免。不需要此功能的厂商可将此字段硬连线为 0。
+
+Smepmp 扩展引入的字段所使用的术语见 <<smepmp_terms>> 节。
+===='''

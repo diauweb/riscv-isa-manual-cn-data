@@ -1,0 +1,98 @@
+unit_id = "4435cbe267f94876ecf9b83506e013eb"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+insn:vmsge.vx[] and insn:vmsgeu.vx[] could potentially be encoded in a
+non-orthogonal way under the unused OPIVI variants of insn:vmslt[] and insn:vmsltu[].  These
+would be the only instructions in OPIVI that use a scalar `x` register
+however.  Alternatively, a further two funct6 encodings could be used,
+but these would have a different operand format (writes to mask
+register) than others in the same group of 8 funct6 encodings.
+
+The insn:vmsge.vx[] and insn:vmsgeu.vx[] operations can be synthesized by reducing the
+value of `x` by 1 and using the insn:vmsgt.vx[] and insn:vmsgtu.vx[] instructions, when it is
+known that the SEW-bit operand of the comparison is thereby reduced by exactly 1, without underflow.
+That operand is the least-significant SEW bits of `x`, or `x` sign-extended if XLEN < SEW, even
+for insn:vmsgtu.vx[].
+
+----
+Sequences to synthesize vmsge{u}.vx instruction
+
+va >= x,  condition above holds
+
+   addi t0, x, -1; vmsgt{u}.vx vd, va, t0, vm
+----
+
+The above sequence will usually be the most efficient implementation,
+but assembler pseudoinstructions can be provided for cases where the
+range of `x` is unknown.
+
+----
+unmasked va >= x
+
+  pseudoinstruction: vmsge{u}.vx vd, va, x
+  expansion: vmslt{u}.vx vd, va, x; vmnand.mm vd, vd, vd
+
+masked va >= x, vd != v0
+
+  pseudoinstruction: vmsge{u}.vx vd, va, x, v0.t
+  expansion: vmslt{u}.vx vd, va, x, v0.t; vmxor.mm vd, vd, v0
+
+masked va >= x, vd == v0
+
+  pseudoinstruction: vmsge{u}.vx vd, va, x, v0.t, vt
+  expansion: vmslt{u}.vx vt, va, x;  vmandn.mm vd, vd, vt
+
+masked va >= x, any vd
+
+  pseudoinstruction: vmsge{u}.vx vd, va, x, v0.t, vt
+  expansion: vmslt{u}.vx vt, va, x;  vmandn.mm vt, v0, vt;  vmandn.mm vd, vd, v0;  vmor.mm vd, vt, vd
+
+  The vt argument to the pseudoinstruction must name a temporary vector register that is
+  not the same as vd or v0 and which will be clobbered by the pseudoinstruction
+----
+===='''
+zh = '''
+[NOTE]
+====
+insn:vmsge.vx[] 和 insn:vmsgeu.vx[] 原本可以在 insn:vmslt[] 和 insn:vmsltu[] 未使用的 OPIVI 变体下以非正交方式编码。然而，这将是 OPIVI 中仅有使用标量 `x` 寄存器的指令。或者，也可再使用 2 个 funct6 编码，但在这 8 个一组的 funct6 编码中，这些指令与其他指令的操作数格式（写入掩码寄存器）不同。
+
+若已知比较的 SEW 位操作数因此恰好减 1 且不发生下溢，可通过将 `x` 的值减 1 并使用 insn:vmsgt.vx[] 和 insn:vmsgtu.vx[] 指令来合成 insn:vmsge.vx[] 和 insn:vmsgeu.vx[] 操作。该操作数是 `x` 的最低有效 SEW 位；若 XLEN < SEW，则为 `x` 的符号扩展值，即使对于 insn:vmsgtu.vx[] 也是如此。
+
+----
+合成 vmsge{u}.vx 指令的序列
+
+va >= x，上述条件成立
+
+   addi t0, x, -1; vmsgt{u}.vx vd, va, t0, vm
+----
+
+上述序列通常是最高效的实现，但对于 `x` 的范围未知的情况，汇编器可提供伪指令。
+
+----
+未启用掩码时 va >= x
+
+  伪指令：vmsge{u}.vx vd, va, x
+  展开：vmslt{u}.vx vd, va, x; vmnand.mm vd, vd, vd
+
+启用掩码时 va >= x，vd != v0
+
+  伪指令：vmsge{u}.vx vd, va, x, v0.t
+  展开：vmslt{u}.vx vd, va, x, v0.t; vmxor.mm vd, vd, v0
+
+启用掩码时 va >= x，vd == v0
+
+  伪指令：vmsge{u}.vx vd, va, x, v0.t, vt
+  展开：vmslt{u}.vx vt, va, x;  vmandn.mm vd, vd, vt
+
+启用掩码时 va >= x，任意 vd
+
+  伪指令：vmsge{u}.vx vd, va, x, v0.t, vt
+  展开：vmslt{u}.vx vt, va, x;  vmandn.mm vt, v0, vt;  vmandn.mm vd, vd, v0;  vmor.mm vd, vt, vd
+
+  伪指令的 vt 参数需指定一个临时向量寄存器，该寄存器不能与 vd 或 v0 相同，其内容将被伪指令覆盖
+----
+===='''

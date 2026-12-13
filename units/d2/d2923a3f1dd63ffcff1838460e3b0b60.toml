@@ -1,0 +1,18 @@
+unit_id = "d2923a3f1dd63ffcff1838460e3b0b60"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Floating-point to floating-point sign-injection instructions, FSGNJ.S,
+FSGNJN.S, and FSGNJX.S, produce a result that takes all bits except the
+sign bit from _rs1_. For FSGNJ, the result's sign bit is _rs2_'s sign
+bit; for FSGNJN, the result's sign bit is the opposite of _rs2_'s sign
+bit; and for FSGNJX, the sign bit is the XOR of the sign bits of _rs1_
+and _rs2_. Sign-injection instructions do not set floating-point
+exception flags, nor do they canonicalize NaNs. Note, FSGNJ.S _rx, ry,
+ry_ moves _ry_ to _rx_ (assembler pseudoinstruction FMV.S _rx, ry_);
+FSGNJN.S _rx, ry, ry_ moves the negation of _ry_ to _rx_ (assembler
+pseudoinstruction FNEG.S _rx, ry_); and FSGNJX.S _rx, ry, ry_ moves the absolute value of _ry_ to _rx_ (assembler pseudoinstruction FABS.S _rx,
+ry_).'''
+zh = '''
+浮点到浮点的符号注入指令 FSGNJ.S、FSGNJN.S 和 FSGNJX.S 产生的结果除符号位外的所有位均取自 __rs1__。对于 FSGNJ，结果的符号位为 __rs2__ 的符号位；对于 FSGNJN，结果的符号位与 __rs2__ 的符号位相反；对于 FSGNJX，结果的符号位为 __rs1__ 与 __rs2__ 的符号位的异或值。符号注入指令不会将浮点异常标志置位，也不会对 NaN 进行规范化。请注意，FSGNJ.S __rx, ry, ry__ 将 __ry__ 传送到 __rx__（汇编器伪指令 FMV.S __rx, ry__）；FSGNJN.S __rx, ry, ry__ 将 __ry__ 取反后传送到 __rx__（汇编器伪指令 FNEG.S __rx, ry__）；FSGNJX.S __rx, ry, ry__ 将 __ry__ 的绝对值传送到 __rx__（汇编器伪指令 FABS.S __rx, ry__）。'''

@@ -1,0 +1,16 @@
+unit_id = "b136db49d6f0c33cae6ce07f268fb760"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Informally, each bit of a register read should be satisfied from a
+register write by the most recent (in program order) instruction
+instance that can write that bit (or from the hart’s initial register
+state if there is no such write). Hence, it is essential to know the
+register write footprint of each instruction instance, which we
+calculate when the instruction instance is created (see the <<fetch, Fetch instruction>> action of
+below). We ensure in the pseudocode that each instruction does at most
+one register write to each register bit, and also that it does not try
+to read a register value it just wrote.'''
+zh = '''
+简而言之，寄存器读取的每一位都应当来自按程序顺序最近且能写入该位的指令实例所执行的寄存器写入（若不存在此类写入，则来自硬件线程的初始寄存器状态）。因此，必须知道每个指令实例的寄存器写入足迹；我们在创建指令实例时计算该足迹（见下文 <<fetch, 取指令>> 的操作）。我们还在伪代码中确保，每条指令对每个寄存器位至多执行一次寄存器写入，并且不会试图读取自己刚刚写入的寄存器值。'''

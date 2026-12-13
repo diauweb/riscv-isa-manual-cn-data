@@ -1,0 +1,11 @@
+unit_id = "98dd414a69158d168071a48b1db296dd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The pseudocode of each instruction performs at most one store or one
+load, except for AMOs that perform exactly one load and one store. Those
+memory accesses are then split apart into the architecturally atomic
+units by the hart semantics (see <<initiate_load, Initiate memory load operations>> and <<initiate_store_footprint, Initiate memory store operation footprints>> below).'''
+zh = '''
+除 AMO 恰好执行一次加载和一次存储外，每条指令的伪代码至多执行一个存储操作或一个加载操作。随后，硬件线程语义将这些内存访问拆分为架构原子单元（见下文的 <<initiate_load, 启动内存加载操作>>和 <<initiate_store_footprint, 初始化内存存储操作足迹>>）。'''

@@ -1,0 +1,13 @@
+unit_id = "cea2329b4f788f799dd15264186745db"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If the least-significant two bits of a faulting guest physical address
+are needed, these bits are ordinarily the same as the least-significant
+two bits of the faulting virtual address in `stval`. For faults due to
+implicit memory accesses for VS-stage address translation, the
+least-significant two bits are instead zeros. These cases can be
+distinguished using the value provided in register `htinst`.'''
+zh = '''
+若需要出错客户机物理地址的最低 2 位，这 2 位通常与 `stval` 中出错虚拟地址的最低 2 位相同。对于 VS 阶段地址转换中隐式内存访问导致的错误，这 2 位则均为 0。可利用寄存器 `htinst` 提供的值区分这些情形。'''

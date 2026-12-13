@@ -1,0 +1,22 @@
+unit_id = "a3c9bd1950486ac661e3497d658bd923"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+We specified multiple virtual memory systems for RV64 to relieve the
+tension between providing a large address space and minimizing
+address-translation cost. For many systems, 39 bits of virtual-address space is
+ample, and so Sv39 suffices. Sv48 increases the virtual address space to
+48 bits, but increases the physical memory capacity dedicated to page tables,
+the latency of page-table traversals, and the size of hardware
+structures that store virtual addresses. Sv57 increases the virtual
+address space, page table capacity requirement, and translation latency
+even further.
+===='''
+zh = '''
+[NOTE]
+====
+我们为 RV64 规定了多种虚拟内存系统，以缓解提供大地址空间与最大限度降低地址转换开销之间的矛盾。对于许多系统，39 位虚拟地址空间已足够，因此 Sv39 即可满足需求。Sv48 将虚拟地址空间扩展至 48 位，但也会增加页表占用的物理内存容量、页表遍历延迟，以及保存虚拟地址的硬件结构的大小。Sv57 则进一步增大虚拟地址空间、增加页表容量需求并延长转换延迟。
+===='''

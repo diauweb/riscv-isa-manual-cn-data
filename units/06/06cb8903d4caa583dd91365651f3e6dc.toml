@@ -1,0 +1,8 @@
+unit_id = "06cb8903d4caa583dd91365651f3e6dc"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:ctr_trap_enabled]#Traps between enabled privilege modes are recorded as normal.#  [#norm:ctr_trap_disabled_src]#Traps from a disabled privilege mode to an enabled privilege mode are partially recorded, such that the `ctrsource`.PC is 0.# [#norm:ctr_trap_disabled_tgt]#Traps from an enabled mode to a disabled mode, known as external traps, are not recorded by default.#  See <<External Traps>> for how they can be recorded.'''
+zh = '''
+[#norm:ctr_trap_enabled]##已使能的特权模式之间发生的陷阱按常规记录。##[#norm:ctr_trap_disabled_src]##从已禁用的特权模式陷入已使能的特权模式时，仅记录部分内容，且 `ctrsource`.PC 为 0。##[#norm:ctr_trap_disabled_tgt]##从已使能的模式陷入已禁用的模式（称为外部陷阱）时，默认不记录。##有关如何记录此类陷阱，见 <<External Traps>>。'''

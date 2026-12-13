@@ -1,0 +1,29 @@
+unit_id = "a5ccb8222c41368854f342a5f07c97c0"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[NOTE]
+====
+This chapter defines the memory model for regular main memory
+operations. The interaction of the memory model with I/O memory,
+instruction fetches, FENCE.I, page-table walks, and SFENCE.VMA is not
+(yet) formalized. Some or all of the above may be formalized in a future
+revision of this specification. Future ISA
+extensions such as the V vector and J JIT extensions will need
+to be incorporated into a future revision as well.
+
+Memory consistency models supporting overlapping memory accesses of
+different widths simultaneously remain an active area of academic
+research and are not yet fully understood. The specifics of how memory
+accesses of different sizes interact under RVWMO are specified to the
+best of our current abilities, but they are subject to revision should
+new issues be uncovered.
+===='''
+zh = '''
+[NOTE]
+====
+本章定义常规主内存操作的内存模型。内存模型与 I/O 内存、取指、FENCE.I、页表遍历及 SFENCE.VMA 的交互尚未形式化。本规范的未来修订版可能对上述部分或全部内容进行形式化。V 向量扩展和 J JIT 扩展等未来 ISA 扩展，也需要纳入本规范的未来修订版。
+
+可同时处理不同宽度且相互重叠的内存访问的内存一致性模型，仍是学术研究的活跃领域，尚未得到充分理解。我们目前已尽力规定不同大小的内存访问在 RVWMO 下如何交互的具体细节，但若发现新问题，这些规定仍可能修订。
+===='''

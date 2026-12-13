@@ -1,0 +1,12 @@
+unit_id = "8ac639abb92632259c7813db9bff01ea"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Generation of a "count overflow interrupt request" by an hpmcounter sets the
+LCOFIP bit in the mip/sip registers and sets the associated OF bit. The mideleg
+register controls the delegation of this interrupt to S-mode versus M-mode. The
+LCOFIP bit is cleared by software before servicing the count overflow interrupt
+resulting from one or more count overflows.'''
+zh = '''
+hpmcounter 生成“计数上溢中断请求”时，会将 mip/sip 寄存器中的 LCOFIP 位置位，并将相应的 OF 位置位。mideleg 寄存器控制将该中断委托给 S 模式还是 M 模式。在处理由一个或多个计数上溢引起的计数上溢中断之前，软件会清除 LCOFIP 位。'''

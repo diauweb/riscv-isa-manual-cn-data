@@ -1,0 +1,21 @@
+unit_id = "83a0c2d9308929e2175d4d5ad0e4200e"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+[TIP]
+====
+We chose a relaxed memory model to allow high performance from simple
+machine implementations and from likely future coprocessor or
+accelerator extensions. We separate out I/O ordering from memory R/W
+ordering to avoid unnecessary serialization within a device-driver hart
+and also to support alternative non-memory paths to control added
+coprocessors or I/O devices. Simple implementations may additionally
+ignore the _predecessor_ and _successor_ fields and always execute a
+conservative fence on all operations.
+===='''
+zh = '''
+[TIP]
+====
+我们选择了宽松内存模型，以便简单的机器实现以及将来可能出现的协处理器或加速器扩展都能实现高性能。我们将 I/O 排序与内存读/写排序分开，以避免运行设备驱动程序的硬件线程内发生不必要的串行化，同时支持通过替代的非内存路径控制所添加的协处理器或 I/O 设备。简单实现还可忽略__predecessor__和__successor__字段，始终针对所有操作执行保守的屏障。
+===='''

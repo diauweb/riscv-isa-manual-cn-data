@@ -1,0 +1,11 @@
+unit_id = "d850e692c6a7056028c8d62adb5625e2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[#norm:Svvptc_explicit_stores_update_valid_bit]#When the Svvptc extension is implemented, explicit stores by a hart that update
+the Valid bit of leaf and/or non-leaf PTEs from 0 to 1 and are visible to a hart
+will eventually become visible within a bounded timeframe to subsequent implicit
+accesses by that hart to such PTEs.#'''
+zh = '''
+[#norm:Svvptc_explicit_stores_update_valid_bit]##当实现 Svvptc 扩展时，若硬件线程执行的显式存储将叶 PTE、非叶 PTE 或二者的有效位从 0 更新为 1，且这些存储对某硬件线程可见，则该硬件线程随后对此类 PTE 的隐式访问最终将在有界时间范围内看到这些存储。##'''

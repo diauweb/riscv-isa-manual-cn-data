@@ -1,0 +1,8 @@
+unit_id = "31323cda0c3fdfef4d511fb4a0c09ccc"
+kind = "block"
+translatable = true
+status = "machine"
+en = '''
+NOTE: Even if reading trace (while trace is active) is implemented, circular trace buffer may be overwritten even several times, so values being read by `trRamData` will be of no use. However, when trace is started/stopped by infrequent triggers, reading SRAM trace may be useful. Also, the very last packet in memory may be incomplete as the last trace word may be buffered inside (and `trRamEmpty` = 0 will be observed).'''
+zh = '''
+NOTE: 即使实现了在跟踪处于活动状态时读取跟踪数据的功能，循环跟踪缓冲区也可能被覆盖，甚至覆盖多次，因此通过 `trRamData` 读出的值将毫无用处。不过，当由不频繁发生的触发事件启动/停止跟踪时，读取 SRAM 跟踪数据可能有用。此外，内存中的最后一个包可能不完整，因为最后一个跟踪字可能仍在内部缓冲（并可观察到 `trRamEmpty` = 0）。'''

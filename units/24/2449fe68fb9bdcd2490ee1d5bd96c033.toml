@@ -1,0 +1,70 @@
+unit_id = "2449fe68fb9bdcd2490ee1d5bd96c033"
+kind = "block"
+translatable = true
+status = "machine"
+en = """
+[NOTE]
+====
+An implementation supports only little-endian memory accesses if fields
+MBE, SBE, and UBE are all read-only 0. An implementation supports only
+big-endian memory accesses (aside from instruction fetches) if MBE is
+read-only 1 and SBE and UBE are each read-only 1 when S-mode and U-mode
+are supported.
+
+'''
+
+<<sec:intro-memory>> defines a hart's address space as a circular sequence of
+2^XLEN^ bytes at consecutive addresses. The
+correspondence between addresses and byte locations is fixed and not
+affected by any endianness mode. Rather, the applicable endianness mode
+determines the order of mapping between memory bytes and a multibyte
+quantity (halfword, word, etc.).
+
+---
+
+Standard RISC-V ABIs are expected to be purely little-endian-only or
+big-endian-only, with no accommodation for mixing endianness.
+Nevertheless, endianness control has been defined so as to permit, for
+instance, an OS of one endianness to execute user-mode programs of the
+opposite endianness. Consideration has been given also to the
+possibility of non-standard usages whereby software flips the endianness
+of memory accesses as needed.
+
+***
+
+RISC-V instructions are uniformly little-endian to decouple instruction
+encoding from the current endianness settings, for the benefit of both
+hardware and software. Otherwise, for instance, a RISC-V assembler or
+disassembler would always need to know the intended active endianness,
+despite that the endianness mode might change dynamically during
+execution. In contrast, by giving instructions a fixed endianness, it is
+sometimes possible for carefully written software to be
+endianness-agnostic even in binary form, much like position-independent
+code.
+
+The choice to have instructions be only little-endian does have
+consequences, however, for RISC-V software that encodes or decodes
+machine instructions. In big-endian mode, such software must account for
+the fact that explicit loads and stores have endianness opposite that of
+instructions, for example by swapping byte order after loads and before
+stores.
+===="""
+zh = """
+[NOTE]
+====
+若 MBE、SBE 和 UBE 字段均只读为 0，则实现仅支持小端序内存访问。若 MBE 只读为 1，且在支持 S 模式和 U 模式时 SBE 和 UBE 分别只读为 1，则实现仅支持大端序内存访问（取指除外）。
+
+'''
+
+<<sec:intro-memory>> 将硬件线程的地址空间定义为连续地址上 2^XLEN^ 个字节的循环序列。地址与字节位置之间的对应关系是固定的，不受任何字节序模式影响。实际上，适用的字节序模式确定的是内存字节与多字节量（半字、字等）之间的映射顺序。
+
+---
+
+标准 RISC-V ABI 预期仅使用小端序或仅使用大端序，不考虑混用字节序。不过，字节序控制机制的定义允许采用某种字节序的 OS 执行采用相反字节序的用户模式程序。此外，还考虑了非标准用法的可能性，即软件可按需切换内存访问的字节序。
+
+***
+
+RISC-V 指令统一采用小端序，使指令编码与当前字节序设置解耦，为硬件和软件均带来便利。否则，例如 RISC-V 汇编器或反汇编器将始终需要知道预期生效的字节序，尽管字节序模式可能在执行期间动态变化。相比之下，为指令规定固定字节序后，精心编写的软件有时即使以二进制形式提供，也能做到与字节序无关，就像位置无关代码一样。
+
+然而，指令仅采用小端序的选择确实会对机器指令进行编码或译码的 RISC-V 软件产生影响。在大端序模式下，此类软件需要处理显式加载和存储的字节序与指令相反这一情况，例如，在加载之后、存储之前交换字节顺序。
+===="""
