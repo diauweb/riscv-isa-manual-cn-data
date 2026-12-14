@@ -1,7 +1,7 @@
 unit_id = "733c7f01964a1f35374573d46039b4ba"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 When set, a 'Virtual Instruction` trap occurs when executing an `sfence.vma`, `sinval.vma`,
 or an explicit CSR access of the `satp` (really `vsatp`) register when in VS-mode.
@@ -12,4 +12,10 @@ Notably, `hstatus.VTVM` does *not* cause `hfence.vvma`, `sfence.w.inval`, or `sf
 
 `mstatus.TVM` does not affect the VS-mode instructions controlled by `hstatus.VTVM`.'''
 zh = '''
-'''
+置位时，在 VS 模式下执行 `sfence.vma`、`sinval.vma`，或对 `satp`（实际为 `vsatp`）寄存器进行显式 CSR 访问，会引发 `Virtual Instruction` 陷阱。
+
+清零时，这些指令在 VS 模式下正常执行。
+
+值得注意的是，`hstatus.VTVM` **不会**导致 `hfence.vvma`、`sfence.w.inval` 或 `sfence.inval.ir` 触发陷阱。
+
+`mstatus.TVM` 不影响由 `hstatus.VTVM` 控制的 VS 模式指令。'''
