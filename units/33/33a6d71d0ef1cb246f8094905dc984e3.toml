@@ -1,0 +1,35 @@
+unit_id = "33a6d71d0ef1cb246f8094905dc984e3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Resumes execution after Debug Mode. `dret` is only legal in Debug Mode;
+executing it in any other mode raises an Illegal Instruction exception.
+
+When executed in Debug Mode, `dret`:
+
+. Sets the PC to the value in `dpc`.
+. Changes the privilege and virtualization mode to those held in
+  `dcsr.PRV` and `dcsr.V`.
+. If the new privilege mode is less privileged than M-mode, clears
+  `mstatus.MPRV`.
+. If Smdbltrp is implemented and the new privilege mode is less privileged
+  than M-mode, clears `mstatus.MDT`.
+. If Ssdbltrp is implemented and the new privilege mode is U, VS, or VU,
+  clears `sstatus.SDT`; if the new mode is VU, also clears `vsstatus.SDT`.
+. If Zicfilp is implemented, sets `ELP` to `dcsr.PELP` if Zicfilp is
+  enabled (`xLPE`=1) in the new privilege mode, otherwise to
+  `NO_LP_EXPECTED`, and then clears `dcsr.PELP`.
+. Leaves Debug Mode.'''
+zh = '''
+从调试模式返回并恢复执行。`dret` 仅在调试模式下合法；在任何其他模式下执行该指令都会触发非法指令异常。
+
+在调试模式下执行时，`dret`：
+
+. 将 PC 设置为 `dpc` 中的值。
+. 将特权模式和虚拟化模式更改为 `dcsr.PRV` 和 `dcsr.V` 中保存的模式。
+. 若新特权模式的特权级低于 M 模式，则清除 `mstatus.MPRV`。
+. 若实现 Smdbltrp 且新特权模式的特权级低于 M 模式，则清除 `mstatus.MDT`。
+. 若实现 Ssdbltrp 且新特权模式为 U、VS 或 VU，则清除 `sstatus.SDT`；若新模式为 VU，还清除 `vsstatus.SDT`。
+. 若实现 Zicfilp，则在新特权模式下启用 Zicfilp（`xLPE`=1）时将 `ELP` 设置为 `dcsr.PELP`，否则设置为 `NO_LP_EXPECTED`，随后清除 `dcsr.PELP`。
+. 退出调试模式。'''

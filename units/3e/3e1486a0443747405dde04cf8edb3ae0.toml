@@ -1,0 +1,38 @@
+unit_id = "3e1486a0443747405dde04cf8edb3ae0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `vsireg6` CSR is one of several alias registers used to indirectly access
+virtual supervisor-level CSRs in VS-mode or VU-mode.
+
+The register addressed by `vsireg6` is selected by the current value of the `vsiselect` CSR.
+
+The alias mechanism allows indirect CSR access, which helps in virtualization and future extensibility.
+
+A virtual instruction exception is raised for attempts from VS-mode or VU-mode
+to directly access `vsiselect` or `vsireg6`, or from VU-mode to access `siselect` or `siregX`.
+
+The behavior of accesses to `vsireg6` when `vsiselect` holds a value that is
+not implemented at the HS level is UNSPECIFIED.
+
+Implementations are recommended to raise an illegal instruction exception for
+such accesses to unimplemented targets.
+
+The width of `vsireg6` is always the current `XLEN`, not `VSXLEN`.
+For example, if `HSXLEN = 64` and `VSXLEN = 32`, then `vsireg6` is 64 bits wide
+when accessed from HS-mode (RV64), but 32 bits when accessed from VS-mode (RV32).'''
+zh = '''
+`vsireg6` CSR 是多个别名寄存器之一，用于在 VS 模式或 VU 模式下间接访问虚拟监管级 CSR。
+
+`vsireg6` 所寻址的寄存器由 `vsiselect` CSR 的当前值选择。
+
+该别名机制支持间接访问 CSR，有助于虚拟化和未来扩展。
+
+在 VS 模式或 VU 模式下试图直接访问 `vsiselect` 或 `vsireg6`，或者在 VU 模式下访问 `siselect` 或 `siregX`，都会引发虚拟指令异常。
+
+当 `vsiselect` 保存的值在 HS 级未实现时，访问 `vsireg6` 的行为未作规定（UNSPECIFIED）。
+
+实现宜对这类访问未实现目标的操作引发非法指令异常。
+
+`vsireg6` 的宽度始终为当前 `XLEN`，而非 `VSXLEN`。例如，若 `HSXLEN = 64` 且 `VSXLEN = 32`，则从 HS 模式（RV64）访问时，`vsireg6` 宽 64 位；从 VS 模式（RV32）访问时，宽 32 位。'''

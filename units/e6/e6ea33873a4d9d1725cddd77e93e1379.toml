@@ -1,0 +1,24 @@
+unit_id = "e6ea33873a4d9d1725cddd77e93e1379"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When MISALIGNED_MAX_ATOMICITY_GRANULE_SIZE is 0, the hart
+cannot atomically perform a misaligned load/store/AMO. When a power of two, the hart can
+atomically load/store/AMO a misaligned access that is fully contained in a
+MISALIGNED_MAX_ATOMICITY_GRANULE_SIZE-aligned region.
+
+[NOTE]
+Even if the hart is capable of performing a misaligned load/store/AMO atomically,
+a misaligned exception may still occur if the access does not have the appropriate
+Misaligned Atomicity Granule PMA set.'''
+zh = '''
+当 MISALIGNED_MAX_ATOMICITY_GRANULE_SIZE 为 0 时，硬件线程
+不能以原子方式执行非对齐加载/存储/AMO。当该参数为 2 的幂时，若
+非对齐访问完全位于按 MISALIGNED_MAX_ATOMICITY_GRANULE_SIZE 对齐的区域内，
+硬件线程便能以原子方式执行该加载/存储/AMO。
+
+[NOTE]
+即使硬件线程能以原子方式执行非对齐加载/存储/AMO，
+若该访问未设置相应的非对齐原子性粒度 PMA，
+仍可能发生非对齐异常。'''

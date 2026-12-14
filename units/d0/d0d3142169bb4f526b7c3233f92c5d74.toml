@@ -1,0 +1,34 @@
+unit_id = "d0d3142169bb4f526b7c3233f92c5d74"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Convolution operations have seen considerable speedup on other microprocessor
+architectures with the adoption of specialized dot-product instructions. Such
+convolutions are used in many AI/ML, image-processing, and DSP algorithms.
+These algorithms can be found in benchmark suites used to measure the
+relative performance of microprocessor cores against each other.
+
+The dot product operation is defined for four INT8 values held in a 32-bit
+element group, with an accumulation back into a single 32-bit value via
+quad-widening. The dot-product operation takes the 8-bit values at the same
+index from each source and multiplies them together. The four products are
+summed together and accumulated into the 32-bit element of the destination
+register. If the instruction variant has any signed source data, the
+accumulation is performed into a signed value.
+
+Given that the source data is 8-bit and accumulation is performed into
+32-bit, it is presumed that overflow is infrequent, so no saturation option
+has been provided.
+
+This extension was previously known as Zvqdotq; it was renamed to Zvdot4a8i
+(with the instruction mnemonics renamed from vqdot* to vdot4a*) following
+ARC feedback.'''
+zh = '''
+采用专用点积指令后，其他微处理器架构上的卷积运算显著提速。这类卷积用于许多 AI/ML、图像处理和 DSP 算法。用于比较微处理器内核相对性能的基准测试套件中也包含这些算法。
+
+点积运算针对 32 位元素组中保存的 4 个 INT8 值定义，并通过 4 倍扩宽累加回单个 32 位值。点积运算从各源操作数中读取索引相同的 8 位值并相乘。将 4 个乘积求和，再累加到目的寄存器的 32 位元素中。若指令变体的任一源数据为有符号数据，则按有符号值进行累加。
+
+鉴于源数据为 8 位而累加宽度为 32 位，预计溢出很少发生，因此未提供饱和选项。
+
+该扩展此前称为 Zvqdotq；根据 ARC 的反馈，现已更名为 Zvdot4a8i（指令助记符也由 vqdot* 更名为 vdot4a*）。'''

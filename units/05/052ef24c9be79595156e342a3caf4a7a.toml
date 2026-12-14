@@ -1,0 +1,37 @@
+unit_id = "052ef24c9be79595156e342a3caf4a7a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Smepmp extension enhances the Physical Memory Protection (PMP) mechanism
+to support M-mode memory access and execution prevention.
+
+Smepmp adds a new Machine Security Configuration register (`mseccfg`) with the
+following key fields:
+
+* **MML (Machine Mode Lockdown)**: When set, changes the interpretation of
+  PMP rules so that `pmpcfg.L` marks rules as M-mode-only rather than locked.
+  This enables shared regions accessible across multiple privilege levels.
+
+* **MMWP (Machine Mode Whitelist Policy)**: When set, memory regions without
+  matching PMP rules are denied in M-mode instead of being accessible.
+  This provides a default-deny policy for M-mode.
+
+* **RLB (Rule Locking Bypass)**: Allows modification of locked PMP rules.
+  Intended as a debug mechanism or temporary boot-time workaround.
+
+These enhancements enable more secure system configurations by allowing
+software to restrict M-mode's access to memory, which is essential for
+implementing trusted execution environments and secure boot processes.'''
+zh = '''
+Smepmp 扩展增强了物理内存保护（PMP）机制，支持 M 模式内存访问与执行防护。
+
+Smepmp 新增了机器安全配置寄存器（`mseccfg`），其中包含以下关键字段：
+
+* **MML（机器模式锁定）**：置位时，更改 PMP 规则的解释方式，使 `pmpcfg.L` 将规则标记为仅供 M 模式使用，而非锁定规则。由此可支持能够跨多个特权级访问的共享区域。
+
+* **MMWP（机器模式白名单策略）**：置位时，在 M 模式下，没有匹配 PMP 规则的内存区域将无法访问，而不再可以访问。这为 M 模式提供了默认拒绝策略。
+
+* **RLB（规则锁定绕过）**：允许修改已锁定的 PMP 规则。旨在用作调试机制或启动时的临时规避措施。
+
+这些增强功能允许软件限制 M 模式对内存的访问，从而实现更安全的系统配置，这对于实现可信执行环境和安全启动过程至关重要。'''

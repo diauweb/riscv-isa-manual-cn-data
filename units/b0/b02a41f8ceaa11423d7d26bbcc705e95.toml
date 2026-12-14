@@ -1,0 +1,27 @@
+unit_id = "b02a41f8ceaa11423d7d26bbcc705e95"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Smsdqosid extension enables the scenario where two or more supervisor domains share a common set of capacity and bandwidth controllers.
+In this setup, access to the QRI of these controllers is restricted to RDSM, which then provides mediated access for these supervisor domains to configure capacity or bandwidth allocation and read the corresponding monitoring counters.
+A common QRID is associated with requests from these domains, and the RDSM allocates sets of RCID and MCID for each domain’s use.
+Supervisor domains are then restricted to selecting a specific RCID and MCID in srmcfg from the allocated range.
+Although the RDSM could limit access to srmcfg to prevent direct domain configuration, enabling domains to program srmcfg directly is preferred for performance reasons.
+
+To facilitate delegation of srmcfg to the Supervisor Domain the Smsdqosid extension introduces a MXLEN-wide WARL read/write machine-mode register called mnrmcfg.
+
+Additionally, the extension introduces the SRL, SML, SSRM, and SSMM fields in the msdcfg register.
+The SRL (supervisor-RCID-length) is a WARL field with legal values from 0 to RCIDLEN, where RCIDLEN is the number of implemented bits of the RCID field of srmcfg.
+The least-significant bits of RCID are implemented first. That is, if RCIDLEN is nonzero, then RCID[RCIDLEN-1:0] is writable.
+The SML (supervisor-MCID-length) is a WARL field with legal values from 0 to MCIDLEN, where MCIDLEN is the number of implemented bits of the MCID field of srmcfg.
+The least-significant bits of MCID are implemented first. That is, if MCIDLEN is nonzero, then MCID[MCIDLEN-1:0] is writable.
+The supervisor-srmcfg-rcid-mode (SSRM) and SRL fields in the msdcfg determine the legal values for the srmcfg.RCID field. When SSRM is 0,
+the legal values are between 0 and 2SRL - 1. When SSRM is 1, the legal values are between 0 and 2RCIDLEN - 2SRL - 1,
+and in this mode SRL must satisfy 0 ⇐ SRL <  RCIDLEN.'''
+zh = '''
+Smsdqosid 扩展支持 2 个或更多监管域共享同一组容量和带宽控制器的场景。在此设置下，对这些控制器的 QRI 的访问仅限于 RDSM，由 RDSM 为这些监管域提供中介访问，供其配置容量或带宽分配，并读取相应的监控计数器。这些域的请求与同一个 QRID 关联，RDSM 则为每个域分配供其使用的 RCID 集合和 MCID 集合。随后，监管域只能在分配的范围内为 srmcfg 选择特定的 RCID 和 MCID。尽管 RDSM 可限制对 srmcfg 的访问，以防止域直接进行配置，但出于性能考虑，首选做法是让域直接对 srmcfg 进行编程。
+
+为便于将 srmcfg 委派给监管域，Smsdqosid 扩展引入一个名为 mnrmcfg 的机器模式 WARL 读写寄存器，其位宽为 MXLEN。
+
+此外，该扩展还在 msdcfg 寄存器中引入 SRL、SML、SSRM 和 SSMM 字段。SRL（监管级 RCID 长度）为 WARL 字段，合法值为 0 至 RCIDLEN，其中 RCIDLEN 是 srmcfg 中 RCID 字段已实现的位数。RCID 的最低有效位优先实现。也就是说，若 RCIDLEN 非零，则 RCID[RCIDLEN-1:0] 可写。SML（监管级 MCID 长度）为 WARL 字段，合法值为 0 至 MCIDLEN，其中 MCIDLEN 是 srmcfg 中 MCID 字段已实现的位数。MCID 的最低有效位优先实现。也就是说，若 MCIDLEN 非零，则 MCID[MCIDLEN-1:0] 可写。msdcfg 中的监管级 srmcfg RCID 模式（SSRM）字段和 SRL 字段共同确定 srmcfg.RCID 字段的合法值。当 SSRM 为 0 时，合法值范围为 0 至 2SRL - 1。当 SSRM 为 1 时，合法值范围为 0 至 2RCIDLEN - 2SRL - 1，且在此模式下，SRL 应满足 0 ⇐ SRL <  RCIDLEN。'''

@@ -1,0 +1,58 @@
+unit_id = "af50fe75fe224db1be9e142141590e79"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Smpmpmt extension provides a mechanism analogous to Svpbmt but associated
+with the PMP registers rather than page-table entries.
+A new WARL field, MT (Memory Type), is added in the unallocated bits 6--5 in
+each PMP configuration register.
+The MT field of the lowest-numbered PMP register that an access matches,
+following the existing PMP address-matching rules, overrides the PMAs for
+that access.
+If an access matches no PMP registers, or if the MT field of the matching PMP
+register contains the value PMA, then the access proceeds as though the
+Smpmpmt extension were not implemented.
+
+NOTE: The permissions checks associated with a PMP register are unrelated to
+whether an access is considered to match a PMP register.
+For example, even though a PMP register with its L bit clear does not enforce
+its permissions checks on M-mode accesses, M-mode accesses within the
+address range of that PMP register are still considered to match.
+Hence, that PMP register's MT field takes effect for matching M-mode accesses.
+
+The MT field is encoded as shown below.
+The encoding is identical to that of the PBMT field, and the meaning of each
+type is as specified by the Svpbmt extension.
+Refer to that specification for the semantics of each type.
+
+The MT field encoding is identical to Svpbmt's PBMT field:
+
+* 0 (PMA): No override; use platform PMAs.
+* 1 (NC): Non-cacheable, idempotent, weakly-ordered (RVWMO) main memory.
+* 2 (IO): Non-cacheable, non-idempotent, strongly-ordered (I/O ordering) I/O.
+* 3: Reserved for future standard use.
+
+The PMP-based memory types compose with the page-based memory types as follows.
+First, the PMP-based memory types override the PMAs, producing an intermediate
+set of attributes.
+Then, supervisor-level memory attributes (e.g. the page-based attributes
+described in the Svpbmt specification) override the intermediate attributes to
+produce a final set of attributes.
+As with Svpbmt, it is implementation-defined whether PMP-based memory types
+override additional PMAs not explicitly listed in the table above.'''
+zh = '''
+Smpmpmt 扩展提供一种类似 Svpbmt 的机制，但该机制与 PMP 寄存器而非页表项相关联。在每个 PMP 配置寄存器未分配的 6--5 位中，新增一个 WARL 字段 MT（内存类型）。按照现有的 PMP 地址匹配规则，一次访问所匹配的 PMP 寄存器中，编号最小者的 MT 字段将覆盖该访问的 PMA。若访问不匹配任何 PMP 寄存器，或其匹配 PMP 寄存器的 MT 字段值为 PMA，则该访问的处理方式与未实现 Smpmpmt 扩展时相同。
+
+NOTE: PMP 寄存器的权限检查，与一次访问是否被视为匹配该寄存器无关。例如，即使 PMP 寄存器的 L 位清零，不对 M 模式访问执行权限检查，位于该 PMP 寄存器地址范围内的 M 模式访问仍被视为匹配该寄存器。因此，该 PMP 寄存器的 MT 字段对匹配的 M 模式访问生效。
+
+MT 字段的编码如下所示。该编码与 PBMT 字段相同，各类型的含义按 Svpbmt 扩展的规定。各类型的语义见该规范。
+
+MT 字段编码与 Svpbmt 的 PBMT 字段相同：
+
+* 0（PMA）：不覆盖，使用平台 PMA；
+* 1（NC）：不可缓存、幂等、采用弱序（RVWMO）的主内存；
+* 2（IO）：不可缓存、非幂等、采用强序（I/O 排序）的 I/O；
+* 3：保留供未来标准使用。
+
+基于 PMP 的内存类型与基于页的内存类型按以下方式组合。首先，基于 PMP 的内存类型覆盖 PMA，生成一组中间属性。然后，监管级内存属性（例如 Svpbmt 规范中描述的基于页的属性）覆盖中间属性，生成最终的一组属性。与 Svpbmt 一样，基于 PMP 的内存类型是否覆盖上表中未明确列出的其他 PMA，由实现定义。'''

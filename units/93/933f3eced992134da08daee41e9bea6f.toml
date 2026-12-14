@@ -1,0 +1,11 @@
+unit_id = "933f3eced992134da08daee41e9bea6f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fmax.h` instruction writes the larger of the half-precision values in _fs1_ and _fs2_ to _fd_. For the purposes of this instruction,
+the value `-0.0` is considered to be less than the value `+0.0`. If both inputs are NaNs, the result is
+the canonical NaN. If only one operand is a NaN, the result is the non-NaN operand. Signaling NaN inputs
+set the invalid operation exception flag, even when the result is not NaN.'''
+zh = '''
+`fmax.h` 指令将 _fs1_ 和 _fs2_ 中较大的半精度值写入 _fd_。对本指令而言，`-0.0` 视为小于 `+0.0`。若两个输入均为 NaN，则结果为规范 NaN。若仅一个操作数为 NaN，则结果为其中的非 NaN 操作数。即使结果不是 NaN，信号 NaN 输入也会置位无效操作异常标志。'''

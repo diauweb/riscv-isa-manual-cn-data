@@ -1,0 +1,22 @@
+unit_id = "43a19a41ec70f71fc969e8f1c5515842"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware in two cases:
+
+* Written with prior value of `mstatus.SIE` when entering (H)S-mode from an exception/interrupt.
+* Written with the value 1 when returning from an exception via the `sret` instruction in (H)S-mode or (unlikely) M-mode.
+
+Can also be written by software without immediate side effect.
+
+Other than serving as a record of nested traps as described above, `mstatus.SPIE` does not affect execution.'''
+zh = '''
+硬件在两种情况下写入该字段：
+
+* 因异常或中断进入 (H)S 模式时，写入 `mstatus.SIE` 的先前值。
+* 在 (H)S 模式或 M 模式（后者较少见）下通过 `sret` 指令从异常返回时，写入值 1。
+
+软件也可写入该字段，而不会立即产生副作用。
+
+除用作上述嵌套陷阱的记录外，`mstatus.SPIE` 不影响执行。'''

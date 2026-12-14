@@ -1,0 +1,44 @@
+unit_id = "65149092b04904b49a6167843534ab0f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Smcsrind/Sscsrind is an ISA extension that extends the indirect CSR access mechanism originally defined as
+part of the Smaia/Ssaia extensions, in order to make it available for use by other extensions without creating
+an unnecessary dependence on Smaia/Ssaia.
+
+This extension confers two benefits:
+
+It provides a means to access an array of registers via CSRs without requiring allocation of large chunks of
+the limited CSR address space.
+
+It enables software to access each of an array of registers by index, without requiring a switch statement
+with a case for each register.
+
+CSRs are accessed indirectly via this extension using select values, in contrast to being accessed directly
+using standard CSR numbers. A CSR accessible via one method may or may not be accessible via the other method.
+Select values are a separate address space from CSR numbers, and from tselect values in the Sdtrig extension.
+If a CSR is both directly and indirectly accessible, the CSR’s select value is unrelated to its CSR number.
+
+Further, Machine-level and Supervisor-level select values are separate address spaces from each other;
+however, Machine-level and Supervisor-level CSRs with the same select value may be defined by an extension
+as partial or full aliases with respect to each other.
+This typically would be done for CSRs that can be delegated from Machine-level to Supervisor-level.
+
+The machine-level extension Smcsrind encompasses all added CSRs and all behavior modifications for a hart,
+over all privilege levels. For a supervisor-level environment, extension Sscsrind is essentially the same
+as Smcsrind except excluding the machine-level CSRs and behavior not directly visible to supervisor level.'''
+zh = '''
+Smcsrind/Sscsrind 是一个 ISA 扩展，它扩展了最初作为 Smaia/Ssaia 扩展一部分定义的间接 CSR 访问机制，使其可供其他扩展使用，而不会造成对 Smaia/Ssaia 的不必要依赖。
+
+此扩展带来两个好处：
+
+它提供了一种通过 CSR 访问寄存器数组的方法，无需在有限的 CSR 地址空间中分配大段地址。
+
+它使软件能按索引访问寄存器数组中的每个寄存器，无需使用为每个寄存器各设一个 case 分支的 switch 语句。
+
+通过此扩展，使用选择值间接访问 CSR，而不是使用标准 CSR 编号直接访问。通过一种方法可访问的 CSR，通过另一种方法可能可访问，也可能不可访问。选择值构成独立于 CSR 编号以及 Sdtrig 扩展中 tselect 值的地址空间。若某个 CSR 既可直接访问又可间接访问，则该 CSR 的选择值与其 CSR 编号无关。
+
+此外，机器级与监管级选择值彼此属于独立的地址空间；不过，扩展可将具有相同选择值的机器级和监管级 CSR 定义为彼此的部分或完整别名。对于可从机器级委托给监管级的 CSR，通常采用这种定义。
+
+机器级扩展 Smcsrind 涵盖硬件线程在所有特权级别下新增的全部 CSR 和全部行为变更。对于监管级环境，扩展 Sscsrind 与 Smcsrind 基本相同，但不包括机器级 CSR 以及对监管级不直接可见的行为。'''

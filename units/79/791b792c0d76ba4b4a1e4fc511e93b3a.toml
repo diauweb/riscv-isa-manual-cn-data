@@ -1,0 +1,50 @@
+unit_id = "791b792c0d76ba4b4a1e4fc511e93b3a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Cycle counter.
+
+{%- if extensions.Zicntr -%}
+Aliased as `cycle.COUNT`.
+{%- endif -%}
+
+Increments every cycle unless:
+
+  * `mcountinhibit.CY` {%- if extensions.Smcdeleg -%}or its alias `scountinhibit.CY`{%- endif -%} is set
+  {%- if extensions.Smcntrpmf -%}
+  * `mcyclecfg.MINH` is set and the current privilege level is M
+  {%- if extensions.S -%}
+  * `mcyclecfg.SINH` {%- if extensions.Ssccfg -%}or its alias `cyclecfg.SINH`{%- endif -%} is set and the current privilege level is (H)S
+  {%- endif -%}
+  {%- if extensions.U -%}
+  * `mcyclecfg.UINH` {%- if extensions.Ssccfg -%}or its alias `cyclecfg.UINH`{%- endif -%} is set and the current privilege level is U
+  {%- endif -%}
+  {%- if extensions.H -%}
+  * `mcyclecfg.VSINH` {%- if extensions.Ssccfg -%}or its alias `cyclecfg.VSINH`{%- endif -%} is set and the current privilege level is VS
+  * `mcyclecfg.VUINH` {%- if extensions.Ssccfg -%}or its alias `cyclecfg.VUINH`{%- endif -%} is set and the current privilege level is VU
+  {%- endif -%}
+  {%- endif -%}'''
+zh = '''
+周期计数器。
+
+{%- if extensions.Zicntr -%}
+别名为 `cycle.COUNT`。
+{%- endif -%}
+
+除非出现以下情况，否则每个周期均递增：
+
+  * `mcountinhibit.CY` {%- if extensions.Smcdeleg -%}或其别名 `scountinhibit.CY`{%- endif -%} 已置位
+  {%- if extensions.Smcntrpmf -%}
+  * `mcyclecfg.MINH` 已置位且当前特权级为 M
+  {%- if extensions.S -%}
+  * `mcyclecfg.SINH` {%- if extensions.Ssccfg -%}或其别名 `cyclecfg.SINH`{%- endif -%} 已置位且当前特权级为 (H)S
+  {%- endif -%}
+  {%- if extensions.U -%}
+  * `mcyclecfg.UINH` {%- if extensions.Ssccfg -%}或其别名 `cyclecfg.UINH`{%- endif -%} 已置位且当前特权级为 U
+  {%- endif -%}
+  {%- if extensions.H -%}
+  * `mcyclecfg.VSINH` {%- if extensions.Ssccfg -%}或其别名 `cyclecfg.VSINH`{%- endif -%} 已置位且当前特权级为 VS
+  * `mcyclecfg.VUINH` {%- if extensions.Ssccfg -%}或其别名 `cyclecfg.VUINH`{%- endif -%} 已置位且当前特权级为 VU
+  {%- endif -%}
+  {%- endif -%}'''

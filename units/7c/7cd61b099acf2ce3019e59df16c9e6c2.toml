@@ -1,0 +1,18 @@
+unit_id = "7cd61b099acf2ce3019e59df16c9e6c2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `flt.q` performs the specified comparison between floating-point registers `fs1` and `fs2`,
+and writes 1 to integer register `xd` if the conditon hold, and 0 otherwise.
+
+
+`flt.q` performs what the IEEE 754-2008 standard refers to as signaling comparisons: that is,
+they set the invalid operation exception flag if either input is _NaN_.
+The result is 0 if either operand is _NaN_.'''
+zh = '''
+`flt.q` 对浮点寄存器 `fs1` 和 `fs2` 执行指定的比较；若条件成立，则向整数寄存器 `xd` 写入 1，否则写入 0。
+
+
+`flt.q` 执行 IEEE 754-2008 标准所称的信号比较，即若任一输入为 __NaN__，则设置无效操作异常标志。
+若任一操作数为 __NaN__，则结果为 0。'''

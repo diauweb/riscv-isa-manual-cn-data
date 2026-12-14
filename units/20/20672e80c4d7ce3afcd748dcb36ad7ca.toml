@@ -1,0 +1,32 @@
+unit_id = "20672e80c4d7ce3afcd748dcb36ad7ca"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Explains why Debug Mode was entered.
+When there are multiple reasons to enter Debug Mode in a
+single cycle, hardware should set cause to the cause with
+the highest priority.
+1 (ebreak):: An ebreak instruction was executed.
+2 (trigger):: A Trigger Module trigger fired with action=1.
+3 (haltreq):: The debugger requested entry to Debug Mode
+using haltreq.
+4 (step):: The hart single stepped because step was set.
+5 (resethaltreq):: The hart halted directly out of reset due to
+resethaltreq It is also acceptable to report 3 when this
+happens.
+6 (group):: The hart halted because it’s part of a halt group.
+Harts may report 3 for this cause instead.
+7 (other):: The hart halted for a reason other than the ones
+mentioned above. extcause may contain a more specific
+reason.'''
+zh = '''
+说明进入调试模式的原因。
+若同一周期内有多个进入调试模式的原因，硬件宜将 cause 设为优先级最高的原因所对应的值。
+1（ebreak）:: 执行了 ebreak 指令。
+2（触发器）:: 触发模块中的触发器触发，且 action=1。
+3（haltreq）:: 调试器使用 haltreq 请求进入调试模式。
+4（单步执行）:: 由于 step 置位，硬件线程执行了单步。
+5（resethaltreq）:: 硬件线程因 resethaltreq 而在退出复位后直接暂停。发生这种情况时，也可报告 3。
+6（暂停组）:: 硬件线程因属于暂停组而暂停。硬件线程也可针对此原因报告 3。
+7（其他）:: 硬件线程因上述原因以外的其他原因暂停。extcause 可包含更具体的原因。'''

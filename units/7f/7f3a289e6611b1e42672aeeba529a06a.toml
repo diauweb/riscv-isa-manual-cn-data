@@ -1,0 +1,14 @@
+unit_id = "7f3a289e6611b1e42672aeeba529a06a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When 1, the WFI instruction will raise an Illegal Instruction trap after an
+implementaion-defined wait period when executed in a mode other than M-mode.
+
+When 0, the `wfi` instruction is permitted to wait forever in (H)S-mode but must
+trap after an implementation-defined wait period in U-mode.'''
+zh = '''
+为 1 时，WFI 指令在 M 模式以外的模式下执行，会在实现定义的等待时间后引发非法指令陷阱。
+
+为 0 时，`wfi` 指令可在 (H)S 模式下无限等待，但在 U 模式下经过实现定义的等待时间后应发生陷入。'''

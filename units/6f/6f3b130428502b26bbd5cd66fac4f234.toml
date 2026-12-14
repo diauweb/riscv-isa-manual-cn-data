@@ -1,0 +1,16 @@
+unit_id = "6f3b130428502b26bbd5cd66fac4f234"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Copies a sign-extended 5-bit immediate value to all body elements of the destination
+vector register group. This is an unmasked instruction (vm=1).
+
+The 5-bit immediate (simm[4:0]) is sign-extended to SEW bits and written to each
+body element of the destination vector register group (elements from vstart to vl-1).
+Prestart elements (indices less than vstart) are unchanged.
+Tail elements (indices >= vl) are handled according to the tail agnostic/undisturbed policy.'''
+zh = '''
+将 5 位立即数符号扩展后，复制到目标向量寄存器组的所有主体元素。这是无掩码指令（`vm=1`）。
+
+5 位立即数（`simm[4:0]`）经符号扩展至 `SEW` 位，并写入目标向量寄存器组的每个主体元素（从 `vstart` 到 `vl-1` 的元素）。起始前元素（索引小于 `vstart`）保持不变。尾部元素（索引大于或等于 `vl`）按尾部无关/不受干扰策略处理。'''

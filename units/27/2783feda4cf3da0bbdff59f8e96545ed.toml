@@ -1,0 +1,74 @@
+unit_id = "2783feda4cf3da0bbdff59f8e96545ed"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The "Zcmop" extension, which defines eight 16-bit MOP
+instructions named C.MOP.__n__, where __n__ is an odd integer between 1 and
+15, inclusive.  C.MOP.__n__ is encoded in the reserved encoding space
+corresponding to C.LUI x__n__, 0, as shown in <<tab:c-mop>>.
+Unlike the MOPs defined in the Zimop extension, the C.MOP.__n__ instructions
+are defined to _not_ write any register.
+Their encoding allows future extensions to define them to read register
+`x[__n__]`.
+
+The Zcmop extension depends upon the Zca extension.
+
+NOTE: Very few suitable 16-bit encoding spaces exist.  This space was chosen
+because it already has unusual behavior with respect to the `rd`/`rs1`
+field--it encodes `c.addi16sp` when the field contains `x2`--and is
+therefore of lower value for most purposes.
+
+[[tab:c-mop]]
+.C.MOP.__n__ instruction encoding.
+
+|===
+|Mnemonic | Encoding           | Redefinable to read register
+
+|C.MOP.1  | `0110000010000001` | `x1`
+|C.MOP.3  | `0110000110000001` | `x3`
+|C.MOP.5  | `0110001010000001` | `x5`
+|C.MOP.7  | `0110001110000001` | `x7`
+|C.MOP.9  | `0110010010000001` | `x9`
+|C.MOP.11 | `0110010110000001` | `x11`
+|C.MOP.13 | `0110011010000001` | `x13`
+|C.MOP.15 | `0110011110000001` | `x15`
+|===
+
+NOTE: The recommended assembly syntax for C.MOP.__n__ is simply the nullary
+C.MOP.__n__.  The possibly accessed register is implicitly `x__n__`.
+
+NOTE: The expectation is that each Zcmop instruction is equivalent to some
+Zimop instruction, but the choice of expansion (if any) is left to the
+extension that redefines the MOP.
+Note, a Zcmop instruction that does not write a value can expand into a write
+to `x0`.'''
+zh = '''
+“Zcmop”扩展定义了 8 条名为 C.MOP.__n__ 的 16 位 MOP 指令，其中 __n__ 是 1 至 15（含 1 和 15）的奇数。C.MOP.__n__ 使用与 C.LUI x__n__, 0 对应的保留编码空间进行编码，如 <<tab:c-mop>> 所示。
+与 Zimop 扩展定义的 MOP 不同，C.MOP.__n__ 指令定义为__不__写入任何寄存器。
+其编码允许未来扩展将这些指令定义为读取寄存器 `x[__n__]`。
+
+Zcmop 扩展依赖于 Zca 扩展。
+
+NOTE: 合适的 16 位编码空间极少。选择此空间，是因为此编码空间的 `rd`/`rs1` 字段已有特殊行为——该字段为 `x2` 时会编码为 `c.addi16sp`——因此对大多数用途而言价值较低。
+
+[[tab:c-mop]]
+.C.MOP.__n__ 指令编码
+
+|===
+|助记符 | 编码           | 可重新定义为读取寄存器
+
+|C.MOP.1  | `0110000010000001` | `x1`
+|C.MOP.3  | `0110000110000001` | `x3`
+|C.MOP.5  | `0110001010000001` | `x5`
+|C.MOP.7  | `0110001110000001` | `x7`
+|C.MOP.9  | `0110010010000001` | `x9`
+|C.MOP.11 | `0110010110000001` | `x11`
+|C.MOP.13 | `0110011010000001` | `x13`
+|C.MOP.15 | `0110011110000001` | `x15`
+|===
+
+NOTE: C.MOP.__n__ 的建议汇编语法直接采用无操作数形式 C.MOP.__n__。可能访问的寄存器隐式为 `x__n__`。
+
+NOTE: 预期每条 Zcmop 指令都等效于某条 Zimop 指令，但具体展开方式（若有）由重新定义该 MOP 的扩展决定。
+注意，不写入值的 Zcmop 指令能展开为对 `x0` 的写操作。'''

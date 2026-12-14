@@ -1,0 +1,56 @@
+unit_id = "e85a0f0ca4fcd60491928621e4ce35ce"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+`Zfhmin` provides
+minimal support for 16-bit half-precision binary floating-point
+instructions. The Zfhmin extension is a subset of the `Zfh` extension,
+consisting only of data transfer and conversion instructions. Like `Zfh`,
+the `Zfhmin` extension depends on the single-precision floating-point
+extension, `F`. The expectation is that `Zfhmin` software primarily uses the
+half-precision format for storage, performing most computation in higher
+precision.
+
+The `Zfhmin` extension includes the following instructions from the `Zfh`
+extension: `flh`, `fsh`, `fmv.x.h`, `fmv.h.x`, `fcvt.s.h`, and `fcvt.h.s`.
+If the `D` extension is present, the `fcvt.d.h` and `fcvt.h.d` instructions are also
+included. If the `Q` extension is present, the `fcvt.q.h` and `fcvt.h.q`
+instructions are additionally included.
+
+[NOTE]
+====
+`Zfhmin` does not include the `fsgnj.h` instruction, because it suffices to
+instead use the `fsgnj.s` instruction to move half-precision values
+between floating-point registers.
+
+Half-precision addition, subtraction, multiplication, division, and
+square-root operations can be faithfully emulated by converting the
+half-precision operands to single-precision, performing the operation
+using single-precision arithmetic, then converting back to
+half-precision. cite:[roux:hal-01091186] Performing half-precision fused multiply-addition using
+this method incurs a 1-ulp error on some inputs for the RNE and RMM
+rounding modes.
+
+Conversion from 8- or 16-bit integers to half-precision can be emulated
+by first converting to single-precision, then converting to
+half-precision. Conversion from 32-bit integer can be emulated by first
+converting to double-precision. If the `D` extension is not present and a
+1-ulp error under RNE or RMM is tolerable, 32-bit integers can be first
+converted to single-precision instead. The same remark applies to
+conversions from 64-bit integers without the `Q` extension.
+===='''
+zh = '''
+`Zfhmin` 为 16 位半精度二进制浮点指令提供最小支持。Zfhmin 扩展是 `Zfh` 扩展的子集，仅由数据传送和转换指令组成。与 `Zfh` 一样，`Zfhmin` 扩展依赖于单精度浮点扩展 `F`。预期 `Zfhmin` 软件主要使用半精度格式存储数据，而大部分计算以更高精度执行。
+
+`Zfhmin` 扩展包括 `Zfh` 扩展中的下列指令：`flh`、`fsh`、`fmv.x.h`、`fmv.h.x`、`fcvt.s.h` 和 `fcvt.h.s`。
+若存在 `D` 扩展，则还包括 `fcvt.d.h` 和 `fcvt.h.d` 指令。若存在 `Q` 扩展，则另外包括 `fcvt.q.h` 和 `fcvt.h.q` 指令。
+
+[NOTE]
+====
+`Zfhmin` 不包含 `fsgnj.h` 指令，因为改用 `fsgnj.s` 指令在浮点寄存器之间传送半精度值即可。
+
+半精度加法、减法、乘法、除法和平方根运算能按如下方式忠实模拟 cite:[roux:hal-01091186]：先将半精度操作数转换为单精度，使用单精度算术执行运算，再转换回半精度。使用此方法执行半精度融合乘加时，对于 RNE 和 RMM 舍入模式，某些输入会产生 1 ulp 的误差。
+
+从 8 位或 16 位整数到半精度的转换，能通过先转换为单精度、再转换为半精度来模拟。对于 32 位整数的转换，能通过先转换为双精度来模拟。若不存在 `D` 扩展，且可容忍 RNE 或 RMM 下的 1 ulp 误差，则可先将 32 位整数转换为单精度。对于不存在 `Q` 扩展时的 64 位整数转换，上述说明同样适用。
+===='''

@@ -1,0 +1,173 @@
+unit_id = "4a7689e1f7ad4cfb33d312bef0b03fcf"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+`sc.w.aq` conditionally writes a word in _xs2_ to the address in _xs1_:
+the `sc.w.aq` succeeds only if the reservation is still valid and the
+reservation set contains the bytes being written. If the `sc.w.aq` succeeds,
+the instruction writes the word in _xs2_ to memory, and it writes zero to _xd_.
+If the `sc.w.aq` fails, the instruction does not write to memory, and it writes a
+nonzero value to _xd_. For the purposes of memory protection, a failed `sc.w.aq`
+may be treated like a store. Regardless of success or failure, executing an
+`sc.w.aq` instruction invalidates any reservation held by this hart.
+
+The failure code with value 1 encodes an unspecified failure.
+Other failure codes are reserved at this time.
+Portable software should only assume the failure code will be non-zero.
+
+{%- if params.MXLEN == 64 -%}
+[NOTE]
+ `sc.w.aq` sign-extends the value placed in _xd_.
+{%- endif -%}
+
+The address held in _xs1_ must be naturally aligned to the size of the operand
+(_i.e._, four-byte aligned).
+If the address is not naturally aligned, an address-misaligned exception or an
+access-fault exception will be generated.
+The access-fault exception can be generated for a memory access that would otherwise
+be able to complete except for the misalignment,
+if the misaligned access should not be emulated.
+
+[NOTE]
+--
+Emulating misaligned LR/SC sequences is impractical in most systems.
+
+Misaligned LR/SC sequences also raise the possibility of accessing multiple
+reservation sets at once, which present definitions do not provide for.
+--
+
+An implementation can register an arbitrarily large reservation set on each LR,
+provided the reservation set includes all bytes of the addressed data word or
+doubleword.
+An SC can only pair with the most recent LR in program order.
+An SC may succeed only if no store from another hart to the reservation set
+can be observed to have occurred between the LR and the SC,
+and if there is no other SC between the LR and itself in program order.
+An SC may succeed only if no write from a device other than a hart to the bytes
+accessed by the LR instruction can be observed to have occurred between the LR
+and SC.
+Note this LR might have had a different effective address and data size,
+but reserved the SC's address as part of the reservation set.
+
+[NOTE]
+----
+Following this model, in systems with memory translation, an SC is allowed to succeed if the
+earlier LR reserved the same location using an alias with a different virtual address, but is
+also allowed to fail if the virtual address is different.
+
+To accommodate legacy devices and buses, writes from devices other than RISC-V harts are only
+required to invalidate reservations when they overlap the bytes accessed by the LR.
+These writes are not required to invalidate the reservation when they access other bytes in
+the reservation set.
+----
+
+The SC must fail if the address is not within the reservation set of the most
+recent LR in program order.
+The SC must fail if a store to the reservation set from another hart can be
+observed to occur between the LR and SC.
+The SC must fail if a write from some other device to the bytes accessed by the
+LR can be observed to occur between the LR and SC.
+(If such a device writes the reservation set but does not write the bytes accessed
+by the LR, the SC may or may not fail.)
+An SC must fail if there is another SC (to any address) between the LR and the SC
+in program order.
+The precise statement of the atomicity requirements for successful LR/SC sequences
+is defined by the Atomicity Axiom of the memory model.
+
+[NOTE]
+--
+The platform should provide a means to determine the size and shape of the reservation set.
+
+A platform specification may constrain the size and shape of the reservation set.
+
+A store-conditional instruction to a scratch word of memory should be used to forcibly invalidate any existing load reservation:
+
+  * during a preemptive context switch, and
+  * if necessary when changing virtual to physical address mappings, such as when migrating pages that might contain an active reservation.
+
+The invalidation of a hart's reservation when it executes an LR or SC imply that a hart can only hold one reservation at a time, and that an SC can only pair with the most recent LR, and LR with the next following SC, in program order. This is a restriction to the Atomicity Axiom in Section 18.1 that ensures software runs correctly on expected common implementations that operate in this manner.
+--
+
+An SC instruction can never be observed by another RISC-V hart before the LR instruction that established the reservation.
+
+[NOTE]
+--
+The LR/SC sequence can be given acquire semantics by setting the aq bit on the LR instruction. The LR/SC sequence can be given release semantics by by setting the rl bit on the SC instruction. Assuming suitable mappings for other atomic operations, setting the aq bit on the LR instruction, and setting the rl bit on the SC instruction makes the LR/SC sequence sequentially consistent in the C++ memory_order_seq_cst sense. Such a sequence does not act as a fence for ordering ordinary load and store instructions before and after the sequence. Specific instruction mappings for other C++ atomic operations, or stronger notions of "sequential consistency", may require both bits to be set on either or both of the LR or SC instruction.
+
+If neither bit is set on either LR or SC, the LR/SC sequence can be observed to occur before or after surrounding memory operations from the same RISC-V hart. This can be appropriate when the LR/SC sequence is used to implement a parallel reduction operation.
+--
+
+Software should not set the _rl_ bit on an LR instruction unless the _aq_ bit is also set.
+LR.rl and SC.aq instructions are not guaranteed to provide any stronger ordering than those
+with both bits clear, but may result in lower performance.'''
+zh = '''
+`sc.w.aq` 按条件将 _xs2_ 中的字写入 _xs1_ 所给出的地址：
+仅当保留仍然有效且保留集包含要写入的字节时，`sc.w.aq` 才会成功。若 `sc.w.aq` 成功，该指令将 _xs2_ 中的字写入内存，并将 0 写入 _xd_。若 `sc.w.aq` 失败，该指令不写入内存，并将非零值写入 _xd_。就内存保护而言，失败的 `sc.w.aq` 可按存储操作处理。无论成功还是失败，执行 `sc.w.aq` 指令都会使本硬件线程持有的任何保留无效。
+
+值为 1 的失败码表示未指定的失败。
+其他失败码目前保留。
+可移植软件宜仅假定失败码为非零。
+
+{%- if params.MXLEN == 64 -%}
+[NOTE]
+ `sc.w.aq` 对写入 _xd_ 的值进行符号扩展。
+{%- endif -%}
+
+_xs1_ 中保存的地址应按操作数大小自然对齐（即 4 字节对齐）。
+若地址未自然对齐，将产生地址非对齐异常或访问故障异常。
+若不模拟非对齐访问，则对于除地址非对齐外本可完成的内存访问，可产生访问故障异常。
+
+[NOTE]
+--
+在大多数系统中，模拟非对齐 LR/SC 序列是不切实际的。
+
+非对齐 LR/SC 序列还可能同时访问多个保留集，而当前定义并未规定这种情况。
+--
+
+实现可在每次执行 LR 时登记任意大的保留集，前提是该保留集包含所寻址数据字或双字的所有字节。
+SC 只能与程序顺序中最近的一条 LR 配对。
+仅当在 LR 与 SC 之间观察不到另一硬件线程对保留集的存储已发生，且程序顺序中该 LR 与此 SC 之间不存在其他 SC 时，SC 才可能成功。
+仅当在 LR 与 SC 之间观察不到硬件线程以外的设备对 LR 指令所访问字节的写入已发生时，SC 才可能成功。
+注意，此 LR 可能具有不同的有效地址和数据大小，但已将 SC 的地址纳入保留集。
+
+[NOTE]
+----
+按照此模型，在采用内存地址转换的系统中，若先前的 LR 使用虚拟地址不同的地址别名保留了同一位置，SC 可成功；但若虚拟地址不同，SC 也可失败。
+
+为兼容旧有设备和总线，RISC-V 硬件线程以外的设备所执行的写入，只有与 LR 所访问的字节重叠时，才需要使保留无效。
+当这些写入访问保留集中的其他字节时，无须使保留无效。
+----
+
+若地址不在程序顺序中最近一条 LR 的保留集内，SC 应失败。
+若可观察到另一硬件线程对保留集的存储发生在 LR 与 SC 之间，SC 应失败。
+若可观察到其他设备对 LR 所访问字节的写入发生在 LR 与 SC 之间，SC 应失败。
+（若此类设备写入保留集，但未写入 LR 所访问的字节，则 SC 可能失败，也可能不失败。）
+若程序顺序中 LR 与 SC 之间存在另一条 SC（面向任意地址），SC 应失败。
+内存模型的原子性公理精确定义了成功的 LR/SC 序列的原子性要求。
+
+[NOTE]
+--
+平台应当提供确定保留集大小和形状的方法。
+
+平台规范可限制保留集的大小和形状。
+
+要强制使任何现有的加载保留无效，应当使用一条针对内存临时字的条件存储指令：
+
+  * 在抢占式上下文切换期间；以及
+  * 必要时，在更改虚拟地址到物理地址的映射时，例如迁移可能带有活动保留的页时。
+
+硬件线程执行 LR 或 SC 时会使其保留无效，这意味着硬件线程在任一时刻只能持有一个保留，并且 SC 只能与程序顺序中最近的一条 LR 配对，而 LR 只能与程序顺序中其后第一条 SC 配对。这是对第 18.1 节原子性公理的一项限制，可确保软件在预计按此方式工作的常见实现上正确运行。
+--
+
+其他 RISC-V 硬件线程绝不可能在建立保留的 LR 指令之前观察到 SC 指令。
+
+[NOTE]
+--
+通过置位 LR 指令的 aq 位，可为 LR/SC 序列赋予获取语义。通过置位 SC 指令的 rl 位，可为 LR/SC 序列赋予释放语义。假定其他原子操作采用适当的映射，置位 LR 指令的 aq 位并置位 SC 指令的 rl 位，可使 LR/SC 序列在 C++ memory_order_seq_cst 意义上具有顺序一致性。这种序列并不充当屏障，不能对序列前后的普通加载和存储指令进行排序。对于其他 C++ 原子操作的特定指令映射，或更强的“顺序一致性”概念，可能要求将 LR 指令、SC 指令或二者上的这两个位都置位。
+
+若 LR 和 SC 上的这两个位均未置位，则同一 RISC-V 硬件线程中，可观察到 LR/SC 序列先于或后于其周围的内存操作发生。当 LR/SC 序列用于实现并行归约操作时，这可能是一种合适的做法。
+--
+
+除非 _aq_ 位也已置位，否则软件不宜置位 LR 指令的 _rl_ 位。
+不保证 LR.rl 和 SC.aq 指令比两位均清零的相应指令提供更强的排序，但它们可能导致性能下降。'''

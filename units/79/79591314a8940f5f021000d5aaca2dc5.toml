@@ -1,0 +1,11 @@
+unit_id = "79591314a8940f5f021000d5aaca2dc5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If the H extension is implemented and `mstateen0.CTR=1`, the `hstateen0.CTR` bit controls access to
+supervisor CTR state when V=1. This state includes `sctrctl` (really `vsctrctl`), `sctrstatus`, and `sireg*`
+(really `vsireg*`) when `siselect` (really `vsiselect`) is in 0x200..0x2FF. `hstateen0.CTR` is read-only 0 when
+`mstateen0.CTR=0`.'''
+zh = '''
+若实现 H 扩展且 `mstateen0.CTR=1`，则当 V=1 时，`hstateen0.CTR` 位控制对监管级 CTR 状态的访问。此状态包括 `sctrctl`（实际为 `vsctrctl`）、`sctrstatus`，以及当 `siselect`（实际为 `vsiselect`）处于 0x200..0x2FF 范围内时的 `sireg*`（实际为 `vsireg*`）。当 `mstateen0.CTR=0` 时，`hstateen0.CTR` 为只读 0。'''

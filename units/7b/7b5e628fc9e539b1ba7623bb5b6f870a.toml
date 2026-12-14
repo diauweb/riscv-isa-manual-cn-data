@@ -1,0 +1,19 @@
+unit_id = "7b5e628fc9e539b1ba7623bb5b6f870a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Machine-Mode Allowlist Policy.
+
+MMWP is a WARL field that changes the default PMP policy for M-mode
+when accessing memory regions that don't have a matching PMP rule.
+When set, such accesses are denied instead of ignored.
+
+It is a sticky bit: once set, it cannot be cleared until a PMP reset.'''
+zh = '''
+机器模式允许列表策略。
+
+MMWP 为 WARL 字段，用于更改 M 模式访问无匹配 PMP 规则的内存区域时所采用的默认 PMP 策略。
+MMWP 置位时，默认策略会拒绝此类访问，而非将其忽略。
+
+该位为粘滞位：一旦置位，在 PMP 复位前不能清零。'''

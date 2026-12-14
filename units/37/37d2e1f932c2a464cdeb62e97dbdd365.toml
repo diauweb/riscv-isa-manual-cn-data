@@ -1,0 +1,12 @@
+unit_id = "37d2e1f932c2a464cdeb62e97dbdd365"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This extension adds load and store instructions using register pairs. It does so by reusing existing instruction encodings which are RV64-only. The specification defines 16-bit encodings.
+Load and store instructions will use the same definition of even-odd pairs as defined by the Zdinx extension.
+The extension improves static code density, by replacing two separate load or store instructions with a single one. In addition, it can provide a performance improvement for implementations that can make use of a wider than XLEN memory interface.'''
+zh = '''
+该扩展增加了使用寄存器对的加载和存储指令，为此复用了仅用于 RV64 的现有指令编码。本规范定义了 16 位编码。
+加载和存储指令采用与 Zdinx 扩展相同的偶-奇寄存器对定义。
+该扩展用一条指令取代两条独立的加载或存储指令，从而提高静态代码密度。此外，对于能使用位宽大于 XLEN 的内存接口的实现，该扩展还能提升性能。'''

@@ -1,0 +1,62 @@
+unit_id = "92cb0ea9010ff565c323df7303c39cb8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zilx extension provides integer load instructions that compute their
+effective address from a base register and an index register. The extension
+defines unscaled indexed loads and scaled indexed loads. On RV64, the
+extension also defines scaled loads that zero-extend the low 32 bits of the
+index register before scaling and forming the effective address.
+
+Each Zilx instruction uses `xs1` as the index operand and `xs2` as the base
+operand, computes an effective address, loads a byte, halfword, word, or
+doubleword from memory, and writes the extended load result to `xd`. The
+operand roles match the shift-add instructions of the `Zba` extension, in
+which the shifted operand is `xs1` and the added base is `xs2`.
+
+Effective addresses are computed using XLEN-bit two's-complement address
+arithmetic, and address arithmetic overflow is ignored:
+
+* For an unscaled indexed load, the effective address is the low XLEN bits of
+  `X[xs2] + X[xs1]`.
+* For a scaled indexed load, the effective address is the low XLEN bits of
+  `X[xs2] + (X[xs1] << log2(access-size))`, where _access-size_ is the number
+  of bytes loaded by the instruction.
+* For a scaled unsigned-word-index load (mnemonic prefix `lxsuw`), the index
+  operand is zero-extended from `X[xs1][31:0]` to 64 bits before scaling.
+  These instructions are defined only for RV64.
+
+Byte loads are provided only as scaled forms (mnemonic prefixes `lxs` and
+`lxsuw`). Because the scale factor for a byte access is 1, an unscaled byte
+load would be identical to the scaled byte load, so no unscaled byte load is
+defined. For convenience, `lxb` and `lxbu` are provided as assembler
+pseudoinstructions for `lxsb` and `lxsbu`, respectively.
+
+Zilx adds no architectural state, CSRs, or memory-ordering rules. Except for
+the effective-address calculation, each Zilx instruction behaves as the
+corresponding base integer load of the same access size and signedness, and
+follows the same exception, address-alignment, access-fault, page-fault, PMP,
+PMA, privilege, atomicity, and memory-ordering rules.
+
+Zilx instructions reuse the `AMO` major opcode. The access width and
+signedness are encoded in _funct3_ using the same encoding as base integer
+loads, and the addressing mode is encoded in _funct5_. For all Zilx
+instructions the _aq_ and _rl_ bits must be 0; encodings with _aq_ or _rl_
+set are reserved.'''
+zh = '''
+Zilx 扩展提供整数加载指令，这些指令根据基址寄存器和索引寄存器计算有效地址。该扩展定义了未缩放变址加载和缩放变址加载。在 RV64 上，该扩展还定义了以下缩放加载：先将索引寄存器的低 32 位零扩展，再进行缩放并形成有效地址。
+
+每条 Zilx 指令均以 `xs1` 为索引操作数、以 `xs2` 为基址操作数，计算有效地址，从内存加载字节、半字、字或双字，并将扩展后的加载结果写入 `xd`。操作数的作用与 `Zba` 扩展的移位加法指令一致，其中 `xs1` 是被移位的操作数，`xs2` 是参与相加的基址。
+
+有效地址采用 XLEN 位补码地址运算计算，并忽略地址运算溢出：
+
+* 对于未缩放变址加载，有效地址为 `X[xs2] + X[xs1]` 的低 XLEN 位。
+* 对于缩放变址加载，有效地址为 `X[xs2] + (X[xs1] << log2(access-size))` 的低 XLEN 位，其中 _access-size_ 为该指令加载的字节数。
+* 对于采用无符号字索引的缩放加载（助记符前缀为 `lxsuw`），索引操作数先由 `X[xs1][31:0]` 零扩展至 64 位，再进行缩放。这些指令仅在 RV64 中定义。
+
+字节加载仅提供缩放形式（助记符前缀为 `lxs` 和 `lxsuw`）。由于字节访问的缩放因子为 1，未缩放字节加载与缩放字节加载完全相同，因此不定义未缩放字节加载。为方便使用，`lxb` 和 `lxbu` 分别作为 `lxsb` 和 `lxsbu` 的汇编器伪指令提供。
+
+Zilx 不新增架构状态、CSR 或内存排序规则。除有效地址计算外，每条 Zilx 指令的行为均与访问大小和符号属性相同的对应基本整数加载指令一致，并遵守相同的异常、地址对齐、访问错误、页错误、PMP、PMA、特权、原子性和内存排序规则。
+
+Zilx 指令复用 `AMO` 主操作码。_funct3_ 字段采用与基本整数加载指令相同的编码来表示访问宽度和符号属性，_funct5_ 字段则用于编码寻址模式。所有 Zilx 指令的 _aq_ 位和 _rl_ 位均应为 0；_aq_ 或 _rl_ 置位的编码均为保留编码。'''

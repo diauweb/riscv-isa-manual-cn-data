@@ -1,0 +1,275 @@
+unit_id = "6c40a01b42107e585b0a491ed4d96182"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The supervisor memory-management fence instruction `SFENCE.VMA` is used to
+synchronize updates to in-memory memory-management data structures with
+current execution. Instruction execution causes implicit reads and
+writes to these data structures; however, these implicit references are
+ordinarily not ordered with respect to explicit loads and stores.
+Executing an SFENCE.VMA instruction guarantees that any previous stores
+already visible to the current RISC-V hart are ordered before certain
+implicit references by subsequent instructions in that hart to the
+memory-management data structures. The specific set of operations
+ordered by SFENCE.VMA is determined by _xs1_ and _xs2_, as described
+below. SFENCE.VMA is also used to invalidate entries in the
+address-translation cache associated with a hart (see <<sv32algorithm>>). Further details on the behavior of this instruction are described in <<virt-control>> and <<pmp-vmem>>.
+
+[NOTE]
+====
+The SFENCE.VMA is used to flush any local hardware caches related to
+address translation. It is specified as a fence rather than a TLB flush
+to provide cleaner semantics with respect to which instructions are
+affected by the flush operation and to support a wider variety of
+dynamic caching structures and memory-management schemes. SFENCE.VMA is
+also used by higher privilege levels to synchronize page table writes
+and the address translation hardware.
+====
+
+SFENCE.VMA orders only the local hart's implicit references to the
+memory-management data structures.
+
+[NOTE]
+====
+Consequently, other harts must be notified separately when the
+memory-management data structures have been modified. One approach is to
+use 1) a local data fence to ensure local writes are visible globally,
+then 2) an interprocessor interrupt to the other thread, then 3) a local
+SFENCE.VMA in the interrupt handler of the remote thread, and finally 4)
+signal back to originating thread that operation is complete. This is,
+of course, the RISC-V analog to a TLB shootdown.
+====
+
+For the common case that the translation data structures have only been
+modified for a single address mapping (i.e., one page or superpage),
+_xs1_ can specify a virtual address within that mapping to effect a
+translation fence for that mapping only. Furthermore, for the common
+case that the translation data structures have only been modified for a
+single address-space identifier, _xs2_ can specify the address space.
+The behavior of SFENCE.VMA depends on _xs1_ and _xs2_ as follows:
+
+* If __xs1__=`x0` and __xs2__=`x0`, the fence orders all reads and writes
+made to any level of the page tables, for all address spaces. The fence
+also invalidates all address-translation cache entries, for all address
+spaces.
+* If __xs1__=`x0` and __xs2__&#8800;``x0``, the fence orders all
+reads and writes made to any level of the page tables, but only for the
+address space identified by integer register _xs2_. Accesses to _global_
+mappings (see <<translation>>) are not ordered. The
+fence also invalidates all address-translation cache entries matching
+the address space identified by integer register _xs2_, except for
+entries containing global mappings.
+* If __xs1__&#8800;``x0`` and __xs2__=`x0`, the fence orders only
+reads and writes made to leaf page table entries corresponding to the
+virtual address in __xs1__, for all address spaces. The fence also
+invalidates all address-translation cache entries that contain leaf page
+table entries corresponding to the virtual address in _xs1_, for all
+address spaces.
+* If __xs1__&#8800;``x0`` and __xs2__&#8800;``x0``, the
+fence orders only reads and writes made to leaf page table entries
+corresponding to the virtual address in _xs1_, for the address space
+identified by integer register _xs2_. Accesses to global mappings are
+not ordered. The fence also invalidates all address-translation cache
+entries that contain leaf page table entries corresponding to the
+virtual address in _xs1_ and that match the address space identified by
+integer register _xs2_, except for entries containing global mappings.
+
+If the value held in _xs1_ is not a valid virtual address, then the
+SFENCE.VMA instruction has no effect. No exception is raised in this
+case.
+
+When __xs2__&#8800;``x0``, bits SXLEN-1:ASIDMAX of the value held
+in _xs2_ are reserved for future standard use. Until their use is
+defined by a standard extension, they should be zeroed by software and
+ignored by current implementations. Furthermore, if
+ASIDLEN<ASIDMAX, the implementation shall ignore bits
+ASIDMAX-1:ASIDLEN of the value held in _xs2_.
+
+[NOTE]
+====
+It is always legal to over-fence, e.g., by fencing only based on a
+subset of the bits in _xs1_ and/or _xs2_, and/or by simply treating all
+SFENCE.VMA instructions as having _xs1_=`x0` and/or _xs2_=`x0`. For
+example, simpler implementations can ignore the virtual address in _xs1_
+and the ASID value in _xs2_ and always perform a global fence. The
+choice not to raise an exception when an invalid virtual address is held
+in _xs1_ facilitates this type of simplification.
+====
+
+An implicit read of the memory-management data structures may return any
+translation for an address that was valid at any time since the most
+recent SFENCE.VMA that subsumes that address. The ordering implied by
+SFENCE.VMA does not place implicit reads and writes to the
+memory-management data structures into the global memory order in a way
+that interacts cleanly with the standard RVWMO ordering rules. In
+particular, even though an SFENCE.VMA orders prior explicit accesses
+before subsequent implicit accesses, and those implicit accesses are
+ordered before their associated explicit accesses, SFENCE.VMA does not
+necessarily place prior explicit accesses before subsequent explicit
+accesses in the global memory order. These implicit loads also need not
+otherwise obey normal program order semantics with respect to prior
+loads or stores to the same address.
+
+[NOTE]
+====
+A consequence of this specification is that an implementation may use
+any translation for an address that was valid at any time since the most
+recent SFENCE.VMA that subsumes that address. In particular, if a leaf
+PTE is modified but a subsuming SFENCE.VMA is not executed, either the
+old translation or the new translation will be used, but the choice is
+unpredictable. The behavior is otherwise well-defined.
+
+In a conventional TLB design, it is possible for multiple entries to
+match a single address if, for example, a page is upgraded to a
+superpage without first clearing the original non-leaf PTE's valid bit
+and executing an SFENCE.VMA with __xs1__=`x0`. In this case, a similar
+remark applies: it is unpredictable whether the old non-leaf PTE or the
+new leaf PTE is used, but the behavior is otherwise well defined.
+
+Another consequence of this specification is that it is generally unsafe
+to update a PTE using a set of stores of a width less than the width of
+the PTE, as it is legal for the implementation to read the PTE at any
+time, including when only some of the partial stores have taken effect.
+
+***
+
+This specification permits the caching of PTEs whose V (Valid) bit is
+clear. Operating systems must be written to cope with this possibility,
+but implementers are reminded that eagerly caching invalid PTEs will
+reduce performance by causing additional page faults.
+====
+
+Implementations must only perform implicit reads of the translation data
+structures pointed to by the current contents of the `satp` register or
+a subsequent valid (V=1) translation data structure entry, and must only
+raise exceptions for implicit accesses that are generated as a result of
+instruction execution, not those that are performed speculatively.
+
+Changes to the `sstatus` fields SUM and MXR take effect immediately,
+without the need to execute an SFENCE.VMA instruction. Changing
+`satp`.MODE from Bare to other modes and vice versa also takes effect
+immediately, without the need to execute an SFENCE.VMA instruction.
+Likewise, changes to `satp`.ASID take effect immediately.
+
+[TIP]
+====
+The following common situations typically require executing an
+SFENCE.VMA instruction:
+
+* When software recycles an ASID (i.e., reassociates it with a different
+page table), it should _first_ change `satp` to point to the new page
+table using the recycled ASID, _then_ execute SFENCE.VMA with __xs1__=`x0`
+and _xs2_ set to the recycled ASID. Alternatively, software can execute
+the same SFENCE.VMA instruction while a different ASID is loaded into
+`satp`, provided the next time `satp` is loaded with the recycled ASID,
+it is simultaneously loaded with the new page table.
+* If the implementation does not provide ASIDs, or software chooses to
+always use ASID 0, then after every `satp` write, software should
+execute SFENCE.VMA with __xs1__=`x0`. In the common case that no global
+translations have been modified, _xs2_ should be set to a register other
+than `x0` but which contains the value zero, so that global translations
+are not flushed.
+* If software modifies a non-leaf PTE, it should execute SFENCE.VMA with
+__xs1__=`x0`. If any PTE along the traversal path had its G bit set, _xs2_
+must be `x0`; otherwise, _xs2_ should be set to the ASID for which the
+translation is being modified.
+* If software modifies a leaf PTE, it should execute SFENCE.VMA with
+_xs1_ set to a virtual address within the page. If any PTE along the
+traversal path had its G bit set, _xs2_ must be `x0`; otherwise, _xs2_
+should be set to the ASID for which the translation is being modified.
+* For the special cases of increasing the permissions on a leaf PTE and
+changing an invalid PTE to a valid leaf, software may choose to execute
+the SFENCE.VMA lazily. After modifying the PTE but before executing
+SFENCE.VMA, either the new or old permissions will be used. In the
+latter case, a page-fault exception might occur, at which point software
+should execute SFENCE.VMA in accordance with the previous bullet point.
+====
+
+If a hart employs an address-translation cache, that cache must appear
+to be private to that hart. In particular, the meaning of an ASID is
+local to a hart; software may choose to use the same ASID to refer to
+different address spaces on different harts.
+
+[NOTE]
+====
+A future extension could redefine ASIDs to be global across the SEE,
+enabling such options as shared translation caches and hardware support
+for broadcast TLB shootdown. However, as OSes have evolved to
+significantly reduce the scope of TLB shootdowns using novel
+ASID-management techniques, we expect the local-ASID scheme to remain
+attractive for its simplicity and possibly better scalability.
+====
+
+For implementations that make `satp`.MODE read-only zero (always Bare),
+attempts to execute an SFENCE.VMA instruction might raise an
+illegal-instruction exception.'''
+zh = '''
+监管级内存管理屏障指令 `SFENCE.VMA` 用于将内存中内存管理数据结构的更新与当前执行过程同步。指令执行会引起对这些数据结构的隐式读取和写入；但是，这些隐式引用通常与显式加载和存储之间没有顺序约束。执行 SFENCE.VMA 指令可保证：已经对当前 RISC-V 硬件线程可见的任何先前存储，都排在该硬件线程中后续指令对内存管理数据结构的某些隐式引用之前。SFENCE.VMA 所排序的具体操作集合由 _xs1_ 和 _xs2_ 确定，如下所述。SFENCE.VMA 还用于使与硬件线程关联的地址转换缓存中的表项无效（见 <<sv32algorithm>>）。有关该指令行为的更多细节，见 <<virt-control>> 和 <<pmp-vmem>>。
+
+[NOTE]
+====
+SFENCE.VMA 用于冲刷与地址转换有关的所有本地硬件缓存。之所以将其规定为屏障而不是 TLB 冲刷，是为了更清晰地界定冲刷操作会影响哪些指令，并支持更多种类的动态缓存结构和内存管理方案。更高特权级也使用 SFENCE.VMA 来同步页表写入与地址转换硬件。
+====
+
+SFENCE.VMA 仅对本地硬件线程针对内存管理数据结构的隐式引用排序。
+
+[NOTE]
+====
+因此，修改内存管理数据结构后，必须单独通知其他硬件线程。一种方法是：1) 使用本地数据屏障，确保本地写入全局可见；然后 2) 向另一个线程发送处理器间中断；接着 3) 在远程线程的中断处理程序中执行本地 SFENCE.VMA；最后 4) 向发起线程发回操作已完成的信号。当然，这就是 RISC-V 中相当于 TLB 击落的操作。
+====
+
+通常，若转换数据结构仅针对单个地址映射（即一个页或超级页）进行了修改，_xs1_ 可指定该映射内的一个虚拟地址，从而仅对该映射执行转换屏障。此外，若转换数据结构仅针对单个地址空间标识符进行了修改，_xs2_ 可指定该地址空间。SFENCE.VMA 的行为取决于 _xs1_ 和 _xs2_，具体如下：
+
+* 若 __xs1__=`x0` 且 __xs2__=`x0`，该屏障对所有地址空间中针对任意级页表的所有读取和写入排序。该屏障还使所有地址空间的全部地址转换缓存表项无效。
+* 若 __xs1__=`x0` 且 __xs2__&#8800;``x0``，该屏障对针对任意级页表的所有读取和写入排序，但仅限于整数寄存器 _xs2_ 所标识的地址空间。对__全局__映射（见 <<translation>>）的访问不排序。该屏障还使所有与整数寄存器 _xs2_ 所标识地址空间匹配的地址转换缓存表项无效，但包含全局映射的表项除外。
+* 若 __xs1__&#8800;``x0`` 且 __xs2__=`x0`，该屏障仅对所有地址空间中与 _xs1_ 中虚拟地址对应的叶页表项的读写操作排序。该屏障还使所有地址空间中包含与 _xs1_ 中虚拟地址对应的叶页表项的地址转换缓存表项无效。
+* 若 __xs1__&#8800;``x0`` 且 __xs2__&#8800;``x0``，该屏障仅对整数寄存器 _xs2_ 所标识地址空间中与 _xs1_ 中虚拟地址对应的叶页表项的读写操作排序。对全局映射的访问不排序。该屏障还使包含与 _xs1_ 中虚拟地址对应的叶页表项、且与整数寄存器 _xs2_ 所标识地址空间匹配的地址转换缓存表项无效，但包含全局映射的表项除外。
+
+如果 _xs1_ 中保存的值不是有效虚拟地址，则 SFENCE.VMA 指令不起作用。这种情况下不会引发异常。
+
+当 __xs2__&#8800;``x0`` 时，_xs2_ 中所保存值的 SXLEN-1:ASIDMAX 位保留给未来标准使用。在标准扩展定义其用途之前，软件宜将这些位清零，当前实现宜忽略它们。此外，若 ASIDLEN<ASIDMAX，实现应忽略 _xs2_ 中所保存值的 ASIDMAX-1:ASIDLEN 位。
+
+[NOTE]
+====
+执行超出所需范围的屏障始终合法。例如，可仅根据 _xs1_、_xs2_ 或二者中的部分位执行屏障，也可简单地将所有 SFENCE.VMA 指令视为 _xs1_=`x0`、_xs2_=`x0` 或二者同时成立，还可同时采用这两种做法。较简单的实现能忽略 _xs1_ 中的虚拟地址和 _xs2_ 中的 ASID 值，并始终执行全局屏障。选择在 _xs1_ 中保存无效虚拟地址时不引发异常，为此类简化提供了便利。
+====
+
+对内存管理数据结构的隐式读取，可返回自最近一次涵盖某地址的 SFENCE.VMA 以来曾经对该地址有效的任意转换结果。SFENCE.VMA 所隐含的排序会把对内存管理数据结构的隐式读写置于全局内存顺序中，但这种方式无法与标准 RVWMO 排序规则清晰衔接。具体而言，尽管 SFENCE.VMA 将先前的显式访问排在后续的隐式访问之前，而这些隐式访问又排在与其关联的显式访问之前，但 SFENCE.VMA 不一定将先前的显式访问排在全局内存顺序中后续的显式访问之前。此外，相对于先前对同一地址的加载或存储，这些隐式加载也无须遵循通常的程序顺序语义。
+
+[NOTE]
+====
+此规范的一个结果是，实现可使用自最近一次涵盖某地址的 SFENCE.VMA 以来曾经对该地址有效的任意转换结果。具体而言，若修改了叶 PTE，却未执行涵盖该地址的 SFENCE.VMA，则会使用旧转换结果或新转换结果，但具体选择无法预测。除此之外，该行为均有明确定义。
+
+在常规 TLB 设计中，多个表项可能匹配同一地址。例如，若未先将原非叶 PTE 的有效位清零并执行 __xs1__=`x0` 的 SFENCE.VMA，就将一个页升级为超级页，便可能出现这种情况。此时也适用类似的说明：无法预测会使用旧的非叶 PTE 还是新的叶 PTE，但除此之外，行为均有明确定义。
+
+此规范的另一个结果是，使用一组位宽小于 PTE 位宽的存储操作来更新 PTE 通常并不安全，因为实现可在任何时刻读取 PTE，包括这些部分宽度存储操作只有一部分已经生效时。
+
+***
+
+本规范允许缓存 V（有效）位已清零的 PTE。编写操作系统时必须考虑这种可能性；同时也提醒实现者，主动缓存无效 PTE 会引发额外的页错误，从而降低性能。
+====
+
+实现应仅隐式读取由 `satp` 寄存器的当前内容或后续有效（V=1）转换数据结构表项所指向的转换数据结构，并且应仅因指令执行产生的隐式访问而引发异常，不应因推测执行的隐式访问而引发异常。
+
+对 `sstatus` 字段 SUM 和 MXR 的修改会立即生效，无须执行 SFENCE.VMA 指令。将 `satp`.MODE 从 Bare 改为其他模式或从其他模式改回 Bare，也会立即生效，无须执行 SFENCE.VMA 指令。同样，对 `satp`.ASID 的修改也会立即生效。
+
+[TIP]
+====
+以下常见情形通常需要执行 SFENCE.VMA 指令：
+
+* 软件回收 ASID（即将其重新关联到另一个页表）时，应__先__修改 `satp`，使其使用回收的 ASID 并指向新页表，__然后__执行 __xs1__=`x0` 且 _xs2_ 设为该回收 ASID 的 SFENCE.VMA。或者，软件也能在 `satp` 中加载的是另一个 ASID 时执行同一条 SFENCE.VMA 指令，前提是下一次将回收的 ASID 加载到 `satp` 时，同时加载新页表。
+* 若实现不提供 ASID，或软件选择始终使用 ASID 0，则每次写入 `satp` 后，软件应执行 __xs1__=`x0` 的 SFENCE.VMA。在常见的未修改任何全局转换的情形下，_xs2_ 应设为一个 `x0` 以外但包含零值的寄存器，以免冲刷全局转换。
+* 若软件修改非叶 PTE，则应执行 __xs1__=`x0` 的 SFENCE.VMA。若遍历路径上的任一 PTE 的 G 位已置位，则 _xs2_ 必须为 `x0`；否则，_xs2_ 应设为被修改的转换所对应的 ASID。
+* 若软件修改叶 PTE，则应执行 SFENCE.VMA，并将 _xs1_ 设为该页内的一个虚拟地址。若遍历路径上的任一 PTE 的 G 位已置位，则 _xs2_ 必须为 `x0`；否则，_xs2_ 应设为被修改的转换所对应的 ASID。
+* 对于增加叶 PTE 权限和将无效 PTE 改为有效叶 PTE 这两种特殊情形，软件可选择延迟执行 SFENCE.VMA。修改 PTE 之后、执行 SFENCE.VMA 之前，会使用新权限或旧权限。若使用旧权限，可能发生页错误异常，此时软件应按照上一列项执行 SFENCE.VMA。
+====
+
+若硬件线程使用地址转换缓存，该缓存应表现为该硬件线程私有。尤其是，ASID 的含义仅在各硬件线程本地有效；软件可选择在不同硬件线程上使用相同的 ASID 来指代不同的地址空间。
+
+[NOTE]
+====
+未来的扩展可能将 ASID 重新定义为在整个 SEE 内全局有效，使共享转换缓存和硬件支持广播式 TLB 击落等方案成为可能。然而，随着操作系统通过新型 ASID 管理技术显著缩小 TLB 击落的范围，我们预计本地 ASID 方案仍将因其简单性以及可能更好的可扩展性而具有吸引力。
+====
+
+对于将 `satp`.MODE 实现为只读零（始终为 Bare）的实现，尝试执行 SFENCE.VMA 指令可能引发非法指令异常。'''

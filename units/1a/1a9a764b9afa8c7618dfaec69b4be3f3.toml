@@ -1,0 +1,25 @@
+unit_id = "1a9a764b9afa8c7618dfaec69b4be3f3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zibi extension adds conditional branch instructions that compare an
+integer register with a small immediate constant.
+
+Existing conditional branch instructions, such as `beq` and `bne`, compare two
+integer registers. When a branch compares against a constant, software must
+otherwise materialize that constant in an integer register before branching,
+which can increase register pressure and potentially cause register spills and
+reloads.
+
+The `beqi` and `bnei` instructions use the B-type instruction format. The
+5-bit _cimm_ field occupies the bits otherwise used for _rs2_. All _cimm_
+encodings are valid: _cimm_ encodes the XLEN-bit _comparand_ used in the
+comparison, where pattern 0 encodes the value -1 and patterns 1 through 31
+encode the values 1 through 31.'''
+zh = '''
+Zibi 扩展新增条件分支指令，用于将整数寄存器与小立即数常量进行比较。
+
+现有的条件分支指令（如 `beq` 和 `bne`）对两个整数寄存器进行比较。当分支需要与常量比较时，如果不使用这些指令，软件需要先将该常量装入整数寄存器，再执行分支，这可能增大寄存器压力，并可能导致寄存器溢出和重载。
+
+`beqi` 和 `bnei` 指令使用 B 型指令格式。5 位 __cimm__ 字段占用原本用于 __rs2__ 的位。所有 __cimm__ 编码均有效：__cimm__ 对比较所用的 XLEN 位 __comparand__ 进行编码，其中编码模式 0 表示值 -1，编码模式 1 至 31 分别表示值 1 至 31。'''

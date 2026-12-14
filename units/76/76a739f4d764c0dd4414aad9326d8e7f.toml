@@ -1,0 +1,71 @@
+unit_id = "76a739f4d764c0dd4414aad9326d8e7f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The atomic-instruction extension, named `A`, contains
+instructions that atomically read-modify-write memory to support
+synchronization between multiple RISC-V harts running in the same memory
+space. The two forms of atomic instruction provided are
+load-reserved/store-conditional instructions and atomic fetch-and-op
+memory instructions. Both types of atomic instruction support various
+memory consistency orderings including unordered, acquire, release, and
+sequentially consistent semantics. These instructions allow RISC-V to
+support the RCsc memory consistency model. cite:[Gharachorloo90memoryconsistency]
+
+[NOTE]
+====
+After much debate, the language community and architecture community
+appear to have finally settled on release consistency as the standard
+memory consistency model and so the RISC-V atomic support is built
+around this model.
+====
+
+The `A` extension comprises instructions provided by the `Zaamo` and `Zalrsc`
+extensions.
+
+= Specifying Ordering of Atomic Instructions
+
+The base RISC-V ISA has a relaxed memory model, with the `FENCE`
+instruction used to impose additional ordering constraints. The address
+space is divided by the execution environment into memory and I/O
+domains, and the `FENCE` instruction provides options to order accesses to
+one or both of these two address domains.
+
+To provide more efficient support for release consistency cite:[Gharachorloo90memoryconsistency], each atomic
+instruction has two bits, _aq_ and _rl_, used to specify additional
+memory ordering constraints as viewed by other RISC-V harts. The bits
+order accesses to one of the two address domains, memory or I/O,
+depending on which address domain the atomic instruction is accessing.
+No ordering constraint is implied to accesses to the other domain, and a
+FENCE instruction should be used to order across both domains.
+
+If both bits are clear, no additional ordering constraints are imposed
+on the atomic memory operation. If only the _aq_ bit is set, the atomic
+memory operation is treated as an _acquire_ access, i.e., no following
+memory operations on this RISC-V hart can be observed to take place
+before the acquire memory operation. If only the _rl_ bit is set, the
+atomic memory operation is treated as a _release_ access, i.e., the
+release memory operation cannot be observed to take place before any
+earlier memory operations on this RISC-V hart. If both the _aq_ and _rl_
+bits are set, the atomic memory operation is _sequentially consistent_
+and cannot be observed to happen before any earlier memory operations or
+after any later memory operations in the same RISC-V hart and to the
+same address domain.'''
+zh = '''
+名为 `A` 的原子指令扩展包含以原子方式对内存执行读-改-写的指令，用于支持在同一内存空间中运行的多个 RISC-V 硬件线程之间的同步。提供的两类原子指令为加载保留/条件存储指令和原子取数并操作内存指令。这两类原子指令均支持多种内存一致性排序，包括无序、获取、释放和顺序一致语义。这些指令使 RISC-V 能支持 RCsc 内存一致性模型。cite:[Gharachorloo90memoryconsistency]
+
+[NOTE]
+====
+经过大量争论，语言社区和体系结构社区似乎最终已将释放一致性确定为标准内存一致性模型，因此 RISC-V 的原子支持围绕该模型构建。
+====
+
+`A` 扩展由 `Zaamo` 和 `Zalrsc` 扩展提供的指令组成。
+
+= 指定原子指令的排序
+
+基础 RISC-V ISA 采用宽松内存模型，使用 `FENCE` 指令施加额外的排序约束。执行环境将地址空间划分为内存和 I/O 域，`FENCE` 指令提供选项，用于对这两个地址域之一或两者的访问进行排序。
+
+为了更高效地支持释放一致性 cite:[Gharachorloo90memoryconsistency]，每条原子指令都有 _aq_ 和 _rl_ 两个位，用于指定其他 RISC-V 硬件线程所见的额外内存排序约束。这两个位对内存或 I/O 这两个地址域之一的访问进行排序，具体取决于原子指令所访问的地址域。对另一个域的访问不隐含排序约束；若需对两个域的访问进行排序，宜使用 FENCE 指令。
+
+若两个位均清零，则不对该原子内存操作施加额外的排序约束。若仅 _aq_ 位置位，则该原子内存操作视为__获取__访问，即不能观察到该 RISC-V 硬件线程的后续内存操作发生在获取内存操作之前。若仅 _rl_ 位置位，则该原子内存操作视为__释放__访问，即不能观察到释放内存操作发生在该 RISC-V 硬件线程的任何先前内存操作之前。若 _aq_ 和 _rl_ 位均置位，则该原子内存操作具有__顺序一致性__，且不能观察到其发生在同一 RISC-V 硬件线程上且访问同一地址域的任何先前内存操作之前，或任何后续内存操作之后。'''

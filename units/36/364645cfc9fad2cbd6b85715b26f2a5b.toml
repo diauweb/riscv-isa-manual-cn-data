@@ -1,0 +1,15 @@
+unit_id = "364645cfc9fad2cbd6b85715b26f2a5b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register must be implemented if `hcontext` is implemented, and is optional otherwise.
+It is only accessible in M-mode and Debug mode.
+
+`hcontext` is primarily useful to set triggers on hypervisor systems that only fire when a
+given VM is executing. It is also useful in systems where M-Mode implements something like
+a hypervisor directly.'''
+zh = '''
+若实现 `hcontext`，则应实现此寄存器；否则，此寄存器为可选。此寄存器仅可在 M 模式和调试模式下访问。
+
+`hcontext` 主要用于在虚拟机监控器系统中设置仅在指定 VM 运行时触发的触发器。在由 M 模式直接实现类似虚拟机监控器功能的系统中，该寄存器也很有用。'''

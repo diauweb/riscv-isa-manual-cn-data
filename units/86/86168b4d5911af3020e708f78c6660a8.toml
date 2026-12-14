@@ -1,0 +1,8 @@
+unit_id = "86168b4d5911af3020e708f78c6660a8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When 1, indicates the system bus manager is busy. (Whether the system bus itself is busy is related, but not the same thing.) This bit goes high immediately when a read or write is requested for any reason, and does not go low until the access is fully completed. Writes to {dm-sbcs} while {sbcs-sbbusy} is high result in undefined behavior. A debugger must not write to {dm-sbcs} until it reads {sbcs-sbbusy} as 0.'''
+zh = '''
+为 1 时，表示系统总线管理器忙。（系统总线本身是否忙与此相关，但二者并不相同。）无论因何原因请求读取或写入，此位都会立即变高，直到访问完全完成后才变低。{sbcs-sbbusy} 为高时写入 {dm-sbcs} 会导致未定义行为。在读取到 {sbcs-sbbusy} 为 0 之前，调试器不得写入 {dm-sbcs}。'''

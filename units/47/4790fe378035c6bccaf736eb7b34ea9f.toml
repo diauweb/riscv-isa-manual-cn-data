@@ -1,0 +1,12 @@
+unit_id = "4790fe378035c6bccaf736eb7b34ea9f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Invalidates any address-translation cache entries that a subsequent
+implicit memory access to guest physical memory may use. The instruction
+applies to any guest physical addresses within the range specified by
+`xs1` and `xs2`, for all address spaces if `xs2`=0, or for the address
+space identified by the VMID in `xs2` otherwise.'''
+zh = '''
+使后续对客户机物理内存的隐式访存可能使用的所有地址转换缓存项无效。该指令作用于 `xs1` 和 `xs2` 所指定范围内的任意客户机物理地址；若 `xs2`=0，则作用于所有地址空间，否则作用于由 `xs2` 中 VMID 标识的地址空间。'''

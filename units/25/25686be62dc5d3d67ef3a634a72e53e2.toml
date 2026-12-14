@@ -1,0 +1,48 @@
+unit_id = "25686be62dc5d3d67ef3a634a72e53e2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fclass.h` instruction examines the half-precision value in floating-point register _fs1_ and writes to integer register _xd_
+a 10-bit mask that indicates the class of the floating-point number.
+
+The format of the mask is described in the table below. The corresponding bit in _xd_ will be set if the property
+is true and clear otherwise. All other bits in _xd_ are cleared. Note that exactly one bit in _xd_ will be set.
+`fclass.h` does not set the floating-point exception flags.
+
+.Format of result of `fclass` instruction.
+[%autowidth,float="center",align="center",cols="^,<",options="header",]
+|===
+|_xd_ bit |Meaning
+|0 |_fs1_ is latexmath:[$-\infty$].
+|1 |_fs1_ is a negative normal number.
+|2 |_fs1_ is a negative subnormal number.
+|3 |_fs1_ is latexmath:[$-0$].
+|4 |_fs1_ is latexmath:[$+0$].
+|5 |_fs1_ is a positive subnormal number.
+|6 |_fs1_ is a positive normal number.
+|7 |_fs1_ is latexmath:[$+\infty$].
+|8 |_fs1_ is a signaling NaN.
+|9 |_fs1_ is a quiet NaN.
+|==='''
+zh = '''
+`fclass.h` 指令检查浮点寄存器 _fs1_ 中的半精度值，并向整数寄存器 _xd_ 写入一个 10 位掩码，用于指示该浮点数的类别。
+
+掩码的格式见下表。若属性为真，则 _xd_ 中的相应位置位，否则清零。_xd_ 中的其余所有位均清零。注意，_xd_ 中恰好只有 1 位置位。
+`fclass.h` 不设置浮点异常标志。
+
+.`fclass` 指令结果的格式
+[%autowidth,float="center",align="center",cols="^,<",options="header",]
+|===
+|_xd_ 位 |含义
+|0 |_fs1_ 为 latexmath:[$-\infty$]。
+|1 |_fs1_ 为负规格化数。
+|2 |_fs1_ 为负非规格化数。
+|3 |_fs1_ 为 latexmath:[$-0$]。
+|4 |_fs1_ 为 latexmath:[$+0$]。
+|5 |_fs1_ 为正非规格化数。
+|6 |_fs1_ 为正规格化数。
+|7 |_fs1_ 为 latexmath:[$+\infty$]。
+|8 |_fs1_ 为信号 NaN。
+|9 |_fs1_ 为静默 NaN。
+|==='''

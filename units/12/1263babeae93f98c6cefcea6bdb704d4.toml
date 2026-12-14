@@ -1,0 +1,8 @@
+unit_id = "1263babeae93f98c6cefcea6bdb704d4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A hart in a critical error state enters Debug Mode instead of asserting the critical-error signal to the platform. Upon such entry into Debug Mode, the cause field is set to 7, and the extcause field is set to 0, indicating a critical error triggered the Debug Mode entry. This cause has the highest priority among all reasons for entering Debug Mode. Resuming from Debug Mode following an entry from the critical error state returns the hart to the critical error state.'''
+zh = '''
+处于严重错误状态的硬件线程进入调试模式，而不将发往平台的严重错误信号置有效。此次进入调试模式时，cause 字段置为 7，extcause 字段置为 0，表示由严重错误触发进入调试模式。该原因在进入调试模式的所有原因中优先级最高。从严重错误状态进入调试模式后再恢复运行，硬件线程将返回严重错误状态。'''

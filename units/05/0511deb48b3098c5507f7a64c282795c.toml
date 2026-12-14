@@ -1,0 +1,10 @@
+unit_id = "0511deb48b3098c5507f7a64c282795c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When both `scounteren.IR` and `mcounteren.IR` are set, the `instret` CSR (an alias of memory-mapped `minstret`) is accessible to U-mode
+{% if extensions.H %}(delegation to VS/VU mode is further handled by `hcounteren.IR`){% endif %}.'''
+zh = '''
+当 `scounteren.IR` 和 `mcounteren.IR` 均置位时，U 模式可访问 `instret` CSR（内存映射的 `minstret` 的别名）
+{% if extensions.H %}（对 VS/VU 模式的委托进一步由 `hcounteren.IR` 控制）{% endif %}。'''

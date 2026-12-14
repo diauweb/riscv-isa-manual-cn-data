@@ -1,0 +1,30 @@
+unit_id = "aa6db871386913934007e9ce3ec3db95"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+0 (none):: There is no trigger at this `tselect`.
+1 (legacy):: The trigger is a legacy SiFive address match trigger. These should not be implemented and aren’t further documented here.
+2 (mcontrol):: The trigger is an address/data match trigger. The remaining bits in this register act as described in `mcontrol`.
+3 (icount):: The trigger is an instruction count trigger. The remaining bits in this register act as described in `icount`.
+4 (itrigger):: The trigger is an interrupt trigger. The remaining bits in this register act as described in `itrigger`.
+5 (etrigger):: The trigger is an exception trigger. The remaining bits in this register act as described in `etrigger`.
+6 (mcontrol6):: The trigger is an address/data match trigger. The remaining bits in this register act as described in `mcontrol6`. This is similar to a type 2 trigger, but provides additional functionality and should be used instead of type 2 in newer implementations.
+7 (tmexttrigger):: The trigger is a trigger source external to the TM. The remaining bits in this register act as described in `tmexttrigger`.
+12—14 (custom):: These trigger types are available for non-standard use.
+15 (disabled):: This trigger is disabled. In this state, `tdata2` and `tdata3` can be written with any value that is supported for any of the types this trigger implements. The remaining bits in this register, except for `DMODE`, are ignored.
+
+Other values are reserved for future use.'''
+zh = '''
+0 (none):: 此 `tselect` 处不存在触发器。
+1 (legacy):: 该触发器是 SiFive 旧式地址匹配触发器。不应实现此类触发器，本文不再对其作进一步说明。
+2 (mcontrol):: 该触发器是地址/数据匹配触发器。此寄存器其余位的行为如 `mcontrol` 中所述。
+3 (icount):: 该触发器是指令计数触发器。此寄存器其余位的行为如 `icount` 中所述。
+4 (itrigger):: 该触发器是中断触发器。此寄存器其余位的行为如 `itrigger` 中所述。
+5 (etrigger):: 该触发器是异常触发器。此寄存器其余位的行为如 `etrigger` 中所述。
+6 (mcontrol6):: 该触发器是地址/数据匹配触发器。此寄存器其余位的行为如 `mcontrol6` 中所述。该类型与类型 2 的触发器类似，但提供额外功能，新实现宜使用此类型代替类型 2。
+7 (tmexttrigger):: 该触发器是 TM 外部的触发源。此寄存器其余位的行为如 `tmexttrigger` 中所述。
+12—14 (custom):: 这些触发器类型可用于非标准用途。
+15 (disabled):: 此触发器已禁用。在此状态下，可向 `tdata2` 和 `tdata3` 写入此触发器所实现的任一类型支持的任意值。硬件忽略此寄存器中除 `DMODE` 外的其余位。
+
+其他值保留供未来使用。'''

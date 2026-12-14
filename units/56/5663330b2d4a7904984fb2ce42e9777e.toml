@@ -1,0 +1,18 @@
+unit_id = "5663330b2d4a7904984fb2ce42e9777e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The vsstatus register tracks and controls the hart's current operating state.
+
+It is VS-mode's version of `sstatus`, and substitutes for it when in VS-mode
+(_i.e._, in VS-mode CSR address 0x100 is `vsstatus`, not `sstatus`).
+
+Unlike the relationship between `sstatus` and `mstatus`, none of the bits in `vsstatus` are
+aliases of another field.'''
+zh = '''
+vsstatus 寄存器跟踪并控制硬件线程的当前运行状态。
+
+它是 `sstatus` 在 VS 模式中的对应寄存器，并在 VS 模式中替代 `sstatus`（__即__，在 VS 模式中，CSR 地址 0x100 对应 `vsstatus`，而非 `sstatus`）。
+
+与 `sstatus` 和 `mstatus` 之间的关系不同，`vsstatus` 中没有任何位是其他字段的别名。'''

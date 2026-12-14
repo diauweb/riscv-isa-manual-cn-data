@@ -1,0 +1,10 @@
+unit_id = "1e75ba11c695e7e6f7a5cab1ed608917"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+C.BNEZ performs conditional control transfers. The offset is sign-extended and added to the pc to form the branch target address. It can therefore target a &pm;256 B range. C.BNEZ takes the branch if the value in register xs1' is NOT zero.
+It expands to `bne` `xs1, x0, offset`.'''
+zh = '''
+C.BNEZ 执行条件控制转移。偏移量经符号扩展后与 pc 相加，形成分支目标地址。因此，其分支目标可位于 &pm;256 B 范围内。若寄存器 xs1' 中的值不为零，C.BNEZ 则进行分支。
+它扩展为 `bne` `xs1, x0, offset`。'''

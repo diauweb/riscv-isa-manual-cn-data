@@ -1,0 +1,21 @@
+unit_id = "dc7bf59c61967cb1810ae7d3d186dc64"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The vsie register is a VSXLEN-bit read/write register that is VS-mode’s version of
+supervisor CSR sie. When V=1, vsie substitutes for the usual sie, so instructions that
+normally read or modify sie actually access vsie instead. However, interrupts directed to
+HS-level continue to be indicated in the HS-level sip register, not in vsip, when V=1.
+
+When bit 13 of hideleg is zero, vsie.LCOFIE is read-only zero. Else, vsie.LCOFIE is an alias of sie.LCOFIE.
+When bit 10 of hideleg is zero, vsie.SEIE is read-only zero. Else, vsie.SEIE is an alias of hie.VSEIE.
+When bit 6 of hideleg is zero, vsie.STIE is read-only zero. Else, vsie.STIE is an alias of hie.VSTIE.
+When bit 2 of hideleg is zero, vsie.SSIE is read-only zero. Else, vsie.SSIE is an alias of hie.VSSIE.'''
+zh = '''
+vsie 寄存器是一个 VSXLEN 位读写寄存器，是监管 CSR sie 在 VS 模式中的对应寄存器。V=1 时，vsie 替代通常的 sie，因此通常读取或修改 sie 的指令实际上会访问 vsie。但是，V=1 时，发往 HS 级的中断仍在 HS 级 sip 寄存器中指示，而不是在 vsip 中。
+
+当 hideleg 的第 13 位为 0 时，vsie.LCOFIE 为只读零。否则，vsie.LCOFIE 是 sie.LCOFIE 的别名。
+当 hideleg 的第 10 位为 0 时，vsie.SEIE 为只读零。否则，vsie.SEIE 是 hie.VSEIE 的别名。
+当 hideleg 的第 6 位为 0 时，vsie.STIE 为只读零。否则，vsie.STIE 是 hie.VSTIE 的别名。
+当 hideleg 的第 2 位为 0 时，vsie.SSIE 为只读零。否则，vsie.SSIE 是 hie.VSSIE 的别名。'''

@@ -1,0 +1,14 @@
+unit_id = "4e9a0b12280b6fc924c8dabf3e1e2212"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Copies the first element of the source vector register vs2 to the
+destination integer register xd, sign-extending to XLEN bits if SEW < XLEN.
+
+This is a scalar read instruction that always reads element 0 of vs2,
+regardless of vstart. The vstart CSR is reset to 0 after execution.'''
+zh = '''
+将源向量寄存器 `vs2` 的第一个元素复制到目标整数寄存器 `xd`；若 `SEW` 小于 `XLEN`，则将其符号扩展至 `XLEN` 位。
+
+这是标量读取指令，无论 `vstart` 为何值，始终读取 `vs2` 的元素 0。执行后，`vstart` CSR 复位为 0。'''

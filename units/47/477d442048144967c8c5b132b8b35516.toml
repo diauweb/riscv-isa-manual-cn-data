@@ -1,0 +1,35 @@
+unit_id = "477d442048144967c8c5b132b8b35516"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Sspmp extension defines a Supervisor-level Physical Memory Protection (SPMP)
+mechanism that allows S-mode software to configure memory protection regions.
+
+SPMP entries are accessed indirectly via the Sscsrind/Smcsrind extension.
+The siselect CSR selects the SPMP entry (0x100-0x13F), and sireg/sireg2 access
+the corresponding spmpaddr/spmpcfg values.
+
+SPMP provides memory protection for S-mode and U-mode accesses when satp.MODE
+is Bare. It does not apply when virtual memory translation is active.
+
+Key behaviors:
+
+* SPMP entries are delegated from PMP entries via the mpmpdeleg CSR.
+* Each SPMP entry has address (spmpaddr) and configuration (spmpcfg) registers
+* spmpcfg includes R, W, X permissions, address matching mode (A), lock bit (L),
+  U-mode bit (U), and SHARED bit
+* Out-of-bounds siselect values read as 0 and writes are ignored'''
+zh = '''
+Sspmp 扩展定义了一种监管级物理内存保护（SPMP）机制，使 S 模式软件能够配置内存保护区域。
+
+SPMP 表项通过 Sscsrind/Smcsrind 扩展间接访问。siselect CSR 选择 SPMP 表项（0x100-0x13F），sireg/sireg2 访问相应的 spmpaddr/spmpcfg 值。
+
+当 satp.MODE 为 Bare 时，SPMP 为 S 模式和 U 模式访问提供内存保护。启用虚拟内存地址转换时，SPMP 不适用。
+
+主要行为：
+
+* SPMP 表项由 PMP 表项通过 mpmpdeleg CSR 委派；
+* 每个 SPMP 表项都有地址（spmpaddr）寄存器和配置（spmpcfg）寄存器；
+* spmpcfg 包含 R、W、X 权限、地址匹配模式（A）、锁定位（L）、U 模式位（U）和 SHARED 位；
+* siselect 值越界时，读取结果为 0，并忽略写入。'''

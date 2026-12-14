@@ -1,0 +1,22 @@
+unit_id = "845342caf8ff1944cd389a65c8c4de85"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates when hardware will write to `mstatus.VS`
+
+Values are:
+[separator="!"]
+!===
+h! precise  ! Hardware writes `mstatus.VS` to the Dirty (3) state precisely when V registers are modified
+h! imprecise ! Hardware writes `mstatus.VS` imprecisely. This will result in a call to unpredictable() on any attempt to read `mstatus` or write vector state.
+!==='''
+zh = '''
+指示硬件何时写入 `mstatus.VS`
+
+取值如下：
+[separator="!"]
+!===
+h! precise  ! V 寄存器被修改时，硬件会精确地将 `mstatus.VS` 写为 Dirty（3）状态。
+h! imprecise ! 硬件以非精确方式写入 `mstatus.VS`。这会导致任何读取 `mstatus` 或写入向量状态的尝试都调用 unpredictable()。
+!==='''

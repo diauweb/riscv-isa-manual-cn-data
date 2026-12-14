@@ -1,0 +1,18 @@
+unit_id = "169fc505f92a9f640adbd30bc2676a54"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Whether or not machine-level timer interrupts are implemented.
+
+Possible values:
+
+true::
+  Machine-level timer interrupts are implemented.
+  `mie.MTIE` and `mtimecmp` are writable, and `mideleg.MTI` is writable if `MIDELEG_DELEGATABLE[7]` is true.
+
+false::
+  Machine-level timer interrupts are not implemented.
+  `mie.MTIE` and `mideleg.MTI` are read-only zero. `mtimecmp` is optional and may be read-only zero.'''
+zh = '''
+'''

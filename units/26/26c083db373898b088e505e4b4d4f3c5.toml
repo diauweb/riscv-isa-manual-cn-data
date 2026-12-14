@@ -1,0 +1,32 @@
+unit_id = "26c083db373898b088e505e4b4d4f3c5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Page Based Memory Type Enable*
+
+The PBMTE bit controls whether the Svpbmt extension is available for use in S-mode{% if extensions.H %}and G-stage{% endif %}
+address translation (i.e., for page tables pointed to by satp{% if extensions.H %} or hgatp{% endif %}). When PBMTE=1, Svpbmt is
+available for S-mode {% if extensions.H %} and G-stage {% endif %} address translation. When PBMTE=0, the implementation behaves
+as though Svpbmt were not implemented. If Svpbmt is not implemented, PBMTE is read-only zero.
+
+{%- if extensions.H -%}
+Furthermore, henvcfg.PBMTE is read-only zero if
+menvcfg.PBMTE is zero.
+{%- endif -%}
+
+After changing `menvcfg.PBMTE`, executing an `sfence.vma` instruction with _rs1_=_x0_ and
+_rs2_=_x0_ suffices to synchronize address-translation caches with respect to the altered
+interpretation of page-table entries' PBMT fields.'''
+zh = '''
+**基于页的内存类型使能**
+
+PBMTE 位控制 Svpbmt 扩展是否可用于 S 模式{% if extensions.H %}和 G 阶段{% endif %}
+地址转换（即 satp{% if extensions.H %} 或 hgatp{% endif %} 指向的页表）。PBMTE=1 时，Svpbmt 可用于
+S 模式{% if extensions.H %}和 G 阶段{% endif %}地址转换。PBMTE=0 时，实现的行为视同未实现 Svpbmt。若未实现 Svpbmt，PBMTE 为只读零。
+
+{%- if extensions.H -%}
+此外，若 menvcfg.PBMTE 为零，则 henvcfg.PBMTE 为只读零。
+{%- endif -%}
+
+更改 `menvcfg.PBMTE` 后，执行一条 _rs1_=_x0_ 且 _rs2_=_x0_ 的 `sfence.vma` 指令，足以按页表项 PBMT 字段修改后的解释同步地址转换缓存。'''

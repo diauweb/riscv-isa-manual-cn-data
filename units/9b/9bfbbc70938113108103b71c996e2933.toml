@@ -1,0 +1,26 @@
+unit_id = "9bfbbc70938113108103b71c996e2933"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*VS-mode Previous Interrupt Enable*
+
+Written by hardware in two cases:
+
+* Written with prior value of `vsstatus.SIE` when entering VS-mode from an exception/interrupt.
+* Written with the value 1 when returning from an exception in VS-mode (via the `sret` instruction).
+
+Can also be written by software without immediate side effect.
+
+Other than serving as a record of nested traps as described above, `vsstatus.SPIE` does not affect execution.'''
+zh = '''
+**VS 模式先前中断使能**
+
+硬件在两种情况下写入此字段：
+
+* 因异常或中断进入 VS 模式时，写入 `vsstatus.SIE` 的先前值。
+* 在 VS 模式中从异常返回时（通过 `sret` 指令），写入值 1。
+
+软件也可写入该字段，不会立即产生副作用。
+
+除如上所述用作嵌套陷阱的记录外，`vsstatus.SPIE` 不影响执行。'''

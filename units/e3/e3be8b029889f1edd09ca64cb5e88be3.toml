@@ -1,0 +1,16 @@
+unit_id = "e3be8b029889f1edd09ca64cb5e88be3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The number of implemented bits in the `mtval` CSR.
+This is the CSR that may be written when a trap is taken into M-mode with exception-specific information to
+assist software in handling the trap (e.g., address associated with exception).
+
+Must be greater than or equal to _max_(`PHYS_ADDR_WIDTH`, `VA_SIZE`)'''
+zh = '''
+`mtval` CSR 中已实现的位数。
+发生陷入并进入 M 模式时，可向该 CSR 写入异常特定信息，
+以协助软件处理陷阱（例如与异常相关的地址）。
+
+应大于或等于 _max_(`PHYS_ADDR_WIDTH`, `VA_SIZE`)。'''

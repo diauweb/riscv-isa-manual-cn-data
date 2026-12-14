@@ -1,0 +1,13 @@
+unit_id = "136b10f02f5df50bb852c7dfa9a36f5a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Invalidates any address-translation cache entries that a subsequent
+implicit memory access to guest virtual memory may use. The instruction
+applies to guest virtual addresses within the range specified by `xs1`
+and `xs2`, for all address spaces if `xs2`=0, or for the address space
+identified by the ASID in `xs2` otherwise. Only entries for the current
+virtual machine (as identified by hgatp.VMID) are affected.'''
+zh = '''
+使后续对客户机虚拟内存的隐式访存可能使用的所有地址转换缓存项无效。该指令作用于 `xs1` 和 `xs2` 所指定范围内的客户机虚拟地址；若 `xs2`=0，则作用于所有地址空间，否则作用于由 `xs2` 中 ASID 标识的地址空间。仅影响当前虚拟机（由 hgatp.VMID 标识）的缓存项。'''

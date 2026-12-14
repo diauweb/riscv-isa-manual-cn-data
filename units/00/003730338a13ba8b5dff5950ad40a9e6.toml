@@ -1,0 +1,18 @@
+unit_id = "003730338a13ba8b5dff5950ad40a9e6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This is a new extension name for this feature. While the general
+RISC-V specifications are agnostic to cache block size, selecting a
+common cache block size simplifies the specification and use of the
+following cache-block extensions within the application processor
+profile. Software does not have to query a discovery mechanism and/or
+provide dynamic dispatch to the appropriate code. We choose 64 bytes
+at it is effectively an industry standard. Implementations may use
+longer cache blocks to reduce tag cost provided they use 64-byte
+sub-blocks to remain compatible. Implementations may use shorter cache
+blocks provided they sequence cache operations across the multiple
+cache blocks comprising a 64-byte block to remain compatible.'''
+zh = '''
+这是该功能的新扩展名称。通用 RISC-V 规范不限定缓存块大小，但选择统一的缓存块大小，可简化应用处理器配置集中以下缓存块扩展的规定和使用。软件无须查询发现机制、动态分派到相应代码，或同时执行这两种操作。我们选择 64 字节，因为这实际上已成为行业标准。实现可使用更长的缓存块来降低标签开销，只要采用 64 字节子块，即可保持兼容。实现也可使用较短的缓存块，只要对构成 64 字节块的多个缓存块依次执行缓存操作，即可保持兼容。'''

@@ -1,0 +1,15 @@
+unit_id = "731d07dde59dafa873968484e9845993"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fmadd.q` instruction performs a floating-point multiply-add operation on the values in registers `fs1`, `fs2`, and `fs3`.
+It computes the result as `(fs1 * fs2) + fs3` and writes the result to the destination register `fd`.
+
+The fused multiply-add instructions must set the invalid operation exception flag when the
+multiplicands are latexmath:[$\infty$] and zero, even when the addend is a quiet _NaN_.'''
+zh = '''
+`fmadd.q` 指令对寄存器 `fs1`、`fs2` 和 `fs3` 中的值执行浮点乘加运算。
+按 `(fs1 * fs2) + fs3` 计算结果，并将结果写入目标寄存器 `fd`。
+
+当乘法操作数为 latexmath:[$\infty$] 和 0 时，融合乘加指令应设置无效操作异常标志，即使加数为静默 __NaN__ 也不例外。'''

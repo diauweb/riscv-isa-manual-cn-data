@@ -1,0 +1,24 @@
+unit_id = "74f1cb7035ea9c860864d6605058f20e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*VU-mode XLEN*
+
+Sets the effective XLEN for VU-mode (0 = 32-bit, 1 = 64-bit, 2 = 128-bit).
+
+[when,"VUXLEN == 32"]
+Since the hart only supports VUXLEN==32, this is hardwired to 0.
+
+[when,"VUXLEN == 64"]
+Since the hart only supports VUXLEN==64, this is hardwired to 1.'''
+zh = '''
+**VU 模式 XLEN**
+
+设置 VU 模式的有效 XLEN（0 = 32 位，1 = 64 位，2 = 128 位）。
+
+[when,"VUXLEN == 32"]
+由于硬件线程仅支持 VUXLEN==32，此位硬连线为 0。
+
+[when,"VUXLEN == 64"]
+由于硬件线程仅支持 VUXLEN==64，此位硬连线为 1。'''

@@ -1,0 +1,17 @@
+unit_id = "08e74366a84a5a6fc71b17214c2ae584"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This optional register is an alias for `scontext`. It is only
+accessible in S/HS-mode, M-mode and Debug Mode. It is included
+for backward compatibility with version 0.13.
+
+The encoding of this CSR does not conform to the CSR Address
+Mapping Convention in the Privileged Spec. It is expected that
+new implementations will not support this encoding and that new
+debuggers will not use this CSR if `scontext` is available.'''
+zh = '''
+此可选寄存器是 `scontext` 的别名。此寄存器仅可在 S/HS 模式、M 模式和调试模式下访问。引入此寄存器是为了向后兼容 0.13 版。
+
+此 CSR 的编码不符合特权规范中的 CSR 地址映射约定。预计新实现将不支持此编码；若 `scontext` 可用，预计新调试器将不使用此 CSR。'''

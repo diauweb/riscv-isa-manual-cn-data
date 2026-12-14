@@ -1,0 +1,34 @@
+unit_id = "4ad784e243e7383ad6af2baf0e37401f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Shadow Stack Enable*
+
+If the SSE field is set to 1, the Zicfiss extension is activated in VS-mode. When the SSE
+field is 0, the Zicfiss extension remains inactive in VS-mode, and the following rules apply
+when V=1 :
+
+  - 32-bit Zicfiss instructions will revert to their behavior as defined by Zimop.
+
+  - 16-bit Zicfiss instructions will revert to their behavior as defined by Zcmop.
+
+  - The pte.xwr=010b encoding in VS-stage page tables becomes reserved.
+
+  - The senvcfg.SSE field will read as zero and is read-only.
+
+  - When menvcfg.SSE is one, SSAMOSWAP.W/D raises a virtual-instruction exception.'''
+zh = '''
+*影子栈使能*
+
+若 SSE 字段置为 1，则在 VS 模式中激活 Zicfiss 扩展。当 SSE 字段为 0 时，Zicfiss 扩展在 VS 模式中保持未激活状态，且 V=1 时适用以下规则：
+
+  - 32 位 Zicfiss 指令将恢复为 Zimop 定义的行为。
+
+  - 16 位 Zicfiss 指令将恢复为 Zcmop 定义的行为。
+
+  - VS 阶段页表中的 pte.xwr=010b 编码变为保留编码。
+
+  - senvcfg.SSE 字段将读取为零，且为只读。
+
+  - 当 menvcfg.SSE 为 1 时，SSAMOSWAP.W/D 引发虚拟指令异常。'''

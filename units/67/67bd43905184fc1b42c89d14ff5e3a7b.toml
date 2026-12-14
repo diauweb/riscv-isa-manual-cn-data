@@ -1,0 +1,49 @@
+unit_id = "67bd43905184fc1b42c89d14ff5e3a7b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When all of `scounteren.CY`, `mcounteren.CY`, and `hcounteren.CY` are set,
+the `cycle` CSR (an alias of `mcycle`) is accessible to VU-mode.
+
+When `mcounteren.CY` and `hcounteren.CY` are set,
+the `cycle` CSR (an alias of `mcycle`) is accessible to VS-mode.
+
+When `hcounteren.CY` is clear and `mcounteren.CY` is set, then any access to `cycle` in
+VU-mode or VS-mode causes a VirtualInstruction exception.
+
+Summary:
+
+[separator="!",cols="1,1,1,4,4"]
+!===
+.2+h! [.rotate]#`hcounteren.CY`# .2+h! [.rotate]#`mcounteren.CY`# .2+h! [.rotate]#`scounteren.CY`# 2+^.>! `cycle` access behavior
+.>h! VS-mode .>h! VU-mode
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! allowed              ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! allowed              ! allowed
+!==='''
+zh = '''
+当 `scounteren.CY`、`mcounteren.CY` 和 `hcounteren.CY` 均置位时，
+VU 模式可访问 `cycle` CSR（`mcycle` 的别名）。
+
+当 `mcounteren.CY` 和 `hcounteren.CY` 均置位时，
+VS 模式可访问 `cycle` CSR（`mcycle` 的别名）。
+
+当 `hcounteren.CY` 清零且 `mcounteren.CY` 置位时，在 VU 模式或 VS 模式下对 `cycle` 的任何访问都会引发 VirtualInstruction 异常。
+
+汇总：
+
+[separator="!",cols="1,1,1,4,4"]
+!===
+.2+h! [.rotate]#`hcounteren.CY`# .2+h! [.rotate]#`mcounteren.CY`# .2+h! [.rotate]#`scounteren.CY`# 2+^.>! `cycle` 的访问行为
+.>h! VS 模式 .>h! VU 模式
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! 允许 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 允许 ! 允许
+!==='''

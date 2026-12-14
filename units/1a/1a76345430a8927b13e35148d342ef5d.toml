@@ -1,0 +1,115 @@
+unit_id = "1a76345430a8927b13e35148d342ef5d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zcmp extension is a set of instructions which may be executed as a series of existing 32-bit RISC-V instructions.
+
+This extension reuses some encodings from _c.fsdsp_.  Therefore it is _incompatible_ with <<Zcd>>,
+ which is included when C and D extensions are both present.
+
+NOTE: Zcmp is primarily targeted at embedded class CPUs due to implementation complexity. Additionally, it is not compatible with architecture class profiles.
+
+The Zcmp extension depends on the <<Zca>> extension.
+
+The PUSH/POP assembly syntax uses several variables, the meaning of which are:
+
+* _reg_list_ is a list containing 1 to 13 registers (ra and 0 to 12 s registers)
+** valid values: {ra}, {ra, s0}, {ra, s0-s1}, {ra, s0-s2}, ..., {ra, s0-s8}, {ra, s0-s9}, {ra, s0-s11}
+** note that {ra, s0-s10} is _not_ valid, giving 12 lists not 13 for better encoding
+* _stack_adj_ is the total size of the stack frame.
+** valid values vary with register list length and the specific encoding, see the instruction pages for details.
+
+[%header,cols="^1,^1,4,8"]
+|===
+|RV32
+|RV64
+|Mnemonic
+|Instruction
+
+|yes
+|yes
+|cm.push _{reg_list}, -stack_adj_
+|<<#insns-cm_push>>
+
+|yes
+|yes
+|cm.pop _{reg_list}, stack_adj_
+|<<#insns-cm_pop>>
+
+|yes
+|yes
+|cm.popret _{reg_list}, stack_adj_
+|<<#insns-cm_popret>>
+
+|yes
+|yes
+|cm.popretz _{reg_list}, stack_adj_
+|<<#insns-cm_popretz>>
+
+|yes
+|yes
+|cm.mva01s _rs1', rs2'_
+|<<#insns-cm_mva01s>>
+
+|yes
+|yes
+|cm.mvsa01 _r1s', r2s'_
+|<<#insns-cm_mvsa01>>
+
+|==='''
+zh = '''
+Zcmp 扩展包含一组指令，这些指令可作为一系列现有的 32 位 RISC-V 指令执行。
+
+此扩展复用了 _c.fsdsp_ 的部分编码。因此，它与 <<Zcd>> __不兼容__；同时存在 C 和 D 扩展时会包含 <<Zcd>>。
+
+NOTE: 由于实现复杂，Zcmp 主要面向嵌入式类 CPU。此外，它与架构类配置集不兼容。
+
+Zcmp 扩展依赖于 <<Zca>> 扩展。
+
+PUSH/POP 汇编语法使用了若干变量，其含义如下：
+
+* _reg_list_ 是一个包含 1 至 13 个寄存器的列表（ra 和 0 至 12 个 s 寄存器）
+** 有效值：{ra}、{ra, s0}、{ra, s0-s1}、{ra, s0-s2}、……、{ra, s0-s8}、{ra, s0-s9}、{ra, s0-s11}
+** 注意，{ra, s0-s10} __并非__有效值；为获得更优的编码，列表数为 12 个而非 13 个
+* _stack_adj_ 是栈帧的总大小。
+** 有效值随寄存器列表长度和具体编码而异，详见各指令页。
+
+[%header,cols="^1,^1,4,8"]
+|===
+|RV32
+|RV64
+|助记符
+|指令
+
+|是
+|是
+|cm.push _{reg_list}, -stack_adj_
+|<<#insns-cm_push>>
+
+|是
+|是
+|cm.pop _{reg_list}, stack_adj_
+|<<#insns-cm_pop>>
+
+|是
+|是
+|cm.popret _{reg_list}, stack_adj_
+|<<#insns-cm_popret>>
+
+|是
+|是
+|cm.popretz _{reg_list}, stack_adj_
+|<<#insns-cm_popretz>>
+
+|是
+|是
+|cm.mva01s _rs1', rs2'_
+|<<#insns-cm_mva01s>>
+
+|是
+|是
+|cm.mvsa01 _r1s', r2s'_
+|<<#insns-cm_mvsa01>>
+
+|==='''

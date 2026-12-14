@@ -1,0 +1,19 @@
+unit_id = "bbfc220a1b4c8f529a06f530318c06c2"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Whether or not supervisor-level timer interrupts are implemented.
+If Sstc is implemented, then STI_INTR_IMPL must be true.
+
+Possible values:
+
+true::
+  Supervisor-level timer interrupts are implemented.
+  `mie.STIE` is writable, and `mideleg.STI` is writable if `MIDELEG_DELEGATABLE[5]` is true.
+
+false::
+  Supervisor-level timer interrupts are not implemented.
+  `mie.STIE`, `mip.STIP`, and `mideleg.STI` are read-only zero.'''
+zh = '''
+'''

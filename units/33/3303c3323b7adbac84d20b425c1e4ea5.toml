@@ -1,0 +1,28 @@
+unit_id = "3303c3323b7adbac84d20b425c1e4ea5"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+When `hstatus.VTW` is set, a `wfi` instruction executed in VS-mode raises
+a `Virtual Instruction` exception after waiting an implementation-defined
+amount of time (which can be 0).
+
+When both `hstatus.VTW` and `mstatus.TW` are clear, a `wfi` instruction
+executes in VS-mode without a timeout period.
+
+The `wfi` instruction is also affected by `mstatus.TW`, as shown below:
+
+[separator="!",%autowidth,%footer]
+!===
+.2+! [.rotate]#`mstatus.TW`# .2+! [.rotate]#`hstatus.VTW`# 4+^.>! `wfi` behavior
+h! HS-mode h! U-mode h! VS-mode h! VU-mode
+
+! 0 ! 0 ! Wait ! Trap (I) ! Wait ! Trap (V)
+! 0 ! 1 ! Wait ! Trap (I) ! Trap (V) ! Trap (V)
+! 1 ! - ! Trap (I) ! Trap (I) ! Trap (I) ! Trap (I)
+
+6+! Trap (I) - Trap with `Illegal Instruction` code +
+Trap (V) - Trap with `Virtual Instruction` code
+!==='''
+zh = '''
+'''

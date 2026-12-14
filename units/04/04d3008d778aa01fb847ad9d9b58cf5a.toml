@@ -1,0 +1,47 @@
+unit_id = "04d3008d778aa01fb847ad9d9b58cf5a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Fence of I/O implies Memory*
+
+When `menvcfg.FIOM` is set,
+FENCE instructions ordering I/O regions also implicitly order memory regions when executed
+in any mode less privileged than M-mode.
+
+[separator="!",%autowidth,float="center",align="center",cols="^,<",options="header"]
+!===
+!Instruction bit !Meaning when set
+!PI +
+PO
+!Predecessor device input and memory reads (PR implied) +
+Predecessor device output and memory writes (PW implied)
+!SI +
+SO
+!Successor device input and memory reads (SR implied) +
+Successor device output and memory writes (SW implied)
+!===
+
+Similarly, for modes less privileged than M when FIOM=1, if an atomic
+instruction that accesses a region ordered as device I/O has its _aq_
+and/or _rl_ bit set, then that instruction is ordered as though it
+accesses both device I/O and memory.'''
+zh = '''
+**I/O 排序蕴含内存排序**
+
+`menvcfg.FIOM` 置位时，在特权级低于 M 模式的任何模式中执行的 FENCE 指令，在对 I/O 区域排序的同时，还隐式地对内存区域排序。
+
+[separator="!",%autowidth,float="center",align="center",cols="^,<",options="header"]
+!===
+!指令位 !置位时的含义
+!PI +
+PO
+!前驱设备输入和内存读取（蕴含 PR） +
+前驱设备输出和内存写入（蕴含 PW）
+!SI +
+SO
+!后继设备输入和内存读取（蕴含 SR） +
+后继设备输出和内存写入（蕴含 SW）
+!===
+
+同样，FIOM=1 时，在特权级低于 M 的模式下，若原子指令访问按设备 I/O 排序的区域，且其 _aq_ 位、_rl_ 位或二者置位，则该指令按同时访问设备 I/O 和内存的情况进行排序。'''

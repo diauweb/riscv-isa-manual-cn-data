@@ -1,0 +1,24 @@
+unit_id = "6decd516688d102a88f0419b40af6003"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fcvt.s.wu` instruction converts a 32-bit unsigned integer in integer register `xs1` into
+a floating-point number in floating-point register `fd`.
+
+All floating-point to integer and integer to floating-point conversion instructions round
+according to the `rm` field.
+
+A floating-point register can be initialized to floating-point positive zero using
+`fcvt.s.w rd, x0`, which will never set any exception flags.
+
+All floating-point conversion instructions set the Inexact exception flag if the rounded
+result differs from the operand value and the Invalid exception flag is not set.'''
+zh = '''
+`fcvt.s.wu` 指令将整数寄存器 `xs1` 中的 32 位无符号整数转换为浮点寄存器 `fd` 中的浮点数。
+
+所有浮点数到整数以及整数到浮点数的转换指令均按 `rm` 字段进行舍入。
+
+可使用 `fcvt.s.w rd, x0` 将浮点寄存器初始化为浮点正零，该指令不会将任何异常标志置位。
+
+对于所有浮点转换指令，若舍入结果与操作数值不同，且无效操作异常标志未置位，则将不精确异常标志置位。'''

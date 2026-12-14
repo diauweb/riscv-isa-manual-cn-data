@@ -1,0 +1,14 @@
+unit_id = "7ff943ce86f1b39f0f81ca5fbeb32311"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written to 1 when entering M-mode from an exception/interrupt.
+When returning via an MRET instruction, the bit is written to 0.
+On reset in set to 1, and software should write it to 0 when boot sequence is done.
+When mstatus.MDT=1, direct write by CSR instruction cannot set mstatus.MIE to 1, if not written together.'''
+zh = '''
+因异常或中断进入 M 模式时写入 1。
+通过 MRET 指令返回时，该位写入 0。
+复位时置为 1，软件宜在启动序列完成后将其写为 0。
+mstatus.MDT=1 时，CSR 指令的直接写入不能将 mstatus.MIE 置为 1，除非同时写入。'''

@@ -1,0 +1,18 @@
+unit_id = "448c9ce617e3d6f9e490d8bcd1999b35"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The base machine-level architecture supports only unresumable non-maskable interrupts (UNMIs),
+where the NMI jumps to a handler in machine mode, overwriting the current `mepc` and `mcause`
+register values.
+If the hart had been executing machine-mode code in a trap handler, the previous values in `mepc`
+and `mcause` would not be recoverable and so execution is not generally resumable.
+
+The `Smrnmi` extension adds support for resumable non-maskable interrupts (RNMIs) to RISC-V.
+The extension adds four new CSRs (`mnepc`, `mncause`, `mnstatus`, and `mnscratch`) to hold the
+interrupted state, and one new instruction, `mnret`, to resume from the RNMI handler.'''
+zh = '''
+基础机器级架构仅支持不可恢复不可屏蔽中断（UNMI），此时 NMI 跳转至机器模式下的处理程序，并覆盖 `mepc` 和 `mcause` 寄存器的当前值。若硬件线程此前正在陷阱处理程序中执行机器模式代码，则无法恢复 `mepc` 和 `mcause` 中原有的值，因此通常不能恢复执行。
+
+`Smrnmi` 扩展为 RISC-V 增加了对可恢复不可屏蔽中断（RNMI）的支持。该扩展新增 4 个 CSR（`mnepc`、`mncause`、`mnstatus` 和 `mnscratch`），用于保存被中断的状态，并新增 1 条指令 `mnret`，用于从 RNMI 处理程序恢复执行。'''

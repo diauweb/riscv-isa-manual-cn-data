@@ -1,0 +1,14 @@
+unit_id = "c891316db0daffc63e4151e2907f66dd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `flq` instruction loads a quad-precision floating-point value from memory at address `xs1` + `imm` into floating-point register `fd`.
+It does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+
+`flq` is only guaranteed to execute atomically if the effective address is naturally aligned and XLEN=128.'''
+zh = '''
+`flq` 指令从内存地址 `xs1` + `imm` 处将四倍精度浮点值加载到浮点寄存器 `fd` 中。
+该指令不修改所传输的位；尤其是，保留非规范 NaN 的有效载荷。
+
+仅当有效地址自然对齐且 XLEN=128 时，才保证 `flq` 原子执行。'''

@@ -1,0 +1,28 @@
+unit_id = "aa99d2979aa6c3a2b5624d024c7f393d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This chapter describes the RISC-V supervisor-level architecture, which
+contains a common core that is used with various supervisor-level
+address translation and protection schemes.
+
+[NOTE]
+====
+Supervisor mode is deliberately restricted in terms of interactions with
+underlying physical hardware, such as physical memory and device
+interrupts, to support clean virtualization. In this spirit, certain
+supervisor-level facilities, including requests for timer and
+interprocessor interrupts, are provided by implementation-specific
+mechanisms. In some systems, a supervisor execution environment (SEE)
+provides these facilities in a manner specified by a supervisor binary
+interface (SBI). Other systems supply these facilities directly, through
+some other implementation-defined mechanism.
+===='''
+zh = '''
+本章介绍 RISC-V 监管级体系结构，该体系结构包含一个通用核心，可与各种监管级地址转换和保护机制配合使用。
+
+[NOTE]
+====
+为支持简洁的虚拟化设计，监管模式与底层物理硬件（如物理内存和设备中断）的交互受到有意限制。基于这一理念，某些监管级功能（包括定时器中断和处理器间中断请求）由特定于实现的机制提供。在某些系统中，监管执行环境（SEE）按照监管二进制接口（SBI）规定的方式提供这些功能。其他系统则通过其他某种由实现定义的机制直接提供这些功能。
+===='''

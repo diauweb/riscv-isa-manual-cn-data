@@ -1,0 +1,100 @@
+unit_id = "203b58354776577089ff1b5f434165d8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The PAUSE instruction is a HINT that indicates the current hart's rate
+of instruction retirement should be temporarily reduced or paused. The
+duration of its effect must be bounded and may be zero.
+(((PAUSE, HINT)))
+(((HINT, PAUSE)))
+
+[NOTE]
+====
+Software can use the PAUSE instruction to reduce energy consumption
+while executing spin-wait code sequences. Multithreaded cores might
+temporarily relinquish execution resources to other harts when PAUSE is
+executed. It is recommended that a PAUSE instruction generally be
+included in the code sequence for a spin-wait loop.
+(((PAUSE, energy consumption)))
+
+A future extension might add primitives similar to the x86 MONITOR/MWAIT
+instructions, which provide a more efficient mechanism to wait on writes
+to a specific memory location. However, these instructions would not
+supplant PAUSE. PAUSE is more appropriate when polling for non-memory
+events, when polling for multiple events, or when software does not know
+precisely what events it is polling for.
+
+The duration of a PAUSE instruction's effect may vary significantly
+within and among implementations. In typical implementations this
+duration should be much less than the time to perform a context switch,
+probably more on the rough order of an on-chip cache miss latency or a
+cacheless access to main memory.
+(((PAUSE, duration)))
+
+A series of PAUSE instructions can be used to create a cumulative delay
+loosely proportional to the number of PAUSE instructions. In spin-wait
+loops in portable code, however, only one PAUSE instruction should be
+used before re-evaluating loop conditions, else the hart might stall
+longer than optimal on some implementations, degrading system
+performance.
+====
+
+PAUSE is encoded as a FENCE instruction with _pred_=`W`, _succ_=`0`, _fm_=`0`,
+_rd_=`x0`, and _rs1_=`x0`.
+
+//include::images/wavedrom/zihintpause-hint.edn[]
+//[zihintpause-hint]
+//.Zihintpause fence instructions
+
+[NOTE]
+====
+PAUSE is encoded as a hint within the FENCE opcode because some
+implementations are expected to deliberately stall the PAUSE instruction
+until outstanding memory transactions have completed. Because the
+successor set is null, however, PAUSE does not _mandate_ any particular
+memory ordering--hence, it truly is a HINT.
+(((PAUSE, encoding)))
+
+Like other FENCE instructions, PAUSE cannot be used within LR/SC
+sequences without voiding the forward-progress guarantee.
+(((PAUSE, LR/RC sequences)))
+
+The choice of a predecessor set of W is arbitrary, since the successor
+set is null. Other HINTs similar to PAUSE might be encoded with other
+predecessor sets.
+===='''
+zh = '''
+PAUSE 指令是一条 HINT，表示当前硬件线程应暂时降低指令退休速率或暂停指令退休。其作用的持续时间应有界，且可为零。
+(((PAUSE, HINT)))
+(((HINT, PAUSE)))
+
+[NOTE]
+====
+软件在执行自旋等待代码序列时，可使用 PAUSE 指令降低能耗。多线程核在执行 PAUSE 时，可能会暂时将执行资源让给其他硬件线程。通常建议在自旋等待循环的代码序列中包含一条 PAUSE 指令。
+(((PAUSE, energy consumption)))
+
+未来的扩展可能添加与 x86 MONITOR/MWAIT 指令类似的原语，这类指令提供了一种更高效的机制，用于等待对特定内存位置的写操作。不过，这些指令不会取代 PAUSE。在轮询非内存事件、轮询多个事件，或软件并不确切知道所轮询的是哪些事件时，PAUSE 更为适用。
+
+PAUSE 指令作用的持续时间在同一实现内以及不同实现之间均可能有显著差异。在典型实现中，该持续时间通常远小于执行上下文切换所需的时间，其量级大概更接近片上缓存缺失延迟或不使用缓存访问主存的延迟。
+(((PAUSE, duration)))
+
+一系列 PAUSE 指令可用于产生累积延迟，该延迟与 PAUSE 指令的数量大致成正比。但在可移植代码的自旋等待循环中，通常在重新评估循环条件前只使用一条 PAUSE 指令，否则在某些实现上，硬件线程的停顿时间可能超过最佳时长，从而降低系统性能。
+====
+
+PAUSE 编码为一条 FENCE 指令，其中 _pred_=`W`、_succ_=`0`、_fm_=`0`、_rd_=`x0`，且 _rs1_=`x0`。
+
+//include::images/wavedrom/zihintpause-hint.edn[]
+//[zihintpause-hint]
+//.Zihintpause fence instructions
+
+[NOTE]
+====
+PAUSE 在 FENCE 操作码中编码为提示，因为预计某些实现会有意使 PAUSE 指令停顿，直至所有未完成的内存事务完成。不过，由于后继集为空，PAUSE 并不__强制规定__任何特定的内存排序——因此，它确实是一条 HINT。
+(((PAUSE, encoding)))
+
+与其他 FENCE 指令一样，PAUSE 不能用在 LR/SC 序列中，否则前向进展保证将失效。
+(((PAUSE, LR/RC sequences)))
+
+由于后继集为空，前驱集选择 W 是任意的。其他与 PAUSE 类似的 HINT 可能采用其他前驱集编码。
+===='''

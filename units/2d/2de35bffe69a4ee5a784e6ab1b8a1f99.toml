@@ -1,0 +1,30 @@
+unit_id = "2de35bffe69a4ee5a784e6ab1b8a1f99"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upon entry into Debug Mode, {dcsr-v} and {dcsr-prv} are updated with the privilege level the hart was previously in, and {dcsr-cause} is updated with the reason for Debug Mode entry. Other than these fields and {dcsr-nmip}, the other fields of {csr-dcsr} are only writable by the external debugger. &lt;&lt;tab:dcsrcausepriority&gt;&gt; shows the priorities of reasons for entering Debug Mode. Implementations should implement priorities as shown in the table. For compatibility with old versions of this spec, resethaltreq and haltreq are allowed to be at different positions than shown as long as: . resethaltreq is higher priority than haltreq . the relative order of the other four causes is maintained [[tab:dcsrcausepriority]] .Priority of reasons for entering Debug Mode from highest to lowest. [%autowidth,align="center",float="center",cols="^,^",options="header"] |=== | {dcsr-cause} encoding | Cause | 5 | resethaltreq | 6 | halt group | 3 | haltreq | 2 | trigger (See &lt;&lt;tab:priority&gt;&gt; for detailed priority) | 1 | ebreak | 4 | step |=== [NOTE] ==== Note that mcontrol/mcontrol6 triggers which fire after the instruction which hit the trigger are considered to be high priority causes on the subsequent instruction. Therefore, an execute trigger with timing=after on an ebreak instruction is lower priority than the ebreak itself because the trigger will fire after the ebreak instruction. For the same reason, if a single instruction is stepped with both icount and {dcsr-step} then the {dcsr-step} has priority. See &lt;&lt;tab:priority&gt;&gt; for the relative priorities of triggers with respect to the ebreak instruction. Most multi-hart implementations will probably hardwire {dcsr-stoptime} to 0, as the implementation can get complicated and the benefit is small. ===='''
+zh = '''
+进入调试模式时，{dcsr-v} 和 {dcsr-prv} 更新为硬件线程原先所处的特权级，{dcsr-cause} 更新为进入调试模式的原因。除这些字段和 {dcsr-nmip} 外，{csr-dcsr} 的其他字段只能由外部调试器写入。<<tab:dcsrcausepriority>> 列出了进入调试模式各项原因的优先级。实现宜采用表中所示的优先级。为兼容本规范的旧版本，只要满足下列条件，resethaltreq 和 haltreq 可处于与表中所示不同的位置：
+. resethaltreq 的优先级高于 haltreq
+. 其余 4 种原因的相对顺序保持不变
+
+[[tab:dcsrcausepriority]]
+.进入调试模式各项原因的优先级（从高到低）
+[%autowidth,align="center",float="center",cols="^,^",options="header"]
+|===
+| {dcsr-cause} 编码 | 原因
+| 5 | resethaltreq
+| 6 | 暂停组
+| 3 | haltreq
+| 2 | 触发器（详细优先级见 <<tab:priority>>）
+| 1 | ebreak
+| 4 | 单步执行
+|===
+
+[NOTE]
+====
+若 mcontrol/mcontrol6 触发器在与其匹配的指令之后才触发，则将其视为后续指令上的高优先级原因。因此，ebreak 指令上 timing=after 的执行触发器，其优先级低于 ebreak 本身，因为该触发器会在 ebreak 指令之后触发。同理，若同时使用 icount 和 {dcsr-step} 对一条指令进行单步执行，则 {dcsr-step} 优先。触发器相对于 ebreak 指令的优先级见 <<tab:priority>>。
+
+大多数多硬件线程实现很可能会将 {dcsr-stoptime} 硬连线为 0，因为实现可能变得复杂，而收益很小。
+===='''

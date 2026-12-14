@@ -1,0 +1,13 @@
+unit_id = "3a40844f435fb0624b78d8bb6cb0fc33"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+0 (interrupts disabled):: Interrupts (including NMI) are disabled during single stepping with step set.
+This value should be supported.
+1 (interrupts enabled):: Interrupts (including NMI) are enabled during single stepping with step set.
+Implementations may hard wire this bit to 0. In that case interrupt behavior can be emulated by the
+debugger. The debugger must not change the value of this bit while the hart is running.'''
+zh = '''
+0（禁用中断）:: step 置位时，单步执行期间禁用中断（包括 NMI）。宜支持此值。
+1（使能中断）:: step 置位时，单步执行期间使能中断（包括 NMI）。实现可将此位硬连线为 0。在这种情况下，调试器能模拟中断行为。硬件线程运行期间，调试器不得更改此位的值。'''

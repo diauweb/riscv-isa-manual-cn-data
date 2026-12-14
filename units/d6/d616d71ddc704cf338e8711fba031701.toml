@@ -1,0 +1,18 @@
+unit_id = "d616d71ddc704cf338e8711fba031701"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Atomically with release ordering:
+
+  * Load the byte at address _xs1_
+  * Write the sign-extended value into _xd_
+  * Unsigned compare the least-significant byte of register _xs2_ to the loaded value, and select the maximum value
+  * Write the maximum to the address in _xs1_'''
+zh = '''
+采用释放顺序，以原子方式执行以下操作：
+
+  * 从 __xs1__ 指定的地址加载字节；
+  * 将符号扩展后的值写入 __xd__；
+  * 对寄存器 __xs2__ 的最低有效字节和加载值进行无符号比较，并选取最大值；
+  * 将最大值写入 __xs1__ 指定的地址。'''

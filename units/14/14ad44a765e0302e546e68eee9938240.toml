@@ -1,0 +1,18 @@
+unit_id = "14ad44a765e0302e546e68eee9938240"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Atomically with acquire and release ordering:
+
+  * Load the halfword at address _xs1_
+  * Write the sign-extended value into _xd_
+  * Signed compare the least-significant halfword of register _xs2_ to the loaded value, and select the minimum value
+  * Write the minimum to the address in _xs1_'''
+zh = '''
+采用获取和释放顺序，以原子方式执行以下操作：
+
+  * 从 __xs1__ 指定的地址加载半字；
+  * 将符号扩展后的值写入 __xd__；
+  * 对寄存器 __xs2__ 的最低有效半字和加载值进行有符号比较，并选取最小值；
+  * 将最小值写入 __xs1__ 指定的地址。'''

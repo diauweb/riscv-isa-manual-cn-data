@@ -1,0 +1,33 @@
+unit_id = "23b56efcbfa0b26593dc301b068b807c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+RVI is the mandatory base ISA for RVA, and is little-endian.
+
+As per the unprivileged architecture specification, the `ecall`
+instruction causes a requested trap to the execution environment.
+
+Misaligned loads and stores might not be supported.
+
+The `fence.tso` instruction is mandatory.
+
+NOTE: The `fence.tso` instruction was incorrectly described as
+optional in the 2019 ratified specifications. However, `fence.tso` is
+encoded within the standard `fence` encoding such that implementations
+must treat it as a simple global fence if they do not natively support
+TSO-ordering optimizations.  As software can always assume without any
+penalty that `fence.tso` is being exploited by a hardware
+implementation, there is no advantage to making the instruction a
+profile option.  Later versions of the unprivileged ISA specifications
+correctly indicate that `fence.tso` is mandatory.'''
+zh = '''
+RVI 是 RVA 强制要求的基础 ISA，采用小端序。
+
+按照非特权架构规范，`ecall` 指令会通过触发陷阱向执行环境发出请求。
+
+可能不支持非对齐加载和存储。
+
+`fence.tso` 指令是强制要求的。
+
+NOTE: 在 2019 年批准的规范中，`fence.tso` 指令被误述为可选项。然而，`fence.tso` 使用标准 `fence` 编码进行编码，因此，实现若本身不支持 TSO 排序优化，就应将其作为简单的全局屏障处理。由于软件始终可以毫无代价地假定硬件实现会利用 `fence.tso`，所以将该指令设为配置集选项没有任何好处。后续版本的非特权 ISA 规范已正确指出，`fence.tso` 是强制要求的。'''

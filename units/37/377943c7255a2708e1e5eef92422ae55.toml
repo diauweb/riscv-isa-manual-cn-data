@@ -1,0 +1,32 @@
+unit_id = "377943c7255a2708e1e5eef92422ae55"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upon entry to debug mode, {csr-dpc} is updated with the virtual address of the next instruction to be executed. The behavior is described in more detail in &lt;&lt;tab:dpc&gt;&gt;. [[tab:dpc]] .Virtual address in DPC. [%autowidth,align="center",float="center",cols="&gt;,^",options="header"] |=== | Cause | Virtual Address in DPC | `ebreak` | Address of the `ebreak` instruction | single step | Address of the instruction that would be executed next if no debugging was going on. Ie. `pc` + 4 for 32-bit instructions that don't change program flow, the destination PC on taken jumps/branches, etc. | trigger module | The address of the next instruction to be executed at the time that debug mode was entered. If the trigger is {csr-mcontrol} and {mcontrol-timing} is 0 or if the trigger is {csr-mcontrol6} and `hit1` is 0, this corresponds to the address of the instruction which caused the trigger to fire. | halt request | Address of the next instruction to be executed at the time that debug mode was entered. |=== Executing the Program Buffer may cause the value of {csr-dpc} to become UNSPECIFIED. If that is the case, it must be possible to read/write {csr-dpc} using an abstract command with {accessregister-postexec} not set. The debugger must attempt to save {csr-dpc} between halting and executing a Program Buffer, and then restore {csr-dpc} before leaving Debug Mode. [NOTE] ==== Allowing {csr-dpc} to become UNSPECIFIED upon Program Buffer execution allows for direct implementations that don't have a separate PC register, and do need to use the PC when executing the Program Buffer. ==== If the Access Register abstract command supports reading {csr-dpc} while the hart is running, then the value read should be the address of a recently executed instruction. If the Access Register abstract command supports writing {csr-dpc} while the hart is running, then the executing program should jump to the written address shortly after the write occurs. The writability of {csr-dpc} follows the same rules as `mepc` as defined in the Privileged Spec. In particular, {csr-dpc} must be able to hold all valid virtual addresses and the writability of the low bits depends on IALIGN. When resuming, the hart's PC is updated to the virtual address stored in {csr-dpc}. A debugger may write {csr-dpc} to change where the hart resumes.'''
+zh = '''
+进入调试模式时，{csr-dpc} 更新为下一条待执行指令的虚拟地址。更详细的行为见 <<tab:dpc>>。
+
+[[tab:dpc]]
+.DPC 中的虚拟地址
+[%autowidth,align="center",float="center",cols=">,^",options="header"]
+|===
+| 原因 | DPC 中的虚拟地址
+| `ebreak` | `ebreak` 指令的地址
+| 单步执行 | 若未进行调试，则为下一条将执行指令的地址。例如，对于不改变程序流的 32 位指令，该地址为 `pc` + 4；对于实际发生跳转的跳转/分支指令，该地址为目标 PC，等等。
+| 触发模块 | 进入调试模式时下一条待执行指令的地址。如果触发器为 {csr-mcontrol} 且 {mcontrol-timing} 为 0，或者触发器为 {csr-mcontrol6} 且 `hit1` 为 0，则此地址为导致该触发器触发的指令地址。
+| 暂停请求 | 进入调试模式时下一条待执行指令的地址。
+|===
+
+执行程序缓冲区可能导致 {csr-dpc} 的值变为 UNSPECIFIED。若发生这种情况，应能使用 {accessregister-postexec} 未置位的抽象命令读写 {csr-dpc}。调试器应在硬件线程暂停后、执行程序缓冲区前尝试保存 {csr-dpc}，并在离开调试模式前恢复 {csr-dpc}。
+
+[NOTE]
+====
+允许在执行程序缓冲区后使 {csr-dpc} 变为 UNSPECIFIED，可支持不带独立 PC 寄存器的直接实现；此类实现执行程序缓冲区时需要使用 PC。
+====
+
+若访问寄存器抽象命令支持在硬件线程运行时读取 {csr-dpc}，则读出的值宜为最近执行的某条指令的地址。若访问寄存器抽象命令支持在硬件线程运行时写入 {csr-dpc}，则正在执行的程序宜在写入发生后不久跳转到所写入的地址。
+
+{csr-dpc} 的可写性遵循特权规范中为 `mepc` 定义的相同规则。具体而言，{csr-dpc} 应能保存所有有效的虚拟地址，低位的可写性取决于 IALIGN。
+
+恢复运行时，硬件线程的 PC 更新为 {csr-dpc} 中存储的虚拟地址。调试器可写入 {csr-dpc}，以更改硬件线程恢复运行的位置。'''

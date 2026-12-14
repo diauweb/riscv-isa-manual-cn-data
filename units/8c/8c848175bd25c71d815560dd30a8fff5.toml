@@ -1,0 +1,14 @@
+unit_id = "8c848175bd25c71d815560dd30a8fff5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a trap is taken and a guest virtual address is written into mtval, GVA is set.
+GVA is written by the implementation whenever a trap is taken into
+HS mode. For any trap (breakpoint, address misaligned, access fault,
+page fault, or guest-page fault) that writes a guest virtual address to
+`stval`, GVA is set to 1. For any other trap into HS-mode,
+GVA is set to 0.'''
+zh = '''
+发生陷入并将客户机虚拟地址写入 mtval 时，GVA 置位。
+每当发生陷阱并进入 HS 模式进行处理时，实现都会写入 GVA。对于任何将客户机虚拟地址写入 `stval` 的陷阱（断点、地址非对齐、访问错误、页错误或客户机页错误），GVA 均置为 1。对于进入 HS 模式处理的其他任何陷阱，GVA 置为 0。'''

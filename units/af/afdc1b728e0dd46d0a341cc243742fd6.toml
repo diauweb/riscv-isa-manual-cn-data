@@ -1,0 +1,24 @@
+unit_id = "afdc1b728e0dd46d0a341cc243742fd6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When MODE=Bare, guest physical addresses are equal to supervisor physical addresses,
+and there is no further memory protection for a guest virtual machine beyond the
+physical memory protection scheme.
+In this case, the remaining fields in hgatp must be set to zeros.
+
+When HSXLEN=32, the only other valid setting for MODE is Sv32x4, which is a
+modification of the usual Sv32 paged virtual-memory scheme, extended to support
+34-bit guest physical addresses.
+When HSXLEN=64, modes Sv39x4, Sv48x4, and Sv57x4 are defined as modifications of the
+Sv39, Sv48, and Sv57 paged virtual-memory schemes.
+
+A write to hgatp with an unsupported MODE value is not ignored as it is for `satp`.
+Instead, the fields of hgatp are WARL in the normal way, when so indicated.'''
+zh = '''
+MODE=Bare 时，客户机物理地址等于监管物理地址，除物理内存保护方案外，客户虚拟机不再有其他内存保护。在这种情况下，hgatp 的其余字段应置为 0。
+
+HSXLEN=32 时，MODE 的唯一其他有效设置为 Sv32x4，它是对通常的 Sv32 分页虚拟内存方案的修改，扩展后支持 34 位客户机物理地址。HSXLEN=64 时，模式 Sv39x4、Sv48x4 和 Sv57x4 分别定义为对 Sv39、Sv48 和 Sv57 分页虚拟内存方案的修改。
+
+向 hgatp 写入不受支持的 MODE 值时，不会像 `satp` 那样忽略该写入。相反，在有相应指示时，hgatp 的各字段按通常方式具有 WARL 属性。'''

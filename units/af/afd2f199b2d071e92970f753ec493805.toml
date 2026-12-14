@@ -1,0 +1,22 @@
+unit_id = "afd2f199b2d071e92970f753ec493805"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Behavior of the `mstateen0.FCSR` bit, which controls access to `fcsr` when
+floating-point instructions operate on `x` registers (Zfinx and related extensions):
+
+  * 'rw': read-write
+  * 'read-only-0': read-only, fixed to 0
+  * 'read-only-1': read-only, fixed to 1
+
+Whenever `misa.F` = 1, `mstateen0.FCSR` is read-only zero, so this parameter
+exists only when Zfinx is implemented.'''
+zh = '''
+`mstateen0.FCSR` 位在浮点指令操作 `x` 寄存器时（Zfinx 及相关扩展）控制对 `fcsr` 的访问，其行为如下：
+
+  * 'rw'：读写
+  * 'read-only-0'：只读，固定为 0
+  * 'read-only-1'：只读，固定为 1
+
+只要 `misa.F` = 1，`mstateen0.FCSR` 就为只读且固定为 0，因此仅当实现 Zfinx 时才存在此参数。'''

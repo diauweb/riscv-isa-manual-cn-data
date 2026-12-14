@@ -1,0 +1,25 @@
+unit_id = "ef17517da3677d57c4057ff042fe61f1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The EBREAK instruction is used by debuggers to cause control to be transferred back to
+a debugging environment. Unless overridden by an external debug environment,
+EBREAK raises a breakpoint exception and performs no other operation.
+
+[NOTE]
+As described in the `C` Standaxd Extension for Compressed Instructions, the `c.ebreak`
+instruction performs the same operation as the EBREAK instruction.
+
+EBREAK causes the receiving privilege mode's epc register to be set to the address of
+the EBREAK instruction itself, not the address of the following instruction.
+As EBREAK causes a synchronous exception, it is not considered to retire,
+and should not increment the `minstret` CSR.'''
+zh = '''
+调试器使用 EBREAK 指令将控制权传回调试环境。除非外部调试环境改写此行为，否则 EBREAK 引发断点异常，不执行任何其他操作。
+
+[NOTE]
+如压缩指令的 `C` 标准扩展所述，`c.ebreak` 指令执行与 EBREAK 指令相同的操作。
+
+EBREAK 将处理该异常的特权模式的 epc 寄存器设置为 EBREAK 指令自身的地址，而不是下一条指令的地址。
+由于 EBREAK 引发同步异常，该指令不视为退休，且不应递增 `minstret` CSR。'''

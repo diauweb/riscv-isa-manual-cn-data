@@ -1,0 +1,25 @@
+unit_id = "aa0628ff8dd4a915ec196682087c85b4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Floating point context status*
+
+When 0, floating point instructions (from F and D extensions) in VS-mode or VU-mode are disabled,
+and cause ILLEGAL INSTRUCTION exceptions.
+Floating point instructions in all modes, including VS-mode and VU-mode,
+are similarly disabled when `mstatus.FS` is clear.
+
+When a floating point register, or the `fcsr` register is written in VS-mode or VU-mode,
+`vsstatus.FS` is written with the value 3.
+
+Values 1 and 2 are valid write values for software, but are not interpreted by hardware
+other than to possibly enable a previously-disabled floating point unit.'''
+zh = '''
+**浮点上下文状态**
+
+为 0 时，禁用 VS 模式或 VU 模式中的浮点指令（来自 F 和 D 扩展），执行这些指令会引发非法指令异常。`mstatus.FS` 清零时，包括 VS 模式和 VU 模式在内的所有模式中的浮点指令也同样被禁用。
+
+在 VS 模式或 VU 模式中写浮点寄存器或 `fcsr` 寄存器时，将 `vsstatus.FS` 写为 3。
+
+1 和 2 是软件可写入的有效值，但硬件除了可能借此启用先前禁用的浮点单元外，不对其作其他解释。'''

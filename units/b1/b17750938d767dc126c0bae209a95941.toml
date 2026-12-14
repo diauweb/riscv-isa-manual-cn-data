@@ -1,0 +1,17 @@
+unit_id = "b17750938d767dc126c0bae209a95941"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[when="COUNTINHIBIT_EN[25] == true"]
+Alias of `mcountinhibit.HPM25` when `mhpmcounter25` is delegated to S-mode
+(`mcounteren.HPM25`=1); otherwise read-only zero.
+
+[when="COUNTINHIBIT_EN[25] == false"]
+Since `mcountinhibit.HPM25` is not writable, this field is read-only zero.'''
+zh = '''
+[when="COUNTINHIBIT_EN[25] == true"]
+当 `mhpmcounter25` 委派给 S 模式（`mcounteren.HPM25`=1）时，该字段为 `mcountinhibit.HPM25` 的别名；否则为只读零。
+
+[when="COUNTINHIBIT_EN[25] == false"]
+由于 `mcountinhibit.HPM25` 不可写，该字段为只读零。'''

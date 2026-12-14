@@ -1,0 +1,23 @@
+unit_id = "95e249109b0733ab641bd46e60396ed8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `Ziccid` extension mandates more stringent requirements for consistency
+between instruction fetches and other memory accesses than those imposed by
+the base ISA.
+
+`Ziccid` guarantees that a hart's instruction fetches appear to occur in
+program order with respect to each other, and that stores eventually become
+visible to all harts' instruction fetches.
+
+[NOTE]
+The primary intent of the `Ziccid` extension is to accelerate JIT compilation
+in multiprocessor systems.'''
+zh = '''
+`Ziccid` 扩展对取指与其他内存访问之间的一致性提出了比基础 ISA 更严格的要求。
+
+`Ziccid` 保证，硬件线程的各次取指彼此之间看似按程序顺序发生，并且存储最终对所有硬件线程的取指可见。
+
+[NOTE]
+`Ziccid` 扩展的主要意图是加速多处理器系统中的 JIT 编译。'''

@@ -1,0 +1,16 @@
+unit_id = "014aeb0755496ddfbc9a608b55780a2d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fminm.q` instruction, defined like `fmin.q`, writes the smaller/minimum of `fs1` and `fs2` to `fd`.
+The value `-0.0` is considered to be less than the value `+0.0`.
+If both inputs are _NaN_s, the result is the canonical _NaN_.
+If either input is _NaN_, the result is the canonical _NaN_.
+Signaling _NaN_ inputs set the invalid operation exception flag, even when the result is not _NaN_.'''
+zh = '''
+`fminm.q` 指令的定义与 `fmin.q` 相同，将 `fs1` 和 `fs2` 中的较小值（即最小值）写入 `fd`。
+认为 `-0.0` 小于 `+0.0`。
+若两个输入均为 __NaN__，则结果为规范 __NaN__。
+若任一输入为 __NaN__，则结果为规范 __NaN__。
+即使结果不是 __NaN__，信号 __NaN__ 输入也会设置无效操作异常标志。'''

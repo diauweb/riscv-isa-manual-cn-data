@@ -1,0 +1,70 @@
+unit_id = "79193de0d703c713f2927d6aedc536d6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Store/AMO Access Fault*
+
+Delegates Store/AMO Access Fault exceptions to (H)S-mode.
+{%- if extensions.H -%}
+Store/AMO Access Fault exceptions may be further delegated to VS-mode if `hedeleg.SAM` is also set.
+{%- endif -%}
+
+Exceptions are never taken into a less-privileged mode, regardless of `medeleg`.
+
+The handling mode is determined as follows:
+
+{%- if extensions.H -%}
+[separator="!",%autowidth, %footer]
+!===
+.2+! [.rotate]#`medeleg.SAF`# .2+! [.rotate]#`hedeleg.SAF`# 4+^.>! Current Mode
+.>h! `M-mode` .>h! `HS-mode` .>h! `VS-mode` .>h! `VU-mode`
+
+! 0 ! 0 ! M ! M  ! M  ! M
+! 0 ! 1 ! M ! M  ! M  ! M
+! 1 ! 0 ! M ! HS ! HS ! HS
+! 1 ! 1 ! M ! HS ! VS ! VS
+!===
+{%- else -%}
+[separator="!",%autowidth, %footer]
+!===
+.2+! [.rotate]#`medeleg.SAF`# 2+^.>! Current Mode
+.>h! `M-mode` .>h! `S-mode`
+
+! 0 ! M ! M
+! 1 ! M ! S
+!===
+{%- endif -%}'''
+zh = '''
+**存储/AMO 访问错误**
+
+将存储/AMO 访问错误异常委托到 (H)S 模式。
+{%- if extensions.H -%}
+若 `hedeleg.SAM` 也已置位，存储/AMO 访问错误异常可进一步委托到 VS 模式。
+{%- endif -%}
+
+无论 `medeleg` 如何，异常都不会交由特权级更低的模式处理。
+
+处理模式确定如下：
+
+{%- if extensions.H -%}
+[separator="!",%autowidth, %footer]
+!===
+.2+! [.rotate]#`medeleg.SAF`# .2+! [.rotate]#`hedeleg.SAF`# 4+^.>! 当前模式
+.>h! `M-mode` .>h! `HS-mode` .>h! `VS-mode` .>h! `VU-mode`
+
+! 0 ! 0 ! M ! M  ! M  ! M
+! 0 ! 1 ! M ! M  ! M  ! M
+! 1 ! 0 ! M ! HS ! HS ! HS
+! 1 ! 1 ! M ! HS ! VS ! VS
+!===
+{%- else -%}
+[separator="!",%autowidth, %footer]
+!===
+.2+! [.rotate]#`medeleg.SAF`# 2+^.>! 当前模式
+.>h! `M-mode` .>h! `S-mode`
+
+! 0 ! M ! M
+! 1 ! M ! S
+!===
+{%- endif -%}'''

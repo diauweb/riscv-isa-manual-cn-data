@@ -1,0 +1,36 @@
+unit_id = "a913b10e071ed19f40b06d4baa2029ea"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Number of implemented PMP entries.
+
+The architecture mandates that the number of implemented PMP registers
+must appear to be 0, 16, or 64, so NUM_PMP_ENTRIES must be one of those values.
+It directly determines which PMP registers exist: `pmpaddr0`-`pmpaddr<N-1>`
+and their corresponding `pmpNcfg` fields are implemented, and the rest are
+not. Accessing an unimplemented PMP register causes an `IllegalInstruction`
+when TRAP_ON_UNIMPLEMENTED_CSR is true.
+
+[NOTE]
+`pmpcfgN` for an odd N never exists when XLEN == 64.
+
+An implemented entry may still be read-only zero (but will never cause an exception).
+The number of entries that are actually usable is given by
+NUM_USABLE_PMP_ENTRIES.'''
+zh = '''
+已实现的 PMP 表项数量。
+
+架构规定，已实现的 PMP 寄存器数量
+应表现为 0、16 或 64，因此 NUM_PMP_ENTRIES 应为其中之一。
+该参数直接决定存在哪些 PMP 寄存器：实现 `pmpaddr0`-`pmpaddr<N-1>`
+及其相应的 `pmpNcfg` 字段，其余寄存器不实现。
+当 TRAP_ON_UNIMPLEMENTED_CSR 为 true 时，访问未实现的 PMP 寄存器
+会引发 `IllegalInstruction` 异常。
+
+[NOTE]
+当 XLEN == 64 时，不存在 N 为奇数的 `pmpcfgN`。
+
+已实现的表项仍可能为只读零（但绝不会引发异常）。
+实际可用的表项数量由
+NUM_USABLE_PMP_ENTRIES 给出。'''

@@ -1,0 +1,34 @@
+unit_id = "1972b5506cbdc94649158a61798b9dd0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*STimecmp Enable*
+
+When set, `stimecmp` is operational in VS-mode if `menvcfg.STCE` is also set.
+
+When `menvcfg.STCE` is zero:
+ * `henvcfg.STCE` reads-as-zero
+ * `vstimecmp` access raises an `IllegalInstruction` exception.
+ * `hip.VSTIP` reverts to its defined behavior as if Sstc is not implemented.
+ * VS-mode timer interrupts will not be generated
+
+When `menvcfg.STCE` is one and `henvcfg.STCE` is zero:
+ * Accessing `stimecmp` in VS-mode or VU-mode (really `vstimecmp`) raises a VirtualInterrupt exception
+ * `hip.VSTIP` reverts to its defined behavior as if Sstc is not implemented.
+ * VS-mode timer interrupts will not be generated'''
+zh = '''
+*STimecmp 使能*
+
+该位置位且 `menvcfg.STCE` 也置位时，`stimecmp` 在 VS 模式中可用。
+
+当 `menvcfg.STCE` 为零时：
+ * `henvcfg.STCE` 读取为零；
+ * 访问 `vstimecmp` 会引发 `IllegalInstruction` 异常；
+ * `hip.VSTIP` 恢复为如同未实现 Sstc 时的既定行为；
+ * 不会生成 VS 模式定时器中断。
+
+当 `menvcfg.STCE` 为 1 且 `henvcfg.STCE` 为 0 时：
+ * 在 VS 模式或 VU 模式中访问 `stimecmp`（实际访问的是 `vstimecmp`）会引发 VirtualInterrupt 异常；
+ * `hip.VSTIP` 恢复为如同未实现 Sstc 时的既定行为；
+ * 不会生成 VS 模式定时器中断。'''

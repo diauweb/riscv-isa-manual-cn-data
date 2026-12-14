@@ -1,0 +1,55 @@
+unit_id = "d015a23466bd7842dc66ac77869fd8e5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zdinx extension provides analogous double-precision floating-point instructions.
+
+The Zdinx extension adds all of the instructions that the D extension adds, except for the transfer
+instructions FLD, FSD, FMV.D.X, FMV.X.D, C.FLD[SP], and C.FSD[SP].
+
+The Zdinx variants of these D-extension instructions have the same semantics,
+except that whenever such an instruction would have accessed an f register,
+it instead accesses the x register with the same number.
+
+= Processing of Wider Values
+Double-precision operands in RV32Zdinx are held in aligned x-register pairs,
+i.e., register numbers must be even.
+Use of misaligned (odd-numbered) registers for double-width floating-point operands is reserved.
+
+Regardless of endianness, the lower-numbered register holds the low-order bits,
+and the higher-numbered register holds the high-order bits:
+e.g., bits 31:0 of a double-precision operand in RV32Zdinx might be held in register x14,
+with bits 63:32 of that operand held in x15.
+
+When a double-width floating-point result is written to x0, the entire write takes no effect:
+e.g., for RV32Zdinx, writing a double-precision result to x0 does not cause x1 to be written.
+
+When x0 is used as a double-width floating-point operand, the entire operand is zero—i.e.,
+x1 is not accessed.
+
+Load-pair and store-pair instructions are contained in a separate extension (see Section Extensions
+for Load/Store pair for RV32).
+In case this is not available, transferring double-precision operands in RV32Zdinx from or to
+memory requires two loads or stores.
+Register moves need only a single FSGNJ.D instruction, however.'''
+zh = '''
+Zdinx 扩展提供了类似的双精度浮点指令。
+
+除传送指令 FLD、FSD、FMV.D.X、FMV.X.D、C.FLD[SP] 和 C.FSD[SP] 外，Zdinx 扩展添加了 D 扩展所添加的全部指令。
+
+这些 D 扩展指令的 Zdinx 变体具有相同的语义，区别在于：每当此类指令原本会访问 f 寄存器时，Zdinx 变体改为访问编号相同的 x 寄存器。
+
+= 较宽值的处理
+RV32Zdinx 中的双精度操作数保存在对齐的 x 寄存器对中，即寄存器编号应为偶数。
+对双倍宽浮点操作数使用非对齐（奇数编号）寄存器的用法保留。
+
+无论字节序如何，编号较小的寄存器保存低位，编号较大的寄存器保存高位：例如，RV32Zdinx 中双精度操作数的 31:0 位可能保存在寄存器 x14 中，而该操作数的 63:32 位保存在 x15 中。
+
+将双倍宽浮点结果写入 x0 时，整个写入操作均不生效：例如，在 RV32Zdinx 中，将双精度结果写入 x0 不会导致写入 x1。
+
+x0 用作双倍宽浮点操作数时，整个操作数均为 0，即不访问 x1。
+
+成对加载和成对存储指令包含在一个独立扩展中（见“RV32 加载/存储对扩展”一节）。
+若此扩展不可用，则在 RV32Zdinx 中，将双精度操作数从内存读出或写入内存需要 2 次加载或存储。
+不过，寄存器间移动只需 1 条 FSGNJ.D 指令。'''

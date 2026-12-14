@@ -1,0 +1,271 @@
+unit_id = "151eb79606cc98bb4f5eeec091e4ec48"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+In Sv39, Sv48, and Sv57, when a PTE has N=1, the PTE represents a
+translation that is part of a range of contiguous virtual-to-physical
+translations with the same values for PTE bits 5-0. Such ranges must be
+of a naturally aligned power-of-2 (NAPOT) granularity larger than the
+base page size.
+
+The Svnapot extension depends on Sv39.
+
+[[ptenapot]]
+.Page table entry encodings when __pte__.N=1
+[%autowidth,float="center",align="center",cols="^,^,<,^",options="header"]
+|===
+|i |_pte_._ppn_[_i_] |Description |_pte_.__napot_bits__
+|0 +
+0 +
+0 +
+0 +
+0 +
+&#8805;1
+|`x xxxx xxx1` +
+`x xxxx xx1x` +
+`x xxxx x1xx` +
+`x xxxx 1000` +
+`x xxxx 0xxx` +
+`x xxxx xxxx`
+|_Reserved_ +
+_Reserved_ +
+_Reserved_ +
+64 KiB contiguous region +
+_Reserved_ +
+_Reserved_
+| - +
+- +
+- +
+4 +
+- +
+-
+|===
+
+NAPOT PTEs behave identically to non-NAPOT PTEs within the
+address-translation algorithm in <<sv32algorithm>>,
+except that:
+
+* If the encoding in _pte_ is valid according to
+<<ptenapot>>, then instead of returning the original
+value of _pte_, implicit reads of a NAPOT PTE return a copy
+of _pte_ in which __pte__.__ppn__[__i__][__pte__.__napot_bits__-1:0] is replaced by
+__vpn__[__i__][__pte__.__napot_bits__-1:0]. If the encoding in _pte_ is reserved according to
+<<ptenapot>>, then a page-fault exception must be raised.
+* Implicit reads of NAPOT page table entries may create
+address-translation cache entries mapping
+_a_ + _j_*PTESIZE to a copy of _pte_ in which _pte_._ppn_[_i_][_pte_.__napot_bits__-1:0]
+is replaced by _vpn[i][pte.napot_bits_-1:0], for any or all _j_ such that
+__j__ >> __napot_bits__ = __vpn__[__i__] >> __napot_bits__, all for the address space identified in _satp_ as loaded by step 1.
+
+[NOTE]
+====
+The motivation for a NAPOT PTE is that it can be cached in a TLB as one
+or more entries representing the contiguous region as if it were a
+single (large) page covered by a single translation. This compaction can
+help relieve TLB pressure in some scenarios. The encoding is designed to
+fit within the pre-existing Sv39, Sv48, and Sv57 PTE formats so as not
+to disrupt existing implementations or designs that choose not to
+implement the scheme. It is also designed so as not to complicate the
+definition of the address-translation algorithm.
+
+The address translation cache abstraction captures the behavior that
+would result from the creation of a single TLB entry covering the entire
+NAPOT region. It is also designed to be consistent with implementations
+that support NAPOT PTEs by splitting the NAPOT region into TLB entries
+covering any smaller power-of-two region sizes. For example, a 64 KiB
+NAPOT PTE might trigger the creation of 16 standard 4 KiB TLB entries,
+all with contents generated from the NAPOT PTE (even if the PTEs for the
+other 4 KiB regions have different contents).
+
+In typical usage scenarios, NAPOT PTEs in the same region will have the
+same attributes, same PPNs, and same values for bits 5-0. RSW remains
+reserved for supervisor software control. It is the responsibility of
+the OS and/or hypervisor to configure the page tables in such a way that
+there are no inconsistencies between NAPOT PTEs and other NAPOT or
+non-NAPOT PTEs that overlap the same address range. If an update needs
+to be made, the OS generally should first mark all of the PTEs invalid,
+then issue SFENCE.VMA instruction(s) covering all 4 KiB regions within
+the range (either via a single SFENCE.VMA with _rs1_=`x0`, or with
+multiple SFENCE.VMA instructions with _rs1_&ne;`x0`), then update the PTE(s), as described in <<sfence.vma>>, unless any inconsistencies are known to be benign. If any inconsistencies do exist, then the effect is the same as when SFENCE.VMA
+is used incorrectly: one of the translations will be chosen, but the
+choice is unpredictable.
+
+If an implementation chooses to use a NAPOT PTE (or cached version
+thereof), it might not consult the PTE directly specified by the
+algorithm in <<sv32algorithm>> at all. Therefore, the D
+and A bits may not be identical across all mappings of the same address
+range even in typical use cases The operating system must query all
+NAPOT aliases of a page to determine whether that page has been accessed
+and/or is dirty. If the OS manually sets the A and/or D bits for a page,
+it is recommended that the OS also set the A and/or D bits for other
+NAPOT aliases as appropriate in order to avoid unnecessary traps.
+
+Just as with normal PTEs, TLBs are permitted to cache NAPOT PTEs whose V
+(Valid) bit is clear.
+
+Depending on need, the NAPOT scheme may be extended to other
+intermediate page sizes and/or to other levels of the page table in the
+future. The encoding is designed to accommodate other NAPOT sizes should
+that need arise. For example:
+
+__
+
+[%autowidth,float="center",align="center",cols="^,^,<,^",options="header"]
+|===
+|i |_pte_._ppn_[_i_] |Description |_pte_.__napot_bits__
+|0 +
+0 +
+0 +
+0 +
+0 +
+... +
+1 +
+1 +
+...
+|`x xxxx xxx1` +
+`x xxxx xx10` +
+`x xxxx x100` +
+`x xxxx 1000` +
+`x xxx1 0000` +
+... +
+`x xxxx xxx1` +
+`x xxxx xx10` +
+...
+|8 KiB contiguous region +
+16 KiB contiguous region +
+32 KiB contiguous region +
+64 KiB contiguous region +
+128 KiB contiguous region +
+... +
+4 MiB contiguous region +
+8 MiB contiguous region +
+...
+| 1 +
+2 +
+3 +
+4 +
+5 +
+... +
+1 +
+2 +
+...
+|===
+
+In such a case, an implementation may or may not support all options.
+The discoverability mechanism for this extension would be extended to
+allow system software to determine which sizes are supported.
+
+Other sizes may remain deliberately excluded, so that PPN bits not being
+used to indicate a valid NAPOT region size (e.g., the least-significant
+bit of _pte_._ppn_[_i_]) may be repurposed for other uses in the
+future.
+
+However, in case finer-grained intermediate page size support proves not
+to be useful, we have chosen to standardize only 64 KiB support as a
+first step.
+===='''
+zh = '''
+在 Sv39、Sv48 和 Sv57 中，当 PTE 的 N=1 时，该 PTE 表示的地址转换属于一段连续的虚拟地址到物理地址转换范围，且该范围内各 PTE 的位 5-0 取值相同。此类范围的粒度必须是大于基本页大小且自然对齐的 2 的幂（NAPOT）。
+
+Svnapot 扩展依赖于 Sv39。
+
+[[ptenapot]]
+.__pte__.N=1 时的页表项编码
+[%autowidth,float="center",align="center",cols="^,^,<,^",options="header"]
+|===
+|i |_pte_._ppn_[_i_] |描述 |_pte_.__napot_bits__
+|0 +
+0 +
+0 +
+0 +
+0 +
+&#8805;1
+|`x xxxx xxx1` +
+`x xxxx xx1x` +
+`x xxxx x1xx` +
+`x xxxx 1000` +
+`x xxxx 0xxx` +
+`x xxxx xxxx`
+|__保留__ +
+__保留__ +
+__保留__ +
+64 KiB 连续区域 +
+__保留__ +
+__保留__
+| - +
+- +
+- +
+4 +
+- +
+-
+|===
+
+在 <<sv32algorithm>> 的地址转换算法中，NAPOT PTE 的行为与非 NAPOT PTE 相同，但存在以下区别：
+
+* 若 _pte_ 中的编码按照 <<ptenapot>> 属于有效编码，则对 NAPOT PTE 的隐式读取不返回 _pte_ 的原值，而返回 _pte_ 的一个副本，其中 __pte__.__ppn__[__i__][__pte__.__napot_bits__-1:0] 已替换为 __vpn__[__i__][__pte__.__napot_bits__-1:0]。若 _pte_ 中的编码按照 <<ptenapot>> 属于保留编码，则应引发页错误异常。
+* 对 NAPOT 页表项的隐式读取可创建地址转换缓存项，将 _a_ + _j_*PTESIZE 映射到 _pte_ 的一个副本，该副本中的 _pte_._ppn_[_i_][_pte_.__napot_bits__-1:0] 已替换为 _vpn[i][pte.napot_bits_-1:0]；这适用于满足 __j__ >> __napot_bits__ = __vpn__[__i__] >> __napot_bits__ 的任意一个或全部 _j_，且所有这些缓存项均对应第 1 步载入的 _satp_ 所标识的地址空间。
+
+[NOTE]
+====
+采用 NAPOT PTE 的动机是，可在 TLB 中将其缓存为一个或多个表项，以此表示该连续区域，就像它是由单个地址转换覆盖的一个（大）页一样。这种压缩在某些场景下有助于缓解 TLB 压力。该编码设计为适配已有的 Sv39、Sv48 和 Sv57 PTE 格式，以免干扰现有实现或选择不实现该方案的设计。其设计还不会使地址转换算法的定义复杂化。
+
+地址转换缓存抽象刻画了创建单个覆盖整个 NAPOT 区域的 TLB 表项时产生的行为。该抽象还旨在与以下实现保持一致：通过将 NAPOT 区域拆分为覆盖任意更小且大小为 2 的幂的区域的 TLB 表项，来支持 NAPOT PTE。例如，一个 64 KiB NAPOT PTE 可能触发创建 16 个标准 4 KiB TLB 表项，其内容均由该 NAPOT PTE 生成（即使其他 4 KiB 区域的 PTE 具有不同内容）。
+
+在典型使用场景中，同一区域的 NAPOT PTE 具有相同的属性、PPN 以及位 5-0 值。RSW 仍保留给监管级软件自行使用。OS、虚拟机监控器或二者负责配置页表，使 NAPOT PTE 与覆盖同一地址范围的其他 NAPOT PTE 或非 NAPOT PTE 之间不存在不一致。若需要更新，除非已知不一致无害，否则 OS 通常需按 <<sfence.vma>> 所述，先将所有 PTE 标记为无效，再发出覆盖该范围内所有 4 KiB 区域的一条或多条 SFENCE.VMA 指令（可使用一条 _rs1_=`x0` 的 SFENCE.VMA，也可使用多条 _rs1_&ne;`x0` 的 SFENCE.VMA 指令），最后更新 PTE。如果确实存在任何不一致，其效果就与错误使用 SFENCE.VMA 时相同：将选用其中一个地址转换，但具体选择不可预测。
+
+若实现选择使用 NAPOT PTE（或其缓存版本），它可能完全不查阅 <<sv32algorithm>> 中算法直接指定的 PTE。因此，即使在典型使用场景中，同一地址范围的各个映射中，D 位和 A 位也未必相同。操作系统必须查询某页的所有 NAPOT 别名，才能确定该页是否已被访问、是否已变脏或二者兼有。若 OS 手动将某页的 A 位、D 位或二者置位，建议 OS 也按需将其他 NAPOT 别名的 A 位、D 位或二者置位，以避免不必要的陷入。
+
+与普通 PTE 一样，TLB 可缓存 V（有效）位已清零的 NAPOT PTE。
+
+视需要，未来可将 NAPOT 方案扩展到其他中间页大小、其他页表层级或二者。该编码的设计可在出现此类需求时容纳其他 NAPOT 大小。例如：
+
+__
+
+[%autowidth,float="center",align="center",cols="^,^,<,^",options="header"]
+|===
+|i |_pte_._ppn_[_i_] |描述 |_pte_.__napot_bits__
+|0 +
+0 +
+0 +
+0 +
+0 +
+... +
+1 +
+1 +
+...
+|`x xxxx xxx1` +
+`x xxxx xx10` +
+`x xxxx x100` +
+`x xxxx 1000` +
+`x xxx1 0000` +
+... +
+`x xxxx xxx1` +
+`x xxxx xx10` +
+...
+|8 KiB 连续区域 +
+16 KiB 连续区域 +
+32 KiB 连续区域 +
+64 KiB 连续区域 +
+128 KiB 连续区域 +
+... +
+4 MiB 连续区域 +
+8 MiB 连续区域 +
+...
+| 1 +
+2 +
+3 +
+4 +
+5 +
+... +
+1 +
+2 +
+...
+|===
+
+在这种情况下，实现未必支持所有选项。此扩展的可发现机制也将相应扩展，使系统软件能确定支持哪些大小。
+
+仍可有意将其他大小排除在外，以便将来将未用于指示有效 NAPOT 区域大小的 PPN 位（例如 _pte_._ppn_[_i_] 的最低有效位）改作其他用途。
+
+不过，为防更细粒度的中间页大小支持最终被证明没有用处，我们选择第一步仅对 64 KiB 支持进行标准化。
+===='''

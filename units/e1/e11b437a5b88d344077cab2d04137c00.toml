@@ -1,0 +1,28 @@
+unit_id = "e11b437a5b88d344077cab2d04137c00"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware when a trap is taken into M-mode.
+
+When set, the last exception was caused by an asynchronous Interrupt.
+
+`mcause.INT` is writable.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+If `mcause` is written with an undefined cause (combination of `mcause.INT` and `mcause.CODE`), an `Illegal Instruction` exception occurs.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+If `mcause` is written with an undefined cause (combination of `mcause.INT` and `mcause.CODE`), neither `mcause.INT` nor `mcause.CODE` are modified.'''
+zh = '''
+发生陷入并进入 M 模式时，由硬件写入。
+
+该位置位时，最近一次异常由异步中断引起。
+
+`mcause.INT` 可写。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+如果使用未定义的原因（`mcause.INT` 和 `mcause.CODE` 的组合）写入 `mcause`，则发生 `Illegal Instruction` 异常。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+如果使用未定义的原因（`mcause.INT` 和 `mcause.CODE` 的组合）写入 `mcause`，则既不修改 `mcause.INT`，也不修改 `mcause.CODE`。'''

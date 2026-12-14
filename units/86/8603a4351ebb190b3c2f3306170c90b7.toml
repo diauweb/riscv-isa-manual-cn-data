@@ -1,0 +1,29 @@
+unit_id = "8603a4351ebb190b3c2f3306170c90b7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware in two cases:
+
+* Written with the prior nominal privilege level when entering M-mode from an exception/interrupt.
+* Written with 0 when executing an `mret` instruction to return from an exception in M-mode.
+
+Can also be written by software without immediate side-effect.
+
+Affects execution in two cases:
+
+* On a return from an exception from M-mode, the machine will
+enter the privilege level stored in MPP before clearing the field.
+* When `mstatus.MPRV` is set, loads and stores behave as if the current privilege level were MPP.'''
+zh = '''
+硬件在两种情况下写入该字段：
+
+* 因异常或中断进入 M 模式时，写入先前的名义特权级。
+* 在 M 模式下执行 `mret` 指令从异常返回时，写入 0。
+
+软件也可写入该字段，而不会立即产生副作用。
+
+该字段在两种情况下影响执行：
+
+* 在 M 模式下从异常返回时，机器将进入 MPP 中保存的特权级，然后清零该字段。
+* `mstatus.MPRV` 置位时，加载和存储的行为视同当前特权级为 MPP。'''

@@ -1,0 +1,14 @@
+unit_id = "8f3b1a8b4b9a5e0e6a8ad1d2d5a3f0a3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Converts a vector of OFP4 E2M1 values in vector register vs2 (EEW=4,
+EMUL=LMUL/2) to a vector of OFP8 E4M3 values in vector register vd
+(EEW=8, EMUL=LMUL), according to mask vm. Defined only for SEW=8,
+altfmt=0, and LMUL >= 1/4. No rounding occurs, and no floating-point
+exception flags are set. This instruction does not access the fcsr
+and is not considered a floating-point instruction for the purposes
+of the floating-point context status (FS) setting.'''
+zh = '''
+根据掩码 vm，将向量寄存器 vs2 中的 OFP4 E2M1 值向量（EEW=4，EMUL=LMUL/2）转换为向量寄存器 vd 中的 OFP8 E4M3 值向量（EEW=8，EMUL=LMUL）。仅在 SEW=8、altfmt=0 且 LMUL >= 1/4 时有定义。不进行舍入，也不置位任何浮点异常标志。该指令不访问 fcsr；就浮点上下文状态（FS）的设置而言，不将其视为浮点指令。'''

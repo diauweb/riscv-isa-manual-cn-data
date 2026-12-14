@@ -1,0 +1,14 @@
+unit_id = "1345ca0e9e058dfca9f1b177a6aaf980"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When true, an implementation prohibits setting `menvcfg.CBIE` == `11` such that all `cbo.inval`
+instructions either trap (when `menvcfg.CBIE` == '00') or flush (when `menvcfg.CBIE` == '01').
+
+When false, an implementation allows a true INVAL operation for `cbo.inval`, and thus supports
+the setting `menvcfg.CBIE` == `11`.'''
+zh = '''
+为 true 时，实现禁止将 `menvcfg.CBIE` 设置为 `11`，因而所有 `cbo.inval` 指令都只能陷入（当 `menvcfg.CBIE` == '00' 时）或执行冲刷（当 `menvcfg.CBIE` == '01' 时）。
+
+为 false 时，实现允许 `cbo.inval` 执行实际的 INVAL 操作，因此支持将 `menvcfg.CBIE` 设置为 `11`。'''

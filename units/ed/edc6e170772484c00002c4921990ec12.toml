@@ -1,0 +1,12 @@
+unit_id = "edc6e170772484c00002c4921990ec12"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The reduction tree structure must be deterministic for a given `vtype`
+and `vl`; as a consequence, implementations need not preserve NaN
+payloads when no elements are active. If no elements are active and the
+scalar input is NaN, implementations may canonicalize it (and raise an
+exception if it is a signaling NaN) or pass it through unchanged.'''
+zh = '''
+对于给定的 `vtype` 和 `vl`，归约树结构应具有确定性；因此，没有活动元素时，实现不必保留 NaN 有效载荷。如果没有活动元素且标量输入为 NaN，实现可将其规范化（如果它是信号 NaN，则触发异常），也可将其原样传递。'''

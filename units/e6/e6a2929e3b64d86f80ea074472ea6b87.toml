@@ -1,0 +1,23 @@
+unit_id = "e6a2929e3b64d86f80ea074472ea6b87"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Rule Locking Bypass.
+
+RLB is a WARL field that provides a mechanism to temporarily modify locked PMP rules.
+When RLB is 1, locked PMP rules may be removed or modified, and locked PMP entries may be edited.
+
+When RLB is 0 and `pmpcfg.L` is 1 in any rule or entry (including disabled entries),
+RLB remains 0 and any further modifications to RLB are ignored until a PMP reset.
+
+Vendors who don't need this functionality may hardwire this field to 0.'''
+zh = '''
+规则锁定绕过。
+
+RLB 为 WARL 字段，提供临时修改已锁定 PMP 规则的机制。
+当 RLB 为 1 时，可删除或修改已锁定的 PMP 规则，也可编辑已锁定的 PMP 表项。
+
+当 RLB 为 0，且任一规则或表项（包括已禁用的表项）中的 `pmpcfg.L` 为 1 时，在 PMP 复位前，RLB 保持为 0，对 RLB 的任何后续修改均会被忽略。
+
+不需要此功能的厂商可将该字段硬连线为 0。'''

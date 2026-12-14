@@ -1,0 +1,23 @@
+unit_id = "702541507ade49261b0caf498fd2a7b8"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Supervisor External Interrupt Pending*
+
+Reports the current pending state of an (H)S-mode external interrupt.
+
+When Supervisor External Interrupts are not delegated to (H)S-mode (_i.e._, `mideleg.SEI` is clear), `sip.SEIP` is read-only 0.
+
+Otherwise, `sip.SEIP` is a read-only view of `mip.SEIP`.
+
+To summarize:
+[separator="!",%autowidth]
+!===
+! `mideleg.SEI` ! `sip.SEIP` behavior
+
+! 0 ! read-only 0
+! 1 ! read-only alias of `mip.SEIP`
+!==='''
+zh = '''
+'''

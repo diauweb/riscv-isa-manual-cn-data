@@ -1,0 +1,21 @@
+unit_id = "2c5a054cc27dafd52078bcbeae6e9561"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*State Dirty*
+
+Read-only bit that summarizes whether any of the
+`vsstatus.FS`, {% if extensions.V %} `vsstatus.VS`, {% endif %} or `vsstatus.XS`
+fields signal the presence of some dirty state
+(_i.e._, any of them hold the value `11`).
+
+This bit is _not_ an alias of `mstatus.SD` since
+it only reflects the state visible to VS-mode
+(_e.g._, `status.FS` does not affect `vsstatus.SD`).'''
+zh = '''
+**脏状态**
+
+该只读位用于汇总 `vsstatus.FS`、{% if extensions.V %} `vsstatus.VS`、{% endif %} 或 `vsstatus.XS` 字段是否指示存在脏状态（__即__，其中任一字段的值为 `11`）。
+
+该位__并非__ `mstatus.SD` 的别名，因为它仅反映 VS 模式可见的状态（__例如__，`status.FS` 不影响 `vsstatus.SD`）。'''

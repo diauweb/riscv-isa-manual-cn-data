@@ -1,0 +1,18 @@
+unit_id = "a28ea806d0c62762758bd1be2fb10538"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+How the hart prevents triggers with action=0 (breakpoint exception) from re-firing
+inside their own handler (Debug spec 1.0, Sdtrig "Native Triggers").
+
+* No_reentrancy_support: no specific support for reentrancy.
+* Use_interrupt_enables: triggers with action=0 do not match or fire in M-mode while
+  mstatus.MIE is 0 (and likewise S/VS-mode with sstatus.SIE / vsstatus.SIE when delegated).
+* Use_tcontrol: tcontrol.mte and tcontrol.mpte are implemented, and medeleg[3] is hard-wired to 0.'''
+zh = '''
+硬件线程如何防止 action=0（断点异常）的触发器在其自身的处理程序中再次触发（调试规范 1.0，Sdtrig“原生触发器”）。
+
+* No_reentrancy_support: 不提供专门的重入支持。
+* Use_interrupt_enables: mstatus.MIE 为 0 时，action=0 的触发器在 M 模式下不匹配，也不触发（发生委托时，S/VS 模式下的 sstatus.SIE / vsstatus.SIE 同理）。
+* Use_tcontrol: 实现 tcontrol.mte 和 tcontrol.mpte，且 medeleg[3] 硬连线为 0。'''

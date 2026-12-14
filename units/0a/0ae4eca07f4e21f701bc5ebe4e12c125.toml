@@ -1,0 +1,30 @@
+unit_id = "0ae4eca07f4e21f701bc5ebe4e12c125"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This bit is part of Smdbltrp and only exists when that extension is implemented.
+0 (disabled):: A hart in a critical error state does not enter
+Debug Mode but instead asserts the critical-error signal to
+the platform.
+1 (enabled):: A hart in a critical error state enters Debug
+Mode instead of asserting the critical-error signal to the
+platform. Upon such entry into Debug Mode, the cause
+field is set to 7, and the extcause field is set to 0, indicating
+a critical error triggered the Debug Mode entry. This cause
+has the highest priority among all reasons for entering
+Debug Mode. Resuming from Debug Mode following an
+entry from the critical error state returns the hart to the
+critical error state.
+
+When cetrig is 1, resuming from Debug Mode following an entry due to a critical
+error will result in an immediate re-entry into Debug Mode due to the critical error.
+The debugger may resume with cetrig set to 0 to allow the platform defined actions on
+critical-error signal to occur. Other possible actions include initiating a hart or platform
+reset using the Debug Module reset control.'''
+zh = '''
+此位属于 Smdbltrp，仅在实现该扩展时存在。
+0（禁用）:: 处于严重错误状态的硬件线程不进入调试模式，而是将发往平台的严重错误信号置有效。
+1（使能）:: 处于严重错误状态的硬件线程进入调试模式，而不将发往平台的严重错误信号置有效。以此方式进入调试模式时，cause 字段设为 7，extcause 字段设为 0，表示严重错误触发了此次调试模式进入。在所有进入调试模式的原因中，此原因优先级最高。若硬件线程从严重错误状态进入调试模式，则恢复运行会使其返回严重错误状态。
+
+cetrig 为 1 时，因严重错误进入调试模式后再恢复运行，将导致硬件线程因该严重错误立即重新进入调试模式。调试器可在恢复运行前将 cetrig 设为 0，使平台能够执行其针对严重错误信号定义的动作。其他可行的动作包括使用调试模块的复位控制来发起硬件线程复位或平台复位。'''

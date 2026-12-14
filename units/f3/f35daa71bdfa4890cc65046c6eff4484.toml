@@ -1,0 +1,19 @@
+unit_id = "f35daa71bdfa4890cc65046c6eff4484"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Virtual machine ID.
+
+The number of VMID bits is determined by parameter VMID_WIDTH.
+VMID_WIDTH may be determined by software by writing one to every bit position in
+the VMID field, then reading back the value in hgatp to see which bit
+positions in the VMID field hold a one.
+The least-significant bits of VMID are implemented first:
+that is, if VMID_WIDTH > 0, VMID[VMID_WIDTH-1:0] is writable.
+The maximal value of VMID_WIDTH, termed VMIDMAX, is 7 for Sv32x4 or
+14 for Sv39x4, Sv48x4, and Sv57x4.'''
+zh = '''
+虚拟机标识符。
+
+VMID 的位数由参数 VMID_WIDTH 确定。软件可通过以下方式确定 VMID_WIDTH：向 VMID 字段的每个位位置写入 1，再读回 hgatp 的值，查看 VMID 字段的哪些位位置为 1。优先实现 VMID 的最低有效位：也就是说，若 VMID_WIDTH > 0，则 VMID[VMID_WIDTH-1:0] 可写。VMID_WIDTH 的最大值称为 VMIDMAX；对于 Sv32x4，该值为 7，对于 Sv39x4、Sv48x4 和 Sv57x4，该值为 14。'''

@@ -1,0 +1,16 @@
+unit_id = "4570cd73bba6070b5483acaff54c9a43"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register provides access to the trigger selected by `tselect`.
+The reset values listed here apply to every underlying trigger.
+
+This register is optional if no triggers are implemented.
+Writing 0 to this register must result in a trigger that is disabled.
+If this trigger supports multiple types, then the hardware should disable it
+by changing type to 15.'''
+zh = '''
+此寄存器用于访问由 `tselect` 选择的触发器。此处列出的复位值适用于每个底层触发器。
+
+若未实现任何触发器，则此寄存器为可选。向此寄存器写入 0 应使相应触发器进入禁用状态。若此触发器支持多种类型，则硬件宜通过将 type 改为 15 来禁用该触发器。'''

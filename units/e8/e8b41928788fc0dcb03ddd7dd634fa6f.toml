@@ -1,0 +1,35 @@
+unit_id = "e8b41928788fc0dcb03ddd7dd634fa6f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `PMLEN` values supported by the `Smmpm` pointer masking facility
+for M-mode, selected via the `PMM` field in `mseccfg`. `PMLEN` is the
+number of high-order bits of an address that are masked.
+
+Options:
+
+  0::
+    PMLEN=0 (pointer masking is disabled)
+  7::
+    PMLEN=XLEN-57 (i.e., PMLEN=7 on RV64)
+  16::
+    PMLEN=XLEN-48 (i.e., PMLEN=16 on RV64)
+
+The current standard only supports these values (`zpm.adoc`, tag
+`norm:pmlen_supported_values`). `PMM`=00 (pointer masking disabled,
+PMLEN=0) is mandatory and always available, so it is mandatory
+here.'''
+zh = '''
+`Smmpm` 指针掩码机制针对 M 模式所支持的 `PMLEN` 值，由 `mseccfg` 中的 `PMM` 字段选择。`PMLEN` 是地址中从最高位开始被屏蔽的位数。
+
+选项：
+
+  0::
+    PMLEN=0（禁用指针掩码）
+  7::
+    PMLEN=XLEN-57（即在 RV64 上 PMLEN=7）
+  16::
+    PMLEN=XLEN-48（即在 RV64 上 PMLEN=16）
+
+当前标准仅支持这些值（`zpm.adoc`，标签 `norm:pmlen_supported_values`）。`PMM`=00（禁用指针掩码，PMLEN=0）为强制项且始终可用，因此此处也为强制项。'''

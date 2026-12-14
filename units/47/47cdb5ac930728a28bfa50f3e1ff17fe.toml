@@ -1,0 +1,17 @@
+unit_id = "47cdb5ac930728a28bfa50f3e1ff17fe"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*STimecmp Enable*
+
+When set, `stimecmp` is operational.
+
+When clear, `stimecmp` access in a mode other than M-mode raises an `Illegal Instruction` trap.
+S-mode timer interrupts will not be generated when clear, and `mip` and `sip` revert to their prior behavior without `Sstc`.'''
+zh = '''
+**stimecmp 使能**
+
+置位时，`stimecmp` 可正常工作。
+
+清零时，在 M 模式以外的模式中访问 `stimecmp` 会引发 `Illegal Instruction` 陷阱。清零时不会生成 S 模式定时器中断，且 `mip` 和 `sip` 恢复为没有 `Sstc` 时的原有行为。'''

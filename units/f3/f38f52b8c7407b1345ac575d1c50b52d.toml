@@ -1,0 +1,33 @@
+unit_id = "f38f52b8c7407b1345ac575d1c50b52d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When the Svvptc extension is implemented, explicit stores by a hart that update
+the Valid bit of leaf and/or non-leaf PTEs from 0 to 1 and are visible to a hart
+will eventually become visible within a bounded timeframe to subsequent implicit
+accesses by that hart to such PTEs.
+
+[NOTE]
+Svvptc relieves an operating system from executing certain memory-management
+instructions, such as `SFENCE.VMA` or `SINVAL.VMA`, which would normally be used
+to synchronize the hart's address-translation caches when a memory-resident PTE
+is changed from Invalid to Valid. Synchronizing the hart's address-translation
+caches with other forms of updates to a memory-resident PTE, including when a
+PTE is changed from Valid to Invalid, requires the use of suitable
+memory-management instructions. Svvptc guarantees that a change to a PTE from
+Invalid to Valid is made visible within a bounded time, thereby making the
+execution of these memory-management instructions redundant. The performance
+benefit of eliding these instructions outweighs the cost of an occasional
+gratuitous additional page fault that may occur.+
+Depending on the microarchitecture, some possible ways to facilitate
+implementation of Svvptc include: not having any address-translation caches, not
+storing Invalid PTEs in the address-translation caches, automatically evicting
+Invalid PTEs using a bounded timer, or making address-translation caches
+coherent with store instructions that modify PTEs.'''
+zh = '''
+实现 Svvptc 扩展后，若硬件线程执行的显式存储操作将叶 PTE、非叶 PTE 或二者的有效位从 0 更新为 1，且这些存储操作对某硬件线程可见，则该硬件线程随后对此类 PTE 的隐式访问最终将在有限时间内看到这些更新。
+
+[NOTE]
+Svvptc 使操作系统无须执行某些内存管理指令，例如 `SFENCE.VMA` 或 `SINVAL.VMA`；当驻留内存的 PTE 从无效变为有效时，通常使用这些指令来同步硬件线程的地址转换缓存。对于驻留内存的 PTE 的其他形式更新，包括 PTE 从有效变为无效的情况，要使硬件线程的地址转换缓存与这些更新同步，需要使用合适的内存管理指令。Svvptc 保证 PTE 从无效变为有效的更改在有限时间内可见，从而使这些内存管理指令的执行成为多余。省略这些指令带来的性能收益，大于偶尔可能出现的无谓额外页错误所产生的代价。+
+根据微架构的不同，有助于实现 Svvptc 的一些可行方法包括：不设置任何地址转换缓存；不在地址转换缓存中存储无效 PTE；使用有界定时器自动逐出无效 PTE；或者使地址转换缓存与修改 PTE 的存储指令保持一致。'''

@@ -1,0 +1,15 @@
+unit_id = "8382ae22d79bd8e18b820d54c0cb5e68"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+M-mode trigger enable field.
+0 (disabled):: Triggers with action=0 do not match/fire while the hart is in M-mode.
+1 (enabled):: Triggers do match/fire while the hart is in M-mode.
+When any trap into M-mode is taken, MTE is set to 0. When `mret` is executed, MTE is
+set to the value of MPTE.'''
+zh = '''
+M 模式触发器使能字段。
+0 (disabled):: 硬件线程处于 M 模式时，action=0 的触发器不匹配，也不触发。
+1 (enabled):: 硬件线程处于 M 模式时，触发器可匹配并触发。
+当任何陷阱导致进入 M 模式时，将 MTE 设置为 0。执行 `mret` 时，将 MTE 设置为 MPTE 的值。'''

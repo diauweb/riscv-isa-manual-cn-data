@@ -1,0 +1,8 @@
+unit_id = "bea1decd3942590e6235e7cccf28d472"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This optional field writes the halt-on-reset request bit for all currently selected harts, unless {dmcontrol-clrresethaltreq} is simultaneously set to 1. When set to 1, each selected hart will halt upon the next deassertion of its reset. The halt-on-reset request bit is not automatically cleared. The debugger must write to {dmcontrol-clrresethaltreq} to clear it. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. If {dmstatus-hasresethaltreq} is 0, this field is not implemented. Writes to this bit should be ignored while an abstract command is executing.'''
+zh = '''
+除非同时将 {dmcontrol-clrresethaltreq} 置为 1，否则此可选字段会写入所有当前选定硬件线程的复位时暂停请求位。该位置为 1 时，每个选定的硬件线程都将在其复位信号下次置无效后暂停。复位时暂停请求位不会自动清零。调试器应通过写入 {dmcontrol-clrresethaltreq} 将其清零。写入操作以 {hartsel} 和 {dmcontrol-hasel} 的新值为准。若 {dmstatus-hasresethaltreq} 为 0，则未实现此字段。抽象命令执行期间，硬件宜忽略对此位的写入。'''

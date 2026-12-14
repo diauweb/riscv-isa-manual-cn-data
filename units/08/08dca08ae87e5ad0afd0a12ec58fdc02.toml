@@ -1,0 +1,20 @@
+unit_id = "08dca08ae87e5ad0afd0a12ec58fdc02"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+`scountinhibit` is a masked alias of `mcountinhibit`. For counters delegated to S-mode,
+the associated `mcountinhibit` bits can be accessed via `scountinhibit`. For counters
+not delegated to S-mode, the associated bits in `scountinhibit` are read-only zero.
+
+A counter _i_ is delegated to S-mode when `mcounteren`[_i_]=1 and `menvcfg.CDE`=1.
+
+When `menvcfg.CDE`=0, attempts to access `scountinhibit` raise an `Illegal Instruction`
+exception. When Supervisor Counter Delegation is enabled, attempts to access
+`scountinhibit` from VS-mode or VU-mode raise a `Virtual Instruction` exception.'''
+zh = '''
+`scountinhibit` 是 `mcountinhibit` 的掩码别名。对于委派给 S 模式的计数器，可通过 `scountinhibit` 访问相应的 `mcountinhibit` 位。对于未委派给 S 模式的计数器，`scountinhibit` 中的相应位为只读零。
+
+当 `mcounteren`[_i_]=1 且 `menvcfg.CDE`=1 时，计数器 _i_ 委派给 S 模式。
+
+`menvcfg.CDE`=0 时，尝试访问 `scountinhibit` 会引发 `Illegal Instruction` 异常。监管计数器委派使能后，在 VS 模式或 VU 模式下尝试访问 `scountinhibit` 会引发 `Virtual Instruction` 异常。'''

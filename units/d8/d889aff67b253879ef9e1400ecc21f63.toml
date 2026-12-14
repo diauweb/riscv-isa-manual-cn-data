@@ -1,0 +1,8 @@
+unit_id = "d889aff67b253879ef9e1400ecc21f63"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Writing 0 clears the halt request bit for all currently selected harts. This may cancel outstanding halt requests for those harts. Writing 1 sets the halt request bit for all currently selected harts. Running harts will halt whenever their halt request bit is set. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}. Writes to this bit should be ignored while an abstract command is executing.'''
+zh = '''
+写入 0 会清除所有当前选定硬件线程的暂停请求位。这可取消这些硬件线程尚未完成的暂停请求。写入 1 会置位所有当前选定硬件线程的暂停请求位。对于运行中的硬件线程，只要其暂停请求位置位，就会暂停。写入操作以 {hartsel} 和 {dmcontrol-hasel} 的新值为准。抽象命令执行期间，硬件宜忽略对此位的写入。'''

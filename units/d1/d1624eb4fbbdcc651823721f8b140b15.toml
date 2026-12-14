@@ -1,0 +1,14 @@
+unit_id = "d1624eb4fbbdcc651823721f8b140b15"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Moves a0 into r1s' and a1 into r2s'. r1s' and r2s' must be different.
+The execution is atomic, so it is not possible to observe state where only one of r1s' or r2s' has been updated.
+The encoding uses sreg number specifiers instead of xreg number specifiers to save encoding space.
+The mapping between them is specified in the pseudo-code below.'''
+zh = '''
+将 a0 的值移至 r1s'，并将 a1 的值移至 r2s'。r1s' 和 r2s' 应为不同的寄存器。
+执行过程具有原子性，因此不可能观测到 r1s' 和 r2s' 中仅有一个已更新的状态。
+为节省编码空间，该编码使用 sreg 编号说明符，而非 xreg 编号说明符。
+二者之间的映射由下文的伪代码规定。'''

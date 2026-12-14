@@ -1,0 +1,8 @@
+unit_id = "4126bd159d873f00a5b4bce9e9ccb907"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When 1 is written and {dmcs2-hgselect} is 0, for every selected hart the DM will change its group to the value written to {dmcs2-group}, if the hardware supports that group for that hart. Implementations may also change the group of a minimal set of unselected harts in the same way, if that is necessary due to a hardware limitation. When 1 is written and {dmcs2-hgselect} is 1, the DM will change the group of the DM external trigger selected by {dmcs2-dmexttrigger} to the value written to {dmcs2-group}, if the hardware supports that group for that trigger. Writing 0 has no effect.'''
+zh = '''
+当写入 1 且 {dmcs2-hgselect} 为 0 时，对于每个选中的硬件线程，若硬件支持该硬件线程使用相应组，DM 会将其组更改为写入 {dmcs2-group} 的值。若硬件限制要求如此，实现也可按同样方式更改最小的一组未选中硬件线程的组。当写入 1 且 {dmcs2-hgselect} 为 1 时，若硬件支持由 {dmcs2-dmexttrigger} 选中的 DM 外部触发器使用相应组，DM 会将该触发器的组更改为写入 {dmcs2-group} 的值。写入 0 无影响。'''

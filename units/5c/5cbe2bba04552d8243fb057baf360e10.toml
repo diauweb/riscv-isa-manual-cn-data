@@ -1,0 +1,13 @@
+unit_id = "5cbe2bba04552d8243fb057baf360e10"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+0 (normal):: Increment counters as usual.
+1 (freeze):: Don’t increment any hart-local counters while in Debug Mode or on ebreak instructions
+that cause entry into Debug Mode. These counters include the instret CSR. On single-hart cores cycle
+should be stopped, but on multi-hart cores it must keep incrementing.
+An implementation may hardwire this bit to 0 or 1.'''
+zh = '''
+0（正常）:: 计数器照常递增。
+1（冻结）:: 在调试模式下，以及在执行导致进入调试模式的 ebreak 指令时，均不递增硬件线程本地的任何计数器。这些计数器包括 instret CSR。在单硬件线程核上，cycle 宜停止；但在多硬件线程核上，cycle 应继续递增。实现可将此位硬连线为 0 或 1。'''

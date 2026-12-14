@@ -1,0 +1,8 @@
+unit_id = "1cdeaf2dc3f484b0769c945657363c1e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Don't increment any hart-local counters while in Debug Mode or on `ebreak` instructions that cause entry into Debug Mode. These counters include the `instret` CSR. On single-hart cores `cycle` should be stopped, but on multi-hart cores it must keep incrementing.'''
+zh = '''
+在调试模式下，或执行导致进入调试模式的 `ebreak` 指令时，任何硬件线程本地计数器均不递增。这些计数器包括 `instret` CSR。在单硬件线程核上，`cycle` 宜停止计数；但在多硬件线程核上，`cycle` 应继续递增。'''

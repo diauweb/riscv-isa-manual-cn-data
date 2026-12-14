@@ -1,0 +1,34 @@
+unit_id = "c25573973c70453af9f005d3aa8416e8"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Written by hardware when a trap is taken into S-mode.
+
+Holds the interrupt or exception code for the last taken trap.
+
+`scause.CODE` is writable.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+If `scause` is written with an undefined cause (combination of `scause.INT` and `scause.CODE`), an `Illegal Instruction` exception occurs.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+If `scause` is written with an undefined cause (combination of `scause.INT` and `scause.CODE`), neither `scause.INT` nor `scause.CODE` are modified.
+
+Valid interrupt codes are:
+[separator="!"]
+!===
+{%- for row in interrupt_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!===
+
+Valid exception codes are:
+[separator="!"]
+!===
+{%- for row in exception_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!==='''
+zh = '''
+'''

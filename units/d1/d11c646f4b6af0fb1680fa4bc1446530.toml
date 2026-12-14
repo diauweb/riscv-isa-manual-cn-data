@@ -1,0 +1,48 @@
+unit_id = "d11c646f4b6af0fb1680fa4bc1446530"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Instead of polling for a store to a specific memory location, software registers a
+reservation set that includes all the bytes of the memory location using the LR instruction.
+A subsequent `wrs.sto` instruction would cause the hart to temporarily stall execution in a
+low-power state until a store occurs to the reservation set or an interrupt is observed.
+Sometimes the program waiting on a memory update may also need to carry out a task at a future time
+or otherwise place an upper bound on the wait. To support such use cases, `wrs.sto` bounds the
+stall duration to an implementation-define short timeout such that the stall is terminated on the
+timeout if no other conditions have occurred to terminate the stall. The program using this instruction
+may then determine if its deadline has been reached.
+`wrs.sto` causes the hart to temporarily stall execution in a low-power state as long as the reservation
+set is valid and no pending interrupts, even if disabled, are observed. For `wrs.sto` the stall duration
+is bounded by an implementation defined short timeout. These instructions are not supported in a
+constrained LR/SC loop.
+Hart execution may be stalled while the following conditions are all satisfied:
+a. The reservation set is valid
+b. If `wrs.sto`, a "short" duration since start of stall has not elapsed
+c. No pending interrupt is observed (see the rules below)
+
+While stalled, an implementation is permitted to occasionally terminate the stall and complete
+execution for any reason. `wrs.sto` follows the rules of the WFI instruction for resuming execution
+on a pending interrupt. Since `wrs.sto` can complete execution for reasons other than stores to
+the reservation set, software will likely need a means of looping until the required stores have occurred.
+
+[Note]
+The duration of a `wrs.sto` instruction's timeout may vary significantly within and among implementations.
+In typical implementations this duration should be roughly in the range of 10 to 100 times an on-chip
+cache miss latency or a cacheless access to main memory.'''
+zh = '''
+软件不再轮询针对特定内存位置的存储操作，而是使用 LR 指令登记一个保留集，其中包含该内存位置的全部字节。
+随后的 `wrs.sto` 指令会使硬件线程暂时在低功耗状态下停顿执行，直到对保留集进行存储或观察到中断。
+有时，等待内存更新的程序可能还需要在将来的某个时刻执行任务，或以其他方式为等待时间设置上限。为支持此类用例，`wrs.sto` 将停顿时长限制为实现定义的短超时值；若未发生其他终止停顿的条件，则在超时时终止停顿。
+随后，使用该指令的程序可确定是否已到达其截止期限。
+只要保留集有效，且未观察到待处理中断（即使中断已禁用），`wrs.sto` 就会使硬件线程暂时在低功耗状态下停顿执行。对于 `wrs.sto`，停顿时长受实现定义的短超时值限制。受限 LR/SC 循环中不支持这些指令。
+满足以下所有条件时，硬件线程的执行可停顿：
+a. 保留集有效
+b. 对于 `wrs.sto`，自停顿开始尚未经过一段“短”时间
+c. 未观察到待处理中断（见以下规则）
+
+停顿期间，实现可偶尔因任何原因终止停顿并完成该指令的执行。对于在出现待处理中断时恢复执行，`wrs.sto` 遵循 WFI 指令的规则。由于 `wrs.sto` 能因对保留集执行存储操作以外的原因而完成执行，软件很可能需要循环，直至所需的存储操作发生。
+
+[Note]
+`wrs.sto` 指令的超时时长在同一实现内以及不同实现之间均可能显著不同。
+在典型实现中，该时长通常约为片上缓存缺失延迟或不使用缓存访问主存的延迟的 10～100 倍。'''

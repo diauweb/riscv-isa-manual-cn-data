@@ -1,0 +1,11 @@
+unit_id = "9f7bfbb71900470bd342e9231895675c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fmax.d` instruction writes larger of `fs1` and `fs2` to `fd`. For the purposes of this instruction,
+the value `-0.0` is considered to be less than the value `+0.0`. If both inputs are NaNs, the result is
+the canonical NaN. If only one operand is a NaN, the result is the non-NaN operand. Signaling NaN inputs
+set the invalid operation exception flag, even when the result is not NaN.'''
+zh = '''
+`fmax.d` 指令将 `fs1` 和 `fs2` 中的较大值写入 `fd`。就该指令而言，`-0.0` 视为小于 `+0.0`。若两个输入均为 NaN，则结果为规范 NaN。若只有一个操作数为 NaN，则结果为非 NaN 操作数。信号 NaN 输入会将无效操作异常标志置位，即使结果不是 NaN 也不例外。'''

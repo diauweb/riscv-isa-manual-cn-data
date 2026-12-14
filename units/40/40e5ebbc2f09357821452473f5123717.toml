@@ -1,0 +1,39 @@
+unit_id = "40e5ebbc2f09357821452473f5123717"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When set, the `hpmcounter22` CSR (an alias of `mhpmcounter22`) is accessible to
+{%- if extensions.S -%}
+S-mode.
+{%- else -%}
+U-mode.
+{%- endif -%}
+
+{%- if extensions.S -%}
+When `scounteren.HPM22` is also set, `hpmcounter22` is further accessible to U-mode.
+{%- endif -%}
+
+{%- if extensions.H -%}
+When `hcounteren.HPM22` is also set, `hpmcounter22` is further accessible to VS-mode.
+
+When `hcounteren.HPM22` && `scounteren.HPM22` are both set, `hpmcounter22` is further accessible to VU-mode.
+{%- endif -%}'''
+zh = '''
+置位时，
+{%- if extensions.S -%}
+S 模式
+{%- else -%}
+U 模式
+{%- endif -%}
+可访问 CSR `hpmcounter22`（`mhpmcounter22` 的别名）。
+
+{%- if extensions.S -%}
+当 `scounteren.HPM22` 也置位时，U 模式还可访问 `hpmcounter22`。
+{%- endif -%}
+
+{%- if extensions.H -%}
+当 `hcounteren.HPM22` 也置位时，VS 模式还可访问 `hpmcounter22`。
+
+当 `hcounteren.HPM22` && `scounteren.HPM22` 均置位时，VU 模式还可访问 `hpmcounter22`。
+{%- endif -%}'''

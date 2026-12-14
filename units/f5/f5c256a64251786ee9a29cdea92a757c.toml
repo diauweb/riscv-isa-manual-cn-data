@@ -1,0 +1,38 @@
+unit_id = "f5c256a64251786ee9a29cdea92a757c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Access to `sireg` from M-mode or S-mode while `siselect` holds a number in a
+standard-defined and implemented range results in specific behavior that, for each combination of
+`siselect` and `sireg`, is defined by the extension to which the `siselect` value is allocated.
+
+Ordinarily, `sireg` will access register state, access read-only 0 state, or, unless
+executing in a virtual machine (covered in the next section), raise an illegal instruction
+exception.
+
+Note that the widths of `siselect` and `sireg` are always the current XLEN rather than SXLEN. Hence,
+for example, if MXLEN = 64 and SXLEN = 32, then this register is 64 bits when the current
+privilege mode is M (running RV64 code) but 32 bits when the privilege mode is S (RV32 code).
+
+The behavior upon accessing `sireg` from M-mode or S-mode, while `siselect` holds a value that is
+not implemented at supervisor level, is UNSPECIFIED.
+
+It is recommended that implementations raise an illegal instruction exception for such
+accesses, to facilitate possible emulation (by M-mode) of these accesses.
+
+An extension is considered not to be implemented at supervisor level if machine level has
+disabled the extension for S-mode, such as by the settings of certain fields in CSR
+`menvcfg`, for example.'''
+zh = '''
+当 `siselect` 保存的编号处于标准定义且已实现的范围内时，从 M 模式或 S 模式访问 `sireg` 会产生特定行为；对于 `siselect` 与 `sireg` 的每种组合，该行为由分配该 `siselect` 值的扩展定义。
+
+通常，`sireg` 会访问寄存器状态、访问只读 0 状态，或者（除非在虚拟机中执行，下一节将介绍这种情况）引发非法指令异常。
+
+注意，`siselect` 和 `sireg` 的宽度始终为当前 XLEN，而非 SXLEN。例如，若 MXLEN = 64 且 SXLEN = 32，则当前特权模式为 M（运行 RV64 代码）时，该寄存器为 64 位；而特权模式为 S（RV32 代码）时，该寄存器为 32 位。
+
+当 `siselect` 保存的值在监管级未实现时，从 M 模式或 S 模式访问 `sireg` 的行为未规定（UNSPECIFIED）。
+
+实现宜对此类访问引发非法指令异常，以便于 M 模式模拟这些访问。
+
+若机器级已针对 S 模式禁用某扩展，例如通过设置 CSR `menvcfg` 中的某些字段，则认为该扩展未在监管级实现。'''

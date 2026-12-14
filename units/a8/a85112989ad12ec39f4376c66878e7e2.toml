@@ -1,0 +1,15 @@
+unit_id = "a85112989ad12ec39f4376c66878e7e2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Loads a 64-bit value from memory into register xd.
+It computes an effective address by adding the zero-extended offset, scaled by 8,
+to the base address in register xs1.
+It expands to `ld` `xd, offset(xs1)`.
+For RV32, if the Zclsd extension is enabled, this instruction loads a 64-bit value into registers xd and xd+1. It computes an effective address by adding the zero-extended imm, scaled by 8, to the base address in register xs1.'''
+zh = '''
+将内存中的一个 64 位值加载到寄存器 xd。
+该指令通过将零扩展的偏移量乘以 8，再与寄存器 xs1 中的基址相加，计算出有效地址。
+它扩展为 `ld` `xd, offset(xs1)`。
+对于 RV32，若使能了 Zclsd 扩展，该指令会将一个 64 位值加载到寄存器 xd 和 xd+1。它通过将零扩展的 imm 乘以 8，再与寄存器 xs1 中的基址相加，计算出有效地址。'''

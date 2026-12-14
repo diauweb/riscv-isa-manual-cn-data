@@ -1,0 +1,40 @@
+unit_id = "b4cc8ac4c6c6f70361e61519dfa07468"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Vector register group multiplier.
+
+Multiple vector registers can be grouped together, so that a single vector instruction can operate on
+multiple vector registers. The term vector register group is used herein to refer to one or more vector
+registers used as a single operand to a vector instruction. Vector register groups can be used to provide
+greater execution efficiency for longer application vectors, but the main reason for their inclusion is to
+allow double-width or larger elements to be operated on with the same vector length as single-width
+elements. The vector length multiplier, LMUL, when greater than 1, represents the default number of
+vector registers that are combined to form a vector register group. Implementations must support
+LMUL integer values of 1, 2, 4, and 8.
+
+[NOTE]
+The vector architecture includes instructions that take multiple source and destination
+vector operands with different element widths, but the same number of elements. The
+effective LMUL (EMUL) of each vector operand is determined by the number of registers
+required to hold the elements. For example, for a widening add operation, such as add 32-
+bit values to produce 64-bit results, a double-width result requires twice the LMUL of the
+single-width inputs.
+
+LMUL can also be a fractional value, reducing the number of bits used in a single vector register.
+Fractional LMUL is used to increase the number of effective usable vector register groups when
+operating on mixed-width values.
+
+It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.'''
+zh = '''
+向量寄存器组乘数。
+
+可将多个向量寄存器组合为一组，使单条向量指令能操作多个向量寄存器。本文用“向量寄存器组”一词指代作为向量指令单个操作数使用的一个或多个向量寄存器。向量寄存器组可提高较长应用向量的执行效率，但引入它的主要目的是使双宽度或更宽元素能够以与单宽度元素相同的向量长度参与运算。向量长度乘数 LMUL 大于 1 时，表示默认组合成向量寄存器组的向量寄存器数量。实现应支持 LMUL 的整数值 1、2、4 和 8。
+
+[NOTE]
+向量体系结构包含这样一些指令：它们使用多个源向量操作数和目标向量操作数，这些操作数的元素宽度不同，但元素数量相同。每个向量操作数的有效 LMUL（EMUL）由保存这些元素所需的寄存器数量确定。例如，对于加宽加法操作，如将 32 位值相加产生 64 位结果，双宽度结果所需的 LMUL 是单宽度输入的两倍。
+
+LMUL 也可取分数值，从而减少单个向量寄存器中使用的位数。对混合宽度值进行操作时，分数 LMUL 用于增加有效可用的向量寄存器组数量。
+
+复位时，宜将 vill 置位，并将 vtype 的其余位清零。'''

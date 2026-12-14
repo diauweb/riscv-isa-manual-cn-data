@@ -1,0 +1,54 @@
+unit_id = "3a35ba15c370c92e5c343428bd25d8f5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+[when="HPM_COUNTER_EN[20] == true"]
+--
+Performance counter for event selected in `mhpmevent20.EVENT`.
+
+Increments every time event occurs unless:
+
+  * `mcountinhibit.HPM20` {%- if extensions.Smcdeleg -%}or its alias `scountinhibit.HPM20`{%- endif -%} is set
+  {%- if extensions.Sscofpmf -%}
+  * `mhpmevent20.MINH` is set and the current privilege level is M
+  {%- if extensions.S -%}
+  * `mhpmevent20.SINH` {%- if extensions.Ssccfg -%}or its alias `hpmevent20.SINH`{%- endif -%} is set and the current privilege level is (H)S
+  {%- endif -%}
+  {%- if extensions.U -%}
+  * `mhpmevent20.UINH` {%- if extensions.Ssccfg -%}or its alias `hpmevent20.UINH`{%- endif -%} is set and the current privilege level is U
+  {%- endif -%}
+  {%- if extensions.H -%}
+  * `mhpmevent20.VSINH` {%- if extensions.Ssccfg -%}or its alias `hpmevent20.VSINH`{%- endif -%} is set and the current privilege level is VS
+  * `mhpmevent20.VUINH` {%- if extensions.Ssccfg -%}or its alias `hpmevent20.VUINH`{%- endif -%} is set and the current privilege level is VU
+  {%- endif -%}
+  {%- endif -%}
+--
+
+[when="HPM_COUNTER_EN[20] == false"]
+Unimplemented performance counter. Must be read-only 0 (access does not cause trap).'''
+zh = '''
+[when="HPM_COUNTER_EN[20] == true"]
+--
+用于对 `mhpmevent20.EVENT` 选定的事件进行计数的性能计数器。
+
+每次事件发生时，该计数器都会递增，除非：
+
+  * `mcountinhibit.HPM20` {%- if extensions.Smcdeleg -%}或其别名 `scountinhibit.HPM20`{%- endif -%} 已置位
+  {%- if extensions.Sscofpmf -%}
+  * `mhpmevent20.MINH` 已置位，且当前特权级为 M
+  {%- if extensions.S -%}
+  * `mhpmevent20.SINH` {%- if extensions.Ssccfg -%}或其别名 `hpmevent20.SINH`{%- endif -%} 已置位，且当前特权级为 (H)S
+  {%- endif -%}
+  {%- if extensions.U -%}
+  * `mhpmevent20.UINH` {%- if extensions.Ssccfg -%}或其别名 `hpmevent20.UINH`{%- endif -%} 已置位，且当前特权级为 U
+  {%- endif -%}
+  {%- if extensions.H -%}
+  * `mhpmevent20.VSINH` {%- if extensions.Ssccfg -%}或其别名 `hpmevent20.VSINH`{%- endif -%} 已置位，且当前特权级为 VS
+  * `mhpmevent20.VUINH` {%- if extensions.Ssccfg -%}或其别名 `hpmevent20.VUINH`{%- endif -%} 已置位，且当前特权级为 VU
+  {%- endif -%}
+  {%- endif -%}
+--
+
+[when="HPM_COUNTER_EN[20] == false"]
+未实现的性能计数器。该计数器应只读为 0（访问不会触发陷阱）。'''

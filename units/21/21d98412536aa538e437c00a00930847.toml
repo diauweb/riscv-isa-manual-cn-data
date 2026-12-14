@@ -1,0 +1,18 @@
+unit_id = "21d98412536aa538e437c00a00930847"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Strategy used to handle reservation sets.
+
+  * "reserve naturally-aligned 64-byte region": Always reserve the 64-byte block containing the LR/SC address
+  * "reserve naturally-aligned 128-byte region": Always reserve the 128-byte block containing the LR/SC address
+  * "reserve exactly enough to cover the access": Always reserve exactly the LR/SC access, and no more
+  * "custom": Custom behavior, leading to an 'unpredictable' call on any LR/SC'''
+zh = '''
+用于处理保留集的策略。
+
+  * “保留自然对齐的 64 字节区域”：始终保留包含 LR/SC 地址的 64 字节块；
+  * “保留自然对齐的 128 字节区域”：始终保留包含 LR/SC 地址的 128 字节块；
+  * “保留恰好足以覆盖访问的区域”：始终只保留 LR/SC 访问恰好涉及的范围，不保留更多字节；
+  * “自定义”：自定义行为，任何 LR/SC 都会导致一次“不可预测”调用。'''

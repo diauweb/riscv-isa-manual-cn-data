@@ -1,0 +1,81 @@
+unit_id = "d075afe7a4613a315a137d353d2a8b6d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Can causes the processor to enter a low-power state until the next interrupt occurs.
+
+{%- if extensions.H -%}
+The behavior of `wfi` is affected by the `mstatus.TW`
+and `hstatus.VTW` bits, as summarized below.
+
+[%autowidth,%footer]
+|===
+.2+| [.rotate]#`mstatus.TW`# .2+| [.rotate]#`hstatus.VTW`# 4+^.>| `wfi` behavior
+h| HS-mode h| U-mode h| VS-mode h| in VU-mode
+
+| 0 | 0 | Wait | Trap (I) | Wait | Trap (V)
+| 0 | 1 | Wait | Trap (I) | Trap (V) | Trap (V)
+| 1 | - | Trap (I) | Trap (I) | Trap (I) | Trap (I)
+
+6+| Trap (I) - Trap with `Illegal Instruction` code +
+Trap (V) - Trap with `Virtual Instruction` code
+|===
+
+{%- else -%}
+The `wfi` instruction is also affected by `mstatus.TW`, as shown below:
+
+[%autowidth,%footer]
+|===
+.2+| [.rotate]#`mstatus.TW`# 2+^.>| `wfi` behavior
+h| S-mode h| U-mode
+
+| 0 | Wait | Trap (I)
+| 1 | Trap (I) | Trap (I)
+
+3+| Trap (I) - Trap with `Illegal Instruction` code
+|===
+
+{%- endif -%}
+
+When `wfi` is marked as causing a trap above, the implementation is allowed to wait
+for an unspecified period of time to see if an interrupt occurs before raising the trap.
+That period of time can be zero (_i.e._, `wfi` always causes a trap in the cases identified
+above).'''
+zh = '''
+可使处理器进入低功耗状态，直至下一次中断发生。
+
+{%- if extensions.H -%}
+`wfi` 的行为受 `mstatus.TW` 和 `hstatus.VTW` 位影响，汇总如下。
+
+[%autowidth,%footer]
+|===
+.2+| [.rotate]#`mstatus.TW`# .2+| [.rotate]#`hstatus.VTW`# 4+^.>| `wfi` 行为
+h| HS 模式 h| U 模式 h| VS 模式 h| VU 模式
+
+| 0 | 0 | 等待 | 陷阱（I） | 等待 | 陷阱（V）
+| 0 | 1 | 等待 | 陷阱（I） | 陷阱（V） | 陷阱（V）
+| 1 | - | 陷阱（I） | 陷阱（I） | 陷阱（I） | 陷阱（I）
+
+6+| 陷阱（I）- 引发代码为 `Illegal Instruction` 的陷阱 +
+陷阱（V）- 引发代码为 `Virtual Instruction` 的陷阱
+|===
+
+{%- else -%}
+`wfi` 指令还受 `mstatus.TW` 影响，如下所示：
+
+[%autowidth,%footer]
+|===
+.2+| [.rotate]#`mstatus.TW`# 2+^.>| `wfi` 行为
+h| S 模式 h| U 模式
+
+| 0 | 等待 | 陷阱（I）
+| 1 | 陷阱（I） | 陷阱（I）
+
+3+| 陷阱（I）- 引发代码为 `Illegal Instruction` 的陷阱
+|===
+
+{%- endif -%}
+
+上表中将 `wfi` 标记为会引发陷阱时，实现可先等待一段未指定的时间，检查是否有中断发生，然后再引发陷阱。
+该时间段可以为零（_即_，`wfi` 在上述情形下总是引发陷阱）。'''

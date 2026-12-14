@@ -1,0 +1,101 @@
+unit_id = "fe39f90f163797cb1f290e792ff3c53e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `Svinval` extension splits `sfence.vma`, `hfence.vma`, and `hfence.gvma` instructions into
+finer-grained invalidation and ordering operations that can be more efficiently batched or
+pipelined on certain classes of high-performance implementation.
+
+The `sinval.vma` instruction invalidates any address-translation cache entries that an
+`sfence.vma` instruction with the same values of rs1 and rs2 would invalidate.
+However, unlike `sfence.vma`, `sinval.vma` instructions are only ordered with respect to
+`sfence.vma`, `sfence.w.inval`, and `sfence.inval.ir` instructions as defined below.
+
+The `sfence.w.inval` instruction guarantees that any previous stores already visible to the
+current RISC-V hart are ordered before subsequent `sinval.vma` instructions executed by the
+same hart. The `sfence.inval.ir` instruction guarantees that any previous `sinval.vma`
+instructions executed by the current hart are ordered before subsequent implicit references by
+that hart to the memory-management data structures.
+
+When executed in order (but not necessarily consecutively) by a single hart, the sequence
+`sfence.w.inval`, `sinval.vma`, and `sfence.inval.ir` has the same effect as a hypothetical
+`sfence.vma` instruction in which:
+
+* the values of _rs1_ and _rs2_ for the `sfence.vma` are the same as those used in the `sinval.vma`,
+* reads and writes prior to the `sfence.w.inval` are considered to be those prior to the `sfence.vma`, and
+* reads and writes following the `sfence.inval.ir` are considered to be those subsequent to the `sfence.vma`.
+
+If the hypervisor extension is implemented, the `Svinval` extension also provides two additional
+instructions: `hinval.vvma` and `hinval.gvma`.
+These have the same semantics as `sinval.vma`, except that they combine with `sfence.w.inval`
+and `sfence.inval.ir` to replace `hfence.vvma` and `hfence.gvma`, respectively,
+instead of `sfence.vma`.
+In addition, `hinval.gvma` uses VMIDs instead of ASIDs.
+
+`sinval.vma`, `hinval.vvma`, and `hinval.gvma` require the same permissions and raise the same
+exceptions as `sfence.vma`, `hfence.vvma`, and `hfence.gvma`, respectively.
+In particular, an attempt to execute any of these instructions in U-mode always raises an
+IllegalInstruction exception, and an attempt to execute `sinval.vma` or `hinval.gvma` in S-mode
+or HS-mode when `mstatus.TVM`=1 also raises an IllegalInstruction exception.
+An attempt to execute `hinval.vvma` or `hinval.gvma` in VS-mode or VU-mode, or to execute
+`sinval.vma` in VU-mode, raises a `VirtualInstruction` exception.
+When `hstatus.VTVM`=1, an attempt to execute `sinval.vma` in VS-mode also raises a
+`VirtualInstruction` exception.
+
+Attempting to execute `sfence.w.inval` or `sfence.inval.ir` in U-mode raises an `IllegalInstruction`
+exception.
+Doing so in VU-mode raises a `VirtualInstruction` exception.
+`sfence.w.inval` and `sfence.inval.ir` are unaffected by the `mstatus.TVM` and `hstatus.VTVM`
+fields and hence are always permitted in S-mode and VS-mode.
+
+[NOTE]
+--
+`sfence.w.inval` and `sfence.inval.ir` instructions do not need to be trapped when `mstatus.TVM`=1
+or when `hstatus.VTVM`=1, as they only have ordering effects but no visible side effects.
+Trapping of the `sinval.vma` instruction is sufficient to enable emulation of the intended
+overall TLB maintenance functionality.
+
+In typical usage, software will invalidate a range of virtual addresses in the address-translation
+caches by executing an `sfence.w.inval` instruction, executing a series of `sinval.vma`,
+`hinval.vvma`, or `hinval.gvma` instructions to the addresses (and optionally ASIDs or VMIDs)
+in question, and then executing an `sfence.inval.ir` instruction.
+
+High-performance implementations will be able to pipeline the address-translation cache
+invalidation operations, and will defer any pipeline stalls or other memory ordering enforcement
+until an `sfence.w.inval`, `sfence.inval.ir`, `sfence.vma`, `hfence.gvma`, or `hfence.vvma`
+instruction is executed.
+
+Simpler implementations may implement `sinval.vma`, `hinval.vvma`, and `hinval.gvma` identically
+to `sfence.vma`, `hfence.vvma`, and `hfence.gvma`, respectively, while implementing
+`sfence.w.inval` and `sfence.inval.ir` instructions as no-ops.
+--'''
+zh = '''
+`Svinval` 扩展将 `sfence.vma`、`hfence.vma` 和 `hfence.gvma` 指令拆分为更细粒度的失效与排序操作，这些操作在某些类型的高性能实现中能更高效地批量处理或以流水线方式执行。
+
+使用相同的 rs1 和 rs2 值时，`sinval.vma` 指令会使相应 `sfence.vma` 指令将使其失效的所有地址转换缓存项失效。然而，与 `sfence.vma` 不同，`sinval.vma` 指令仅按下文定义与 `sfence.vma`、`sfence.w.inval` 和 `sfence.inval.ir` 指令排序。
+
+`sfence.w.inval` 指令保证，任何先前已对当前 RISC-V 硬件线程可见的存储操作，都排在同一硬件线程后续执行的 `sinval.vma` 指令之前。`sfence.inval.ir` 指令保证，当前硬件线程先前执行的任何 `sinval.vma` 指令，都排在该硬件线程随后对内存管理数据结构的隐式引用之前。
+
+同一硬件线程按顺序（但不必连续）执行 `sfence.w.inval`、`sinval.vma` 和 `sfence.inval.ir` 序列时，其效果等同于一条假想的 `sfence.vma` 指令，其中：
+
+* `sfence.vma` 的 __rs1__ 和 __rs2__ 值与 `sinval.vma` 中使用的值相同；
+* `sfence.w.inval` 之前的读取和写入视为位于 `sfence.vma` 之前；
+* `sfence.inval.ir` 之后的读取和写入视为位于 `sfence.vma` 之后。
+
+若实现虚拟机监控器扩展，`Svinval` 扩展还提供另外两条指令：`hinval.vvma` 和 `hinval.gvma`。它们与 `sinval.vma` 的语义相同，不同之处在于，它们与 `sfence.w.inval` 和 `sfence.inval.ir` 结合，分别用于替代 `hfence.vvma` 和 `hfence.gvma`，而不是替代 `sfence.vma`。此外，`hinval.gvma` 使用 VMID 而非 ASID。
+
+`sinval.vma`、`hinval.vvma` 和 `hinval.gvma` 分别与 `sfence.vma`、`hfence.vvma` 和 `hfence.gvma` 要求相同的权限，并引发相同的异常。具体而言，尝试在 U 模式下执行其中任何一条指令总会引发 IllegalInstruction 异常；当 `mstatus.TVM`=1 时，尝试在 S 模式或 HS 模式下执行 `sinval.vma` 或 `hinval.gvma`，也会引发 IllegalInstruction 异常。尝试在 VS 模式或 VU 模式下执行 `hinval.vvma` 或 `hinval.gvma`，或在 VU 模式下执行 `sinval.vma`，会引发 `VirtualInstruction` 异常。当 `hstatus.VTVM`=1 时，尝试在 VS 模式下执行 `sinval.vma` 也会引发 `VirtualInstruction` 异常。
+
+尝试在 U 模式下执行 `sfence.w.inval` 或 `sfence.inval.ir` 会引发 `IllegalInstruction` 异常。在 VU 模式下这样做会引发 `VirtualInstruction` 异常。`sfence.w.inval` 和 `sfence.inval.ir` 不受 `mstatus.TVM` 和 `hstatus.VTVM` 字段影响，因此在 S 模式和 VS 模式下始终允许执行。
+
+[NOTE]
+--
+当 `mstatus.TVM`=1 或 `hstatus.VTVM`=1 时，无需让 `sfence.w.inval` 和 `sfence.inval.ir` 指令陷入，因为它们只有排序效果，没有可见的副作用。只需对 `sinval.vma` 指令进行陷入处理，便足以支持对预期整体 TLB 维护功能的模拟。
+
+在典型用法中，软件会先执行一条 `sfence.w.inval` 指令，再针对相关地址（以及可选的 ASID 或 VMID）执行一系列 `sinval.vma`、`hinval.vvma` 或 `hinval.gvma` 指令，最后执行一条 `sfence.inval.ir` 指令，从而使地址转换缓存中的一段虚拟地址范围失效。
+
+高性能实现能将地址转换缓存失效操作流水线化，并推迟任何流水线停顿或其他内存排序强制措施，直至执行 `sfence.w.inval`、`sfence.inval.ir`、`sfence.vma`、`hfence.gvma` 或 `hfence.vvma` 指令。
+
+较简单的实现可分别将 `sinval.vma`、`hinval.vvma` 和 `hinval.gvma` 实现为与 `sfence.vma`、`hfence.vvma` 和 `hfence.gvma` 完全相同，同时将 `sfence.w.inval` 和 `sfence.inval.ir` 指令实现为空操作。
+--'''

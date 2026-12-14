@@ -1,0 +1,24 @@
+unit_id = "2fca7068c0951db3d61317a960ecc5a5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Destroys a stack frame: load `ra` and 0 to 12 saved registers from the stack frame, deallocate the stack frame, move zero to `a0`, return to `ra`.
+This instruction pops (loads) the registers in `reg_list` from stack memory, and then adjusts the stack pointer by `stack_adj`, move zero to `a0` and then return to `ra`.
+
+Restrictions on stack_adj:
+
+* it must be enough to store all of the listed registers
+* it must be a multiple of 16 (bytes):
+** for RV32 the allowed values are: 16, 32, 48, 64, 80, 96, 112
+** for RV64 the allowed values are: 16, 32, 48, 64, 80, 96, 112, 128, 144, 160'''
+zh = '''
+销毁栈帧：从栈帧中加载 `ra` 和 0 至 12 个保存寄存器，释放栈帧，将 0 写入 `a0`，并返回到 `ra`。
+该指令从栈内存中弹出（加载）`reg_list` 中的寄存器，然后按 `stack_adj` 调整栈指针，将 0 写入 `a0`，最后返回到 `ra`。
+
+对 stack_adj 的限制：
+
+* 其大小应足以存储列出的全部寄存器
+* 其值应为 16 字节的倍数：
+** RV32 的允许值为：16、32、48、64、80、96、112
+** RV64 的允许值为：16、32、48、64、80、96、112、128、144、160'''

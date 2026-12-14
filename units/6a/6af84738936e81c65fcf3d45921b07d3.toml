@@ -1,0 +1,25 @@
+unit_id = "6af84738936e81c65fcf3d45921b07d3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Creates a stack frame: store `ra` and 0 to 12 saved registers to the stack frame, optionally allocate additional stack space.
+This instruction pushes (stores) the registers in `reg_list` to the memory below the stack pointer,
+and then creates the stack frame by decrementing the stack pointer by `stack_adj`.
+
+Restrictions on stack_adj:
+
+* it must be enough to store all of the listed registers
+* it must be a multiple of 16 (bytes):
+** for RV32 the allowed values are: 16, 32, 48, 64, 80, 96, 112
+** for RV64 the allowed values are: 16, 32, 48, 64, 80, 96, 112, 128, 144, 160'''
+zh = '''
+创建栈帧：将 `ra` 和 0 至 12 个保存寄存器存入栈帧，并可选择分配额外的栈空间。
+该指令将 `reg_list` 中的寄存器压入（存储到）栈指针下方的内存，然后将栈指针减去 `stack_adj`，从而创建栈帧。
+
+对 stack_adj 的限制：
+
+* 其大小应足以存储列出的全部寄存器
+* 其值应为 16 字节的倍数：
+** RV32 的允许值为：16、32、48、64、80、96、112
+** RV64 的允许值为：16、32、48、64、80、96、112、128、144、160'''

@@ -1,0 +1,16 @@
+unit_id = "204584a41a63a5dd3135f0d17272e9be"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `flh` instruction loads a half-precision floating-point value from memory at address _xs1_ + _imm_ into floating-point register _fd_.
+
+`flh` does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+
+`flh` is only guaranteed to execute atomically if the effective address is naturally aligned.'''
+zh = '''
+`flh` 指令从地址为 _xs1_ + _imm_ 的内存中加载半精度浮点值，并将其写入浮点寄存器 _fd_。
+
+`flh` 不修改所传送的位；尤其是，保留非规范 NaN 的有效载荷。
+
+仅当有效地址自然对齐时，才能保证 `flh` 以原子方式执行。'''

@@ -1,0 +1,16 @@
+unit_id = "0cb71a599863e233de2324aa661d5995"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+What to do when an LR/SC address is misaligned and MISALIGNED_AMO == false.
+
+  * 'always raise misaligned exception': self-explanatory
+  * 'always raise access fault': self-explanatory
+  * 'custom': Custom behavior; misaligned LR/SC may sometimes raise a misaligned exception and sometimes raise an access fault. Will lead to an 'unpredictable' call on any misaligned LR/SC access'''
+zh = '''
+LR/SC 地址非对齐且 MISALIGNED_AMO == false 时的处理方式。
+
+  * “始终引发非对齐异常”：含义自明；
+  * “始终引发访问故障”：含义自明；
+  * “自定义”：自定义行为；非对齐 LR/SC 有时可能引发非对齐异常，有时可能引发访问故障。任何非对齐 LR/SC 访问都会导致一次“不可预测”调用。'''

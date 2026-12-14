@@ -1,0 +1,28 @@
+unit_id = "80dffba12f006c026cbaac081f1f2252"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Counts the number of 1's (i.e., set bits) in the least-significant word of the source register.
+
+.Software Hint
+[NOTE]
+----
+This operations is known as population count, popcount, sideways sum,
+bit summation, or Hamming weight.
+
+The GCC builtin function `__builtin_popcount (unsigned int x)` is
+implemented by cpop on RV32 and by cpopw on RV64. The GCC builtin
+function `__builtin_popcountl (unsigned long x)` for LP64 is
+implemented by cpop on RV64.
+----'''
+zh = '''
+统计源寄存器最低有效字中 1 的个数（即置位的位数）。
+
+.软件提示
+[NOTE]
+----
+该操作也称为置位计数（population count）、popcount、横向求和、位求和或汉明重量。
+
+在 RV32 上，GCC 内建函数 `__builtin_popcount (unsigned int x)` 通过 cpop 实现；在 RV64 上，则通过 cpopw 实现。对于 LP64，GCC 内建函数 `__builtin_popcountl (unsigned long x)` 在 RV64 上通过 cpop 实现。
+----'''

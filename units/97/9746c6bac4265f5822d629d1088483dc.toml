@@ -1,0 +1,19 @@
+unit_id = "9746c6bac4265f5822d629d1088483dc"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Bits [SXLEN-1:2] of the virtual address of the exception vector for any trap taken into S-mode.
+
+If the base address is written with a non-canonical address (_i.e._, bits [SXLEN-1:{{ derived.va_size }}] do not match bit {{ derived.va_size - 1 }}),
+the write should be ignored.
+
+When `stvec.MODE` is Vectored, the address must be aligned to `STVEC_BASE_ALIGNMENT_VECTORED` bytes.
+A misaligned write leaves an unspecified legal value in the field.'''
+zh = '''
+任何陷入 S 模式的陷阱所用异常向量的虚拟地址的 [SXLEN-1:2] 位。
+
+若向基地址写入非规范地址（__即__，[SXLEN-1:{{ derived.va_size }}] 位与第 {{ derived.va_size - 1 }} 位不一致），则宜忽略该写入。
+
+当 `stvec.MODE` 为 Vectored 时，地址必须按 `STVEC_BASE_ALIGNMENT_VECTORED` 字节对齐。
+非对齐写入会使该字段包含一个未规定的合法值。'''

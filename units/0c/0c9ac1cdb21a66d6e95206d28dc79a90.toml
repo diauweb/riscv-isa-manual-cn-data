@@ -1,0 +1,12 @@
+unit_id = "0c9ac1cdb21a66d6e95206d28dc79a90"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If {sbcs-sbasize} is 0, then this register is not present. When the system bus manager is busy, writes to this register will set {sbcs-sbbusyerror} and don't do anything else. If {sbcs-sberror} is 0, {sbcs-sbbusyerror} is 0, and {sbcs-sbreadonaddr} is set then writes to this register start the following: . Set {sbcs-sbbusy}. . Perform a bus read from the new value of `sbaddress`. . If the read succeeded and {sbcs-sbautoincrement} is set, increment `sbaddress`. . Clear {sbcs-sbbusy}.'''
+zh = '''
+若 {sbcs-sbasize} 为 0，则此寄存器不存在。系统总线管理器忙时，写入此寄存器会将 {sbcs-sbbusyerror} 置位，除此之外不执行任何操作。若 {sbcs-sberror} 为 0、{sbcs-sbbusyerror} 为 0 且 {sbcs-sbreadonaddr} 已置位，则写入此寄存器会启动以下操作：
+. 将 {sbcs-sbbusy} 置位。
+. 从 `sbaddress` 的新值所指定的地址执行总线读取。
+. 若读取成功且 {sbcs-sbautoincrement} 已置位，则递增 `sbaddress`。
+. 将 {sbcs-sbbusy} 清零。'''

@@ -1,0 +1,22 @@
+unit_id = "402d3f89ef2eb9265b0febf3bf6328ad"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware in two cases:
+
+* Written with prior value of `mstatus.MIE` when entering M-mode from an exception/interrupt.
+* Written with the value 1 when returning from an exception in M-mode (via the `mret` instruction).
+
+Can also be written by software without immediate side effect.
+
+Other than serving as a record of nested traps as described above, `mstatus.MPIE` does not affect execution.'''
+zh = '''
+硬件在两种情况下写入该字段：
+
+* 因异常或中断进入 M 模式时，写入 `mstatus.MIE` 的先前值。
+* 在 M 模式下从异常返回时（通过 `mret` 指令），写入值 1。
+
+软件也可写入该字段，而不会立即产生副作用。
+
+除用作上述嵌套陷阱的记录外，`mstatus.MPIE` 不影响执行。'''

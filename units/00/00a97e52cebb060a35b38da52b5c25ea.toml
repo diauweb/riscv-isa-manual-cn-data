@@ -1,0 +1,39 @@
+unit_id = "00a97e52cebb060a35b38da52b5c25ea"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When set, the `cycle` CSR (an alias of `mcycle`) is accessible to
+{%- if extensions.S -%}
+S-mode.
+{%- else -%}
+U-mode.
+{%- endif -%}
+
+{%- if extensions.S -%}
+When `scounteren.CY` is also set, `cycle` is further accessible to U-mode.
+{%- endif -%}
+
+{%- if extensions.H -%}
+When `hcounteren.CY` is also set, `cycle` is further accessible to VS-mode.
+
+When `hcounteren.CY` && `scounteren.CY` are both set, `cycle` is further accessible to VU-mode.
+{%- endif -%}'''
+zh = '''
+置位时，
+{%- if extensions.S -%}
+S 模式
+{%- else -%}
+U 模式
+{%- endif -%}
+可访问 CSR `cycle`（`mcycle` 的别名）。
+
+{%- if extensions.S -%}
+当 `scounteren.CY` 也置位时，U 模式还可访问 `cycle`。
+{%- endif -%}
+
+{%- if extensions.H -%}
+当 `hcounteren.CY` 也置位时，VS 模式还可访问 `cycle`。
+
+当 `hcounteren.CY` && `scounteren.CY` 均置位时，VU 模式还可访问 `cycle`。
+{%- endif -%}'''

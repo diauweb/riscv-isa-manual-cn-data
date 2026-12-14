@@ -1,0 +1,15 @@
+unit_id = "03d2bd4ad70e08404c0b010af07a580b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Places the value 1 in register `xd` if register `xs1` is less than the sign-extended immediate
+when both are treated as unsigned numbers (_i.e._, the immediate is first sign-extended to
+XLEN bits then treated as an unsigned number), else 0 is written to `xd`.
+
+NOTE: `sltiu xd, xs1, 1` sets `xd` to 1 if `xs1` equals zero, otherwise sets `xd` to 0
+(assembler pseudoinstruction `SEQZ xd, rs`).'''
+zh = '''
+将寄存器 `xs1` 中的值和符号扩展后的立即数均视为无符号数，若前者小于后者，则向寄存器 `xd` 写入 1，否则向 `xd` 写入 0（__即__，先将立即数符号扩展至 XLEN 位，再将其视为无符号数）。
+
+NOTE: 若 `xs1` 等于零，`sltiu xd, xs1, 1` 将 `xd` 设为 1，否则将 `xd` 设为 0（汇编器伪指令 `SEQZ xd, rs`）。'''

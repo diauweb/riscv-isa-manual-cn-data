@@ -1,0 +1,19 @@
+unit_id = "0ca4f6c8e724872ef3ff4678e4fab051"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register provides access to the trigger selected by `tselect`.
+The reset values listed here apply to every underlying trigger.
+
+This register is optional if no triggers are implemented, or if `type` is not writable
+and `version` would be 0. In this case the debugger can read the only supported type
+from `tdata1`.
+
+Writing this read/write CSR has no effect.'''
+zh = '''
+此寄存器用于访问由 `tselect` 选择的触发器。此处列出的复位值适用于每个底层触发器。
+
+若未实现任何触发器，或者 `type` 不可写且 `version` 将为 0，则此寄存器为可选。此时，调试器可从 `tdata1` 读取唯一受支持的类型。
+
+写入此读写 CSR 不会产生任何影响。'''

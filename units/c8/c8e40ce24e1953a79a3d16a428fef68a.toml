@@ -1,0 +1,18 @@
+unit_id = "c8e40ce24e1953a79a3d16a428fef68a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When true, `stval` is written with the virtual PC when an instruction fetch is misaligned.
+
+When false, `stval` is written with 0 when an instruction fetch is misaligned.
+
+Note that when IALIGN=16 (i.e., when the `C` or one of the `Zc*` extensions are implemented),
+it is impossible to generate a misaligned fetch, and so this parameter has no effect.'''
+zh = '''
+为 true 时，取指地址非对齐时将虚拟 PC 写入 `stval`。
+
+为 false 时，取指地址非对齐时将 0 写入 `stval`。
+
+注意，当 IALIGN=16 时（即实现 `C` 扩展或任一 `Zc*` 扩展时），
+不可能产生非对齐取指，因此此参数不起作用。'''

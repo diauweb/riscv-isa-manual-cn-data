@@ -1,0 +1,38 @@
+unit_id = "1ef5e432eab60caf3bbeb210a6f80aec"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Whether each HPM counter is implemented in hardware.
+
+`HPM_COUNTER_EN[n]` being `false` means `hpmcounter<n>`/`mhpmcounter<n>` and the
+corresponding `mhpmevent<n>` are not implemented and are hardwired read-only zero.
+(It does *not* mean the counter is implemented but currently stopped from counting;
+that is a separate, run-time concept controlled by `mcountinhibit`.)
+
+There is one entry for each hpmcounter, indexed 0-31.
+
+Indices 0-2 *must* be false: they are placeholders for the three counters
+(`cycle`/`mcycle` (CY), `time` (TM), and `instret`/`minstret` (IR)) whose
+implementation this parameter does not control. These counters are associated
+with indexes 0, 1, and 2. The rest of the HPM counters logically follow at
+indexes 3-31.
+Index 3 in HPM_COUNTER_EN corresponds to mhpmcounter3.
+Index 31 in HPM_COUNTER_EN corresponds to mhpmcounter31.'''
+zh = '''
+各个 HPM 计数器是否在硬件中实现。
+
+`HPM_COUNTER_EN[n]` 为 `false` 表示 `hpmcounter<n>`/`mhpmcounter<n>` 及相应的
+`mhpmevent<n>` 均未实现，并硬连线为只读零。
+（这并**不**表示计数器已实现但目前停止计数；
+后者是由 `mcountinhibit` 控制的独立运行时概念。）
+
+每个 hpmcounter 均有一个对应表项，索引为 0-31。
+
+索引 0-2 **应**为 false：它们是 3 个计数器
+（`cycle`/`mcycle`（CY）、`time`（TM）和 `instret`/`minstret`（IR））的占位符，
+此参数不控制这些计数器的实现。这些计数器分别
+与索引 0、1 和 2 关联。其余 HPM 计数器在逻辑上依次对应
+索引 3-31。
+HPM_COUNTER_EN 中的索引 3 对应 mhpmcounter3。
+HPM_COUNTER_EN 中的索引 31 对应 mhpmcounter31。'''

@@ -1,0 +1,39 @@
+unit_id = "f1c8fe800850efc2b7c23630bb7ae85e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Local Counter Overflow Interrupt pending*
+
+{%- if extensions.H -%}
+When `hideleg.LCOFI` is set,
+`vsip.LCOFIP`, `sip.LCOFIP`, and `mip.LCOFIP` are all aliases.
+{%- endif -%}
+
+When a counter overflow interrupt occurs, a hidden sticky bit is set.
+
+Software writes 0 to `mip.LCOFIP` to clear the pending interrupt.
+
+{% if extensions.H %}_Aliases_{% else %}_Alias_{% endif %}:
+
+* `sip.LCOFIP` when `mideleg.LCOFI` is set
+{%- if extensions.H -%}
+* `vsip.LCOFIP` when `hideleg.LCOFI` is set
+{%- endif -%}'''
+zh = '''
+**本地计数器溢出中断挂起**
+
+{%- if extensions.H -%}
+当 `hideleg.LCOFI` 置位时，`vsip.LCOFIP`、`sip.LCOFIP` 和 `mip.LCOFIP` 均互为别名。
+{%- endif -%}
+
+发生计数器溢出中断时，硬件将一个隐藏的粘滞位置位。
+
+软件向 `mip.LCOFIP` 写入 0，以清除该挂起中断。
+
+{% if extensions.H %}__别名__{% else %}__别名__{% endif %}：
+
+* `mideleg.LCOFI` 置位时的 `sip.LCOFIP`
+{%- if extensions.H -%}
+* `hideleg.LCOFI` 置位时的 `vsip.LCOFIP`
+{%- endif -%}'''

@@ -1,0 +1,25 @@
+unit_id = "70afb12178204c43f8bf8e0afb5d5350"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a trap is taken into M-mode from a virtual mode, mtval2 is written with additional exception-specific information,
+alongside mtval, to assist software in handling the trap.
+
+When a guest-page-fault trap is taken into M-mode, mtval2 is written with either zero or the guest physical address that faulted, shifted right by 2 bits. For other traps, mtval2 is set to zero, but a future standard or extension may redefine mtval2's setting for other traps.
+
+If a guest-page fault is due to an implicit memory access during first-stage (VS-stage) address translation, a guest physical address written to mtval2 is that of the implicit memory access that faulted. Additional information is provided in CSR mtinst to disambiguate such situations.
+
+Otherwise, for misaligned loads and stores that cause guest-page faults, a nonzero guest physical address in mtval2 corresponds to the faulting portion of the access as indicated by the virtual address in mtval. For instruction guest-page faults on systems with variable-length instructions, a nonzero mtval2 corresponds to the faulting portion of the instruction as indicated by the virtual address in mtval.
+
+mtval2 is a WARL register that must be able to hold zero and may be capable of holding only an arbitrary subset of other 2-bit-shifted guest physical addresses, if any.'''
+zh = '''
+当陷阱从虚拟模式进入 M 模式时，除 mtval 外，还会向 mtval2 写入与特定异常相关的附加信息，以帮助软件处理陷阱。
+
+当客户机页错误陷阱进入 M 模式时，向 mtval2 写入零，或者写入引发错误的客户机物理地址右移 2 位后的值。对于其他陷阱，mtval2 置零，但未来的标准或扩展可重新定义其他陷阱对 mtval2 的设置。
+
+若客户机页错误由第一阶段（VS 阶段）地址转换期间的隐式访存引起，则写入 mtval2 的客户机物理地址是引发错误的该次隐式访存的地址。CSR mtinst 还提供附加信息，以区分此类情形。
+
+否则，对于引发客户机页错误的非对齐加载和存储，mtval2 中的非零客户机物理地址对应于 mtval 中虚拟地址所指示的访问出错部分。对于采用可变长度指令的系统上的取指客户机页错误，mtval2 中的非零值对应于 mtval 中虚拟地址所指示的指令出错部分。
+
+mtval2 是 WARL 寄存器，应能保存零；对于其他右移 2 位的客户机物理地址（若有），可仅支持保存其中的任意子集。'''

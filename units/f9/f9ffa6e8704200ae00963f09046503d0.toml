@@ -1,0 +1,48 @@
+unit_id = "f9ffa6e8704200ae00963f09046503d0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Translation Mode*
+
+Controls the current translation mode in VS-mode according to the table below.
+
+[separator="!",%autowidth]
+!===
+! Value ! Name ! Description
+
+! 0 ! Bare a! No translation -> virtual address == physical address
+{%- if extensions.Sv39 -%}
+! 8 ! Sv39 ! 39-bit virtual address translation
+{%- endif -%}
+{%- if extensions.Sv48 -%}
+! 9 ! Sv48 ! 48-bit virtual address translation
+{%- endif -%}
+{%- if extensions.Sv57 -%}
+! 10 ! Sv57 ! 57-bit virtual address translation
+{%- endif -%}
+!===
+
+Any other value shall be ignored on a write.'''
+zh = '''
+**转换模式**
+
+根据下表控制 VS 模式下的当前转换模式。
+
+[separator="!",%autowidth]
+!===
+! 值 ! 名称 ! 描述
+
+! 0 ! Bare a! 无转换 -> 虚拟地址 == 物理地址
+{%- if extensions.Sv39 -%}
+! 8 ! Sv39 ! 39 位虚拟地址转换
+{%- endif -%}
+{%- if extensions.Sv48 -%}
+! 9 ! Sv48 ! 48 位虚拟地址转换
+{%- endif -%}
+{%- if extensions.Sv57 -%}
+! 10 ! Sv57 ! 57 位虚拟地址转换
+{%- endif -%}
+!===
+
+写入任何其他值时，应忽略该写入。'''

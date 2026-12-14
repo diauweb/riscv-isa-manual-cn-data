@@ -1,0 +1,28 @@
+unit_id = "a3188985fa7e902afcf43214fff7bc09"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*VS-mode Interrupt Enable*
+
+Written by hardware in two cases:
+
+* Written with the value 0 when entering VS-mode from an exception/interrupt.
+* Written with the prior value of `vsstatus.SPIE` when returning from an exception in VS-mode (via `sret`).
+
+Affects execution by:
+
+* When 0, all VS-mode interrupts are disabled when the current privilege level is VS ((H)S-mode and M-mode interrupts are still enabled).
+* When 1, VS-mode interrupts that are not otherwise disabled with a field in `vsie` are enabled.'''
+zh = '''
+**VS 模式中断使能**
+
+硬件在两种情况下写入此字段：
+
+* 因异常或中断进入 VS 模式时，写入值 0。
+* 在 VS 模式中从异常返回时（通过 `sret`），写入 `vsstatus.SPIE` 的先前值。
+
+对执行的影响如下：
+
+* 为 0 时，若当前特权级为 VS，则禁用所有 VS 模式中断（(H)S 模式和 M 模式中断仍保持使能）。
+* 为 1 时，使能未被 `vsie` 中字段另行禁用的 VS 模式中断。'''

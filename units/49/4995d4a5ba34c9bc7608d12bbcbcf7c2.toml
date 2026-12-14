@@ -1,0 +1,61 @@
+unit_id = "4995d4a5ba34c9bc7608d12bbcbcf7c2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Cleans an entire cache block globally throughout the system.
+
+Exactly what happens is coherence protocol-dependent, but in general it is expected that after this
+operation():
+
+  * The cache block will be in the clean (not dirty) state in any coherent cache holding a valid copy of the line.
+  * The data will be cleaned to a point such that an incoherent load can observe the cleaned data.
+
+`cbo.clean` is ordered by `FENCE` instructions but not `FENCE.I` or `SFENCE.VMA`.
+
+{%- if derived.cache_block_spans_regions -%}
+Both PMP and PMA access control must be the same for all bytes in the block; otherwise, `cbo.clean` has UNSPECIFIED behavior.
+{%- endif -%}
+
+Clean operations are treated as stores for page and access permissions. If permission checks fail,
+one of the following exceptions will occur:
+
+  {%- if extensions.H -%}
+  * `Store/AMO Guest-Page Fault` if virtual memory translation fails during G-stage translation.
+  {%- endif -%}
+  * `Store/AMO Page Fault` if virtual memory translation fails {% if extensions.H %}when V=0 or during VS-stage translation{% endif %}
+  * `Store/AMO Access Fault` if a PMP or PMA access check fails
+
+{%- if not derived.cache_block_spans_regions -%}
+Because cache blocks are naturally aligned and always fit in a single PMP or PMA regions, the PMP
+and PMA access checks only need to check a single address in the line.
+{%- endif -%}
+
+CBO operations never raise a misaligned address fault.'''
+zh = '''
+在整个系统范围内清理整个缓存块。
+
+具体行为取决于一致性协议，但通常预期此操作()完成后：
+
+  * 在任何持有该缓存行有效副本的一致性缓存中，缓存块都将处于干净（非脏）状态。
+  * 数据将清理至某一点，使非一致性加载能观察到清理后的数据。
+
+`cbo.clean` 由 `FENCE` 指令排序，但 `FENCE.I` 和 `SFENCE.VMA` 不对其排序。
+
+{%- if derived.cache_block_spans_regions -%}
+缓存块内所有字节的 PMP 和 PMA 访问控制应相同；否则，`cbo.clean` 的行为未规定。
+{%- endif -%}
+
+就页权限和访问权限而言，清理操作按存储处理。若权限检查失败，将发生以下异常之一：
+
+  {%- if extensions.H -%}
+  * 若在 G 阶段转换期间虚拟内存地址转换失败，则引发 `Store/AMO Guest-Page Fault`。
+  {%- endif -%}
+  * 若虚拟内存地址转换失败{% if extensions.H %}（V=0 时或在 VS 阶段转换期间）{% endif %}，则引发 `Store/AMO Page Fault`。
+  * 若 PMP 或 PMA 访问检查失败，则引发 `Store/AMO Access Fault`。
+
+{%- if not derived.cache_block_spans_regions -%}
+由于缓存块自然对齐且始终位于单个 PMP 或 PMA 区域内，PMP 和 PMA 访问检查只需检查缓存行中的一个地址。
+{%- endif -%}
+
+CBO 操作绝不会引发非对齐地址错误。'''

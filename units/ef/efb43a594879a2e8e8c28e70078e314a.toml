@@ -1,0 +1,38 @@
+unit_id = "efb43a594879a2e8e8c28e70078e314a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Sets the effective XLEN for S-mode (0 = 32-bit, 1 = 64-bit, 2 = 128-bit [reserved]).
+
+[when,"SXLEN==32"]
+Since the CPU only supports SXLEN==32, this is hardwired to 1.
+
+[when,"SXLEN==64"]
+Since the CPU only supports SXLEN==64, this is hardwired to 2.
+
+[when,"SXLEN=3264"]
+--
+It is not valid to have SXLEN less than UXLEN.
+
+It is UNDEFINED_LEGAL what will happen if a software sets `mstatus.SXL` to be greater than `mstatus.UXL`.
+
+It is UNDEFINED_LEGAL to set the MSB of SXL.
+--'''
+zh = '''
+设置 S 模式的有效 XLEN（0 = 32 位，1 = 64 位，2 = 128 位 [保留]）。
+
+[when,"SXLEN==32"]
+由于 CPU 仅支持 SXLEN==32，该字段硬连线为 1。
+
+[when,"SXLEN==64"]
+由于 CPU 仅支持 SXLEN==64，该字段硬连线为 2。
+
+[when,"SXLEN=3264"]
+--
+SXLEN 小于 UXLEN 的配置无效。
+
+若软件将 `mstatus.SXL` 设置为大于 `mstatus.UXL`，则结果为 UNDEFINED_LEGAL。
+
+将 SXL 的最高有效位置位属于 UNDEFINED_LEGAL。
+--'''

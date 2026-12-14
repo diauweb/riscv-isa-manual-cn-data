@@ -1,0 +1,8 @@
+unit_id = "e0b234480778726aaaec9b117706d056"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Performs a single round of the forward AES-128 KeySchedule. The next round key is generated word by word from the current round key element group in vs2 and is written to vd. The round number, which ranges from 1 to 10, comes from imm[3:0] and selects the round constant; imm[4] is ignored. The out-of-range imm[3:0] values 0 and 11-15 are mapped to in-range values by inverting imm[3].'''
+zh = '''
+执行一轮 AES-128 前向密钥编排。根据 vs2 中的当前轮密钥元素组逐字生成下一轮密钥，并写入 vd。轮号取自 imm[3:0]，取值范围为 1～10，并用于选择轮常数；硬件忽略 imm[4]。超出范围的 imm[3:0] 值 0 和 11～15 按以下方式映射为范围内的值：将 imm[3] 取反。'''

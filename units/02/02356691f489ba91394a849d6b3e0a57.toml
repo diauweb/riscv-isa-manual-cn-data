@@ -1,0 +1,19 @@
+unit_id = "02356691f489ba91394a849d6b3e0a57"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Branch to PC + offset if the value in register xs1 is not equal to the XLEN-bit
+comparand encoded by cimm.
+
+cimm == 0 encodes the value -1, and cimm values 1 through 31 encode the
+values 1 through 31.
+
+Raise a `MisalignedAddress` exception if the branch is taken and PC + offset is
+misaligned.'''
+zh = '''
+若寄存器 xs1 中的值不等于 cimm 编码的 XLEN 位比较数，则跳转至 PC + offset。
+
+cimm == 0 编码值 -1，cimm 的编码值 1 至 31 分别编码值 1 至 31。
+
+若执行分支跳转且 PC + offset 非对齐，则引发 `MisalignedAddress` 异常。'''

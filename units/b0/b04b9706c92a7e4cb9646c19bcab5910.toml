@@ -1,0 +1,26 @@
+unit_id = "b04b9706c92a7e4cb9646c19bcab5910"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `Zmmul` extension implements the multiplication subset of the `M` extension.
+It adds `MUL`, `MULH`, `MULHU`, `MULHSU`, and (for RV64 only) `MULW`.
+The encodings are identical to those of the corresponding M-extension instructions.
+`M` implies `Zmmul`.
+
+[NOTE]
+The `Zmmul` extension enables low-cost implementations that require multiplication
+operations but not division. For many microcontroller applications, division operations
+are too infrequent to justify the cost of divider hardware. By contrast, multiplication
+operations are more frequent, making the cost of multiplier hardware more justifiable.
+Simple FPGA soft cores particularly benefit from eliminating division but retaining
+multiplication, since many FPGAs provide hardwired multipliers but require dividers be
+implemented in soft logic.'''
+zh = '''
+`Zmmul` 扩展实现 `M` 扩展的乘法子集。
+它新增 `MUL`、`MULH`、`MULHU`、`MULHSU` 以及（仅 RV64）`MULW`。
+这些指令的编码与 M 扩展中对应指令的编码相同。
+`M` 扩展隐含 `Zmmul` 扩展。
+
+[NOTE]
+`Zmmul` 扩展支持只需乘法运算、无需除法运算的低成本实现。对于许多微控制器应用，除法运算过于少见，配备除法器硬件并不划算。相比之下，乘法运算更为频繁，因此配备乘法器硬件更为划算。简单的 FPGA 软核尤其受益于省去除法而保留乘法，因为许多 FPGA 提供硬连线乘法器，而除法器需要用软逻辑实现。'''

@@ -1,0 +1,23 @@
+unit_id = "9ee7fdb39dc3b167385dee86341416c3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Options:
+
+  0::
+    Direct; All traps set `pc` to `vstvec.BASE`
+  1::
+    Vectored; Asynchronous interrupts set `pc` to `vstvec.BASE` + 4 x cause.
+
+If only one mode is given, `vstvec.MODE` is assumed to be read-only with that value.
+Otherwise, `vstvec.MODE` is read-write.'''
+zh = '''
+选项：
+
+  0::
+    直接模式；所有陷阱均将 `pc` 设置为 `vstvec.BASE`
+  1::
+    向量模式；异步中断将 `pc` 设置为 `vstvec.BASE` + 4 x cause。
+
+若仅给出一个模式，则视为 `vstvec.MODE` 只读且固定为该值。否则，`vstvec.MODE` 可读写。'''

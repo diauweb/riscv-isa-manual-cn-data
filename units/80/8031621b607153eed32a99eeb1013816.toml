@@ -1,0 +1,22 @@
+unit_id = "8031621b607153eed32a99eeb1013816"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Multiplies the lower 32 bits of the source registers, placing the sign-extension of the
+lower 32 bits of the result into the destination register.
+
+Any overflow is thrown away.
+
+[NOTE]
+In RV64, MUL can be used to obtain the upper 32 bits of the 64-bit product,
+but signed arguments must be proper 32-bit signed values, whereas unsigned arguments
+must have their upper 32 bits clear. If the arguments are not known to be sign- or zero-extended,
+an alternative is to shift both arguments left by 32 bits, then use MULH[[S]U].'''
+zh = '''
+对源寄存器的低 32 位执行乘法，将结果低 32 位符号扩展后写入目的寄存器。
+
+溢出部分直接丢弃。
+
+[NOTE]
+在 RV64 中，可使用 MUL 获取 64 位乘积的高 32 位，但有符号参数应为正确的 32 位有符号值，无符号参数的高 32 位则应清零。若不能确定参数是否经过符号扩展或零扩展，另一种做法是将两个参数均左移 32 位，然后使用 MULH[[S]U]。'''

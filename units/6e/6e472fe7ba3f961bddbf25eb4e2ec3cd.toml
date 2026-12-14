@@ -1,0 +1,8 @@
+unit_id = "6e472fe7ba3f961bddbf25eb4e2ec3cd"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+{dm-data0} through {dm-data11} are registers that may be read or changed by abstract commands. {abstractcs-datacount} indicates how many of them are implemented, starting at {dm-data0}, counting up. &lt;&lt;tab:datareg&gt;&gt; shows how abstract commands use these registers. Accessing these registers while an abstract command is executing causes {abstractcs-cmderr} to be set to 1 (busy) if it is 0. Attempts to write them while {abstractcs-busy} is set does not change their value. The values in these registers might not be preserved after an abstract command is executed. The only guarantees on their contents are the ones offered by the command in question. If the command fails, no assumptions can be made about the contents of these registers.'''
+zh = '''
+{dm-data0} 至 {dm-data11} 是可由抽象命令读取或更改的寄存器。{abstractcs-datacount} 指示从 {dm-data0} 开始，按编号递增实现了多少个此类寄存器。抽象命令对这些寄存器的使用方式见 <<tab:datareg>>。在抽象命令执行期间访问这些寄存器时，若 {abstractcs-cmderr} 为 0，则将其置为 1（忙）。{abstractcs-busy} 置位时，尝试写入这些寄存器不会改变其值。执行抽象命令后，这些寄存器中的值可能无法保留。这些寄存器的内容仅以相关命令给出的保证为准。若命令失败，则这些寄存器的内容不作任何保证。'''

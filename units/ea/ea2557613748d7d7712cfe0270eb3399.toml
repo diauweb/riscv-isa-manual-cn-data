@@ -1,0 +1,39 @@
+unit_id = "ea2557613748d7d7712cfe0270eb3399"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The vector fixed-point rounding-mode register holds a two-bit read-write rounding-mode field in the
+least-significant bits (vxrm[1:0]). The upper bits, vxrm[XLEN-1:2], should be written as zeros.
+The vector fixed-point rounding-mode is given a separate CSR address to allow independent access,
+but is also reflected as a field in vcsr.
+
+[NOTE]
+A new rounding mode can be set while saving the original rounding mode using a single csrwi instruction.
+
+The fixed-point rounding algorithm is specified as follows. Suppose the pre-rounding result is v, and d
+bits of that result are to be rounded off. Then the rounded result is (v >> d) + r, where r depends on
+the rounding mode as specified in the following table of vxrm[1:0] values.
+
+[separator="!"]
+!===
+! vxrm[1:0] ! Abbreviation ! Rounding Mode ! Rounding increment, r
+! 00 ! rnu ! round-to-nearest-up (add +0.5 LSB) ! v[d-1]
+! 01 ! rne ! round-to-nearest-even ! v[d-1] & (v[d-2:0]\!=0 | v[d])
+! 10 ! rdn ! round-down (truncate) ! 0
+! 11 ! rod ! round-to-odd (OR bits into LSB, aka "jam") ! \!v[d] & v[d-1:0]\!=0'''
+zh = '''
+向量定点舍入模式寄存器的最低有效位（vxrm[1:0]）中包含一个 2 位可读写的舍入模式字段。高位 vxrm[XLEN-1:2] 宜写为 0。向量定点舍入模式使用独立的 CSR 地址，以便独立访问，同时也作为 vcsr 中的一个字段反映出来。
+
+[NOTE]
+使用单条 csrwi 指令即可在保存原舍入模式的同时设置新的舍入模式。
+
+定点舍入算法规定如下。设舍入前的结果为 v，需要舍去该结果的 d 位，则舍入后的结果为 (v >> d) + r，其中，r 取决于舍入模式，具体规定见下表所列的 vxrm[1:0] 值。
+
+[separator="!"]
+!===
+! vxrm[1:0] ! 缩写 ! 舍入模式 ! 舍入增量，r
+! 00 ! rnu ! 向最近值舍入（加 +0.5 LSB） ! v[d-1]
+! 01 ! rne ! 向最近偶数舍入 ! v[d-1] & (v[d-2:0]\!=0 | v[d])
+! 10 ! rdn ! 向下舍入（截断） ! 0
+! 11 ! rod ! 向奇数舍入（将各位或到最低有效位，又称“jam”） ! \!v[d] & v[d-1:0]\!=0'''

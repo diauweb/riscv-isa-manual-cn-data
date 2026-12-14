@@ -1,0 +1,20 @@
+unit_id = "b74ed108d68d520331c4924db8fb0232"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Vectoring mode for asynchronous interrupts.
+
+0 - Direct, 1 - Vectored
+
+When Direct, all synchronous exceptions and asynchronous interrupts jump to (`stvec.BASE` << 2).
+
+When Vectored, asynchronous interrupts jump to (`stvec.BASE` << 2 + `scause.CODE`*4) while synchronous exceptions continue to jump to (`stvec.BASE` << 2).'''
+zh = '''
+异步中断的向量化模式。
+
+0 - Direct，1 - Vectored
+
+为 Direct 时，所有同步异常和异步中断均跳转到（`stvec.BASE` << 2）。
+
+为 Vectored 时，异步中断跳转到（`stvec.BASE` << 2 + `scause.CODE`*4），而同步异常仍跳转到（`stvec.BASE` << 2）。'''

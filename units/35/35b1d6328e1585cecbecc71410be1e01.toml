@@ -1,0 +1,31 @@
+unit_id = "35b1d6328e1585cecbecc71410be1e01"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Cache Block Clean and Flush instruction Enable*
+
+Enables the execution of the cache block clean instruction, `cbo.clean`, and the
+cache block flush instruction, `cbo.flush`,
+{%- if extensions.S -%}
+in S-mode
+{%- elif extensions.U -%}
+in U-mode
+{% endif %}.
+
+  * `0`: The instruction raises an illegal instruction {% if extensions.H %}or virtual instruction exception{% endif %}
+  * `1`: The instruction is executed
+
+To summarize access:
+[separator="!",%autowidth]
+!===
+! `menvcfg.CBCFE` ! `senvcfg.CBCFE` behavior
+
+! 0 ! read-only 0
+! 1
+a! writable, independent bit from `menvcfg.CBCFE`
+!===
+
+See `cbo.clean` and/or `cbo.flush` for a summary of the effect.'''
+zh = '''
+'''

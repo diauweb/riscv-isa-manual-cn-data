@@ -1,0 +1,8 @@
+unit_id = "cfcae4243699464d164ca9cd38809931"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This optional field writes the reset bit for all the currently selected harts. To perform a reset the debugger writes 1, and then writes 0 to deassert the reset signal. While this bit is 1, the debugger must not change which harts are selected. If this feature is not implemented, the bit always stays 0, so after writing 1 the debugger can read the register back to see if the feature is supported. Writes apply to the new value of {hartsel} and {dmcontrol-hasel}.'''
+zh = '''
+此可选字段用于写入所有当前选定硬件线程的复位位。要执行复位，调试器先写入 1，然后写入 0，将复位信号置无效。此位为 1 期间，调试器不得更改所选定的硬件线程。若未实现此特性，此位始终保持为 0，因此调试器可在写入 1 后读回该寄存器，以确定是否支持此特性。写入操作以 {hartsel} 和 {dmcontrol-hasel} 的新值为准。'''

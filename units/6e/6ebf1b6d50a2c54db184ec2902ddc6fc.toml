@@ -1,0 +1,21 @@
+unit_id = "6ebf1b6d50a2c54db184ec2902ddc6fc"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fsh` instruction stores a half-precision floating-point value
+from floating-point register _fs2_ to memory at address _xs1_ + _imm_.
+
+`fsh` does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.
+
+`fsh` ignores all but the lower 16 bits in _fs2_.
+
+`fsh` is only guaranteed to execute atomically if the effective address is naturally aligned.'''
+zh = '''
+`fsh` 指令将浮点寄存器 _fs2_ 中的半精度浮点值存储到地址为 _xs1_ + _imm_ 的内存中。
+
+`fsh` 不修改所传送的位；尤其是，保留非规范 NaN 的有效载荷。
+
+`fsh` 忽略 _fs2_ 中除低 16 位以外的所有位。
+
+仅当有效地址自然对齐时，才能保证 `fsh` 以原子方式执行。'''

@@ -1,0 +1,15 @@
+unit_id = "a7c8bbcc9eb0cc26d1624b1c9a059ace"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For RV64, store 64 bits of data from register `xs2` to an
+address formed by adding `xs1` to a signed offset.
+{%- if extensions.Zilsd -%}
+For RV32, store doubleword from even/odd register pair.
+{%- endif -%}'''
+zh = '''
+对于 RV64，将 `xs1` 与有符号偏移量相加形成地址，将寄存器 `xs2` 中的 64 位数据存储到该地址。
+{%- if extensions.Zilsd -%}
+对于 RV32，存储来自偶/奇寄存器对的双字。
+{%- endif -%}'''

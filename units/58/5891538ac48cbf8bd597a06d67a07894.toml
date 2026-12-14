@@ -1,0 +1,47 @@
+unit_id = "5891538ac48cbf8bd597a06d67a07894"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fclass.s` instruction examines the value in floating-point register `fs1` and writes to integer register `xd`
+a 10-bit mask that indicates the class of the floating-point number.
+
+The format of the mask is described in the table below. The corresponding bit in `xd` will be set if the property
+is true and clear otherwise. All other bits in `xd` are cleared. Note that exactly one bit in `xd` will be set.
+`fclass.s` does not set the floating-point exception flags.
+
+.Format of result of `fclass` instruction.
+[%autowidth,float="center",align="center",cols="^,<",options="header",]
+|===
+|_xd_ bit |Meaning
+|0 |_fs1_ is latexmath:[$-\infty$].
+|1 |_fs1_ is a negative normal number.
+|2 |_fs1_ is a negative subnormal number.
+|3 |_fs1_ is latexmath:[$-0$].
+|4 |_fs1_ is latexmath:[$+0$].
+|5 |_fs1_ is a positive subnormal number.
+|6 |_fs1_ is a positive normal number.
+|7 |_fs1_ is latexmath:[$+\infty$].
+|8 |_fs1_ is a signaling NaN.
+|9 |_fs1_ is a quiet NaN.
+|==='''
+zh = '''
+`fclass.s` 指令检查浮点寄存器 `fs1` 中的值，并向整数寄存器 `xd` 写入一个 10 位掩码，用于指示该浮点数的类别。
+
+掩码格式见下表。若对应属性成立，则 `xd` 中的对应位置位，否则清零。`xd` 中的所有其他位均清零。注意，`xd` 中恰好有 1 位置位。`fclass.s` 不会将浮点异常标志置位。
+
+.`fclass` 指令结果的格式
+[%autowidth,float="center",align="center",cols="^,<",options="header",]
+|===
+|_xd_ 位 |含义
+|0 |_fs1_ 为 latexmath:[$-\infty$]。
+|1 |_fs1_ 为负规格化数。
+|2 |_fs1_ 为负非规格化数。
+|3 |_fs1_ 为 latexmath:[$-0$]。
+|4 |_fs1_ 为 latexmath:[$+0$]。
+|5 |_fs1_ 为正非规格化数。
+|6 |_fs1_ 为正规格化数。
+|7 |_fs1_ 为 latexmath:[$+\infty$]。
+|8 |_fs1_ 为信号 NaN。
+|9 |_fs1_ 为静默 NaN。
+|==='''

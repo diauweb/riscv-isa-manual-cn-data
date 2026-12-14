@@ -1,0 +1,13 @@
+unit_id = "06e1a4a84c6335a73e965001afbb416d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For RV64, store a 64-bit value in register xs2 to memory. For RV32 with Zclsd extension, store a 64-bit value from the combined values in register pair [xs2, xs2+1] to memory.
+It computes an effective address by adding the zero-extended offset, scaled by 8,
+to the base address in register xs1.
+It expands to `sd` `xs2, offset(xs1)`.'''
+zh = '''
+对于 RV64，将寄存器 xs2 中的 64 位值存储到内存。对于带 Zclsd 扩展的 RV32，将寄存器对 [xs2, xs2+1] 中两个值组合成的 64 位值存储到内存。
+该指令通过将零扩展的偏移量乘以 8，再与寄存器 xs1 中的基址相加，计算出有效地址。
+它扩展为 `sd` `xs2, offset(xs1)`。'''

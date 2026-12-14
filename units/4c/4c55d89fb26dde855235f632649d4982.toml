@@ -1,0 +1,131 @@
+unit_id = "4c55d89fb26dde855235f632649d4982"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `D` extension adds
+double-precision floating-point computational instructions compliant
+with the https://ieeexplore.ieee.org/document/4610935[IEEE 754-2008] arithmetic standard. The D extension depends on
+the base single-precision instruction subset `F`.
+(((double-precision, floating point)))
+(((floating point, double precision)))
+
+= D Register State
+
+The D extension widens the 32 floating-point registers, `f0-f31`, to
+64 bits (FLEN=64 in <<fprs>>. The `f` registers can
+now hold either 32-bit or 64-bit floating-point values as described
+below in <<nanboxing>>.
+
+[NOTE]
+====
+FLEN can be 32, 64, or 128 depending on which of the F, D, and Q
+extensions are supported. There can be up to four different
+floating-point precisions supported, including H, F, D, and Q.
+====
+(((floating-point, supported precisions)))
+
+[[nanboxing]]
+= NaN Boxing of Narrower Values
+
+When multiple floating-point precisions are supported, then valid values
+of narrower _n_-bit types, _n_<FLEN, are represented in the lower _n_ bits of an FLEN-bit NaN value, in a process termed NaN-boxing. The upper bits of a valid NaN-boxed value must be all 1s. Valid NaN-boxed _n_-bit values
+therefore appear as negative quiet NaNs (qNaNs) when viewed as any wider
+_m_-bit value, _n_ < _m_ &#8804; FLEN. Any operation that writes a narrower result to an 'f' register must write all 1s to the uppermost FLEN-_n_ bits to yield a legal NaN-boxedvalue.
+(((floating-point, requirements)))
+
+[NOTE]
+====
+Software might not know the current type of data stored in a
+floating-point register but has to be able to save and restore the
+register values, hence the result of using wider operations to transfer
+narrower values has to be defined. A common case is for callee-saved
+registers, but a standard convention is also desirable for features
+including varargs, user-level threading libraries, virtual machine
+migration, and debugging.
+====
+
+Floating-point _n_-bit transfer operations move external
+values held in IEEE standard formats into and out of the `f` registers,
+and comprise floating-point loads and stores (FL__n__/FS__n__) and floating-point move instructions (FMV._n_.X/FMV.X._n_). A narrower _n_-bit transfer, _n_<FLEN, into the `f` registers will create a valid NaN-boxed value. A narrower
+_n_-bit transfer out of the floating-point registers will
+transfer the lower _n_ bits of the register ignoring the
+upper FLEN-_n_ bits.
+
+Apart from transfer operations described in the previous paragraph, all
+other floating-point operations on narrower __n__-bit
+operations, _n_<FLEN, check if the input operands are
+correctly NaN-boxed, i.e., all upper FLEN-_n_ bits are 1. If
+so, the _n_ least-significant bits of the input are used as
+the input value, otherwise the input value is treated as an
+_n_-bit canonical NaN.
+
+[TIP]
+====
+Earlier versions of this document did not define the behavior of feeding
+the results of narrower or wider operands into an operation, except to
+require that wider saves and restores would preserve the value of a
+narrower operand. The new definition removes this
+implementation-specific behavior, while still accommodating both
+non-recoded and recoded implementations of the floating-point unit. The
+new definition also helps catch software errors by propagating NaNs if
+values are used incorrectly.
+
+Non-recoded implementations unpack and pack the operands to IEEE
+standard format on the input and output of every floating-point
+operation. The NaN-boxing cost to a non-recoded implementation is
+primarily in checking if the upper bits of a narrower operation
+represent a legal NaN-boxed value, and in writing all 1s to the upper
+bits of a result.
+
+Recoded implementations use a more convenient internal format to
+represent floating-point values, with an added exponent bit to allow all
+values to be held normalized. The cost to the recoded implementation is
+primarily the extra tagging needed to track the internal types and sign
+bits, but this can be done without adding new state bits by recoding
+NaNs internally in the exponent field. Small modifications are needed to
+the pipelines used to transfer values in and out of the recoded format,
+but the datapath and latency costs are minimal. The recoding process has
+to handle shifting of input subnormal values for wide operands in any
+case, and extracting the NaN-boxed value is a similar process to
+normalization except for skipping over leading-1 bits instead of
+skipping over leading-0 bits, allowing the datapath muxing to be shared.
+===='''
+zh = '''
+`D` 扩展增添了符合 https://ieeexplore.ieee.org/document/4610935[IEEE 754-2008] 算术标准的双精度浮点计算指令。D 扩展依赖于基础单精度指令子集 `F`。
+(((double-precision, floating point)))
+(((floating point, double precision)))
+
+= D 寄存器状态
+
+`D` 扩展将 32 个浮点寄存器 `f0-f31` 加宽至 64 位（<<fprs>> 中 FLEN=64）。此时，`f` 寄存器既可保存 32 位浮点值，也可保存 64 位浮点值，如下文 <<nanboxing>> 所述。
+
+[NOTE]
+====
+取决于支持 F、D 和 Q 扩展中的哪些扩展，FLEN 可取 32、64 或 128。最多能支持 4 种不同的浮点精度，包括 H、F、D 和 Q。
+====
+(((floating-point, supported precisions)))
+
+[[nanboxing]]
+= 较窄值的 NaN 装箱
+
+支持多种浮点精度时，较窄 __n__ 位类型（__n__<FLEN）的有效值表示在 FLEN 位 NaN 值的低 __n__ 位中，这一过程称为 NaN 装箱。有效 NaN 装箱值的高位应全为 1。因此，将有效的 NaN 装箱 __n__ 位值视为任意更宽的 __m__ 位值（__n__ < __m__ &#8804; FLEN）时，其表现为负静默 NaN（qNaN）。任何将较窄结果写入 `f` 寄存器的操作，都应将最高 FLEN-__n__ 位全部写为 1，以形成合法的 NaN 装箱值。
+(((floating-point, requirements)))
+
+[NOTE]
+====
+软件可能不知道浮点寄存器中当前所存数据的类型，但需要能够保存和恢复寄存器值，因此需要定义使用较宽操作传送较窄值时的结果。被调用者保存寄存器是一种常见情形；此外，对于可变参数、用户级线程库、虚拟机迁移和调试等特性，采用标准约定也有益。
+====
+
+浮点 __n__ 位传送操作将以 IEEE 标准格式表示的外部值移入或移出 `f` 寄存器，由浮点加载和存储（FL__n__/FS__n__）以及浮点传送指令（FMV._n_.X/FMV.X._n_）组成。较窄的 __n__ 位传送（__n__<FLEN）在将值传入 `f` 寄存器时，会生成有效的 NaN 装箱值。较窄的 __n__ 位传送在将值传出浮点寄存器时，只传送寄存器的低 __n__ 位，并忽略高 FLEN-__n__ 位。
+
+除上一段所述的传送操作外，所有其他涉及较窄 __n__ 位操作数的浮点操作（__n__<FLEN），都会检查输入操作数是否已正确进行 NaN 装箱，即高 FLEN-__n__ 位是否全为 1。若是，则将输入的 __n__ 个最低有效位用作输入值；否则，将输入值视为 __n__ 位规范 NaN。
+
+[TIP]
+====
+本文档的早期版本未定义将较窄或较宽操作数的结果送入某项操作时的行为，仅要求较宽的保存和恢复操作保留较窄操作数的值。新定义消除了这种因实现而异的行为，同时仍兼顾非重编码和重编码的浮点单元实现。新定义还会在值使用不当时传播 NaN，从而有助于发现软件错误。
+
+非重编码实现在每次浮点操作的输入和输出端，分别将操作数解包和打包为 IEEE 标准格式。NaN 装箱给非重编码实现带来的开销，主要在于检查较窄操作数的高位是否表示合法的 NaN 装箱值，以及将结果的高位全部写为 1。
+
+重编码实现采用更便于处理的内部格式表示浮点值，并增加 1 个阶码位，使所有值均能以规格化形式保存。重编码实现的开销主要在于需要额外的标记来跟踪内部类型和符号位，但通过利用阶码字段在内部对 NaN 进行重编码，无需增加新的状态位即可实现。用于将值传入和传出重编码格式的流水线需要稍作修改，但数据通路和延迟开销均很小。无论如何，重编码过程都需处理宽操作数输入的非规格化值移位；提取 NaN 装箱值的过程与规格化相似，只是跳过前导 1 而非前导 0，因此能共享数据通路的多路选择逻辑。
+===='''

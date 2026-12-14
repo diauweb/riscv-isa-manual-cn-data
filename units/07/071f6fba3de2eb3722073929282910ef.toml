@@ -1,0 +1,19 @@
+unit_id = "071f6fba3de2eb3722073929282910ef"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*VS-mode Previous Privilege*
+
+Written with the prior nominal privilege level (_i.e._, 0 for VU-mode and 1 for VS-mode)
+when entering VS-mode from an exception/interrupt.
+Can also be written by software without immediate side-effect.
+
+On a return from an exception from VS-mode, the machine will enter the nominal privilege level
+stored in `vsstatus.SPP`.'''
+zh = '''
+**VS 模式先前特权级**
+
+因异常或中断进入 VS 模式时，写入先前的名义特权级（__即__，VU 模式为 0，VS 模式为 1）。软件也可写入该字段，不会立即产生副作用。
+
+从 VS 模式的异常返回时，机器将进入 `vsstatus.SPP` 中保存的名义特权级。'''

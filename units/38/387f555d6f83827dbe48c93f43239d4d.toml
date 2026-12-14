@@ -1,0 +1,20 @@
+unit_id = "387f555d6f83827dbe48c93f43239d4d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Options:
+
+  * true: Fetching an unimplemented and/or undefined instruction from the standard/reserved opcode space will cause an IllegalInstruction exception.
+  * false: Fetching an unimplemented and/or undefined instruction from the standard/reserved opcose space causes unpredictable behavior.
+
+TRAP_ON_RESERVED_INSTRUCTION may be false while TRAP_ON_UNIMPLEMENTED_INSTRUCTION is true
+when a custom instruction is implemented in the standard/reserved opcode space.'''
+zh = '''
+选项：
+
+  * true：从标准/保留操作码空间取得未实现、未定义或二者兼具的指令时，将引发 IllegalInstruction 异常；
+  * false：从标准/保留操作码空间取得未实现、未定义或二者兼具的指令时，会导致不可预测的行为。
+
+当在标准/保留操作码空间中实现自定义指令时，
+TRAP_ON_RESERVED_INSTRUCTION 可为 false，而 TRAP_ON_UNIMPLEMENTED_INSTRUCTION 为 true。'''

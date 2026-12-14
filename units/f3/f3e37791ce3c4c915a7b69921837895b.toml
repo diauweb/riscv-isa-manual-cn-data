@@ -1,0 +1,19 @@
+unit_id = "f3e37791ce3c4c915a7b69921837895b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+log2 of the smallest supported PMP region.
+
+Generally, for systems with an MMU, should not be smaller than 12,
+as that would preclude caching PMP results in the TLB along with
+virtual memory translations
+
+Note that PMP_GRANULARITY is equal to G+2 (not G) as described in
+the privileged architecture.'''
+zh = '''
+所支持的最小 PMP 区域大小的 log2 值。
+
+通常，对于带 MMU 的系统，该值不宜小于 12，否则 PMP 结果将无法与虚拟内存地址转换结果一起缓存到 TLB 中。
+
+注意，如特权架构中所述，PMP_GRANULARITY 等于 G+2（而非 G）。'''

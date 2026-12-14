@@ -1,0 +1,28 @@
+unit_id = "be1f620c382801f51ffec277ac8e9e02"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware:
+
+* When taking a trap into HS-mode from VS-mode or VU-mode, `hstatus.SPVP` is written with the nominal privilege mode
+
+Notably, unlike its analog `mstatus.SPP`, `hstatus.SPVP` is *not* cleared when returning from a trap.
+
+Can also be written by software without immediate side-effect.
+
+Affects execution by:
+
+* Controls the effective privilege level applied to the hypervisor load/store instructions, `hlv`, `hlvx`, and `hsv`.'''
+zh = '''
+由硬件写入：
+
+* 从 VS 模式或 VU 模式陷入到 HS 模式时，将名义特权模式写入 `hstatus.SPVP`。
+
+值得注意的是，与其类似字段 `mstatus.SPP` 不同，`hstatus.SPVP` 在从陷阱返回时**不会**清零。
+
+软件也可写入该字段，而不会产生即时副作用。
+
+通过以下方式影响执行：
+
+* 控制应用于虚拟机监控器加载/存储指令 `hlv`、`hlvx` 和 `hsv` 的有效特权级。'''

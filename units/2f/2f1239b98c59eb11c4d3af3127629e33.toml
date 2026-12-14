@@ -1,0 +1,47 @@
+unit_id = "2f1239b98c59eb11c4d3af3127629e33"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When all of `scounteren.HPM18`, `mcounteren.HPM18`, and `hcounteren.HPM18` are set,
+the `hpmcounter18` CSR (an alias of `mhpmcounter18`) is accessible to VU-mode.
+
+When `mcounteren.HPM18` and `hcounteren.HPM18` are set,
+the `hpmcounter18` CSR (an alias of `mhpmcounter18`) is accessible to VS-mode.
+
+When `hcounteren.HPM18` is clear and `mcounteren.HPM18` is set, then any access to `hpmcounter18` in
+VU-mode or VS-mode causes a VirtualInstruction exception.
+
+Summary:
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.HPM18`# .2+h! [.rotate]#`mcounteren.HPM18`# .2+h! [.rotate]#`scounteren.HPM18`# 2+^.>! `hpmcounter18` access behavior
+.>h! VS-mode .>h! VU-mode
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! allowed              ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! allowed              ! allowed
+!==='''
+zh = '''
+当 `scounteren.HPM18`、`mcounteren.HPM18` 和 `hcounteren.HPM18` 均置位时，VU 模式可访问 `hpmcounter18` CSR（`mhpmcounter18` 的别名）。
+
+当 `mcounteren.HPM18` 和 `hcounteren.HPM18` 均置位时，VS 模式可访问 `hpmcounter18` CSR（`mhpmcounter18` 的别名）。
+
+当 `hcounteren.HPM18` 清零且 `mcounteren.HPM18` 置位时，在 VU 模式或 VS 模式下对 `hpmcounter18` 的任何访问都会引发 VirtualInstruction 异常。
+
+汇总：
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.HPM18`# .2+h! [.rotate]#`mcounteren.HPM18`# .2+h! [.rotate]#`scounteren.HPM18`# 2+^.>! `hpmcounter18` 访问行为
+.>h! VS 模式 .>h! VU 模式
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! 允许 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 允许 ! 允许
+!==='''

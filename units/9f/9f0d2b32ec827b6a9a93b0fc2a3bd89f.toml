@@ -1,0 +1,31 @@
+unit_id = "9f0d2b32ec827b6a9a93b0fc2a3bd89f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Triggers can cause a breakpoint exception, entry into Debug Mode, or a
+trace action without having to execute a special instruction. This makes
+them invaluable when debugging code from ROM. They can trigger on
+execution of instructions at a given memory address, or on the
+address/data in loads/stores.
+
+If Sdtrig is implemented, the Trigger Module must support at least one
+trigger. Accessing trigger CSRs that are not used by any of the
+implemented triggers must result in an illegal instruction exception.
+M-Mode and Debug Mode accesses to trigger CSRs that are used by any of
+the implemented triggers must succeed, regardless of the current type of
+the currently selected trigger.
+
+A trigger matches when the conditions that it specifies (e.g. a load
+from a specific address) are met. A trigger fires when a trigger that
+matches performs the action configured for that trigger.
+
+Triggers do not fire while in Debug Mode.'''
+zh = '''
+触发器无需执行特殊指令，就能引发断点异常、进入调试模式或执行跟踪操作。因此，触发器在调试 ROM 中的代码时非常有价值。触发器可在执行给定内存地址处的指令时触发，也可在加载/存储操作的地址或数据满足条件时触发。
+
+若实现 Sdtrig，则触发模块应支持至少 1 个触发器。访问未被任何已实现触发器使用的触发器 CSR，应产生非法指令异常。M 模式和调试模式访问由任一已实现触发器使用的触发器 CSR 时，无论当前所选触发器的类型为何，访问均应成功。
+
+当满足触发器指定的条件（例如从特定地址加载）时，该触发器匹配。当匹配的触发器执行为其配置的操作时，该触发器触发。
+
+在调试模式下，触发器不会触发。'''

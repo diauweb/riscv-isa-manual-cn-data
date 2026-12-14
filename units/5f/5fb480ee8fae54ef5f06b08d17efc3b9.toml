@@ -1,0 +1,26 @@
+unit_id = "5fb480ee8fae54ef5f06b08d17efc3b9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware:
+
+* On a trap into HS-mode, hardware writes 1 when the prior mode was VS-mode or VU-mode, and 0 otherwise.
+
+Can also be written by software without immediate side-effect.
+
+Affects execution by:
+
+* When an `sret` instruction in executed in HS-mode or M-mode,
+  control returns to VS-mode or VU-mode (as selected by `mstatus.SPP`) when
+  `hstatus.SPV` is 1 and to HS-mode or U-mode otherwise.'''
+zh = '''
+由硬件写入：
+
+* 陷入 HS 模式时，若先前模式为 VS 模式或 VU 模式，硬件写入 1；否则写入 0。
+
+软件也可写入该字段，而不会产生即时副作用。
+
+通过以下方式影响执行：
+
+* 在 HS 模式或 M 模式下执行 `sret` 指令时，若 `hstatus.SPV` 为 1，控制权返回 VS 模式或 VU 模式（由 `mstatus.SPP` 选择）；否则返回 HS 模式或 U 模式。'''

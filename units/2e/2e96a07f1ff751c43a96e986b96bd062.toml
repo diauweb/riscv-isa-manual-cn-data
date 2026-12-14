@@ -1,0 +1,8 @@
+unit_id = "2e96a07f1ff751c43a96e986b96bd062"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When {dmcs2-hgselect} is 0, contains the group of the hart specified by {hartsel}. When {dmcs2-hgselect} is 1, contains the group of the DM external trigger selected by {dmcs2-dmexttrigger}. The value written to this field is ignored unless {dmcs2-hgwrite} is also written 1. Group numbers are contiguous starting at 0, with the highest number being implementation-dependent, and possibly different between different group types. Debuggers should read back this field after writing to confirm they are using a hart group that is supported. If groups aren't implemented, then this entire field is 0.'''
+zh = '''
+当 {dmcs2-hgselect} 为 0 时，此字段包含 {hartsel} 指定的硬件线程所属的组。当 {dmcs2-hgselect} 为 1 时，此字段包含由 {dmcs2-dmexttrigger} 选中的 DM 外部触发器所属的组。除非同时向 {dmcs2-hgwrite} 写入 1，否则硬件忽略写入此字段的值。组号从 0 开始连续排列，最大组号取决于实现，且可能因组类型而异。调试器宜在写入后读回此字段，以确认其所用的硬件线程组受到支持。若未实现组功能，则整个字段为 0。'''

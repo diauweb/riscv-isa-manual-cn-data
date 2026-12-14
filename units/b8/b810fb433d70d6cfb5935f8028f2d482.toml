@@ -1,0 +1,38 @@
+unit_id = "b810fb433d70d6cfb5935f8028f2d482"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `mireg5` machine indirect alias CSR is used to access register state indirectly
+upon a read or write, as determined by the value of `miselect`.
+
+The behavior upon accessing `mireg5` from M-mode, while `miselect` holds a value
+that is not implemented, is UNSPECIFIED.
+
+It is expected that implementations will typically raise an illegal instruction exception for
+such accesses, so that, for example, they can be identified as software bugs. Platform
+specs, profile specs, and/or the Privileged ISA spec may place more restrictions on
+behavior for such accesses.
+
+Attempts to access `mireg5` while `miselect` holds a number in an allocated and implemented
+range results in a specific behavior that, for each combination of `miselect` and `mireg5`, is
+defined by the extension to which the `miselect` value is allocated.
+
+Ordinarily, `mireg5` will access register state, access read-only 0 state, or raise an
+illegal instruction exception.
+
+For RV32, if an extension defines an indirectly accessed register as 64 bits wide, it is
+recommended that the upper 32 bits of the register are accessed through `mireg5`,
+while the lower 32 bits are accessed through `mireg2`.'''
+zh = '''
+机器间接别名 CSR `mireg5` 用于在读取或写入该 CSR 时，按照 `miselect` 的值间接访问寄存器状态。
+
+当 `miselect` 保存的值未实现时，从 M 模式访问 `mireg5` 的行为未规定（UNSPECIFIED）。
+
+预计实现通常会对此类访问引发非法指令异常，以便例如将此类访问识别为软件缺陷。平台规范、配置集规范和特权 ISA 规范中的一者或多者可对此类访问的行为施加更多限制。
+
+当 `miselect` 保存的编号处于已分配且已实现的范围内时，尝试访问 `mireg5` 会产生特定行为；对于 `miselect` 与 `mireg5` 的每种组合，该行为由分配该 `miselect` 值的扩展定义。
+
+通常，`mireg5` 会访问寄存器状态、访问只读 0 状态，或引发非法指令异常。
+
+对于 RV32，若扩展将间接访问的寄存器定义为 64 位宽，则宜通过 `mireg5` 访问该寄存器的高 32 位，通过 `mireg2` 访问低 32 位。'''

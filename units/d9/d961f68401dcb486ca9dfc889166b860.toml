@@ -1,0 +1,44 @@
+unit_id = "d961f68401dcb486ca9dfc889166b860"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Load Guest Page Fault*
+
+Delegates Load Guest Page Fault exceptions to (H)S-mode.
+{%- if extensions.H -%}
+Load Guest Page Fault exceptions _cannot be delegated to VS-mode_.
+{%- endif -%}
+
+Exceptions are never taken into a less-privileged mode, regardless of `medeleg`.
+
+The handling mode is determined as follows:
+
+[separator="!",%autowidth, %footer]
+!===
+.2+! [.rotate]#`medeleg.LGPF`# 2+^.>! Current Mode
+.>h! `M-mode` .>h! `(H)S-mode`
+
+! 0 ! M ! M
+! 1 ! M ! HS
+!==='''
+zh = '''
+**加载客户机页错误**
+
+将加载客户机页错误异常委托到 (H)S 模式。
+{%- if extensions.H -%}
+加载客户机页错误异常__不能委托到 VS 模式__。
+{%- endif -%}
+
+无论 `medeleg` 如何，异常都不会交由特权级更低的模式处理。
+
+处理模式确定如下：
+
+[separator="!",%autowidth, %footer]
+!===
+.2+! [.rotate]#`medeleg.LGPF`# 2+^.>! 当前模式
+.>h! `M-mode` .>h! `(H)S-mode`
+
+! 0 ! M ! M
+! 1 ! M ! HS
+!==='''

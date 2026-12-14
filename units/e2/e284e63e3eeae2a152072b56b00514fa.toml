@@ -1,0 +1,30 @@
+unit_id = "e284e63e3eeae2a152072b56b00514fa"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Makes a request to the supporting execution environment.
+When executed in U-mode, S-mode, or M-mode, it generates an environment-call-from-U-mode
+exception, environment-call-from-S-mode exception, or environment-call-from-M-mode
+exception, respectively, and performs no other operation.
+
+[NOTE]
+ECALL generates a different exception for each originating privilege mode so that
+environment call exceptions can be selectively delegated.
+A typical use case for Unix-like operating systems is to delegate to S-mode
+the environment-call-from-U-mode exception but not the others.
+
+ECALL causes the receiving privilege mode's epc register to be set to the address of
+the ECALL instruction itself, not the address of the following instruction.
+As ECALL causes a synchronous exception, it is not considered to retire,
+and should not increment the `minstret` CSR.'''
+zh = '''
+向支持执行环境发出请求。
+在 U 模式、S 模式或 M 模式下执行时，分别产生来自 U 模式的环境调用异常、来自 S 模式的环境调用异常或来自 M 模式的环境调用异常，不执行任何其他操作。
+
+[NOTE]
+ECALL 针对每种源特权模式产生不同的异常，从而能按来源选择是否委派环境调用异常。
+类 Unix 操作系统的一种典型用法是，将来自 U 模式的环境调用异常委派给 S 模式，而不委派其他异常。
+
+ECALL 将处理该异常的特权模式的 epc 寄存器设置为 ECALL 指令自身的地址，而不是下一条指令的地址。
+由于 ECALL 引发同步异常，该指令不视为退休，且不应递增 `minstret` CSR。'''

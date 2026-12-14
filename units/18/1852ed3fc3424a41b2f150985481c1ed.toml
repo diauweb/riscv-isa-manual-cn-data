@@ -1,0 +1,25 @@
+unit_id = "1852ed3fc3424a41b2f150985481c1ed"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+MUL performs an XLEN-bitxXLEN-bit multiplication of `xs1` by `xs2` and places the lower
+XLEN bits in the destination register.
+Any overflow is thrown away.
+
+[NOTE]
+If both the high and low bits of the same product are required, then the recommended code
+sequence is:
+MULH[[S]U] xdh, xs1, xs2; MUL xdl, xs1, xs2
+(source register specifiers must be in same order and xdh cannot be the same as xs1 or xs2).
+Microarchitectures can then fuse these into a single multiply operation instead of
+performing two separate multiplies.'''
+zh = '''
+MUL 执行 `xs1` 乘 `xs2` 的 XLEN 位×XLEN 位乘法，并将结果的低 XLEN 位放入目的寄存器。
+溢出部分直接丢弃。
+
+[NOTE]
+若需要同一乘积的高位和低位，建议采用以下代码序列：
+MULH[[S]U] xdh, xs1, xs2; MUL xdl, xs1, xs2
+（两条指令中的源寄存器指定符应按相同顺序排列，且 xdh 不能与 xs1 或 xs2 相同）。
+这样，微架构便能将二者融合为一次乘法运算，而不是分别执行两次乘法。'''

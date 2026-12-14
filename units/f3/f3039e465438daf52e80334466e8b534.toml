@@ -1,0 +1,8 @@
+unit_id = "f3039e465438daf52e80334466e8b534"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Each bit in this read-only register indicates whether any of a group of harts is halted or not. Unavailable/nonexistent harts are not considered to be halted. This register might not be present if fewer than 33 harts are connected to this DM. The LSB reflects the halt status of harts {hartsel[19:10],10'h0} through {hartsel[19:10],10'h1f}. The MSB reflects the halt status of harts {hartsel[19:10],10'h3e0} through {hartsel[19:10],10'h3ff}.'''
+zh = '''
+此只读寄存器中的每一位都表示对应一组硬件线程中是否有任一硬件线程处于暂停状态。不可用或不存在的硬件线程不视为已暂停。若连接到此 DM 的硬件线程少于 33 个，此寄存器可能不存在。LSB 反映硬件线程 {hartsel[19:10],10'h0} 至 {hartsel[19:10],10'h1f} 的暂停状态。MSB 反映硬件线程 {hartsel[19:10],10'h3e0} 至 {hartsel[19:10],10'h3ff} 的暂停状态。'''

@@ -1,0 +1,142 @@
+unit_id = "673c52679a0622b5bb1f2b831a47e489"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The counter-enable `mcounteren` register is a 32-bit register that controls the availability
+of the hardware performance-monitoring counters to
+{%- if extensions.S -%}
+S-mode
+{%- elif extensions.U -%}
+U-mode
+{%- else -%}
+the next-lower privileged mode
+{%- endif -%}
+.
+
+The settings in this register only control accessibility. The act of reading or writing this
+register does not affect the underlying counters, which continue to increment even when not
+accessible.
+
+When the CY, TM, IR, or HPMn bit in the mcounteren register is clear, attempts to read the
+`cycle`, `time`, `instret`, or `hpmcountern` register while executing in
+{%- if extensions.S -%}
+S-mode
+{%- elif extensions.U -%}
+U-mode
+{%- else -%}
+S-mode or U-mode
+{%- endif -%}
+will cause an `IllegalInstruction` exception. When one of these bits is set, access to the
+corresponding register is permitted in
+{%- if extensions.S -%}
+S-mode
+{%- elif extensions.U -%}
+U-mode
+{%- else -%}
+the next implemented privilege mode (S-mode if implemented, otherwise U-mode).
+{%- endif -%}
+
+[NOTE]
+The counter-enable bits support two common use cases with minimal hardware.
+For harts that do not need high-performance timers and counters, machine-mode software can
+trap accesses and implement all features in software. For harts that need high-performance
+timers and counters but are not concerned with obfuscating the underlying hardware counters,
+the counters can be directly exposed to lower privilege modes.
+
+The `cycle`, `instret`, and `hpmcountern` CSRs are read-only shadows of `mcycle`, `minstret`,
+and `mhpmcounter n`, respectively. The `time` CSR is a read-only shadow of the memory-mapped
+`mtime` register.
+{%- if derived.has_xlen_32 -%}
+Analogously, on RV32I the `cycleh`, `instreth` and `hpmcounternh` CSRs are
+read-only shadows of `mcycleh`, `minstreth` and `mhpmcounternh`, respectively.
+On RV32I the `timeh` CSR is a read-only shadow of the upper 32 bits of the memory-mapped `mtime`
+register, while time shadows only the lower 32 bits of `mtime`.
+{%- endif -%}
+
+[NOTE]
+Implementations can convert reads of the `time` and `timeh` CSRs into loads to the
+memory-mapped `mtime` register, or emulate this functionality on behalf of less-privileged
+modes in M-mode software.
+
+{%- if not extensions.U -%}
+In harts with U-mode, the `mcounteren` CSR must be implemented, but all fields are WARL and may
+be read-only zero, indicating reads to the corresponding counter will cause an
+`IllegalInstruction` exception when executing in a less-privileged mode.
+In harts without U-mode, the `mcounteren` register should not exist.
+{%- endif -%}
+
+{%- if extensions.S -%}
+[INFO]
+The `cycle`, `instret`, and `hpmcountern` CSRs can also be made available to U-mode
+through the `scounteren` CSR
+{%- if extensions.H -%}
+and to VS-mode and/or VU-mode through `hcounteren`
+{%- endif -%}
+.
+{%- endif -%}
+{%- if extensions.Smcdeleg -%}
+
+When the Smcdeleg/Ssccfg extensions are enabled (`menvcfg.CDE`=1), `mcounteren` further
+allows M-mode to delegate select counters to S-mode. When a counter _i_ is delegated
+(`mcounteren`[_i_]=1 and `menvcfg.CDE`=1), the register state associated with counter _i_
+can be read or written via `sireg*`, while `siselect` holds 0x40+_i_.
+{%- endif -%}'''
+zh = '''
+计数器使能寄存器 `mcounteren` 是一个 32 位寄存器，用于控制
+{%- if extensions.S -%}
+S 模式
+{%- elif extensions.U -%}
+U 模式
+{%- else -%}
+次低特权模式
+{%- endif -%}
+对硬件性能监测计数器的访问。
+
+该寄存器中的设置仅控制可访问性。读取或写入该寄存器不会影响底层计数器；即使无法访问，这些计数器仍会继续递增。
+
+当 mcounteren 寄存器中的 CY、TM、IR 或 HPMn 位清零时，在
+{%- if extensions.S -%}
+S 模式
+{%- elif extensions.U -%}
+U 模式
+{%- else -%}
+S 模式或 U 模式
+{%- endif -%}
+中执行并尝试读取 `cycle`、`time`、`instret` 或 `hpmcountern` 寄存器，将引发 `IllegalInstruction` 异常。当这些位之一置位时，可在
+{%- if extensions.S -%}
+S 模式
+{%- elif extensions.U -%}
+U 模式
+{%- else -%}
+下一个已实现的特权模式（若实现了 S 模式，则为 S 模式，否则为 U 模式）
+{%- endif -%}
+中访问相应寄存器。
+
+[NOTE]
+计数器使能位只需极少的硬件即可支持两种常见用例。对于不需要高性能定时器和计数器的硬件线程，机器模式软件能令这些访问陷入，并以软件实现全部功能。对于需要高性能定时器和计数器、但不关心是否遮蔽底层硬件计数器的硬件线程，这些计数器能直接向较低特权模式开放。
+
+CSR `cycle`、`instret` 和 `hpmcountern` 分别是 `mcycle`、`minstret` 和 `mhpmcounter n` 的只读影子寄存器。CSR `time` 是内存映射寄存器 `mtime` 的只读影子寄存器。
+{%- if derived.has_xlen_32 -%}
+同样，在 RV32I 上，CSR `cycleh`、`instreth` 和 `hpmcounternh` 分别是 `mcycleh`、`minstreth` 和 `mhpmcounternh` 的只读影子寄存器。在 RV32I 上，CSR `timeh` 是内存映射寄存器 `mtime` 高 32 位的只读影子寄存器，而 time 仅为 `mtime` 低 32 位的影子寄存器。
+{%- endif -%}
+
+[NOTE]
+实现能将对 CSR `time` 和 `timeh` 的读取转换为对内存映射寄存器 `mtime` 的加载，或者通过 M 模式软件为较低特权模式模拟此功能。
+
+{%- if not extensions.U -%}
+对于具有 U 模式的硬件线程，应实现 CSR `mcounteren`，但其所有字段均为 WARL，且可为只读零；这表示在较低特权模式下执行时，读取相应计数器将引发 `IllegalInstruction` 异常。对于不具有 U 模式的硬件线程，不宜存在 `mcounteren` 寄存器。
+{%- endif -%}
+
+{%- if extensions.S -%}
+[INFO]
+CSR `cycle`、`instret` 和 `hpmcountern` 还可通过 CSR `scounteren` 向 U 模式开放
+{%- if extensions.H -%}
+，并通过 `hcounteren` 向 VS 模式、VU 模式或二者开放
+{%- endif -%}
+。
+{%- endif -%}
+{%- if extensions.Smcdeleg -%}
+
+启用 Smcdeleg/Ssccfg 扩展（`menvcfg.CDE`=1）时，`mcounteren` 还允许 M 模式将选定的计数器委托给 S 模式。对于已委托的计数器 _i_（`mcounteren`[_i_]=1 且 `menvcfg.CDE`=1），在 `siselect` 的值为 0x40+_i_ 时，可通过 `sireg*` 读取或写入与该计数器关联的寄存器状态。
+{%- endif -%}'''

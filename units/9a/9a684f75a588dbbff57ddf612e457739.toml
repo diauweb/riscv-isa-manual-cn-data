@@ -1,0 +1,20 @@
+unit_id = "9a684f75a588dbbff57ddf612e457739"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Value written into htinst/mtinst when there is a store/AMO guest-page fault on a final translation.
+
+Possible values:
+  * "always zero": Always write the value zero
+  * "always pseudoinstruction": Always write the pseudoinstruction
+  * "always transformed standard instruction": Always write the transformation of the standard instruction encoding
+  * "custom": A custom value, which will cause an UNPREDICTABLE event.'''
+zh = '''
+最终转换发生存储/AMO 客户机页错误时写入 htinst/mtinst 的值。
+
+可选值：
+  * "always zero"：始终写入值 0
+  * "always pseudoinstruction"：始终写入伪指令
+  * "always transformed standard instruction"：始终写入标准指令编码的转换形式
+  * "custom"：写入自定义值，将导致不可预测的事件。'''

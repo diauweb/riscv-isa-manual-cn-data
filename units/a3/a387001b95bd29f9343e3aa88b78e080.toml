@@ -1,0 +1,21 @@
+unit_id = "a387001b95bd29f9343e3aa88b78e080"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Zero-extends the least-significant halfword of the source to XLEN by inserting
+0's into all of the bits more significant than 15.
+
+[NOTE]
+The *zext.h* instruction is a pseudo-op for `pack` when `Zbkb` is implemented and XLEN == 32.
+
+[NOTE]
+The *zext.h* instruction is a pseudo-op for `packw` when `Zbkb` is implemented and XLEN == 64.'''
+zh = '''
+将源操作数的最低有效半字零扩展为 XLEN 位，方法是在所有高于位 15 的位中填入 0。
+
+[NOTE]
+当实现 `Zbkb` 且 XLEN == 32 时，**zext.h**指令是 `pack` 的伪指令。
+
+[NOTE]
+当实现 `Zbkb` 且 XLEN == 64 时，**zext.h**指令是 `packw` 的伪指令。'''

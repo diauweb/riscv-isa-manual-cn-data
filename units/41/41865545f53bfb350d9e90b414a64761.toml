@@ -1,0 +1,12 @@
+unit_id = "41865545f53bfb350d9e90b414a64761"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Fault-only-first (FF) load instructions may update active destination
+elements beyond the index that causes vector-length trimming, but not
+past the original `vl`. These spurious updates need not reflect the
+true memory contents; non-idempotent memory should only be accessed
+when the load is guaranteed not to be retried.'''
+zh = '''
+仅首次故障（FF）加载指令可更新位于导致向量长度裁剪的索引之后的活动目标元素，但不能超出原 `vl` 对应的范围。这些虚假更新不必反映真实的内存内容；仅当保证不会重试加载时，才宜访问非幂等内存。'''

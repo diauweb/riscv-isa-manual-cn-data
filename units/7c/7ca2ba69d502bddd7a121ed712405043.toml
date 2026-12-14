@@ -1,0 +1,51 @@
+unit_id = "7ca2ba69d502bddd7a121ed712405043"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Each bit of a `stateen` CSR controls less-privileged access to an extension’s state,
+for an extension that was not deemed "worthy" of a full XS field in `sstatus` like the
+FS and VS fields for the F and V extensions.
+
+The number of registers provided at each level is four because it is believed that
+4 * 64 = 256 bits for machine and hypervisor levels, and 4 * 32 = 128 bits for
+supervisor level, will be adequate for many years to come, perhaps for as long as
+the RISC-V ISA is in use.
+The exact number four is an attempted compromise between providing too few bits on
+the one hand and going overboard with CSRs that will never be used on the other.
+
+The `stateen` registers at each level control access to state at all less-privileged
+levels, but not at its own level.
+
+When a `stateen` CSR prevents access to state for a privilege mode, attempting to execute
+in that privilege mode an instruction that implicitly updates the state without reading
+it may or may not raise an illegal instruction or virtual instruction exception.
+Such cases must be disambiguated by being explicitly specified one way or the other.
+In some cases, the bits of the `stateen` CSRs will have a dual purpose as enables for the
+ISA extensions that introduce the controlled state.
+
+With the hypervisor extension, the `hstateen` CSRs have identical encodings to the `mstateen` CSRs,
+except controlling accesses for a virtual machine (from VS and VU modes).
+
+For every bit in an `hstateen` CSR that is zero (whether read-only zero or set to zero),
+the same bit appears as read-only zero in `sstateen` when accessed in VS-mode.
+
+A bit in an `hstateen` CSR cannot be read-only one unless the same bit is read-only one
+in the matching `mstateen` CSR.'''
+zh = '''
+对于被认为不“值得”在 `sstatus` 中设置完整 XS 字段的扩展（即不像 F 和 V 扩展那样分别设有 FS 和 VS 字段），`stateen` CSR 的每一位都控制较低特权级对该扩展状态的访问。
+
+每级提供 4 个寄存器，是因为据认为，机器级和虚拟机监控器级的 4 * 64 = 256 位以及监管级的 4 * 32 = 128 位，足以满足未来多年的需求，或许在 RISC-V ISA 的整个使用期间都足够。
+具体定为 4 个，是试图在提供的位数过少与过度设置永远不会使用的 CSR 之间取得折中。
+
+每级的 `stateen` 寄存器控制对所有较低特权级状态的访问，但不控制对本级状态的访问。
+
+当 `stateen` CSR 阻止某特权模式访问状态时，若尝试在该特权模式下执行一条未读取状态便隐式更新该状态的指令，则可能引发非法指令异常或虚拟指令异常，也可能不引发。
+此类情况应明确规定为两种行为之一，以消除歧义。
+在某些情况下，`stateen` CSR 的位具有双重用途，兼作引入受控状态的 ISA 扩展的使能位。
+
+在虚拟机监控器扩展中，`hstateen` CSR 的编码与 `mstateen` CSR 相同，但用于控制虚拟机（VS 和 VU 模式）的访问。
+
+对于 `hstateen` CSR 中每个为 0 的位（无论只读零还是已清零），在 VS 模式下访问 `sstateen` 时，对应位均表现为只读零。
+
+除非匹配的 `mstateen` CSR 中同一位为只读 1，否则 `hstateen` CSR 中的位不能为只读 1。'''

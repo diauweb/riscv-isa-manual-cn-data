@@ -1,0 +1,26 @@
+unit_id = "35e2e4aaf87919169e3ee46aa312558d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Selects the alternate floating-point format for vector floating-point instructions.
+
+When ALTFMT is zero, the hart behaves as though Zvfbfa were not implemented.
+
+Setting ALTFMT to one when SEW is greater than or equal to 32 is reserved.
+
+[NOTE]
+Implementations should set VILL when a reserved combination of ALTFMT and SEW is selected.
+
+It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.'''
+zh = '''
+为向量浮点指令选择备用浮点格式。
+
+ALTFMT 为 0 时，硬件线程的行为如同未实现 Zvfbfa。
+
+SEW 大于或等于 32 时，将 ALTFMT 置为 1 属于保留行为。
+
+[NOTE]
+建议实现在选择 ALTFMT 和 SEW 的保留组合时将 VILL 置位。
+
+复位时，宜将 vill 置位，并将 vtype 的其余位清零。'''

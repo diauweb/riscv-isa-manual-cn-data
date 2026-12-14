@@ -1,0 +1,18 @@
+unit_id = "f1de7299a0c4464f7f6ef9097bbd6932"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates which hardware performance monitor counters can be disabled from `mcountinhibit`.
+
+`COUNTINHIBIT_EN[n]` controls whether `mcountinhibit.HPM<n>` is writable. It does
+not depend on whether `hpmcounter<n>`/`mhpmcounter<n>` is read-only zero.
+
+COUNTINHIBIT_EN[1] can never be true, since it corresponds to `mcountinhibit.TM`,
+which is always read-only-0.'''
+zh = '''
+指示哪些硬件性能监视计数器可通过 `mcountinhibit` 禁用。
+
+`COUNTINHIBIT_EN[n]` 控制 `mcountinhibit.HPM<n>` 是否可写。这不取决于 `hpmcounter<n>`/`mhpmcounter<n>` 是否为只读零。
+
+COUNTINHIBIT_EN[1] 不可能为真，因为它对应于 `mcountinhibit.TM`，而后者始终只读为 0。'''

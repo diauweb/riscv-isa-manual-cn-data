@@ -1,0 +1,22 @@
+unit_id = "79926013798ac1aa4b92e05601ba6e38"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Controls the endianness of S-mode (0 = little, 1 = big).
+Instructions are always little endian, regardless of the data setting.
+
+[when,"S_MODE_ENDIANNESS == little"]
+Since the CPU does not support big endian, this is hardwired to 0.
+
+[when,"S_MODE_ENDIANNESS == big"]
+Since the CPU does not support little endian, this is hardwired to 1.'''
+zh = '''
+控制 S 模式的字节序（0 = 小端，1 = 大端）。
+无论数据字节序如何设置，指令始终采用小端序。
+
+[when,"S_MODE_ENDIANNESS == little"]
+由于 CPU 不支持大端序，该字段硬连线为 0。
+
+[when,"S_MODE_ENDIANNESS == big"]
+由于 CPU 不支持小端序，该字段硬连线为 1。'''

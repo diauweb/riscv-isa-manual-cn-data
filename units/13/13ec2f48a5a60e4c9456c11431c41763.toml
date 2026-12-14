@@ -1,0 +1,24 @@
+unit_id = "13ec2f48a5a60e4c9456c11431c41763"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Machine Software Interrupt Pending*
+
+Interrupt-pending bit for machine-level software interrupts.
+MSIP is read-only in mip, and is written by accesses to memory-mapped control registers,
+which are used to provide machine-level interprocessor interrupts.
+
+{%- if extensions.Smaia -%}
+With AIA/IMSIC, IPIs are delivered as external interrupts. As a result, this bit is
+unused and hardwired to 0.
+{%- endif -%}'''
+zh = '''
+**机器软件中断挂起**
+
+机器级软件中断的中断挂起位。
+MSIP 在 mip 中为只读，通过访问内存映射控制寄存器写入，这些寄存器用于提供机器级处理器间中断。
+
+{%- if extensions.Smaia -%}
+使用 AIA/IMSIC 时，IPI 作为外部中断传递。因此，此位不使用，并硬连线为 0。
+{%- endif -%}'''

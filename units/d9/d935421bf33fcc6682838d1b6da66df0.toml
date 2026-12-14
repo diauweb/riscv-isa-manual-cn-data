@@ -1,0 +1,34 @@
+unit_id = "d935421bf33fcc6682838d1b6da66df0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `vsatp` register is a VSXLEN-bit read/write register that is VS-mode's version of supervisor
+register `satp`.
+When V=1, `vsatp` substitutes for the usual `satp`, so instructions that normally read or modify
+`satp` actually access `vsatp` instead.
+`vsatp` controls VS-stage address translation, the first stage of two-stage translation for
+guest virtual addresses.
+
+The `vsatp` register is considered active for the purposes of the address-translation algorithm
+unless the effective privilege mode is U and `hstatus.HU`=0.
+However, even when `vsatp` is active, VS-stage page-table entries' A bits must not be set as a
+result of speculative execution, unless the effective privilege mode is VS or VU.
+
+[NOTE]
+In particular, virtual-machine load/store (`hlv`, 'hlvx', or 'hsv') instructions that are
+misspeculatively executed must not cause VS-stage A bits to be set.
+
+When V=0, a write to `vsatp` with an unsupported MODE value is either ignored as it is for
+`satp`, or the fields of `vsatp` are treated as WARL in the normal way.
+However, when V=1, a write to `satp` with an unsupported MODE value is ignored and no write to
+`vsatp` is effected.'''
+zh = '''
+`vsatp` 寄存器是一个 VSXLEN 位读写寄存器，是 VS 模式下与监管寄存器 `satp` 对应的寄存器。V=1 时，`vsatp` 替代通常使用的 `satp`，因此通常读取或修改 `satp` 的指令实际访问 `vsatp`。`vsatp` 控制 VS 阶段地址转换，即客户机虚拟地址两阶段转换的第一阶段。
+
+就地址转换算法而言，除非有效特权模式为 U 且 `hstatus.HU`=0，否则 `vsatp` 寄存器视为有效。然而，即使 `vsatp` 有效，除非有效特权模式为 VS 或 VU，否则不得因推测执行而置位 VS 阶段页表项的 A 位。
+
+[NOTE]
+具体而言，错误推测执行的虚拟机加载/存储（`hlv`、`hlvx` 或 `hsv`）指令不得导致 VS 阶段的 A 位置位。
+
+V=0 时，若以不支持的 MODE 值写入 `vsatp`，要么按 `satp` 的方式忽略该写入，要么按通常方式将 `vsatp` 的字段作为 WARL 处理。然而，V=1 时，若以不支持的 MODE 值写入 `satp`，则忽略该写入，且不写入 `vsatp`。'''

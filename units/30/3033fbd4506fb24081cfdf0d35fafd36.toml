@@ -1,0 +1,19 @@
+unit_id = "3033fbd4506fb24081cfdf0d35fafd36"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The hgeip register is an HSXLEN-bit read-only register, formatted as that indicates pending guest external interrupts for this hart.
+
+Guest external interrupts represent interrupts directed to individual virtual machines at VS-level.
+If a RISC-V platform supports placing a physical device under the direct control of a guest OS with minimal hypervisor intervention (known as pass-through or direct assignment between a virtual machine and the physical device), then, in such circumstance, interrupts from the device are intended for a specific virtual machine.
+Each bit of hgeip summarizes all pending interrupts directed to one virtual hart, as collected and reported by an interrupt controller. To distinguish specific pending interrupts from multiple devices, software must query the interrupt controller.
+
+The number of bits implemented in hgeip and hgeie for guest external interrupts is UNSPECIFIED and may be zero.
+This number is known as GEILEN. The least-significant bits are implemented first, apart from bit 0. Hence, if GEILEN is nonzero, bits GEILEN:1 shall be writable in hgeie, and all other bit positions shall be read-only zeros in both hgeip and hgeie'''
+zh = '''
+hgeip 寄存器是 HSXLEN 位只读寄存器，指示此硬件线程的待处理客户机外部中断。
+
+客户机外部中断是定向到 VS 级各虚拟机的中断。若 RISC-V 平台支持在虚拟机监控器干预最少的情况下，将物理设备交由客户 OS 直接控制（称为虚拟机与物理设备之间的直通或直接分配），则在这种情况下，设备发出的中断将发往特定虚拟机。hgeip 的每一位汇总定向到一个虚拟硬件线程的所有待处理中断，这些中断由中断控制器收集并报告。为区分来自多个设备的具体待处理中断，软件应查询中断控制器。
+
+hgeip 和 hgeie 中为客户机外部中断实现的位数未作规定，可为 0。该位数称为 GEILEN。除位 0 外，从最低有效位开始实现。因此，若 GEILEN 非零，hgeie 中的位 GEILEN:1 应可写，hgeip 和 hgeie 中的所有其他位位置均应为只读零。'''

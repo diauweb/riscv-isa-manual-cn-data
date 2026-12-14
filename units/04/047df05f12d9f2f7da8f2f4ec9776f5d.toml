@@ -1,0 +1,28 @@
+unit_id = "047df05f12d9f2f7da8f2f4ec9776f5d"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Cache Block Zero instruction Enable*
+
+Bit is read-only 0 when `menvcfg.CBZE` is clear.
+
+Enables the execution of the cache block zero instruction, `cbo.zero`,
+in U-mode{% if extensions.H %} and (in conjunction with `henvcfg.CBZE`) VU-mode{% endif %}.
+
+  * `0`: The instruction raises an illegal instruction{% if extensions.H %} or virtual instruction exception{% endif %}
+  * `1`: The instruction is executed
+
+To summarize access:
+[separator="!",%autowidth]
+!===
+! `menvcfg.CBZE` ! `senvcfg.CBZE` behavior
+
+! 0 ! read-only 0
+! 1
+a! writable, independent bit from `menvcfg.CBZE`
+!===
+
+See `cbo.zero` for a summary of the effect.'''
+zh = '''
+'''

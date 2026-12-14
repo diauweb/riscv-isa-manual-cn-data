@@ -1,0 +1,19 @@
+unit_id = "1541af8d8ad5c5e3b6d9d7a9cf1f7be0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `Smdbltrp` extension addresses a double trap in M-mode.
+When the `Smrnmi` extension is implemented, it enables invocation of the RNMI handler on a
+double trap in M-mode to handle the critical error.
+If the `Smrnmi` extension is not implemented or if a double trap occurs during the RNMI
+handler's execution, this extension helps transition the hart to a critical error state and
+enables signaling the critical error to the platform.
+
+To improve error diagnosis and resolution, this extension supports debugging harts in a critical
+error state. The extension introduces a mechanism to enter Debug Mode instead of asserting a
+critical-error signal to the platform when the hart is in a critical error state.'''
+zh = '''
+`Smdbltrp` 扩展用于处理 M 模式下的双重陷阱。实现 `Smrnmi` 扩展时，若 M 模式下发生双重陷阱，可调用 RNMI 处理程序来处理严重错误。若未实现 `Smrnmi` 扩展，或在 RNMI 处理程序执行期间发生双重陷阱，该扩展可使硬件线程切换到严重错误状态，并支持向平台发出严重错误信号。
+
+为改进错误诊断和排除，该扩展支持对处于严重错误状态的硬件线程进行调试。该扩展引入了一种机制，使硬件线程在处于严重错误状态时进入调试模式，而不是将发往平台的严重错误信号置有效。'''

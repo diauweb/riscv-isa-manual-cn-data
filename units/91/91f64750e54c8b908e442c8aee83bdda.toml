@@ -1,0 +1,51 @@
+unit_id = "91f64750e54c8b908e442c8aee83bdda"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A method for recording control flow transfer history is valuable not only for performance
+profiling but also for debugging.
+Control flow transfers refer to jump instructions (including function calls and returns), taken
+branch instructions, traps, and trap returns.
+Profiling tools, such as Linux perf, collect control transfer history when sampling software
+execution, thereby enabling tools, like AutoFDO, to identify hot paths for optimization.
+
+Control flow trace capabilities offer very deep transfer history, but the volume of data produced
+can result in significant performance overheads due to memory bandwidth consumption, buffer
+management, and decoder overhead.
+The Control Transfer Records (CTR) extension provides a method to record a limited history in
+register-accessible internal chip storage, with the intent of dramatically reducing the
+performance overhead and complexity of collecting transfer history.
+
+CTR defines a circular (FIFO) buffer. Each buffer entry holds a record for a single recorded
+control flow transfer.
+The number of records that can be held in the buffer depends upon both the implementation (the
+maximum supported depth) and the CTR configuration (the software selected depth).
+
+Only qualified transfers are recorded.
+Qualified transfers are those that meet the filtering criteria, which include the privilege mode
+and the transfer type.
+
+Recorded transfers are inserted at the write pointer, which is then incremented, while older
+recorded transfers may be overwritten once the buffer is full.
+Or the user can enable RAS (Return Address Stack) emulation mode, where only function calls are
+recorded, and function returns pop the last call record.
+The source PC, target PC, and some optional metadata (transfer type, elapsed cycles) are stored
+for each recorded transfer.
+
+The CTR buffer is accessible through an indirect CSR interface, such that software can specify
+which logical entry in the buffer it wishes to read or write.
+Logical entry 0 always corresponds to the youngest recorded transfer, followed by entry 1 as the
+next youngest, and so on.'''
+zh = '''
+记录控制流转移历史的方法不仅对性能分析很有价值，对调试也很有价值。控制流转移指跳转指令（包括函数调用和返回）、发生跳转的分支指令、陷阱和陷阱返回。Linux perf 等性能分析工具在对软件执行进行采样时收集控制转移历史，从而使 AutoFDO 等工具能够识别热点路径，以便进行优化。
+
+控制流跟踪功能可提供极长的转移历史，但其产生的数据量很大，内存带宽消耗、缓冲区管理和解码器开销都可能造成显著的性能开销。控制转移记录（CTR）扩展提供了一种方法，可在可通过寄存器访问的片上内部存储中记录有限的历史，旨在大幅降低收集转移历史的性能开销和复杂度。
+
+CTR 定义了一个循环（FIFO）缓冲区。每个缓冲区表项保存一条记录，对应一次已记录的控制流转移。缓冲区可容纳的记录数取决于实现（支持的最大深度）和 CTR 配置（软件选择的深度）。
+
+仅记录符合条件的转移。符合条件的转移是指满足过滤条件的转移，过滤条件包括特权模式和转移类型。
+
+已记录的转移写入写指针所指的位置，随后写指针递增；缓冲区满后，较早记录的转移可能被覆盖。或者，用户可使能 RAS（返回地址栈）模拟模式；此模式下仅记录函数调用，函数返回会弹出最后一条调用记录。每次记录的转移都会保存源 PC、目标 PC 和一些可选元数据（转移类型、经过的周期数）。
+
+CTR 缓冲区可通过间接 CSR 接口访问，软件可据此指定要读取或写入的逻辑缓冲区表项。逻辑表项 0 始终对应最新记录的转移，逻辑表项 1 对应次新记录的转移，依此类推。'''

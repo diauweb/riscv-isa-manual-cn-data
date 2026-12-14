@@ -1,0 +1,56 @@
+unit_id = "402ac80949dadcde3d36ecf8bba89369"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Controls exception delegation from M-mode to (H)S-mode
+{%- if extensions.H -%}
+or, in conjunction with `hedeleg`, to VS-mode
+{%- endif -%}
+.
+
+An exception cause is delegated to (H)S-mode when all of the following hold:
+
+* The corresponding field in `medeleg` is set.
+* The current privilege level is not M-mode.
+{%- if extensions.H -%}
+* The same field in `hedeleg` is clear.
+{%- endif -%}
+
+{%- if extensions.H -%}
+An exception cause is delegated to VS-mode when all of the following hold:
+
+* The corresponding field in `medeleg` is set.
+* The corresponding field in `hedeleg` is set.
+* The current privilege level is not M-mode or HS-mode.
+{%- endif -%}
+
+Otherwise, an exception cause is handled by M-mode.
+
+See xref:prose:interrupts.adoc[interrupt documentation] for more details.'''
+zh = '''
+控制从 M 模式到 (H)S 模式的异常委托
+{%- if extensions.H -%}
+，或结合 `hedeleg` 委托到 VS 模式
+{%- endif -%}
+。
+
+满足以下所有条件时，异常原因将委托到 (H)S 模式：
+
+* `medeleg` 中的相应字段已置位。
+* 当前特权级不是 M 模式。
+{%- if extensions.H -%}
+* `hedeleg` 中的同一字段已清零。
+{%- endif -%}
+
+{%- if extensions.H -%}
+满足以下所有条件时，异常原因将委托到 VS 模式：
+
+* `medeleg` 中的相应字段已置位。
+* `hedeleg` 中的相应字段已置位。
+* 当前特权级既非 M 模式，也非 HS 模式。
+{%- endif -%}
+
+否则，该异常由 M 模式处理。
+
+更多详细信息见 xref:prose:interrupts.adoc[中断文档]。'''

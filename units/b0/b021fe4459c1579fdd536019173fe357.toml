@@ -1,0 +1,39 @@
+unit_id = "b021fe4459c1579fdd536019173fe357"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When set, the `instret` CSR (an alias of `minstret`) is accessible to
+{%- if extensions.S -%}
+S-mode.
+{%- else -%}
+U-mode.
+{%- endif -%}
+
+{%- if extensions.S -%}
+When `scounteren.IR` is also set, `instret` is further accessible to U-mode.
+{%- endif -%}
+
+{%- if extensions.H -%}
+When `hcounteren.IR` is also set, `instret` is further accessible to VS-mode.
+
+When `hcounteren.IR` && `scounteren.IR` are both set, `instret` is further accessible to VU-mode.
+{%- endif -%}'''
+zh = '''
+置位时，
+{%- if extensions.S -%}
+S 模式
+{%- else -%}
+U 模式
+{%- endif -%}
+可访问 CSR `instret`（`minstret` 的别名）。
+
+{%- if extensions.S -%}
+当 `scounteren.IR` 也置位时，U 模式还可访问 `instret`。
+{%- endif -%}
+
+{%- if extensions.H -%}
+当 `hcounteren.IR` 也置位时，VS 模式还可访问 `instret`。
+
+当 `hcounteren.IR` && `scounteren.IR` 均置位时，VU 模式还可访问 `instret`。
+{%- endif -%}'''

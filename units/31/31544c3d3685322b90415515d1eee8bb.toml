@@ -1,0 +1,178 @@
+unit_id = "31544c3d3685322b90415515d1eee8bb"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The atomic memory operation (AMO) instructions perform read-modify-write
+operations for multiprocessor synchronization and are encoded with an
+R-type instruction format. These AMO instructions atomically load a data
+value from the address in _rs1_, place the value into register _rd_,
+apply a binary operator to the loaded value and the original value in
+_rs2_, then store the result back to the original address in _rs1_. AMOs
+can either operate on _doublewords_ (RV64 only) or _words_ in memory. For
+RV64, 32-bit AMOs always sign-extend the value placed in _rd_, and
+ignore the upper 32 bits of the original value of _rs2_.
+
+For AMOs, the `Zaamo` extension requires that the address held in _rs1_ be
+naturally aligned to the size of the operand (i.e., eight-byte aligned
+for _doublewords_ and four-byte aligned for _words_). If the address
+is not naturally aligned, an address-misaligned exception or an
+access-fault exception will be generated. The access-fault exception can
+be generated for a memory access that would otherwise be able to
+complete except for the misalignment, if the misaligned access should
+not be emulated.
+
+The misaligned atomicity granule PMA, defined in Volume II of this manual,
+optionally relaxes this alignment requirement.
+If present, the misaligned atomicity granule PMA specifies the size
+of a misaligned atomicity granule, a power-of-two number of bytes.
+The misaligned atomicity granule PMA applies only to AMOs, loads and stores
+defined in the base ISAs, and loads and stores of no more than XLEN bits
+defined in the F, D, and Q extensions.
+For an instruction in that set, if all accessed bytes lie within the same
+misaligned atomicity granule, the instruction will not raise an exception for
+reasons of address alignment, and the instruction will give rise to only one
+memory operation for the purposes of RVWMO--i.e., it will execute atomically.
+
+The operations supported are swap, integer add, bitwise AND, bitwise OR,
+bitwise XOR, and signed and unsigned integer maximum and minimum.
+Without ordering constraints, these AMOs can be used to implement
+parallel reduction operations, where typically the return value would be
+discarded by writing to `x0`.
+
+[NOTE]
+====
+We provided fetch-and-op style atomic primitives as they scale to highly
+parallel systems better than LR/SC or CAS. A simple microarchitecture
+can implement AMOs using the LR/SC primitives, provided the
+implementation can guarantee the AMO eventually completes. More complex
+implementations might also implement AMOs at memory controllers, and can
+optimize away fetching the original value when the destination is `x0`.
+
+The set of AMOs was chosen to support the C11/C++11 atomic memory
+operations efficiently, and also to support parallel reductions in
+memory. Another use of AMOs is to provide atomic updates to
+memory-mapped device registers (e.g., setting, clearing, or toggling
+bits) in the I/O space.
+
+The Zaamo extension enables microcontroller class implementations to utilize
+atomic primitives from the AMO subset of the A extension. Typically such
+implementations do not have caches and thus may not be able to naturally support
+the LR/SC instructions provided by the Zalrsc extension.
+====
+
+To help implement multiprocessor synchronization, the AMOs optionally
+provide release consistency semantics. If the _aq_ bit is set, then no
+later memory operations in this RISC-V hart can be observed to take
+place before the AMO. Conversely, if the _rl_ bit is set, then other
+RISC-V harts will not observe the AMO before memory accesses preceding
+the AMO in this RISC-V hart. Setting both the _aq_ and the _rl_ bit on
+an AMO makes the sequence sequentially consistent, meaning that it
+cannot be reordered with earlier or later memory operations from the
+same hart.
+
+[NOTE]
+====
+The AMOs were designed to implement the C11 and C++11 memory models
+efficiently. Although the FENCE R, RW instruction suffices to implement
+the _acquire_ operation and FENCE RW, W suffices to implement _release_,
+both imply additional unnecessary ordering as compared to AMOs with the
+corresponding _aq_ or _rl_ bit set.
+====
+
+An example code sequence for a critical section guarded by a
+test-and-test-and-set spinlock is shown in
+Example <<critical>>. Note the first AMO is marked _aq_ to
+order the lock acquisition before the critical section, and the second
+AMO is marked _rl_ to order the critical section before the lock
+relinquishment.
+
+<<<
+
+[[critical]]
+[source,asm]
+.Sample code for mutual exclusion. `a0` contains the address of the lock.
+        li           t0, 1        # Initialize swap value.
+    again:
+        lw           t1, (a0)     # Check if lock is held.
+        bnez         t1, again    # Retry if held.
+        amoswap.w.aq t1, t0, (a0) # Attempt to acquire lock.
+        bnez         t1, again    # Retry if held.
+        # ...
+        # Critical section.
+        # ...
+        amoswap.w.rl x0, x0, (a0) # Release lock by storing 0.
+
+[NOTE]
+====
+We recommend the use of the AMO Swap idiom shown above for both lock
+acquire and release to simplify the implementation of speculative lock
+elision. cite:[Rajwar:2001:SLE]
+====
+
+[NOTE]
+====
+The instructions in the `A` extension can be used to provide sequentially
+consistent loads and stores, but this constrains hardware
+reordering of memory accesses more than necessary.
+A C++ sequentially consistent load can be implemented as
+an LR with _aq_ set. However, the LR/SC eventual
+success guarantee may slow down concurrent loads from the same effective
+address. A sequentially consistent store can be implemented as an AMOSWAP
+that writes the old value to `x0` and has _rl_ set. However the superfluous
+load may impose ordering constraints that are unnecessary for this use case.
+Specific compilation conventions may require both the _aq_ and _rl_
+bits to be set in either or both the LR and AMOSWAP instructions.
+===='''
+zh = '''
+原子内存操作（AMO）指令执行用于多处理器同步的读-改-写操作，并采用 R 型指令格式编码。这些 AMO 指令以原子方式从 __rs1__ 中的地址加载数据值，将该值放入寄存器 __rd__，使用二元运算符对加载的值和 __rs2__ 中的原值进行运算，然后将结果存回 __rs1__ 中的原地址。AMO 可对内存中的__双字__（仅 RV64）或__字__进行操作。对于 RV64，32 位 AMO 总是对放入 __rd__ 的值进行符号扩展，并忽略 __rs2__ 原值的高 32 位。
+
+对于 AMO，`Zaamo` 扩展要求 __rs1__ 中保存的地址按操作数大小自然对齐（即__双字__按 8 字节对齐，__字__按 4 字节对齐）。若地址未自然对齐，则会产生地址非对齐异常或访问故障异常。若不模拟非对齐访问，则对于除地址非对齐外本可完成的内存访问，可产生访问故障异常。
+
+本手册第 II 卷定义的非对齐原子性粒度 PMA 可选择放宽此对齐要求。若存在，非对齐原子性粒度 PMA 规定非对齐原子性粒度的大小，其字节数为 2 的幂。非对齐原子性粒度 PMA 仅适用于 AMO、基础 ISA 定义的加载和存储，以及 F、D 和 Q 扩展定义的位宽不大于 XLEN 位的加载和存储。对于上述指令，若其访问的所有字节均位于同一个非对齐原子性粒度内，则该指令不会因地址对齐而引发异常，并且就 RVWMO 而言，该指令仅产生一个内存操作，即以原子方式执行。
+
+支持的操作包括交换、整数加法、按位与、按位或、按位异或，以及有符号和无符号整数最大值与最小值运算。在无排序约束时，这些 AMO 可用于实现并行归约操作，此时通常通过将返回值写入 `x0` 来丢弃该值。
+
+[NOTE]
+====
+我们提供了取值并运算风格的原子原语，因为与 LR/SC 或 CAS 相比，这类原语能更好地扩展到高度并行系统。简单的微架构能使用 LR/SC 原语实现 AMO，前提是该实现能保证 AMO 最终完成。更复杂的实现也可能在内存控制器中实现 AMO，并且当目的寄存器为 `x0` 时，能省去取回原值的操作。
+
+选择这组 AMO 是为了高效支持 C11/C++11 原子内存操作，并支持内存中的并行归约。AMO 的另一用途是对 I/O 空间中的内存映射设备寄存器进行原子更新（例如置位、清零或翻转位）。
+
+Zaamo 扩展使微控制器类实现能够利用 A 扩展的 AMO 子集中的原子原语。此类实现通常没有高速缓存，因而可能无法直接支持 Zalrsc 扩展提供的 LR/SC 指令。
+====
+
+为有助于实现多处理器同步，AMO 可提供释放一致性语义。若 __aq__ 位置位，则不会观察到本 RISC-V 硬件线程中后续的内存操作发生在该 AMO 之前。反之，若 __rl__ 位置位，对于本 RISC-V 硬件线程中位于该 AMO 之前的内存访问，其他 RISC-V 硬件线程不会在这些访问之前观察到该 AMO。将 AMO 的 __aq__ 位和 __rl__ 位同时置位，可使该序列具有顺序一致性，即该 AMO 不能与同一硬件线程中较早或较晚的内存操作重排序。
+
+[NOTE]
+====
+AMO 旨在高效实现 C11 和 C++11 内存模型。尽管 FENCE R, RW 指令足以实现__获取__操作，FENCE RW, W 足以实现__释放__，但与置位了相应 __aq__ 或 __rl__ 位的 AMO 相比，这两条指令都会引入额外且不必要的排序。
+====
+
+示例 <<critical>> 展示了由测试-测试-置位自旋锁保护的临界区代码序列。注意，第一条 AMO 标记了 __aq__，用于将锁获取排序在临界区之前；第二条 AMO 标记了 __rl__，用于将临界区排序在锁释放之前。
+
+<<<
+
+[[critical]]
+[source,asm]
+.互斥示例代码。`a0` 保存锁的地址
+        li           t0, 1        # 初始化交换值。
+    again:
+        lw           t1, (a0)     # 检查锁是否已被持有。
+        bnez         t1, again    # 若已被持有则重试。
+        amoswap.w.aq t1, t0, (a0) # 尝试获取锁。
+        bnez         t1, again    # 若已被持有则重试。
+        # ...
+        # 临界区。
+        # ...
+        amoswap.w.rl x0, x0, (a0) # 通过存储 0 释放锁。
+
+[NOTE]
+====
+为简化推测性锁省略的实现，我们建议在锁获取和释放时均采用上述 AMO Swap 惯用序列。cite:[Rajwar:2001:SLE]
+====
+
+[NOTE]
+====
+`A` 扩展中的指令可用于提供顺序一致的加载和存储，但这会对硬件的内存访问重排序施加超出必要的约束。C++ 顺序一致加载可通过置位 __aq__ 的 LR 实现。然而，LR/SC 的最终成功保证可能减慢对同一有效地址的并发加载。顺序一致存储可通过 AMOSWAP 实现，该 AMOSWAP 将旧值写入 `x0` 并置位 __rl__。然而，多余的加载可能引入此用例并不需要的排序约束。特定的编译约定可能要求在 LR 和 AMOSWAP 指令中的一条或两条里都置位 __aq__ 位和 __rl__ 位。
+===='''

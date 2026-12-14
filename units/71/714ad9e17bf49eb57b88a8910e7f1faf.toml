@@ -1,0 +1,49 @@
+unit_id = "714ad9e17bf49eb57b88a8910e7f1faf"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `marchid` CSR is an MXLEN-bit read-only register encoding the base
+microarchitecture of the hart. This register must be readable in any
+implementation, but a value of 0 can be returned to indicate the field
+is not implemented. The combination of `mvendorid` and `marchid` should
+uniquely identify the type of hart microarchitecture that is
+implemented.
+
+Open-source project architecture IDs are allocated globally by RISC-V
+International, and have non-zero architecture IDs with a zero
+most-significant-bit (MSB). Commercial architecture IDs are allocated by
+each commercial vendor independently, but must have the MSB set and
+cannot contain zero in the remaining MXLEN-1 bits.
+
+[NOTE]
+====
+The intent is for the architecture ID to represent the microarchitecture
+associated with the repo around which development occurs rather than a
+particular organization. Commercial fabrications of open-source designs
+should (and might be required by the license to) retain the original
+architecture ID. This will aid in reducing fragmentation and tool
+support costs, as well as provide attribution. Open-source architecture
+IDs are administered by RISC-V International and should only be
+allocated to released, functioning open-source projects. Commercial
+architecture IDs can be managed independently by any registered vendor
+but are required to have IDs disjoint from the open-source architecture
+IDs (MSB set) to prevent collisions if a vendor wishes to use both
+closed-source and open-source microarchitectures.
+
+The convention adopted within the following Implementation field can be
+used to segregate branches of the same architecture design, including by
+organization. The `misa` register also helps distinguish different
+variants of a design.
+===='''
+zh = '''
+`marchid` CSR 是一个 MXLEN 位只读寄存器，对硬件线程的基础微架构进行编码。在任何实现中，此寄存器均应可读，但可返回 0，表示该字段未实现。`mvendorid` 与 `marchid` 的组合宜唯一标识所实现的硬件线程微架构类型。
+
+开源项目的架构 ID 由 RISC-V International 在全球统一分配，其架构 ID 为非零值，且最高有效位（MSB）为 0。商业架构 ID 由各商业供应商独立分配，但其 MSB 应置位，且其余 MXLEN-1 位的值不能为 0。
+
+[NOTE]
+====
+架构 ID 旨在表示开发所围绕的代码仓库对应的微架构，而非某个特定组织。开源设计的商业制造版本应当保留原始架构 ID（许可证也可能有此要求）。这有助于减少碎片化和工具支持成本，并便于注明来源。开源架构 ID 由 RISC-V International 管理，仅应当分配给已发布且能正常运行的开源项目。商业架构 ID 可由任何已注册供应商独立管理，但其 ID 应与开源架构 ID 不相交（MSB 置位），以防供应商在同时采用闭源和开源微架构时发生冲突。
+
+下文实现（Implementation）字段采用的约定可用于区分同一架构设计的不同分支，包括按组织区分。`misa` 寄存器也有助于区分同一设计的不同变体。
+===='''

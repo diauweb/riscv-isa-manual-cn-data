@@ -1,0 +1,28 @@
+unit_id = "04843e8369f789b8fec62812463e2e8b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates which synchronous exceptions can be delegated via `medeleg`.
+
+Entry _i_ corresponds to `medeleg` bit _i_, whose index is the exception code reported in `mcause`.
+When an entry is true, the corresponding `medeleg` bit is writable.
+When an entry is false, the corresponding `medeleg` bit is read-only zero.
+
+An implementation may support any subset of the delegatable exceptions,
+but no bit of `medeleg` may be read-only one.
+
+`MEDELEG_DELEGATABLE[11]` (environment call from M-mode) and
+`MEDELEG_DELEGATABLE[16]` (double trap) must always be false.'''
+zh = '''
+指示哪些同步异常可通过 `medeleg` 委托。
+
+表项 _i_ 对应 `medeleg` 的第 _i_ 位，该位的索引即 `mcause` 中报告的异常代码。
+表项为 true 时，相应的 `medeleg` 位可写。
+表项为 false 时，相应的 `medeleg` 位为只读 0。
+
+实现可支持可委托异常的任意子集，
+但 `medeleg` 不得有任何只读 1 的位。
+
+`MEDELEG_DELEGATABLE[11]`（来自 M 模式的环境调用）和
+`MEDELEG_DELEGATABLE[16]`（双重陷阱）应始终为 false。'''

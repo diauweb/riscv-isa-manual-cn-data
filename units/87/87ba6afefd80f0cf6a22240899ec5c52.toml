@@ -1,0 +1,29 @@
+unit_id = "87ba6afefd80f0cf6a22240899ec5c52"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The vill bit is used to encode that a previous vset{i}vl{i} instruction attempted to write an
+unsupported value to vtype.
+
+[NOTE]
+The vill bit is held in bit XLEN-1 of the CSR to support checking for illegal values with a
+branch on the sign bit.
+
+If the vill bit is set, then any attempt to execute a vector instruction that depends upon vtype will
+raise an illegal-instruction exception.
+
+When the vill bit is set, the other XLEN-1 bits in vtype shall be zero.
+
+It is recommended that at reset, vill is set.'''
+zh = '''
+vill 位用于编码此前的 vset{i}vl{i} 指令是否曾尝试向 vtype 写入不支持的值。
+
+[NOTE]
+vill 位位于 CSR 的 XLEN-1 位，以便利用符号位分支检查非法值。
+
+若 vill 位置位，则执行任何依赖于 vtype 的向量指令都会触发非法指令异常。
+
+vill 位置位时，vtype 中的其他 XLEN-1 位应为 0。
+
+复位时，宜将 vill 置位。'''

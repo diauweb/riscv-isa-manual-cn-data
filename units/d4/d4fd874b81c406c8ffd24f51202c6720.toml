@@ -1,0 +1,22 @@
+unit_id = "d4fd874b81c406c8ffd24f51202c6720"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Behavior of the `mstateen0.P1P13` bit, which controls access to `hedelegh`:
+
+  * 'rw': read-write
+  * 'read-only-0': read-only, fixed to 0
+  * 'read-only-1': read-only, fixed to 1
+
+`hedelegh` exists only when the hypervisor extension is implemented and HS-mode
+can run with XLEN=32 (SXLEN includes 32). Otherwise, `mstateen0.P1P13` is read-only
+zero and this parameter does not exist.'''
+zh = '''
+`mstateen0.P1P13` 位控制对 `hedelegh` 的访问，其行为如下：
+
+  * 'rw'：读写
+  * 'read-only-0'：只读，固定为 0
+  * 'read-only-1'：只读，固定为 1
+
+仅当实现虚拟机监控器扩展且 HS 模式能以 XLEN=32 运行（SXLEN 包括 32）时，`hedelegh` 才存在。否则，`mstateen0.P1P13` 为只读零，且此参数不存在。'''

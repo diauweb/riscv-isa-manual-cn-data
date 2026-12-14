@@ -1,0 +1,175 @@
+unit_id = "1e936f1b6eaa3fefaae38dce2e281706"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This chapter describes the RISC-V hypervisor extension, which
+virtualizes the supervisor-level architecture to support the efficient
+hosting of guest operating systems atop a type-1 or type-2 hypervisor.
+The hypervisor extension changes supervisor mode into
+_hypervisor-extended supervisor mode_ (HS-mode, or _hypervisor mode_ for
+short), where a hypervisor or a hosting-capable operating system runs.
+The hypervisor extension also adds another stage of address translation,
+from _guest physical addresses_ to supervisor physical addresses, to
+virtualize the memory and memory-mapped I/O subsystems for a guest
+operating system. HS-mode acts the same as S-mode, but with additional
+instructions and CSRs that control the new stage of address translation
+and support hosting a guest OS in virtual S-mode (VS-mode). Regular
+S-mode operating systems can execute without modification either in
+HS-mode or as VS-mode guests.
+
+In HS-mode, an OS or hypervisor interacts with the machine through the
+same SBI as an OS normally does from S-mode. An HS-mode hypervisor is
+expected to implement the SBI for its VS-mode guest.
+
+The hypervisor extension depends on an "I" base integer ISA with 32
+`x` registers (RV32I or RV64I), not RV32E or RV64E, which have only 16 `x`
+registers. CSR `mtval` must not be read-only zero, and standard
+page-based address translation must be supported, either Sv32 for RV32,
+or a minimum of Sv39 for RV64.
+
+The hypervisor extension is enabled by setting bit 7 in the `misa` CSR,
+which corresponds to the letter H. RISC-V harts that implement the
+hypervisor extension are encouraged not to hardwire `misa`[7], so that
+the extension may be disabled.
+
+[NOTE]
+====
+The baseline privileged architecture is designed to simplify the use of
+classic virtualization techniques, where a guest OS is run at
+user-level, as the few privileged instructions can be easily detected
+and trapped. The hypervisor extension improves virtualization
+performance by reducing the frequency of these traps.
+
+The hypervisor extension has been designed to be efficiently emulable on
+platforms that do not implement the extension, by running the hypervisor
+in S-mode and trapping into M-mode for hypervisor CSR accesses and to
+maintain shadow page tables. The majority of CSR accesses for type-2
+hypervisors are valid S-mode accesses so need not be trapped.
+Hypervisors can support nested virtualization analogously.
+====
+
+= Privilege Modes
+
+The current _virtualization mode_, denoted V, indicates whether the hart
+is currently executing in a guest. When V=1, the hart is either in
+virtual S-mode (VS-mode), or in virtual U-mode (VU-mode) atop a guest OS
+running in VS-mode. When V=0, the hart is either in M-mode, in HS-mode,
+or in U-mode atop an OS running in HS-mode. The virtualization mode also
+indicates whether two-stage address translation is active (V=1) or
+inactive (V=0). <<HPrivModes>> lists the
+possible privilege modes of a RISC-V hart with the hypervisor extension.
+
+<<<
+
+[[HPrivModes]]
+.Privilege modes with the hypervisor extension.
+[float="center",align="center",cols="~,~,~,~,~"]
+|===
+^|Virtualization +
+Mode (V) ^|Nominal Privilege |Abbreviation |Name |Two-Stage Translation
+
+^|0 +
+0 +
+0
+^| U +
+S +
+M
+|U-mode +
+HS-mode +
+M-mode
+|User mode +
+Hypervisor-extended supervisor mode +
+Machine mode
+|Off +
+Off +
+Off
+^|1 +
+1
+^|U +
+S
+|VU-mode +
+VS-mode
+|Virtual user mode +
+Virtual supervisor mode
+|On +
+On
+|===
+
+For privilege modes U and VU, the _nominal privilege mode_ is U, and for
+privilege modes HS and VS, the nominal privilege mode is S.
+
+HS-mode is more privileged than VS-mode, and VS-mode is more privileged
+than VU-mode. VS-mode interrupts are globally disabled when executing in
+U-mode.
+
+[NOTE]
+====
+This description does not consider the possibility of U-mode or VU-mode
+interrupts and will be revised if an extension for user-level interrupts
+is adopted.
+===='''
+zh = '''
+本章介绍 RISC-V 虚拟机监控器扩展，该扩展将监管级架构虚拟化，以支持在 1 型或 2 型虚拟机监控器上高效承载客户机操作系统。虚拟机监控器扩展将监管模式改为__虚拟机监控器扩展监管模式__（HS 模式，简称__虚拟机监控器模式__），虚拟机监控器或具备承载能力的操作系统在该模式中运行。虚拟机监控器扩展还增加了另一个地址转换阶段，即从__客户机物理地址__到监管级物理地址的转换，从而为客户机操作系统虚拟化内存和内存映射 I/O 子系统。HS 模式的行为与 S 模式相同，但增加了指令和 CSR，用于控制新的地址转换阶段，并支持在虚拟 S 模式（VS 模式）中承载客户机 OS。常规 S 模式操作系统无需修改即可在 HS 模式中执行，也可作为 VS 模式客户机执行。
+
+在 HS 模式中，OS 或虚拟机监控器通过 SBI 与机器交互，所用 SBI 与 OS 通常从 S 模式使用的 SBI 相同。HS 模式的虚拟机监控器通常需要为其 VS 模式客户机实现 SBI。
+
+虚拟机监控器依赖具有 32 个 `x` 寄存器的 I 基础整数 ISA（RV32I 或 RV64I），而非仅有 16 个 `x` 寄存器的 RV32E 或 RV64E。CSR `mtval` 不得为只读零，并且应支持标准页式地址转换：RV32 应支持 Sv32，RV64 应至少支持 Sv39。
+
+通过将 `misa` CSR 的第 7 位置位来启用虚拟机监控器扩展，该位对应字母 H。实现虚拟机监控器扩展的 RISC-V 硬件线程宜使 `misa`[7] 不采用硬连线，从而可禁用该扩展。
+
+[NOTE]
+====
+基础特权架构旨在简化经典虚拟化技术的使用：由于仅有的少量特权指令很容易被检测并触发陷入，客户机 OS 可在用户级运行。虚拟机监控器扩展通过降低此类陷入的频率来提高虚拟化性能。
+
+虚拟机监控器扩展的设计使其能在未实现该扩展的平台上得到高效模拟：让虚拟机监控器在 S 模式中运行，并在访问虚拟机监控器 CSR 和维护影子页表时陷入 M 模式。2 型虚拟机监控器的大多数 CSR 访问都是有效的 S 模式访问，因此无须陷入。虚拟机监控器能以类似方式支持嵌套虚拟化。
+====
+
+= 特权模式
+
+当前__虚拟化模式__记为 V，用于指示硬件线程当前是否在客户机中执行。V=1 时，硬件线程处于虚拟 S 模式（VS 模式），或处于运行在 VS 模式客户机 OS 之上的虚拟 U 模式（VU 模式）。V=0 时，硬件线程处于 M 模式、HS 模式，或处于运行在 HS 模式 OS 之上的 U 模式。虚拟化模式还指示两阶段地址转换是否启用（V=1 时启用，V=0 时禁用）。<<HPrivModes>> 列出了实现虚拟机监控器扩展的 RISC-V 硬件线程可能具有的特权模式。
+
+<<<
+
+[[HPrivModes]]
+.采用虚拟机监控器扩展时的特权模式
+[float="center",align="center",cols="~,~,~,~,~"]
+|===
+^|虚拟化 +
+模式（V） ^|名义特权级 |缩写 |名称 |两阶段地址转换
+
+^|0 +
+0 +
+0
+^| U +
+S +
+M
+|U-mode +
+HS-mode +
+M-mode
+|用户模式 +
+虚拟机监控器扩展监管模式 +
+机器模式
+|关闭 +
+关闭 +
+关闭
+^|1 +
+1
+^|U +
+S
+|VU-mode +
+VS-mode
+|虚拟用户模式 +
+虚拟监管模式
+|开启 +
+开启
+|===
+
+对于特权模式 U 和 VU，__名义特权模式__为 U；对于特权模式 HS 和 VS，名义特权模式为 S。
+
+HS 模式的特权级高于 VS 模式，VS 模式的特权级高于 VU 模式。在 U 模式中执行时，全局禁用 VS 模式中断。
+
+[NOTE]
+====
+本描述未考虑 U 模式或 VU 模式中断的可能性；若采用用户级中断扩展，将修订本描述。
+===='''

@@ -1,0 +1,92 @@
+unit_id = "92beef855cbbd2940c21a2be7dbd73a5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Sdext is the hart-visible portion of the RISC-V Debug Specification. It
+defines Debug Mode, the `dret` instruction, and the `dcsr`, `dpc`,
+`dscratch0`, and `dscratch1` CSRs that allow an external debugger (via the
+Debug Module) to halt, inspect, and resume a hart.
+
+*Debug Mode*
+
+Debug Mode is a special processor mode used only when a hart is halted for
+external debugging. While in Debug Mode:
+
+* All operations are executed with machine-mode privilege, except that
+  `mstatus.MPRV` is ignored unless `dcsr.MPRVEN` is set.
+* Interrupts (including NMI) are not taken.
+* Exceptions do not update any registers (including `mcause`, `mepc`, and
+  `mtval`); the hart instead returns to the Debug Module's park loop.
+* Triggers do not fire.
+* Counters and `time` may be stopped, as controlled by `dcsr.STOPCOUNT` and
+  `dcsr.STOPTIME`.
+* The debug CSRs (`dcsr`, `dpc`, `dscratch0`, `dscratch1`) are accessible.
+  Accessing them outside of Debug Mode raises an Illegal Instruction
+  exception.
+
+*Halting*
+
+A hart enters Debug Mode (halts) in response to a halt request from the
+debugger, a halt-on-reset request, an `ebreak` executed in a mode whose
+`dcsr.EBREAK*` bit is set, a trigger with `action`=1, completion of a
+single step, membership in a halt group, or (with Smdbltrp and
+`dcsr.CETRIG`=1) a critical error. On entry:
+
+. `dcsr.CAUSE` (and, where applicable, `dcsr.EXTCAUSE`) records why Debug
+  Mode was entered.
+. `dcsr.PRV` and `dcsr.V` record the privilege and virtualization mode the
+  hart was in.
+. `dpc` records the virtual address of the next instruction that would have
+  executed.
+. If Zicfilp is implemented, `dcsr.PELP` records the current `ELP` state and
+  `ELP` is set to `NO_LP_EXPECTED`.
+
+*Resuming*
+
+The debugger resumes the hart by having it execute `dret` from Debug Mode.
+On resume, the PC is set to `dpc`, the privilege and virtualization mode
+are restored from `dcsr.PRV` and `dcsr.V`, `mstatus.MPRV` (and, with
+Smdbltrp/Ssdbltrp, the double-trap bits) are cleared when returning to a
+less-privileged mode, `ELP` is restored from `dcsr.PELP` when Zicfilp is
+implemented, and the hart leaves Debug Mode. A debugger may write `dcsr`
+and `dpc` before resuming to change where and in what mode execution
+continues.
+
+*Single step*
+
+When `dcsr.STEP` is set and the hart resumes, it executes exactly one
+instruction and then re-enters Debug Mode with `dcsr.CAUSE` = 4 (step). If
+that instruction takes an exception, the hart enters Debug Mode
+immediately after the PC is updated to the trap handler. `dcsr.STEPIE`
+controls whether interrupts may be taken while single stepping.'''
+zh = '''
+Sdext 是 RISC-V 调试规范中硬件线程可见的部分。它定义了调试模式、`dret` 指令以及 `dcsr`、`dpc`、`dscratch0` 和 `dscratch1` CSR，使外部调试器能够借助调试模块暂停、检查硬件线程并恢复其运行。
+
+**调试模式**
+
+调试模式是一种特殊的处理器模式，仅在硬件线程因外部调试而暂停时使用。在调试模式下：
+
+* 所有操作均以机器模式的特权级执行，但除非 `dcsr.MPRVEN` 置位，否则忽略 `mstatus.MPRV`。
+* 不响应中断（包括 NMI）。
+* 异常不更新任何寄存器（包括 `mcause`、`mepc` 和 `mtval`）；硬件线程转而返回调试模块的驻留循环。
+* 触发器不触发。
+* 计数器和 `time` 可停止更新，分别由 `dcsr.STOPCOUNT` 和 `dcsr.STOPTIME` 控制。
+* 可访问调试 CSR（`dcsr`、`dpc`、`dscratch0`、`dscratch1`）。在调试模式之外访问这些 CSR 会触发非法指令异常。
+
+**暂停**
+
+硬件线程在以下情况下进入调试模式（暂停）：调试器发出暂停请求、复位暂停请求、在对应 `dcsr.EBREAK*` 位置位的模式下执行 `ebreak`、`action`=1 的触发器触发、完成一次单步执行、属于某个暂停组，或（实现 Smdbltrp 且 `dcsr.CETRIG`=1 时）发生严重错误。进入时：
+
+. `dcsr.CAUSE`（适用时还有 `dcsr.EXTCAUSE`）记录进入调试模式的原因。
+. `dcsr.PRV` 和 `dcsr.V` 记录硬件线程此前所处的特权模式和虚拟化模式。
+. `dpc` 记录下一条原本要执行的指令的虚拟地址。
+. 若实现 Zicfilp，`dcsr.PELP` 记录当前 `ELP` 状态，并将 `ELP` 设置为 `NO_LP_EXPECTED`。
+
+**恢复运行**
+
+调试器让硬件线程在调试模式下执行 `dret`，以恢复其运行。恢复运行时，PC 被设置为 `dpc`，根据 `dcsr.PRV` 和 `dcsr.V` 恢复特权模式和虚拟化模式；返回特权级较低的模式时，清除 `mstatus.MPRV`（实现 Smdbltrp/Ssdbltrp 时，还清除双重陷阱位）；实现 Zicfilp 时，根据 `dcsr.PELP` 恢复 `ELP`；随后硬件线程退出调试模式。调试器可在恢复运行前写入 `dcsr` 和 `dpc`，以更改继续执行的位置和模式。
+
+**单步执行**
+
+当 `dcsr.STEP` 置位且硬件线程恢复运行时，它恰好执行 1 条指令，然后重新进入调试模式，此时 `dcsr.CAUSE` = 4（单步）。若该指令发生异常，则在 PC 更新为陷阱处理程序的地址后，硬件线程立即进入调试模式。`dcsr.STEPIE` 控制单步执行期间是否可响应中断。'''

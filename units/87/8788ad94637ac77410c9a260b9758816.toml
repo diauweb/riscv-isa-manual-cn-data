@@ -1,0 +1,16 @@
+unit_id = "8788ad94637ac77410c9a260b9758816"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The mncause CSR holds the reason for the NMI.
+If the reason is an interrupt, bit MXLEN-1 is set to 1, and the NMI cause is encoded in
+the least-significant bits.
+If the reason is an interrupt and NMI causes are not supported,
+bit MXLEN-1 is set to 1, and zero is written to the least-significant bits.
+If the reason is an exception within M-mode that results in a double trap as
+specified in the Smdbltrp extension, bit MXLEN-1 is set to 0 and the least-significant
+bits are set to the cause code corresponding to the exception that precipitated the
+double trap.'''
+zh = '''
+mncause CSR 保存 NMI 的原因。若该原因是中断，则将位 MXLEN-1 置为 1，并在最低有效位中编码 NMI 原因。若该原因是中断，但不支持 NMI 原因，则将位 MXLEN-1 置为 1，并将最低有效位写为 0。若该原因是 M 模式内的异常，且按 Smdbltrp 扩展的规定导致了双重陷阱，则将位 MXLEN-1 置为 0，并将最低有效位设为与引发该双重陷阱的异常对应的原因代码。'''

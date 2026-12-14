@@ -1,0 +1,156 @@
+unit_id = "ee14d6abdaad97515d056c9cdaecc2a2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The hgatp register is an HSXLEN-bit read/write register
+which controls G-stage address translation and protection, the second stage of two-stage
+translation for guest virtual addresses.
+Similar to CSR `satp`, this register holds the physical page number (PPN) of the
+guest-physical root page table;
+a virtual machine identifier (VMID), which facilitates address-translation fences on a
+per-virtual-machine basis;
+and the MODE field, which selects the address-translation scheme for guest physical addresses.
+When `mstatus.TVM`=1, attempts to read or write `hgatp` while executing in HS-mode will
+raise an `IllegalInstruction` exception.
+
+<<hgatp-mode>> shows the encodings of the MODE field when
+HSXLEN=32 and HSXLEN=64. When MODE=Bare, guest physical addresses are
+equal to supervisor physical addresses, and there is no further memory
+protection for a guest virtual machine beyond the physical memory
+protection scheme described in <<pmp>>. In this
+case, the remaining fields in `hgatp` must be set to zeros.
+
+[[hgatp-mode]]
+.Encoding of `hgatp` MODE field.
+[%autowidth,float="center",align="center",cols="^,^,<",options="header"]
+|===
+3+|HSXLEN=32
+|Value |Name |Description
+|0 +
+1
+|Bare +
+Sv32x4
+|No translation or protection. +
+Page-based 34-bit virtual addressing (2-bit extension of
+Sv32).
+3+s|HSXLEN=64
+|Value |Name |Description
+|0 +
+1-7 +
+8 +
+9 +
+10 +
+11-15
+|Bare +
+-- +
+Sv39x4 +
+Sv48x4 +
+Sv57x4 +
+--
+|No translation or protection. +
+_Reserved_ +
+Page-based 41-bit virtual addressing (2-bit extension of
+Sv39). +
+Page-based 50-bit virtual addressing (2-bit extension of
+Sv48). +
+Page-based 59-bit virtual addressing (2-bit extension of
+Sv57). +
+_Reserved_
+|===
+
+Implementations are not required to support all defined MODE settings
+when HSXLEN=64.
+
+A write to `hgatp` with an unsupported MODE value is not ignored as it
+is for `satp`. Instead, the fields of `hgatp` are *WARL* in the normal way,
+when so indicated.
+
+As explained in <<guest-addr-translation>>, for the
+paged virtual-memory schemes (Sv32x4, Sv39x4, Sv48x4, and Sv57x4), the
+root page table is 16 KiB and must be aligned to a 16-KiB boundary. In
+these modes, the lowest two bits of the physical page number (PPN) in
+`hgatp` always read as zeros. An implementation that supports only the
+defined paged virtual-memory schemes and/or Bare may make PPN[1:0]
+read-only zero.
+
+The number of VMID bits is UNSPECIFIED and may be zero. The number of implemented
+VMID bits, termed _VMIDLEN_, may be determined by writing one to every
+bit position in the VMID field, then reading back the value in `hgatp`
+to see which bit positions in the VMID field hold a one. The
+least-significant bits of VMID are implemented first: that is, if
+VMIDLEN > 0, VMID[VMIDLEN-1:0] is writable. The maximal
+value of VMIDLEN, termed VMIDMAX, is 7 for Sv32x4 or 14 for Sv39x4,
+Sv48x4, and Sv57x4.
+
+The `hgatp` register is considered _active_ for the purposes of the
+address-translation algorithm _unless_ the effective privilege mode is U
+and `hstatus`.HU=0.
+
+[NOTE]
+====
+This definition simplifies the implementation of speculative execution
+of `hlv`, `hlvx`, and 'hsv' instructions.
+====
+
+Note that writing `hgatp` does not imply any ordering constraints
+between page-table updates and subsequent G-stage address translations.
+If the new virtual machine's guest physical page tables have been
+modified, or if a VMID is reused, it may be necessary to execute an
+HFENCE.GVMA instruction (see <<hfence.vma>>) before or
+after writing `hgatp`.'''
+zh = '''
+hgatp 寄存器是 HSXLEN 位读写寄存器，用于控制 G 级地址转换和保护，即客户机虚拟地址两阶段转换的第二阶段。与 CSR `satp` 类似，该寄存器保存客户机物理根页表的物理页号（PPN）；虚拟机标识符（VMID），便于按虚拟机执行地址转换屏障；以及 MODE 字段，用于选择客户机物理地址的地址转换方案。`mstatus.TVM`=1 时，在 HS 模式下执行期间尝试读取或写入 `hgatp` 将引发 `IllegalInstruction` 异常。
+
+<<hgatp-mode>> 显示 HSXLEN=32 和 HSXLEN=64 时 MODE 字段的编码。MODE=Bare 时，客户机物理地址等于监管物理地址，除 <<pmp>> 所述的物理内存保护方案外，客户虚拟机不再有其他内存保护。在这种情况下，`hgatp` 的其余字段均应置为 0。
+
+[[hgatp-mode]]
+.`hgatp` MODE 字段的编码
+[%autowidth,float="center",align="center",cols="^,^,<",options="header"]
+|===
+3+|HSXLEN=32
+|值 |名称 |说明
+|0 +
+1
+|Bare +
+Sv32x4
+|无转换或保护 +
+基于页的 34 位虚拟寻址（Sv32 的 2 位扩展）
+3+s|HSXLEN=64
+|值 |名称 |说明
+|0 +
+1-7 +
+8 +
+9 +
+10 +
+11-15
+|Bare +
+-- +
+Sv39x4 +
+Sv48x4 +
+Sv57x4 +
+--
+|无转换或保护 +
+__保留__ +
+基于页的 41 位虚拟寻址（Sv39 的 2 位扩展） +
+基于页的 50 位虚拟寻址（Sv48 的 2 位扩展） +
+基于页的 59 位虚拟寻址（Sv57 的 2 位扩展） +
+__保留__
+|===
+
+HSXLEN=64 时，实现不必支持所有已定义的 MODE 设置。
+
+向 `hgatp` 写入不受支持的 MODE 值时，不会像 `satp` 那样忽略该写入。相反，在有相应指示时，`hgatp` 的各字段按通常方式具有 *WARL* 属性。
+
+如 <<guest-addr-translation>> 所述，对于分页虚拟内存方案（Sv32x4、Sv39x4、Sv48x4 和 Sv57x4），根页表大小为 16 KiB，且应按 16 KiB 边界对齐。在这些模式下，`hgatp` 中物理页号（PPN）的最低 2 位始终读为 0。仅支持已定义的分页虚拟内存方案、Bare 或二者的实现，可使 PPN[1:0] 只读且恒为 0。
+
+VMID 的位数未作规定，可为 0。可通过以下方式确定已实现 VMID 位的数量（称为 _VMIDLEN_）：向 VMID 字段的每个位位置写入 1，再读回 `hgatp` 的值，查看 VMID 字段的哪些位位置为 1。优先实现 VMID 的最低有效位：也就是说，若 VMIDLEN > 0，则 VMID[VMIDLEN-1:0] 可写。VMIDLEN 的最大值称为 VMIDMAX；对于 Sv32x4，该值为 7，对于 Sv39x4、Sv48x4 和 Sv57x4，该值为 14。
+
+就地址转换算法而言，__除非__有效特权模式为 U 且 `hstatus`.HU=0，否则 `hgatp` 寄存器视为__活跃__。
+
+[NOTE]
+====
+此定义简化了 `hlv`、`hlvx` 和 'hsv' 指令的推测执行实现。
+====
+
+注意，写入 `hgatp` 并不意味着页表更新与后续 G 级地址转换之间存在任何顺序约束。若新虚拟机的客户机物理页表已修改，或者复用了 VMID，则可能需要在写入 `hgatp` 之前或之后执行 HFENCE.GVMA 指令（见 <<hfence.vma>>）。'''

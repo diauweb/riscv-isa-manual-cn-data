@@ -1,0 +1,15 @@
+unit_id = "64f056cf220396bb4fd3f5ff019c4745"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The maximum number of triggers in a trigger chain. A value of 1 means chaining is not supported.
+Cannot exceed SDTRIG_NUM_TRIGGERS.
+
+Debug spec 1.0, mcontrol6.chain: "Implementations that wish to limit the maximum length of a trigger
+chain (eg. to meet timing requirements) may do so by zeroing chain in writes to mcontrol6 that would
+make the chain too long."'''
+zh = '''
+一条触发器链中可包含的最大触发器数量。值为 1 表示不支持链式连接。该值不能大于 SDTRIG_NUM_TRIGGERS。
+
+调试规范 1.0，mcontrol6.chain：“若实现希望限制触发器链的最大长度（例如为满足时序要求），则对于会使触发器链过长的 mcontrol6 写操作，可将其中的 chain 清零。”'''

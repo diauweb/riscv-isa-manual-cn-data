@@ -1,0 +1,50 @@
+unit_id = "be6ccf708bbcb081af1fa9e8253e4894"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Flushes an entire cache block by cleaning it and then invalidating it in all caches.
+
+`cbo.flush` is ordered by `FENCE` instructions but not `FENCE.I` or `SFENCE.VMA`.
+
+{%- if derived.cache_block_spans_regions -%}
+Both PMP and PMA access control must be the same for all bytes in the block; otherwise, `cbo.flush` has UNSPECIFIED behavior.
+{%- endif -%}
+
+Flush operations are treated as stores for page and access permissions. If permission checks fail,
+one of the following exceptions will occur:
+
+  {%- if extensions.H -%}
+  * `Store/AMO Guest-Page Fault` if virtual memory translation fails during G-stage translation.
+  {%- endif -%}
+  * `Store/AMO Page Fault` if virtual memory translation fails {% if extensions.H %}when V=0 or during VS-stage translation{% endif %}
+  * `Store/AMO Access Fault` if a PMP or PMA access check fails.
+
+{%- if not derived.cache_block_spans_regions -%}
+Because cache blocks are naturally aligned and always fit in a single PMP or PMA regions, the PMP
+and PMA access checks only need to check a single address in the line.
+{%- endif -%}
+
+CBO operations never raise a misaligned address fault.'''
+zh = '''
+清理整个缓存块，然后使其在所有缓存中无效，从而冲刷该缓存块。
+
+`cbo.flush` 由 `FENCE` 指令排序，但 `FENCE.I` 和 `SFENCE.VMA` 不对其排序。
+
+{%- if derived.cache_block_spans_regions -%}
+缓存块内所有字节的 PMP 和 PMA 访问控制应相同；否则，`cbo.flush` 的行为未规定。
+{%- endif -%}
+
+就页权限和访问权限而言，冲刷操作按存储处理。若权限检查失败，将发生以下异常之一：
+
+  {%- if extensions.H -%}
+  * 若在 G 阶段转换期间虚拟内存地址转换失败，则引发 `Store/AMO Guest-Page Fault`。
+  {%- endif -%}
+  * 若虚拟内存地址转换失败{% if extensions.H %}（V=0 时或在 VS 阶段转换期间）{% endif %}，则引发 `Store/AMO Page Fault`。
+  * 若 PMP 或 PMA 访问检查失败，则引发 `Store/AMO Access Fault`。
+
+{%- if not derived.cache_block_spans_regions -%}
+由于缓存块自然对齐且始终位于单个 PMP 或 PMA 区域内，PMP 和 PMA 访问检查只需检查缓存行中的一个地址。
+{%- endif -%}
+
+CBO 操作绝不会引发非对齐地址错误。'''

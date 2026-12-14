@@ -1,0 +1,31 @@
+unit_id = "ffa2181be1cc2dcbb5ea79b9362b1dd9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register controls the overall Debug Module as well as the currently selected harts, as defined in {dmcontrol-hasel}. [[hartsel]] (((hartsel))) Throughout this document we refer to {hartsel}, which is {dmcontrol-hartselhi} combined with {dmcontrol-hartsello}. While the spec allows for 20 {hartsel} bits, an implementation may choose to implement fewer than that. The actual width of {hartsel} is called `HARTSELLEN`. It must be at least 0 and at most 20. A debugger should discover `HARTSELLEN` by writing all ones to {hartsel} (assuming the maximum size) and reading back the value to see which bits were actually set. Debuggers must not change {hartsel} while an abstract command is executing. Hardware should enforce this by ignoring changes to {hartsel} while {abstractcs-busy} is set. [NOTE] ==== There are separate {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq} bits so that it is possible to write {dm-dmcontrol} without changing the halt-on-reset request bit for each selected hart, when not all selected harts have the same configuration. ==== On any given write, a debugger may only write 1 to at most one of the following bits: {dmcontrol-resumereq}, {dmcontrol-hartreset}, {dmcontrol-ackhavereset}, {dmcontrol-setresethaltreq}, and {dmcontrol-clrresethaltreq}. The others must be written 0. [[resethaltreq]] (((resethaltreq))) {resethaltreq} is an optional internal bit of per-hart state that cannot be read, but can be written with {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq}. [[keepalive]] (((keepalive))) {keepalive} is an optional internal bit of per-hart state. When it is set, it suggests that the hardware should attempt to keep the hart available for the debugger, e.g. by keeping it from entering a low-power state once powered on. Even if the bit is implemented, hardware might not be able to keep a hart available. The bit is written through {dmcontrol-setkeepalive} and {dmcontrol-clrkeepalive}. For forward compatibility, {dmstatus-version} will always be readable when bit 1 ({dmcontrol-ndmreset}) is 0 and bit 0 ({dmcontrol-dmactive}) is 1.'''
+zh = '''
+此寄存器控制调试模块整体以及当前选定的硬件线程，当前选定的硬件线程由 {dmcontrol-hasel} 定义。
+
+[[hartsel]]
+(((hartsel)))
+本文档中，{hartsel} 指 {dmcontrol-hartselhi} 与 {dmcontrol-hartsello} 的组合。虽然本规范允许 {hartsel} 为 20 位，但实现可选择减少位数。{hartsel} 的实际宽度称为 `HARTSELLEN`，其值应至少为 0，且至多为 20。调试器宜通过以下方式确定 `HARTSELLEN`：向 {hartsel} 写入全 1（假定最大位宽），再读回该值，以查看实际置位的是哪些位。
+
+抽象命令执行期间，调试器不得更改 {hartsel}。硬件宜通过在 {abstractcs-busy} 置位时忽略对 {hartsel} 的更改来强制满足此要求。
+
+[NOTE]
+====
+设置独立的 {dmcontrol-setresethaltreq} 和 {dmcontrol-clrresethaltreq} 位，使得当并非所有选定硬件线程的配置都相同时，仍可写入 {dm-dmcontrol}，而不改变每个选定硬件线程的复位时暂停请求位。
+====
+
+在每次写入中，调试器至多可将下列位中的一个写为 1：{dmcontrol-resumereq}、{dmcontrol-hartreset}、{dmcontrol-ackhavereset}、{dmcontrol-setresethaltreq} 和 {dmcontrol-clrresethaltreq}。其余位应写为 0。
+
+[[resethaltreq]]
+(((resethaltreq)))
+{resethaltreq} 是可选的内部状态位，每个硬件线程各有一个；该位无法读取，但可通过 {dmcontrol-setresethaltreq} 和 {dmcontrol-clrresethaltreq} 写入。
+
+[[keepalive]]
+(((keepalive)))
+{keepalive} 是可选的内部状态位，每个硬件线程各有一个。该位置位时，表示硬件宜设法使硬件线程保持可供调试器使用，例如，在硬件线程上电后防止其进入低功耗状态。即使实现了此位，硬件也可能无法使硬件线程保持可用。通过 {dmcontrol-setkeepalive} 和 {dmcontrol-clrkeepalive} 写入此位。
+
+为保持前向兼容性，当位 1（{dmcontrol-ndmreset}）为 0 且位 0（{dmcontrol-dmactive}）为 1 时，{dmstatus-version} 始终可读。'''

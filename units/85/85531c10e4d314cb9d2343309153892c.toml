@@ -1,0 +1,11 @@
+unit_id = "85531c10e4d314cb9d2343309153892c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When both `scounteren.HPM28` and `mcounteren.HPM28` are set, the `hpmcounter28` CSR (an alias of `mhpmcounter28`)
+is accessible to U-mode
+{% if extensions.H %}(delegation to VS/VU mode is further handled by `hcounteren.HPM28`){% endif %}.'''
+zh = '''
+当 `scounteren.HPM28` 和 `mcounteren.HPM28` 均置位时，U 模式可访问 `hpmcounter28` CSR（`mhpmcounter28` 的别名）
+{% if extensions.H %}（对 VS/VU 模式的委托进一步由 `hcounteren.HPM28` 控制）{% endif %}。'''

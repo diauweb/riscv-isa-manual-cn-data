@@ -1,0 +1,433 @@
+unit_id = "94870b2f7064f03614dc6c939d23381e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `C` extension reduces static and dynamic code size by
+adding short 16-bit instruction encodings for common operations. The C
+extension can be added to any of the base ISAs (RV32, RV64, RV128), and
+we use the generic term "RVC" to cover any of these. Typically,
+50%-60% of the RISC-V instructions in a program can be replaced with RVC
+instructions, resulting in a 25%-30% code-size reduction.
+
+= Overview
+
+RVC uses a simple compression scheme that offers shorter 16-bit versions
+of common 32-bit RISC-V instructions when:
+
+* the immediate or address offset is small, or
+* one of the registers is the zero register (`x0`), the ABI link register
+(`x1`), or the ABI stack pointer (`x2`), or
+* the destination register and the first source register are identical, or
+* the registers used are the 8 most popular ones.
+
+The C extension is compatible with all other standard instruction
+extensions. The C extension allows 16-bit instructions to be freely
+intermixed with 32-bit instructions, with the latter now able to start
+on any 16-bit boundary, i.e., IALIGN=16. With the addition of the C
+extension, no instructions can raise instruction-address-misaligned
+exceptions.
+
+[NOTE]
+====
+Removing the 32-bit alignment constraint on the original 32-bit
+instructions allows significantly greater code density.
+====
+
+The compressed instruction encodings are mostly common across RV32C,
+RV64C, and RV128C, but as shown in <<rvc-instr-table0, Table 34>>, a few opcodes are used for
+different purposes depending on base ISA. For example, the wider
+address-space RV64C and RV128C variants require additional opcodes to
+compress loads and stores of 64-bit integer values, while RV32C uses the
+same opcodes to compress loads and stores of single-precision
+floating-point values. Similarly, RV128C requires additional opcodes to
+capture loads and stores of 128-bit integer values, while these same
+opcodes are used for loads and stores of double-precision floating-point
+values in RV32C and RV64C. If the C extension is implemented, the
+appropriate compressed floating-point load and store instructions must
+be provided whenever the relevant standard floating-point extension (F
+and/or D) is also implemented. In addition, RV32C includes a compressed
+jump and link instruction to compress short-range subroutine calls,
+where the same opcode is used to compress ADDIW for RV64C and RV128C.
+
+[TIP]
+====
+Double-precision loads and stores are a significant fraction of static
+and dynamic instructions, hence the motivation to include them in the
+RV32C and RV64C encoding.
+
+Although single-precision loads and stores are not a significant source
+of static or dynamic compression for benchmarks compiled for the
+currently supported ABIs, for microcontrollers that only provide
+hardware single-precision floating-point units and have an ABI that only
+supports single-precision floating-point numbers, the single-precision
+loads and stores will be used at least as frequently as double-precision
+loads and stores in the measured benchmarks. Hence, the motivation to
+provide compressed support for these in RV32C.
+
+Short-range subroutine calls are more likely in small binaries for
+microcontrollers, hence the motivation to include these in RV32C.
+
+Although reusing opcodes for different purposes for different base ISAs
+adds some complexity to documentation, the impact on implementation
+complexity is small even for designs that support multiple base ISAs.
+The compressed floating-point load and store variants use the same
+instruction format with the same register specifiers as the wider
+integer loads and stores.
+====
+
+RVC was designed under the constraint that each RVC instruction expands
+into a single 32-bit instruction in either the base ISA (RV32I/E, RV64I/E,
+or RV128I) or the F and D standard extensions where present. Adopting
+this constraint has two main benefits:
+
+* Hardware designs can simply expand RVC instructions during decode,
+simplifying verification and minimizing modifications to existing
+microarchitectures.
+
+* Compilers can be unaware of the RVC extension and leave code compression
+to the assembler and linker, although a compression-aware compiler will
+generally be able to produce better results.
+
+[NOTE]
+====
+We felt the multiple complexity reductions of a simple one-one mapping
+between C and base IFD instructions far outweighed the potential gains
+of a slightly denser encoding that added additional instructions only
+supported in the C extension, or that allowed encoding of multiple IFD
+instructions in one C instruction.
+====
+
+It is important to note that the C extension is not designed to be a
+stand-alone ISA, and is meant to be used alongside a base ISA.
+
+[TIP]
+====
+Variable-length instruction sets have long been used to improve code
+density. For example, the IBM Stretch cite:[stretch], developed in the late 1950s, had
+an ISA with 32-bit and 64-bit instructions, where some of the 32-bit
+instructions were compressed versions of the full 64-bit instructions.
+Stretch also employed the concept of limiting the set of registers that
+were addressable in some of the shorter instruction formats, with short
+branch instructions that could only refer to one of the index registers.
+The later IBM 360 architecture cite:[ibm360] supported a simple variable-length
+instruction encoding with 16-bit, 32-bit, or 48-bit instruction formats.
+
+In 1963, CDC introduced the Cray-designed CDC 6600 cite:[cdc6600], a precursor to RISC
+architectures, that introduced a register-rich load-store architecture
+with instructions of two lengths, 15-bits and 30-bits. The later Cray-1
+design used a very similar instruction format, with 16-bit and 32-bit
+instruction lengths.
+
+The initial RISC ISAs from the 1980s all picked performance over code
+size, which was reasonable for a workstation environment, but not for
+embedded systems. Hence, both ARM and MIPS subsequently made versions of
+the ISAs that offered smaller code size by offering an alternative
+16-bit wide instruction set instead of the standard 32-bit wide
+instructions. The compressed RISC ISAs reduced code size relative to
+their starting points by about 25-30%, yielding code that was
+significantly smaller than 80x86. This result surprised some, as their
+intuition was that the variable-length CISC ISA should be smaller than
+RISC ISAs that offered only 16-bit and 32-bit formats.
+
+Since the original RISC ISAs did not leave sufficient opcode space free
+to include these unplanned compressed instructions, they were instead
+developed as complete new ISAs. This meant compilers needed different
+code generators for the separate compressed ISAs. The first compressed
+RISC ISA extensions (e.g., ARM Thumb and MIPS16) used only a fixed
+16-bit instruction size, which gave good reductions in static code size
+but caused an increase in dynamic instruction count, which led to lower
+performance compared to the original fixed-width 32-bit instruction
+size. This led to the development of a second generation of compressed
+RISC ISA designs with mixed 16-bit and 32-bit instruction lengths (e.g.,
+ARM Thumb2, microMIPS, PowerPC VLE), so that performance was similar to
+pure 32-bit instructions but with significant code size savings.
+Unfortunately, these different generations of compressed ISAs are
+incompatible with each other and with the original uncompressed ISA,
+leading to significant complexity in documentation, implementations, and
+software tools support.
+
+Of the commonly used 64-bit ISAs, only PowerPC and microMIPS currently
+supports a compressed instruction format. It is surprising that the most
+popular 64-bit ISA for mobile platforms (ARM v8) does not include a
+compressed instruction format given that static code size and dynamic
+instruction fetch bandwidth are important metrics. Although static code
+size is not a major concern in larger systems, instruction fetch
+bandwidth can be a major bottleneck in servers running commercial
+workloads, which often have a large instruction working set.
+
+Benefiting from 25 years of hindsight, RISC-V was designed to support
+compressed instructions from the outset, leaving enough opcode space for
+RVC to be added as a simple extension on top of the base ISA (along with
+many other extensions). The philosophy of RVC is to reduce code size for
+embedded applications _and_ to improve performance and energy-efficiency
+for all applications due to fewer misses in the instruction cache.
+Waterman shows that RVC fetches 25%-30% fewer instruction bits, which
+reduces instruction cache misses by 20%-25%, or roughly the same
+performance impact as doubling the instruction cache size. cite:[waterman-ms]
+====
+
+= Compressed Instruction Formats
+((((compressed, formats))))
+
+<<rvc-form>> shows the nine compressed instruction
+formats. CR, CI, and CSS can use any of the 32 RVI registers, but CIW,
+CL, CS, CA, and CB are limited to just 8 of them.
+<<registers>> lists these popular registers, which
+correspond to registers `x8` to `x15`. Note that there is a separate
+version of load and store instructions that use the stack pointer as the
+base address register, since saving to and restoring from the stack are
+so prevalent, and that they use the CI and CSS formats to allow access
+to all 32 data registers. CIW supplies an 8-bit immediate for the
+ADDI4SPN instruction.
+
+[NOTE]
+====
+The RISC-V ABI was changed to make the frequently used registers map to
+registers 'x8-x15'. This simplifies the decompression decoder by
+having a contiguous naturally aligned set of register numbers, and is
+also compatible with the RV32E and RV64E base ISAs, which only have 16 integer
+registers.
+====
+Compressed register-based floating-point loads and stores also use the
+CL and CS formats respectively, with the eight registers mapping to `f8` to `f15`.
+((((calling convention, standard))))
+[NOTE]
+====
+_The standard RISC-V calling convention maps the most frequently used
+floating-point registers to registers `f8` to `f15`, which allows the
+same register decompression decoding as for integer register numbers._
+====
+((((register source specifiers, c-ext))))
+The formats were designed to keep bits for the two register source
+specifiers in the same place in all instructions, while the destination
+register field can move. When the full 5-bit destination register
+specifier is present, it is in the same place as in the 32-bit RISC-V
+encoding. Where immediates are sign-extended, the sign extension is
+always from bit 12. Immediate fields have been scrambled, as in the base
+specification, to reduce the number of immediate muxes required.
+[NOTE]
+====
+The immediate fields are scrambled in the instruction formats instead of
+in sequential order so that as many bits as possible are in the same
+position in every instruction, thereby simplifying implementations.
+====
+
+For many RVC instructions, zero-valued immediates are disallowed and
+`x0` is not a valid 5-bit register specifier. These restrictions free up
+encoding space for other instructions requiring fewer operand bits.
+
+//[[cr-register]]
+//include::images/wavedrom/cr-register.adoc[]
+//.Compressed 16-bit RVC instructions
+//(((compressed, 16-bit)))
+
+[[rvc-form]]
+.Compressed 16-bit RVC instruction formats
+//[%header]
+[float="center",align="center",cols="1a, 2a",frame="none",grid="none"]
+|===
+|
+[%autowidth,float="right",align="right",cols="^,^",frame="none",grid="none",options="noheader"]
+!===
+!Format ! Meaning
+!CR ! Register
+!CI ! Immediate
+!CSS ! Stack-relative Store
+!CIW ! Wide Immediate
+!CL ! Load
+!CS ! Store
+!CA ! Arithmetic
+!CB ! Branch/Arithmetic
+!CJ ! Jump
+!===
+|
+[float="left",align="left",cols="1,1,1,1,1,1,1",options="noheader"]
+!===
+2+^!15 14 13 12 2+^!11 10 9 8 7 2+^!6 5 4 3 2 ^!1 0
+2+^!funct4 2+^!rd/rs1 2+^!rs2 ^!  op
+^!funct3 ^!imm 2+^!rd/rs1  2+^!imm ^!  op
+^!funct3 3+^!imm  2+^!rs2 ^!  op
+^!funct3 4+^!imm ^!rd&#x2032; ^! op
+^!funct3 2+^!imm ^!rs1&#x2032; ^!imm ^!rd&#x2032; ^! op
+^!funct3 2+^!imm ^!rs1&#x2032; ^! imm ^!rs2&#x2032; ^! op
+3+^!funct6 ^!rd&#x2032;/rs1&#x2032; ^!funct2 ^!rs2&#x2032; ^! op
+^!funct3 2+^!offset ^!rd&#x2032;/rs1&#x2032; 2+^!offset ^! op
+^!funct3 5+^!jump target ^! op
+!===
+|===
+
+[[registers]]
+.Registers specified by the three-bit _rs1_&#x2032;, _rs2_&#x2032;, and _rd_&#x2032; fields of the CIW, CL, CS, CA, and CB formats.
+//[cols="20%,10%,10%,10%,10%,10%,10%,10%,10%"]
+[float="center",align="center",cols="1a, 1a",frame="none",grid="none"]
+|===
+|
+[%autowidth,cols="<",frame="none",grid="none",options="noheader"]
+!===
+!RVC Register Number
+!Integer Register Number
+!Integer Register ABI Name
+!Floating-Point Register Number
+!Floating-Point Register ABI Name
+!===
+|
+
+[%autowidth,cols="^,^,^,^,^,^,^,^",options="noheader"]
+!===
+!`000` !`001` !`010` !`011` !`100` !`101` !`110` !`111`
+!`x8` !`x9` !`x10` !`x11` !`x12` !`x13` !`x14`!`x15`
+!`s0` !`s1` !`a0` !`a1` !`a2` !`a3` !`a4`!`a5`
+!`f8` !`f9` !`f10` !`f11` !`f12` !`f13`!`f14` !`f15`
+!`fs0` !`fs1` !`fa0` !`fa1` !`fa2`!`fa3` !`fa4` !`fa5`
+!===
+|==='''
+zh = '''
+`C` 扩展通过为常用操作增加 16 位短指令编码，减小静态和动态代码大小。C 扩展可添加到任一基础 ISA（RV32、RV64、RV128）中，我们用通用术语“RVC”泛指这些配置。通常，程序中有 50%～60% 的 RISC-V 指令能替换为 RVC 指令，从而使代码大小减小 25%～30%。
+
+= 概述
+
+RVC 采用简单的压缩方案，在满足以下任一条件时，为常用的 32 位 RISC-V 指令提供更短的 16 位版本：
+
+* 立即数或地址偏移较小；
+* 其中一个寄存器是零寄存器（`x0`）、ABI 链接寄存器（`x1`）或 ABI 栈指针（`x2`）；
+* 目的寄存器与第一个源寄存器相同；
+* 所使用的寄存器属于最常用的 8 个寄存器。
+
+C 扩展与所有其他标准指令扩展兼容。C 扩展允许 16 位指令与 32 位指令任意混合，此时 32 位指令可从任意 16 位边界处开始，即 IALIGN=16。加入 C 扩展后，任何指令均不会引发指令地址非对齐异常。
+
+[NOTE]
+====
+取消原有 32 位指令的 32 位对齐约束，可显著提高代码密度。
+====
+
+RV32C、RV64C 和 RV128C 的压缩指令编码大多相同，但如 <<rvc-instr-table0, 表 34>> 所示，少数操作码随基础 ISA 的不同而用于不同用途。例如，地址空间较宽的 RV64C 和 RV128C 变体需要额外的操作码来压缩 64 位整数值的加载和存储，而 RV32C 使用相同的操作码来压缩单精度浮点值的加载和存储。同样，RV128C 需要额外的操作码来压缩 128 位整数值的加载和存储，而在 RV32C 和 RV64C 中，这些相同的操作码用于双精度浮点值的加载和存储。若实现 C 扩展，则在同时实现相关标准浮点扩展（F、D 或二者）时，应提供相应的压缩浮点加载和存储指令。此外，RV32C 包含一条压缩的跳转并链接指令，用于压缩短程子程序调用，而同一操作码在 RV64C 和 RV128C 中用于压缩 ADDIW。
+
+[TIP]
+====
+双精度加载和存储在静态和动态指令中都占相当大的比例，这正是将其纳入 RV32C 和 RV64C 编码的动因。
+
+尽管对于针对当前支持的 ABI 编译的基准程序，单精度加载和存储并不是静态或动态压缩的重要来源，但对于仅提供硬件单精度浮点单元、且 ABI 仅支持单精度浮点数的微控制器，单精度加载和存储的使用频率至少与实测基准程序中双精度加载和存储的使用频率相当。因此，RV32C 提供这些指令的压缩支持正是出于这一考虑。
+
+微控制器的小型二进制程序更可能使用短程子程序调用，这正是将此类调用纳入 RV32C 的动因。
+
+尽管针对不同基础 ISA 将操作码复用于不同用途会增加一些文档复杂性，但即使对于支持多种基础 ISA 的设计，这对实现复杂性的影响也很小。压缩浮点加载和存储变体与较宽的整数加载和存储指令采用相同的指令格式和寄存器指定符。
+====
+
+RVC 的设计遵循一项约束：每条 RVC 指令都扩展为一条 32 位指令，该指令属于基础 ISA（RV32I/E、RV64I/E 或 RV128I），或者属于 F 和 D 标准扩展（若实现）。采用这项约束有两个主要优点：
+
+* 硬件设计只需在译码期间展开 RVC 指令，从而简化验证，并最大限度地减少对现有微架构的修改。
+
+* 编译器无需感知 RVC 扩展，可将代码压缩交由汇编器和链接器处理；不过，具备压缩感知能力的编译器通常能取得更好的效果。
+
+[NOTE]
+====
+我们认为，C 指令与基础 IFD 指令之间采用简单的一一映射，能在多个方面降低复杂性，其收益远超略微提高编码密度可能带来的收益；后者通过增加仅由 C 扩展支持的额外指令，或允许在一条 C 指令中编码多条 IFD 指令来实现。
+====
+
+需要注意，C 扩展并非设计为独立的 ISA，而是用于与基础 ISA 配合。
+
+[TIP]
+====
+变长指令集长期以来一直用于提高代码密度。例如，20 世纪 50 年代末开发的 IBM Stretch cite:[stretch] 采用包含 32 位和 64 位指令的 ISA，其中一些 32 位指令是完整 64 位指令的压缩版本。Stretch 还在某些较短的指令格式中限制了可寻址寄存器的集合，其短分支指令只能引用变址寄存器之一。后来的 IBM 360 体系结构 cite:[ibm360] 支持一种简单的变长指令编码，具有 16 位、32 位或 48 位指令格式。
+
+1963 年，CDC 推出了由 Cray 设计的 CDC 6600 cite:[cdc6600]，它是 RISC 体系结构的先驱，采用寄存器资源丰富的加载-存储体系结构，指令有 15 位和 30 位两种长度。后来的 Cray-1 设计采用了非常相似的指令格式，指令长度为 16 位和 32 位。
+
+20 世纪 80 年代最初的 RISC ISA 都优先考虑性能而非代码大小，这种取舍在工作站环境下是合理的，但对嵌入式系统则不然。因此，ARM 和 MIPS 随后都推出了相应 ISA 的版本，通过提供替代的 16 位宽指令集来取代标准的 32 位宽指令，从而减小代码大小。这些压缩 RISC ISA 的代码大小较各自原始版本减小了约 25%～30%，生成的代码比 80x86 代码小得多。这一结果出乎一些人的意料，因为他们直觉上认为，变长 CISC ISA 生成的代码应当小于仅提供 16 位和 32 位指令格式的 RISC ISA 所生成的代码。
+
+由于最初的 RISC ISA 没有留出足够的操作码空间来纳入这些计划外的压缩指令，因此只能将其开发为全新的完整 ISA。这意味着编译器需要为独立的压缩 ISA 使用不同的代码生成器。第一代压缩 RISC ISA 扩展（如 ARM Thumb 和 MIPS16）仅采用固定的 16 位指令长度，虽然能显著减小静态代码大小，却会增加动态指令数，因而与原来采用固定 32 位指令长度的 ISA 相比，性能有所下降。这促使人们开发出第二代压缩 RISC ISA，其混合使用 16 位和 32 位指令长度（如 ARM Thumb2、microMIPS、PowerPC VLE），使性能接近纯 32 位指令，同时显著减小代码大小。遗憾的是，这些不同代际的压缩 ISA 彼此不兼容，也与原始的非压缩 ISA 不兼容，显著增加了文档、实现和软件工具支持的复杂性。
+
+目前，在常用的 64 位 ISA 中，只有 PowerPC 和 microMIPS 支持压缩指令格式。移动平台上最流行的 64 位 ISA（ARM v8）并不包含压缩指令格式，这令人惊讶，因为静态代码大小和动态取指带宽都是重要指标。尽管在较大系统中，静态代码大小并非主要问题，但对于运行商业工作负载的服务器，取指带宽可能成为主要瓶颈，因为这类工作负载通常具有较大的指令工作集。
+
+借鉴 25 年来的经验，RISC-V 从设计之初就支持压缩指令，预留了足够的操作码空间，使 RVC 能作为简单扩展与许多其他扩展一起添加到基础 ISA 之上。RVC 的设计理念是减小嵌入式应用的代码大小，__并__通过减少指令缓存缺失来提高所有应用的性能和能效。Waterman 指出，RVC 使取指时读取的指令位数减少 25%～30%，指令缓存缺失减少 20%～25%，其对性能的影响大致相当于将指令缓存容量翻倍。cite:[waterman-ms]
+====
+
+= 压缩指令格式
+((((compressed, formats))))
+
+<<rvc-form>> 展示了 9 种压缩指令格式。CR、CI 和 CSS 格式可使用 32 个 RVI 寄存器中的任意一个，但 CIW、CL、CS、CA 和 CB 格式仅限使用其中 8 个。<<registers>> 列出了这些常用寄存器，它们对应寄存器 `x8` 至 `x15`。注意，加载和存储指令另有使用栈指针作为基址寄存器的版本，因为将数据保存到栈以及从栈恢复数据的操作十分普遍；这些指令采用 CI 和 CSS 格式，以访问全部 32 个数据寄存器。CIW 为 ADDI4SPN 指令提供 8 位立即数。
+
+[NOTE]
+====
+RISC-V ABI 经过修改，使常用寄存器映射到‘x8-x15’。这样可使用一组连续且自然对齐的寄存器编号，从而简化解压缩译码器；这种安排还与 RV32E 和 RV64E 基础 ISA 兼容，后两者均只有 16 个整数寄存器。
+====
+基于寄存器的压缩浮点加载和存储指令也分别使用 CL 和 CS 格式，其中 8 个寄存器对应 `f8` 至 `f15`。
+((((calling convention, standard))))
+[NOTE]
+====
+__标准 RISC-V 调用约定将最常用的浮点寄存器映射到寄存器 `f8` 至 `f15`，因此，浮点寄存器编号可使用与整数寄存器编号相同的解压缩译码逻辑。__
+====
+((((register source specifiers, c-ext))))
+这些格式的设计使两个源寄存器指定符的位在所有指令中都位于相同位置，而目的寄存器字段的位置可以变化。若存在完整的 5 位目的寄存器指定符，其位置与 32 位 RISC-V 编码中的位置相同。立即数需要符号扩展时，均从位 12 开始扩展。与基础规范一样，立即数字段也采用打散布局，以减少所需的立即数多路选择器数量。
+[NOTE]
+====
+指令格式中的立即数字段采用打散排列，而非按顺序排列，以便使尽可能多的位在每条指令中都处于相同位置，从而简化实现。
+====
+
+许多 RVC 指令不允许使用零值立即数，并且 `x0` 不是有效的 5 位寄存器指定符。这些限制可腾出编码空间，供所需操作数位数较少的其他指令使用。
+
+//[[cr-register]]
+//include::images/wavedrom/cr-register.adoc[]
+//.16 位 RVC 压缩指令
+//(((compressed, 16-bit)))
+
+[[rvc-form]]
+.16 位 RVC 压缩指令格式
+//[%header]
+[float="center",align="center",cols="1a, 2a",frame="none",grid="none"]
+|===
+|
+[%autowidth,float="right",align="right",cols="^,^",frame="none",grid="none",options="noheader"]
+!===
+!格式 ! 含义
+!CR ! 寄存器
+!CI ! 立即数
+!CSS ! 栈相对存储
+!CIW ! 宽立即数
+!CL ! 加载
+!CS ! 存储
+!CA ! 算术运算
+!CB ! 分支/算术运算
+!CJ ! 跳转
+!===
+|
+[float="left",align="left",cols="1,1,1,1,1,1,1",options="noheader"]
+!===
+2+^!15 14 13 12 2+^!11 10 9 8 7 2+^!6 5 4 3 2 ^!1 0
+2+^!funct4 2+^!rd/rs1 2+^!rs2 ^!  op
+^!funct3 ^!imm 2+^!rd/rs1  2+^!imm ^!  op
+^!funct3 3+^!imm  2+^!rs2 ^!  op
+^!funct3 4+^!imm ^!rd&#x2032; ^! op
+^!funct3 2+^!imm ^!rs1&#x2032; ^!imm ^!rd&#x2032; ^! op
+^!funct3 2+^!imm ^!rs1&#x2032; ^! imm ^!rs2&#x2032; ^! op
+3+^!funct6 ^!rd&#x2032;/rs1&#x2032; ^!funct2 ^!rs2&#x2032; ^! op
+^!funct3 2+^!offset ^!rd&#x2032;/rs1&#x2032; 2+^!offset ^! op
+^!funct3 5+^!跳转目标 ^! op
+!===
+|===
+
+[[registers]]
+.CIW、CL、CS、CA 和 CB 格式中 3 位 _rs1_&#x2032;、_rs2_&#x2032; 和 _rd_&#x2032; 字段指定的寄存器
+//[cols="20%,10%,10%,10%,10%,10%,10%,10%,10%"]
+[float="center",align="center",cols="1a, 1a",frame="none",grid="none"]
+|===
+|
+[%autowidth,cols="<",frame="none",grid="none",options="noheader"]
+!===
+!RVC 寄存器编号
+!整数寄存器编号
+!整数寄存器 ABI 名称
+!浮点寄存器编号
+!浮点寄存器 ABI 名称
+!===
+|
+
+[%autowidth,cols="^,^,^,^,^,^,^,^",options="noheader"]
+!===
+!`000` !`001` !`010` !`011` !`100` !`101` !`110` !`111`
+!`x8` !`x9` !`x10` !`x11` !`x12` !`x13` !`x14`!`x15`
+!`s0` !`s1` !`a0` !`a1` !`a2` !`a3` !`a4`!`a5`
+!`f8` !`f9` !`f10` !`f11` !`f12` !`f13`!`f14` !`f15`
+!`fs0` !`fs1` !`fa0` !`fa1` !`fa2`!`fa3` !`fa4` !`fa5`
+!===
+|==='''

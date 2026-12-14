@@ -1,0 +1,23 @@
+unit_id = "47ecc98ebb67e8e86c5bdf814d03f3ea"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Overflow status and interrupt disable.
+
+The OF bit is set when the corresponding hpmcounter overflows, and remains set until written by
+software. Since hpmcounter values are unsigned values, overflow is defined as unsigned
+overflow of the implemented counter bits.
+
+The OF bit is sticky; it stays set until explicitly cleared by a CSR write.
+
+A Local Counter Overflow Interrupt (LCOFI) is generated when OF is clear and
+mhpmcounter24 overflows.'''
+zh = '''
+溢出状态和中断禁用。
+
+当相应的 hpmcounter 溢出时，OF 位置位，并保持置位状态，直到软件写入。由于 hpmcounter 的值为无符号值，溢出定义为已实现计数器位的无符号溢出。
+
+OF 位具有粘滞性；它保持置位状态，直到通过 CSR 写操作显式清零。
+
+当 OF 清零且 mhpmcounter24 溢出时，生成本地计数器溢出中断（LCOFI）。'''

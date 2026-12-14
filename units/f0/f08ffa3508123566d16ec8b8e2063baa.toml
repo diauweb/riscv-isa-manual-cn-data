@@ -1,0 +1,28 @@
+unit_id = "f08ffa3508123566d16ec8b8e2063baa"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Multiply the signed values in xs1 to xs2, and store the upper half of the result in xd.
+The lower half is thrown away.
+
+If both the upper and lower halves are needed, it suggested to use the sequence:
+
+---
+  mulh xdh, xs1, xs2
+  mul  xdl, xs1, xs2
+---
+
+Microarchitectures may look for that sequence and fuse the operations.'''
+zh = '''
+将 xs1 与 xs2 中的有符号值相乘，并将结果的高半部分存入 xd。
+舍弃低半部分。
+
+若同时需要高半部分和低半部分，建议使用以下序列：
+
+---
+  mulh xdh, xs1, xs2
+  mul  xdl, xs1, xs2
+---
+
+微架构可识别该序列并融合这些操作。'''

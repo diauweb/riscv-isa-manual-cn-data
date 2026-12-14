@@ -1,0 +1,24 @@
+unit_id = "a71e3450f1166e3d45dbe89f3d95513b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware in two cases:
+
+* Written with the value 0 when entering (H)S-mode from an exception/interrupt.
+* Written with the prior value of `mstatus.SPIE` when returning from an exception via `sret` in (H)S-mode or (unlikely) M-mode.
+
+Affects execution by:
+
+* When 0, all (H)S-mode interrupts are disabled when the current privilege level is (H)S (M-mode interrupts are still enabled).
+* When 1, (H)S-mode interrupts that are not otherwise disabled with a field in `sie` are enabled.'''
+zh = '''
+硬件在两种情况下写入该字段：
+
+* 因异常或中断进入 (H)S 模式时，写入值 0。
+* 在 (H)S 模式或 M 模式（后者较少见）下通过 `sret` 从异常返回时，写入 `mstatus.SPIE` 的先前值。
+
+通过以下方式影响执行：
+
+* 为 0 且当前特权级为 (H)S 时，禁用所有 (H)S 模式中断（M 模式中断仍保持使能）。
+* 为 1 时，使能未被 `sie` 中的字段另行禁用的 (H)S 模式中断。'''

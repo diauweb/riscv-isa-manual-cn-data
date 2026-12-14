@@ -1,0 +1,40 @@
+unit_id = "01064648002dedd903b3138f8507ddb7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upon entry to debug mode, dpc is updated with the virtual address of the next instruction to be executed.
+
+Executing the Program Buffer may cause the value of dpc to become UNSPECIFIED. If that is the case,
+it must be possible to read/write dpc using an abstract command with postexec not set. The debugger
+must attempt to save dpc between halting and executing a Program Buffer, and then restore dpc before
+leaving Debug Mode.
+
+If the Access Register abstract command supports reading dpc while the hart is running, then the
+value read should be the address of a recently executed instruction.
+
+If the Access Register abstract command supports writing dpc while the hart is running, then the
+executing program should jump to the written address shortly after the write occurs.
+
+The writability of dpc follows the same rules as mepc as defined in the Privileged Spec. In particular,
+dpc must be able to hold all valid virtual addresses and the writability of the low bits depends on
+IALIGN.
+
+When resuming, the hart’s PC is updated to the virtual address stored in dpc. A debugger may write
+dpc to change where the hart resumes.
+
+This CSR is read/write.'''
+zh = '''
+进入调试模式时，将 dpc 更新为下一条待执行指令的虚拟地址。
+
+执行程序缓冲区可能使 dpc 的值变为未指定（UNSPECIFIED）。此时，应能使用 postexec 未置位的抽象命令读写 dpc。调试器应在硬件线程暂停后、执行程序缓冲区前尝试保存 dpc，然后在退出调试模式前恢复 dpc。
+
+若访问寄存器抽象命令支持在硬件线程运行期间读取 dpc，则读取的值宜为最近执行过的一条指令的地址。
+
+若访问寄存器抽象命令支持在硬件线程运行期间写入 dpc，则正在执行的程序宜在写入后不久跳转到所写入的地址。
+
+dpc 的可写性规则与特权规范中定义的 mepc 相同。具体而言，dpc 应能保存所有有效的虚拟地址，其低位的可写性取决于 IALIGN。
+
+恢复运行时，硬件线程的 PC 更新为 dpc 中存储的虚拟地址。调试器可写入 dpc，以更改硬件线程恢复执行的位置。
+
+此 CSR 可读写。'''

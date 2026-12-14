@@ -1,0 +1,22 @@
+unit_id = "04ca58d175b96a904e47d824179b55ef"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates support for the `D` (double precision float) extension.
+
+[when,"MUTABLE_MISA_D == true"]
+--
+Writing 0 to this field will cause all double-precision floating point instructions to raise an `IllegalInstruction` exception.
+
+Additionally, the upper 32-bits of the f registers will read as zero.
+--'''
+zh = '''
+指示是否支持 `D`（双精度浮点）扩展。
+
+[when,"MUTABLE_MISA_D == true"]
+--
+向该字段写入 0 将导致所有双精度浮点指令引发 `IllegalInstruction` 异常。
+
+此外，f 寄存器的高 32 位读取为零。
+--'''

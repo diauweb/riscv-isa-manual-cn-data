@@ -1,0 +1,22 @@
+unit_id = "5af5140649ecbb5dc941b442aced7f93"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates support for the `F` (single precision float) extension.
+
+[when,"MUTABLE_MISA_F == true"]
+--
+Writing 0 to this field will cause all floating point (single and double precision) instructions to raise an `IllegalInstruction` exception.
+
+Writing 0 to this field with `misa.D` set will result in UNDEFINED behavior.
+--'''
+zh = '''
+指示是否支持 `F`（单精度浮点）扩展。
+
+[when,"MUTABLE_MISA_F == true"]
+--
+向该字段写入 0 将导致所有浮点（单精度和双精度）指令引发 `IllegalInstruction` 异常。
+
+在 `misa.D` 置位时向该字段写入 0，会导致 UNDEFINED 行为。
+--'''

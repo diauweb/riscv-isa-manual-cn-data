@@ -1,0 +1,166 @@
+unit_id = "2e1eadf5c9aef93e6438a034637350ff"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written with trap-specific information when a trap is taken into M-mode.
+
+The values are:
+
+[separator="!"]
+!===
+! Exception type ! Value
+
+! [0] Instruction address misaligned ! The misaligned virtual PC (same as the value written to `mepc`).
+! [1] Instruction access fault ! The {% if extensions.C %} portion of the {% endif %} virtual PC causing the access fault {%- if not extensions.C -%}(same as the value written to `mepc`){%- endif -%}.
+! [2] Illegal Instruction ! The encoding of the illegal instruction.
+! [3] Breakpoint
+! [when,"REPORT_VA_IN_MTVAL_ON_BREAKPOINT == true"]
+  When caused by an EBREAK instruction, the virtual PC of the breakpoint instruction.
+
+  [when,"REPORT_VA_IN_MTVAL_ON_BREAKPOINT == false"]
+  When caused by an EBREAK instruction, zero.
+
+  When caused by a data address (_i.e._, watchpoint) breakpoint, the faulting virtual address.
+  When caused by an instruction address breakpoint, the faulting virtual PC.
+! [4] Load address misaligned ! The misaligned virtual load address.
+! [5] Load access fault
+! The part of virtual load address causing in the access fault.
+
+  When the load is misaligned, the reported value is the smallest address on the page causing a fault
+  (_e.g._, if an 8-byte load is equally split across a page and the fault occurs on the second page,
+  address + 4 is reported).
+
+  (Even though the access fault arises on a physical address, the virtual address is reported)
+! [6] Store/AMO address misaligned ! The misaligned virtual store/AMO address.
+! [7] Store/AMO access fault
+! The virtual store/AMO address causing the access fault.
+
+  When the store/AMO is misaligned, the reported value is the smallest address on the page causing a fault
+  (_e.g._, if an 8-byte store is equally split across a page and the fault occurs on the second page,
+  address + 4 is reported).
+
+  (Even though the access fault arises on a physical address, the virtual address is reported)
+! [8] Environment call from U-mode {% if extensions.H %}or VU-mode{% endif %} ! Zero
+! [9] Environment call from (H)S-mode ! Zero
+{%- if extensions.H -%}
+! [10] Environment call from VS-mode ! Zero
+{%- endif -%}
+! [11] Environment call from M-mode ! Zero
+! [12] Instruction page fault
+! The {% if extensions.C %} portion of the {% endif %} virtual PC causing the page fault
+  {% if not extensions.C %}(same as the value written to `mepc`){% endif %}.
+! [13] Load page fault
+! The part of the virtual load address causing in the page fault.
+
+  When the load is misaligned, the reported value is the smallest address on the page causing a fault
+  (_e.g._, if an 8-byte load is equally split across a page and the fault occurs on the second page, address + 4 is reported).
+! [15] Store/AMO page fault
+! The virtual store/AMO address causing in the page fault.
+
+  When the store/AMO is misaligned, the reported value is the smallest address on the page causing a fault
+  (_e.g._, if an 8-byte store is equally split across a page and the fault occurs on the second page, address + 4 is reported).
+{%- if extensions.H -%}
+! [20] Instruction guest-page fault
+! The {% if extensions.C %} portion of the {% endif %} virtual PC causing the fault {% if not extensions.C %}(same as the value written to `mepc`){% endif %}.
+
+  The guest physical address is reported in `mtval2`.
+! [21] Load guest-page fault
+! The part of the virtual address causing the fault.
+
+  When the load is misaligned, the reported value is the smallest address on the page causing a fault
+  (_e.g._, if an 8-byte load is equally split across a page and the fault occurs on the second page, address + 4 is reported).
+
+  The guest physical address is reported in `mtval2`.
+! [22] Virtual instruction
+! The encoding of the faulting virtual instruction.
+! [23] Store/AMO guest-page fault
+! The part of the virtual address causing the fault.
+
+  When the store/AMO is misaligned, the reported value is the smallest address on the page causing a fault
+  (_e.g._, if an 8-byte store is equally split across a page and the fault occurs on the second page, address + 4 is reported).
+
+  The guest physical address is reported in `mtval2`.
+{%- endif -%}
+!==='''
+zh = '''
+发生陷入并进入 M 模式时，写入与陷阱相关的特定信息。
+
+其取值为：
+
+[separator="!"]
+!===
+! 异常类型 ! 值
+
+! [0] 指令地址非对齐 ! 非对齐的虚拟 PC（与写入 `mepc` 的值相同）。
+! [1] 指令访问故障 ! {% if extensions.C %}虚拟 PC 中导致访问故障的部分{% endif %}{%- if not extensions.C -%}导致访问故障的虚拟 PC（与写入 `mepc` 的值相同）{%- endif -%}。
+! [2] 非法指令 ! 非法指令的编码。
+! [3] 断点
+! [when,"REPORT_VA_IN_MTVAL_ON_BREAKPOINT == true"]
+  由 EBREAK 指令引起时，为断点指令的虚拟 PC。
+
+  [when,"REPORT_VA_IN_MTVAL_ON_BREAKPOINT == false"]
+  由 EBREAK 指令引起时，为零。
+
+  由数据地址断点（__即__观察点）引起时，为引发故障的虚拟地址。
+  由指令地址断点引起时，为引发故障的虚拟 PC。
+! [4] 加载地址非对齐 ! 非对齐的虚拟加载地址。
+! [5] 加载访问故障
+! 虚拟加载地址中导致访问故障的部分。
+
+  当加载非对齐时，报告值为引发故障的页内的最小地址
+  （__例如__，若一次 8 字节加载均匀跨页拆分，且故障发生在第 2 页，
+  则报告地址 + 4）。
+
+  （即使访问故障发生在物理地址上，仍报告虚拟地址）
+! [6] 存储/AMO 地址非对齐 ! 非对齐的虚拟存储/AMO 地址。
+! [7] 存储/AMO 访问故障
+! 导致访问故障的虚拟存储/AMO 地址。
+
+  当存储/AMO 非对齐时，报告值为引发故障的页内的最小地址
+  （__例如__，若一次 8 字节存储均匀跨页拆分，且故障发生在第 2 页，
+  则报告地址 + 4）。
+
+  （即使访问故障发生在物理地址上，仍报告虚拟地址）
+! [8] 来自 U 模式{% if extensions.H %}或 VU 模式{% endif %}的环境调用 ! 零
+! [9] 来自 (H)S 模式的环境调用 ! 零
+{%- if extensions.H -%}
+! [10] 来自 VS 模式的环境调用 ! 零
+{%- endif -%}
+! [11] 来自 M 模式的环境调用 ! 零
+! [12] 指令页错误
+! {% if extensions.C %}虚拟 PC 中导致页错误的部分{% endif %}
+  {% if not extensions.C %}导致页错误的虚拟 PC（与写入 `mepc` 的值相同）{% endif %}。
+! [13] 加载页错误
+! 虚拟加载地址中导致页错误的部分。
+
+  当加载非对齐时，报告值为引发故障的页内的最小地址
+  （__例如__，若一次 8 字节加载均匀跨页拆分，且故障发生在第 2 页，则报告地址 + 4）。
+! [15] 存储/AMO 页错误
+! 导致页错误的虚拟存储/AMO 地址。
+
+  当存储/AMO 非对齐时，报告值为引发故障的页内的最小地址
+  （__例如__，若一次 8 字节存储均匀跨页拆分，且故障发生在第 2 页，则报告地址 + 4）。
+{%- if extensions.H -%}
+! [20] 指令客户机页错误
+! {% if extensions.C %}虚拟 PC 中导致故障的部分{% endif %}{% if not extensions.C %}导致故障的虚拟 PC（与写入 `mepc` 的值相同）{% endif %}。
+
+  在 `mtval2` 中报告客户机物理地址。
+! [21] 加载客户机页错误
+! 虚拟地址中导致故障的部分。
+
+  当加载非对齐时，报告值为引发故障的页内的最小地址
+  （__例如__，若一次 8 字节加载均匀跨页拆分，且故障发生在第 2 页，则报告地址 + 4）。
+
+  在 `mtval2` 中报告客户机物理地址。
+! [22] 虚拟指令
+! 引发故障的虚拟指令的编码。
+! [23] 存储/AMO 客户机页错误
+! 虚拟地址中导致故障的部分。
+
+  当存储/AMO 非对齐时，报告值为引发故障的页内的最小地址
+  （__例如__，若一次 8 字节存储均匀跨页拆分，且故障发生在第 2 页，则报告地址 + 4）。
+
+  在 `mtval2` 中报告客户机物理地址。
+{%- endif -%}
+!==='''

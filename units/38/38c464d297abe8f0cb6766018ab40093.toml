@@ -1,0 +1,75 @@
+unit_id = "38c464d297abe8f0cb6766018ab40093"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Returns from supervisor mode after handling a trap.
+
+When `sret` is allowed to execute, its behavior depends on whether or not the current privilege
+mode is virtualized.
+
+*When the current privilege mode is (H)S-mode or M-mode*
+
+`sret` sets  `hstatus.HPV` = 0, `mstatus.SPP` = 0,
+`mstatus.SIE` = `mstatus.SPIE`, and `mstatus.SPIE` = 1,
+changes the privilege mode according to the table below,
+and then jumps to the address in `sepc`.
+
+.Next privilege mode following an `sret` in (H)S-mode or M-mode
+[%autowidth]
+|===
+| [.rotate]#`mstatus.SPP`# | [.rotate]#`hstatus.SPV`# .>| Mode after `sret`
+
+| 0 | 0 | U-mode
+| 0 | 1 | VU-mode
+| 1 | 0 | (H)S-mode
+| 1 | 1 | VS-mode
+|===
+
+*When the current privilege mode is VS-mode*
+
+`sret` sets
+`vsstatus.SPP` = 0, `vsstatus.SIE` = `vstatus.SPIE`, and `vsstatus.SPIE` = 1,
+changes the privilege mode according to the table below,
+and then jumps to the address in `vsepc`.
+
+.Next privilege mode following an `sret` in (H)S-mode or M-mode
+[%autowidth]
+|===
+| [.rotate]#`vsstatus.SPP`# .>| Mode after `sret`
+
+| 0 | VU-mode
+| 1 | VS-mode
+|==='''
+zh = '''
+处理陷阱后，从监管模式返回。
+
+在允许执行 `sret` 时，其行为取决于当前特权模式是否经过虚拟化。
+
+**当前特权模式为 (H)S 模式或 M 模式时**
+
+`sret` 将 `hstatus.HPV` 设为 0，将 `mstatus.SPP` 设为 0，将 `mstatus.SIE` 设为 `mstatus.SPIE`，并将 `mstatus.SPIE` 设为 1，然后按下表更改特权模式，再跳转到 `sepc` 中的地址。
+
+.在 (H)S 模式或 M 模式下执行 `sret` 后的下一特权模式
+[%autowidth]
+|===
+| [.rotate]#`mstatus.SPP`# | [.rotate]#`hstatus.SPV`# .>| `sret` 后的模式
+
+| 0 | 0 | U 模式
+| 0 | 1 | VU 模式
+| 1 | 0 | (H)S 模式
+| 1 | 1 | VS 模式
+|===
+
+**当前特权模式为 VS 模式时**
+
+`sret` 将 `vsstatus.SPP` 设为 0，将 `vsstatus.SIE` 设为 `vstatus.SPIE`，并将 `vsstatus.SPIE` 设为 1，然后按下表更改特权模式，再跳转到 `vsepc` 中的地址。
+
+.在 (H)S 模式或 M 模式下执行 `sret` 后的下一特权模式
+[%autowidth]
+|===
+| [.rotate]#`vsstatus.SPP`# .>| `sret` 后的模式
+
+| 0 | VU 模式
+| 1 | VS 模式
+|==='''

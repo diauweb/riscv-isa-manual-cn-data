@@ -1,0 +1,35 @@
+unit_id = "a6b6db04a982f3b8a12abcf0410a81a8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The CSRs listed in the table above provide a window for accessing register state indirectly.
+The value of `miselect` determines which register is accessed upon read or write of each of
+the machine indirect alias CSRs (`mireg*`). `miselect` value ranges are allocated to dependent
+extensions, which specify the register state accessible via each `miregi` register, for each
+`miselect` value. `miselect` is a WARL register.
+
+The `miselect` register implements at least enough bits to support all implemented `miselect`
+values (corresponding to the implemented extensions that utilize `miselect`/`mireg*` to
+indirectly access register state). The `miselect` register may be read-only zero if there are
+no extensions implemented that utilize it.
+
+Values of `miselect` with the most-significant bit set (bit XLEN - 1 = 1) are designated only for
+custom use, presumably for accessing custom registers through the alias CSRs. Values of
+`miselect` with the most-significant bit clear are designated only for standard use and are
+reserved until allocated to a standard architecture extension.
+
+If XLEN is changed, the most-significant bit of `miselect` moves to the new position,
+retaining its value from before.
+
+An implementation is not required to support any custom values for `miselect`.'''
+zh = '''
+上表列出的 CSR 为间接访问寄存器状态提供了一个窗口。`miselect` 的值决定在读取或写入每个机器间接别名 CSR（`mireg*`）时访问哪个寄存器。`miselect` 的取值范围分配给依赖此机制的扩展；对于每个 `miselect` 值，这些扩展规定可经每个 `miregi` 寄存器访问的寄存器状态。`miselect` 是 WARL 寄存器。
+
+`miselect` 寄存器至少实现足以支持所有已实现 `miselect` 值的位数（这些值对应于利用 `miselect`/`mireg*` 间接访问寄存器状态的已实现扩展）。若未实现任何使用该寄存器的扩展，`miselect` 寄存器可为只读零。
+
+`miselect` 中最高有效位置位（位 XLEN - 1 = 1）的值仅指定用于自定义用途，据推测用于通过别名 CSR 访问自定义寄存器。`miselect` 中最高有效位清零的值仅指定用于标准用途，并在分配给标准架构扩展前保持保留。
+
+若 XLEN 改变，`miselect` 的最高有效位移至新位置，并保留其原值。
+
+实现不必支持 `miselect` 的任何自定义值。'''

@@ -1,0 +1,26 @@
+unit_id = "5bad8a38a7af79294993aba34def3fab"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Vector tail agnostic bit. Modifies the bahavior of destination tail elements during the execution of vector
+instructions.
+
+A value of 0 means tail elements are undisturbed, meaning the corresponding set of destination elements
+in a vector register group retain the value they previously held.
+
+A value of 1 means tail elements are agnostic, meaning the corresponding set of destination elements
+in any vector destination operand can either retain the value they previously held, or are overwritten with 1s.
+Within a single vector instruction, each destination element can be either left undisturbed or overwritten
+with 1s, in any combination, and the pattern of undisturbed or overwritten with 1s is not required to be
+deterministic when the instruction is executed with the same inputs.
+
+It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.'''
+zh = '''
+向量尾部不可知位。用于修改向量指令执行期间目标尾部元素的行为。
+
+值为 0 表示尾部元素保持不变，即向量寄存器组中对应的目标元素集合保留其原有值。
+
+值为 1 表示尾部元素不可知，即任何向量目标操作数中对应的目标元素集合既可保留其原有值，也可被改写为全 1。在单条向量指令内，每个目标元素都可保持不变或改写为全 1，且可采用任意组合；以相同输入执行该指令时，各元素保持不变或改写为全 1 的分布模式不必具有确定性。
+
+复位时，宜将 vill 置位，并将 vtype 的其余位清零。'''

@@ -1,0 +1,24 @@
+unit_id = "871b65cbe0be0fdbb75a2ce2f92d95c5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware in two cases:
+
+* Written with the value 0 when entering M-mode from an exception/interrupt.
+* Written with the prior value of `mstatus.MPIE` when returning from an exception in M-mode (via `mret`).
+
+Affects execution by:
+
+* When 0, all interrupts are disabled when the current privilege level is M.
+* When 1, interrupts that are not otherwise disabled with a field in `mie` are enabled.'''
+zh = '''
+硬件在两种情况下写入该字段：
+
+* 因异常或中断进入 M 模式时，写入值 0。
+* 在 M 模式下从异常返回时（通过 `mret`），写入 `mstatus.MPIE` 的先前值。
+
+通过以下方式影响执行：
+
+* 为 0 且当前特权级为 M 时，禁用所有中断。
+* 为 1 时，使能未被 `mie` 中的字段另行禁用的中断。'''

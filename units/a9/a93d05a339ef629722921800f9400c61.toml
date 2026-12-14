@@ -1,0 +1,26 @@
+unit_id = "a93d05a339ef629722921800f9400c61"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Local Counter Overflow Interrupt pending*
+
+Reports the current pending state of a Local Counter Overflow interrupt.
+
+When Local Counter Overflow interrupts are not delegated to (H)S-mode (_i.e._, `mideleg.LCOFI` is clear), `sip.LCOFIP` is read-only 0.
+
+Otherwise, `sip.LCOFIP` is an alias of `mip.LCOFIP`.
+
+Software writes 0 to `sip.LCOFIP` to clear the pending interrupt.
+
+To summarize:
+[separator="!",%autowidth]
+!===
+! `mideleg.LCOFI` ! `sip.LCOFIP` behavior
+
+! 0 ! read-only 0
+! 1
+a! writable alias of `mip.LCOFIP` (and `vsip.LCOFIP` when `hideleg.LCOFI` is set)
+!==='''
+zh = '''
+'''

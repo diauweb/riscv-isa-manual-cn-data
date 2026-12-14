@@ -1,0 +1,33 @@
+unit_id = "fc6fcce83dadb7b4b01cbffee3577881"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+A 32-bit read-only register that contains shadow copies of the OF bits in the 29 `mhpmevent` CSRs
+(`mhpmevent3` - `mhpmevent31`) — where `scountovf` bit X corresponds to `mhpmeventX`.
+
+This register enables supervisor-level overflow interrupt handler
+software to quickly and easily determine which counter(s) have overflowed
+without needing to make an execution environment call up to M-mode.
+
+Read access to bit X is subject to the same `mcounteren` (or `mcounteren` and `hcounteren`)
+CSRs that mediate access to the `hpmcounter` CSRs by S-mode (or VS-mode).
+
+In M-mode, `scountovf` bit X is always readable.
+In S/HS-mode, `scountovf` bit X is readable when `mcounteren` bit X is set, and otherwise reads as zero.
+Similarly, in VS-mode, it is readable when both `mcounteren` and `hcounteren` bit X are set.
+
+If the Smcdeleg extension is implemented and `menvcfg.CDE` is set, attempts to read `scountovf`
+from VS-mode or VU-mode raise a `Virtual Instruction` exception.'''
+zh = '''
+一个 32 位只读寄存器，其中包含 29 个 `mhpmevent` CSR（`mhpmevent3` - `mhpmevent31`）中 OF 位的影子副本——`scountovf` 的 X 位对应于 `mhpmeventX`。
+
+该寄存器使监管级溢出中断处理程序软件能够快速、方便地确定哪些计数器发生了溢出，而无需向 M 模式发起执行环境调用。
+
+对 X 位的读访问受控于相同的 `mcounteren`（或 `mcounteren` 和 `hcounteren`）CSR，这些 CSR 控制 S 模式（或 VS 模式）对 `hpmcounter` CSR 的访问。
+
+在 M 模式下，`scountovf` 的 X 位始终可读。
+在 S/HS 模式下，当 `mcounteren` 的 X 位置位时，`scountovf` 的 X 位可读，否则读取结果为零。
+类似地，在 VS 模式下，当 `mcounteren` 和 `hcounteren` 的 X 位均置位时，该位可读。
+
+若实现了 Smcdeleg 扩展且 `menvcfg.CDE` 已置位，则从 VS 模式或 VU 模式读取 `scountovf` 的尝试会引发 `Virtual Instruction` 异常。'''

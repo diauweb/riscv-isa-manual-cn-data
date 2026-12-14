@@ -1,0 +1,20 @@
+unit_id = "562e39a65979186c2a92cf94474f1788"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The value in the BASE field must always be aligned on a 64-byte boundary. Note that the CSR contains only
+bits XLEN-1 through 6 of the address base. When computing jump-table accesses, the lower six bits of base
+are filled with zeroes to obtain an XLEN-bit jump-table base address `jvt.base` that is always aligned on a
+64-byte boundary.
+
+`jvt.base` is a virtual address, whenever virtual memory is enabled.
+
+The memory pointed to by `jvt.base` is treated as instruction memory for the purpose of executing table
+jump instructions, implying execute access permission.'''
+zh = '''
+BASE 字段中的值应始终按 64 字节边界对齐。注意，该 CSR 仅包含基地址的第 XLEN-1 位至第 6 位。计算跳转表访问地址时，将基值的低 6 位填为 0，得到 XLEN 位跳转表基地址 `jvt.base`，该地址始终按 64 字节边界对齐。
+
+启用虚拟内存时，`jvt.base` 为虚拟地址。
+
+执行表跳转指令时，将 `jvt.base` 指向的内存视为指令内存，这意味着需要执行访问权限。'''

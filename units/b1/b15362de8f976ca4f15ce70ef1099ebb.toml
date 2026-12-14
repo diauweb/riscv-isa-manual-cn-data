@@ -1,0 +1,58 @@
+unit_id = "b15362de8f976ca4f15ce70ef1099ebb"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fcvt.w.s` instruction converts a floating-point number in floating-point register `fs1` to a
+signed 32-bit integer in integer register `xd`. For XLEN &gt;32, `fcvt.w.s` sign-extends the 32-bit
+result to the destination register width.
+
+If the rounded result is not representable as a 32-bit signed integer, it is clipped to the
+nearest value and the invalid flag is set.
+
+The range of valid inputs and behavior for invalid inputs are:
+
+[separator="!"]
+!===
+! ! Value
+
+h! Minimum valid input (after rounding) ! `-2^31`
+h! Maximum valid input (after rounding) ! `2^31 - 1`
+h! Output for out-of-range negative input ! `-2^31`
+h! Output for `-&infin;` ! `-2^31`
+h! Output for out-of-range positive input ! `2^31 - 1`
+h! Output for `+&infin;` for `NaN` ! `2^31 - 1`
+!===
+
+All floating-point to integer and integer to floating-point conversion instructions round
+according to the `rm` field.
+
+A floating-point register can be initialized to floating-point positive zero using
+`fcvt.s.w xd, x0`, which will never set any exception flags.
+
+All floating-point conversion instructions set the Inexact exception flag if the rounded
+result differs from the operand value and the Invalid exception flag is not set.'''
+zh = '''
+`fcvt.w.s` 指令将浮点寄存器 `fs1` 中的浮点数转换为整数寄存器 `xd` 中的有符号 32 位整数。当 XLEN &gt;32 时，`fcvt.w.s` 将 32 位结果符号扩展至目的寄存器的宽度。
+
+若舍入结果无法表示为 32 位有符号整数，则将其钳位到最接近的值，并将无效操作标志置位。
+
+有效输入的范围及无效输入的行为如下：
+
+[separator="!"]
+!===
+! ! 值
+
+h! 最小有效输入（舍入后） ! `-2^31`
+h! 最大有效输入（舍入后） ! `2^31 - 1`
+h! 负输入超出范围时的输出 ! `-2^31`
+h! `-&infin;` 的输出 ! `-2^31`
+h! 正输入超出范围时的输出 ! `2^31 - 1`
+h! `+&infin;` 或 `NaN` 的输出 ! `2^31 - 1`
+!===
+
+所有浮点数到整数以及整数到浮点数的转换指令均按 `rm` 字段进行舍入。
+
+可使用 `fcvt.s.w xd, x0` 将浮点寄存器初始化为浮点正零，该指令不会将任何异常标志置位。
+
+对于所有浮点转换指令，若舍入结果与操作数值不同，且无效操作异常标志未置位，则将不精确异常标志置位。'''

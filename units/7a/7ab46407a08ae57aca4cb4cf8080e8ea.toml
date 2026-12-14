@@ -1,0 +1,16 @@
+unit_id = "7ab46407a08ae57aca4cb4cf8080e8ea"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fmax.q` instruction writes the larger/maximum of `fs1` and `fs2` to `fd`.
+The value `-0.0` is considered to be less than the value `+0.0`.
+If both inputs are _NaN_s, the result is the canonical _NaN_.
+If only one operand is a _NaN_, the result is the non-_NaN_ operand.
+Signaling _NaN_ inputs set the invalid operation exception flag, even when the result is not _NaN_.'''
+zh = '''
+`fmax.q` 指令将 `fs1` 和 `fs2` 中的较大值（即最大值）写入 `fd`。
+认为 `-0.0` 小于 `+0.0`。
+若两个输入均为 __NaN__，则结果为规范 __NaN__。
+若仅有一个操作数为 __NaN__，则结果为非 __NaN__ 操作数。
+即使结果不是 __NaN__，信号 __NaN__ 输入也会设置无效操作异常标志。'''

@@ -1,0 +1,17 @@
+unit_id = "4ddc0087fbc122b017051e724a66eb74"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Load 8 bits of data into register `xd` from the effective address
+`X[xs2] + zext32(X[xs1])`, where `xs2` is the base and `xs1` is the index.
+The index is zero-extended from `X[xs1][31:0]` before forming the address.
+Sign extend the loaded byte to 64 bits.
+
+This instruction is defined only for RV64.'''
+zh = '''
+将有效地址 `X[xs2] + zext32(X[xs1])` 处的 8 位数据加载到寄存器 `xd` 中，其中 `xs2` 为基址，`xs1` 为索引。
+索引由 `X[xs1][31:0]` 零扩展得到，然后再形成地址。
+将加载的字节符号扩展至 64 位。
+
+该指令仅在 RV64 中定义。'''

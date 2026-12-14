@@ -1,0 +1,28 @@
+unit_id = "03c5f80afc7743483cfc5d74355b58cd"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Translation Mode*
+
+Controls the current translation mode according to the table below.
+
+[separator="!",%autowidth]
+!===
+! Value ! Name ! Description
+
+! 0 ! Bare a! No translation -> virtual address == physical address
+{%- if extensions.Sv39 -%}
+! 8 ! Sv39 ! 39-bit virtual address translation
+{%- endif -%}
+{%- if extensions.Sv48 -%}
+! 9 ! Sv48 ! 48-bit virtual address translation
+{%- endif -%}
+{%- if extensions.Sv57 -%}
+! 10 ! Sv57 ! 57-bit virtual address translation
+{%- endif -%}
+!===
+
+Any other value shall be ignored on a write.'''
+zh = '''
+'''

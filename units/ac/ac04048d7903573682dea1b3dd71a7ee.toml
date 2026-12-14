@@ -1,0 +1,16 @@
+unit_id = "ac04048d7903573682dea1b3dd71a7ee"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The accrued exception flags indicate the exception conditions that have arisen on any floating-point arithmetic
+instruction since the field was last reset by software.
+
+The base RISC-V ISA does not support generating a trap on the setting of a floating-point exception flag.
+
+As allowed by the standard, we do not support traps on floating-point exceptions in the F
+extension, but instead require explicit checks of the flags in software. We considered
+adding branches controlled directly by the contents of the floating-point accrued
+exception flags, but ultimately chose to omit these instructions to keep the ISA simple.'''
+zh = '''
+'''

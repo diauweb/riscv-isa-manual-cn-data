@@ -1,0 +1,51 @@
+unit_id = "7c349e5db8f6e9e7d5fb01522575acb6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Holds a physical address pointer to the unified discovery data structure in Memory.
+
+The `mconfigptr` holds the physical
+address of a configuration data structure. Software can traverse this
+data structure to discover information about the harts, the platform,
+and their configuration.
+
+The pointer alignment in bits must be no smaller than MXLEN:
+i.e., if MXLEN is
+latexmath:[$8\times n$], then `mconfigptr`[latexmath:[$\log_2n$]-1:0]
+must be zero.
+
+The `mconfigptr` register must be implemented, but it may be zero to indicate the
+configuration data structure does not exist or that an alternative
+mechanism must be used to locate it.
+
+[NOTE]
+====
+The format and schema of the configuration data structure have yet to be
+standardized.
+
+***
+
+While the `mconfigptr` register will simply be hardwired in some implementations,
+other implementations may provide a means to configure the value
+returned on CSR reads. For example, `mconfigptr` might present the value
+of a memory-mapped register that is programmed by the platform or by
+M-mode software towards the beginning of the boot process.
+===='''
+zh = '''
+保存一个物理地址指针，指向内存中的统一发现数据结构。
+
+`mconfigptr` 保存配置数据结构的物理地址。软件可遍历此数据结构，以获取有关硬件线程、平台及其配置的信息。
+
+指针的对齐值（以位为单位）应大于或等于 MXLEN：即，若 MXLEN 为 latexmath:[$8\times n$]，则 `mconfigptr`[latexmath:[$\log_2n$]-1:0] 应为 0。
+
+应实现 `mconfigptr` 寄存器，但其值可为 0，表示配置数据结构不存在，或需要使用其他机制来定位该结构。
+
+[NOTE]
+====
+配置数据结构的格式和模式尚未标准化。
+
+***
+
+在某些实现中，`mconfigptr` 寄存器仅采用硬连线方式；其他实现则可提供一种机制，用于配置读取 CSR 时返回的值。例如，`mconfigptr` 可能给出一个内存映射寄存器的值，该寄存器由平台或 M 模式软件在引导过程初期编程设置。
+===='''

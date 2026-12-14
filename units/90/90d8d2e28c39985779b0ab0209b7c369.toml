@@ -1,0 +1,31 @@
+unit_id = "90d8d2e28c39985779b0ab0209b7c369"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Reports the vendor-specific implementation ID.
+
+The `mimpid` CSR provides a unique encoding of the version of the
+processor implementation. This register must be readable in any
+implementation, but a value of 0 can be returned to indicate that the
+field is not implemented. The Implementation value should reflect the
+design of the RISC-V processor itself and not any surrounding system.
+
+[NOTE]
+====
+The format of this field is left to the provider of the architecture
+source code, but will often be printed by standard tools as a
+hexadecimal string without any leading or trailing zeros, so the
+Implementation value can be left-justified (i.e., filled in from
+most-significant nibble down) with subfields aligned on nibble
+boundaries to ease human readability.
+===='''
+zh = '''
+给出供应商特定的实现 ID。
+
+`mimpid` CSR 为处理器实现的版本提供唯一编码。在任何实现中，此寄存器均应可读，但可返回 0，表示该字段未实现。实现（Implementation）值宜反映 RISC-V 处理器本身的设计，而非任何外围系统。
+
+[NOTE]
+====
+该字段的格式由架构源代码提供方决定，但标准工具通常会将其打印为不带前导零和尾随零的十六进制字符串，因此实现值可左对齐（即从最高有效半字节开始依次填充），并使各子字段按半字节边界对齐，以便于阅读。
+===='''

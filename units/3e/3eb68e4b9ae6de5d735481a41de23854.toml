@@ -1,0 +1,39 @@
+unit_id = "3eb68e4b9ae6de5d735481a41de23854"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upon entry into Debug Mode, v and prv are updated with the privilege level the hart was previously in,
+and cause is updated with the reason for Debug Mode entry. Other than these fields and nmip, the
+other fields of dcsr are only writable by the external debugger.
+
+Priority of reasons for entering Debug Mode from highest to lowest is shown below.
+5:: resethaltreq
+6:: halt group
+3:: haltreq
+2:: trigger
+1:: ebreak
+4:: step
+
+For compatibility with old versions of this spec, resethaltreq and
+haltreq are allowed to be at different positions than shown as long as:
+1. resethaltreq is higher priority than haltreq
+2. the relative order of the other four causes is maintained
+
+This CSR is read/write.'''
+zh = '''
+进入调试模式时，v 和 prv 更新为硬件线程此前所处的特权级，cause 更新为进入调试模式的原因。除上述字段和 nmip 外，dcsr 的其他字段只能由外部调试器写入。
+
+进入调试模式各原因的优先级由高到低如下。
+5:: resethaltreq
+6:: 暂停组
+3:: haltreq
+2:: 触发器
+1:: ebreak
+4:: 单步执行
+
+为与本规范的旧版本兼容，只要满足以下条件，resethaltreq 和 haltreq 的位置便可与上面所示不同：
+1. resethaltreq 的优先级高于 haltreq
+2. 其余 4 种原因的相对顺序保持不变
+
+此 CSR 可读写。'''

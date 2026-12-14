@@ -1,0 +1,26 @@
+unit_id = "096da3694ffff7d9559d7be8568c5a67"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The mrmcfg register is an MXLEN-wide WARL read/write machine-mode CSR used to configure a Resource Control ID (RCID), Monitoring Counter ID (MCID), and a QoS Register Interface ID (QRID).
+The QRID, RCID, and MCID are WARL fields.
+
+The QRID, RCID, and MCID values accompany each request made with effective privilege mode equal to M by the hart to shared resource controllers.
+The QRID and RCID values are used to determine the resource allocations (e.g., cache occupancy limits, memory bandwidth limits, etc.) to enforce.
+The QRID and MCID values are used to identify a counter to monitor resource usage.
+
+A suggested reset value of 0 for the RCID and QRID fields within the mrmcfg register aligns with the default operational behavior of resource controllers, which is to associate all capacity and resources with RCID=0.
+This setup ensures a seamless initial state that conforms to expected default resource allocation policies.
+The reset value for the MCID field, being potentially implementation-defined, does not directly impact core functionality and may vary based on specific system requirements.
+The QRID is typically selected once at startup by the RDSM to designate the QRI utilized by the RDSM itself.
+
+When Smqosid is implemented, the configurations in the srmcfg CSR introduced by Ssqosid extension only apply to requests made with effective privilege modes less than M.'''
+zh = '''
+mrmcfg 寄存器是一个 MXLEN 位宽的 WARL 读写机器模式 CSR，用于配置资源控制 ID（RCID）、监控计数器 ID（MCID）和 QoS 寄存器接口 ID（QRID）。QRID、RCID 和 MCID 均为 WARL 字段。
+
+硬件线程在有效特权模式等于 M 时向共享资源控制器发出的每个请求，都附带 QRID、RCID 和 MCID 值。QRID 和 RCID 值用于确定要实施的资源分配（例如缓存占用上限、内存带宽上限等）。QRID 和 MCID 值用于标识对资源使用情况进行监控的计数器。
+
+mrmcfg 寄存器中 RCID 和 QRID 字段的建议复位值为 0，这与资源控制器的默认运行行为一致，即将所有容量和资源与 RCID=0 关联。这种设置可确保初始状态无缝衔接，并符合预期的默认资源分配策略。MCID 字段的复位值可能由实现定义，不会直接影响核心功能，并可能根据具体系统要求而有所不同。RDSM 通常在启动时选择一次 QRID，以指定 RDSM 自身使用的 QRI。
+
+实现 Smqosid 后，Ssqosid 扩展引入的 srmcfg CSR 中的配置仅适用于有效特权模式低于 M 的请求。'''

@@ -1,0 +1,11 @@
+unit_id = "034d2f83c559f7cd93c5443f8f422daf"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This optional register is only accessible in S/HS-mode, VS-mode, M-mode and Debug Mode.
+Accessibility of this CSR is controlled by `mstateen0[57]` and `hstateen0[57]` in the
+Smstateen extension. Enabling `scontext` can be a security risk in a virtualized system
+with a hypervisor that does not swap `scontext`.'''
+zh = '''
+此可选寄存器仅可在 S/HS 模式、VS 模式、M 模式和调试模式下访问。此 CSR 的可访问性由 Smstateen 扩展中的 `mstateen0[57]` 和 `hstateen0[57]` 控制。在虚拟机监控器不切换 `scontext` 的虚拟化系统中，使能 `scontext` 可能带来安全风险。'''

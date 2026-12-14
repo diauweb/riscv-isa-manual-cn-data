@@ -1,0 +1,20 @@
+unit_id = "d5c279662fd96873e4d7bc1cd9041a11"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Returns the larger of two signed integers.
+
+.Software Hint
+[NOTE]
+Calculating the absolute value of a signed integer can be performed using the
+following sequence: `neg rD,rS` followed by `max rD,rS,rD. When using this
+common sequence, it is suggested that they are scheduled with no intervening
+instructions so that implementations that are so optimized can fuse them
+together.'''
+zh = '''
+返回两个有符号整数中的较大者。
+
+.软件提示
+[NOTE]
+可使用以下序列计算有符号整数的绝对值：先执行 `neg rD,rS`，再执行 `max rD,rS,rD。使用这一常见序列时，建议两条指令之间不插入其他指令，以便进行此类优化的实现能够将它们融合。'''

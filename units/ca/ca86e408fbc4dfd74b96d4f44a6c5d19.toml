@@ -1,0 +1,25 @@
+unit_id = "ca86e408fbc4dfd74b96d4f44a6c5d19"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Orders memory operations.
+
+`fence.tso` orders all load operations
+in its predecessor set before all memory operations in its successor set, and all store operations
+in its predecessor set before all store operations in its successor set. This leaves non-AMO store
+operations in the 'fence.tso's predecessor set unordered with non-AMO loads in its successor set.
+
+The `xs1` and `xd` fields are unused and ignored.
+
+In modes other than M-mode, `fence.tso` is further affected by `menvcfg.FIOM`,
+`senvcfg.FIOM`{% if extensions.H %}, and/or `henvcfg.FIOM`{% endif %}.'''
+zh = '''
+对内存操作排序。
+
+`fence.tso` 将其前驱集中的所有加载操作排在后继集中的所有内存操作之前，并将前驱集中的所有存储操作排在后继集中的所有存储操作之前。因此，fence.tso 前驱集中的非 AMO 存储操作与后继集中的非 AMO 加载操作之间不规定顺序。
+
+不使用 `xs1` 和 `xd` 字段，硬件忽略这两个字段。
+
+在 M 模式以外的模式下，`fence.tso` 还受 `menvcfg.FIOM`、
+`senvcfg.FIOM`{% if extensions.H %} 和 `henvcfg.FIOM` 中的一个或多个{% endif %} 影响。'''

@@ -1,0 +1,36 @@
+unit_id = "14d1969818da635e43d0d7a4b9c85aac"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates whether the `hedeleg.IAM` field (instruction address misaligned) is writable
+when instruction address misaligned exceptions cannot occur, i.e., when IALIGN=16
+(`Zca` is implemented or `C` is implemented and a mutable `misa.C` is set).
+
+The privileged specification only requires `hedeleg.IAM` to be writable when IALIGN=32,
+but an implementation may still make it writable when IALIGN is 16.
+
+Options:
+
+  true::
+    `hedeleg.IAM` is writable.
+
+  false::
+    `hedeleg.IAM` is read-only zero.
+
+This parameter has no effect when IALIGN is 32 (`Zca` is not implemented or mutable
+`misa.C` is cleared); `hedeleg.IAM` is always writable in that case.'''
+zh = '''
+指示 `hedeleg.IAM` 字段（指令地址非对齐）在不可能发生指令地址非对齐异常时是否可写，即 IALIGN=16（实现了 `Zca`，或者实现了 `C` 且可写的 `misa.C` 已置位）时。
+
+特权规范仅要求 IALIGN=32 时 `hedeleg.IAM` 可写，但实现仍可使它在 IALIGN 为 16 时可写。
+
+选项：
+
+  true::
+    `hedeleg.IAM` 可写。
+
+  false::
+    `hedeleg.IAM` 为只读零。
+
+IALIGN 为 32（未实现 `Zca`，或可写的 `misa.C` 已清零）时，此参数不起作用；在这种情况下，`hedeleg.IAM` 始终可写。'''

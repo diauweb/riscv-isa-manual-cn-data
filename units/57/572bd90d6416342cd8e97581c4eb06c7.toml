@@ -1,0 +1,8 @@
+unit_id = "572bd90d6416342cd8e97581c4eb06c7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Performs a single iteration of the GHASH algorithm. The current partial hash in vd is added to the cipher text block in vs1, and the sum is multiplied over GF(2^128^) by the hash subkey in vs2. The multiplication is a carry-less multiply of two 128-bit polynomials modulo the GHASH polynomial x^128^ + x^7^ + x^2^ + x + 1. The next partial hash is written to vd.'''
+zh = '''
+执行 GHASH 算法的一次迭代。将 vd 中的当前部分杂凑值与 vs1 中的密文分组相加，再在 GF(2^128^) 上将所得之和与 vs2 中的杂凑子密钥相乘。该乘法先对两个 128 位多项式执行无进位乘法，再对 GHASH 多项式 x^128^ + x^7^ + x^2^ + x + 1 取模。将下一个部分杂凑值写入 vd。'''

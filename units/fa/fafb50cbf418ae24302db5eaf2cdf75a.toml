@@ -1,0 +1,39 @@
+unit_id = "fafb50cbf418ae24302db5eaf2cdf75a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When set, the `hpmcounter8` CSR (an alias of `mhpmcounter8`) is accessible to
+{%- if extensions.S -%}
+S-mode.
+{%- else -%}
+U-mode.
+{%- endif -%}
+
+{%- if extensions.S -%}
+When `scounteren.HPM8` is also set, `hpmcounter8` is further accessible to U-mode.
+{%- endif -%}
+
+{%- if extensions.H -%}
+When `hcounteren.HPM8` is also set, `hpmcounter8` is further accessible to VS-mode.
+
+When `hcounteren.HPM8` && `scounteren.HPM8` are both set, `hpmcounter8` is further accessible to VU-mode.
+{%- endif -%}'''
+zh = '''
+置位时，
+{%- if extensions.S -%}
+S 模式
+{%- else -%}
+U 模式
+{%- endif -%}
+可访问 CSR `hpmcounter8`（`mhpmcounter8` 的别名）。
+
+{%- if extensions.S -%}
+当 `scounteren.HPM8` 也置位时，U 模式还可访问 `hpmcounter8`。
+{%- endif -%}
+
+{%- if extensions.H -%}
+当 `hcounteren.HPM8` 也置位时，VS 模式还可访问 `hpmcounter8`。
+
+当 `hcounteren.HPM8` && `scounteren.HPM8` 均置位时，VU 模式还可访问 `hpmcounter8`。
+{%- endif -%}'''

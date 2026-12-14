@@ -1,0 +1,18 @@
+unit_id = "d0cb9bc0725e024eabf59eb6f45a0a8a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Options:
+
+  * true:  `mtval` is written with the virtual PC of an EBREAK instruction (same information as `mepc`).
+  * false: `mtval` is written with 0 on an EBREAK instruction.
+
+Regardless, `mtval` is always written with a virtual PC when an external breakpoint is generated'''
+zh = '''
+选项：
+
+  * true：将 EBREAK 指令的虚拟 PC 写入 `mtval`（与 `mepc` 中的信息相同）；
+  * false：执行 EBREAK 指令时，将 0 写入 `mtval`。
+
+无论上述设置如何，生成外部断点时，始终将虚拟 PC 写入 `mtval`。'''

@@ -1,0 +1,220 @@
+unit_id = "cbf5b168e72710eb739677c6c6a0efa9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Orders memory operations.
+
+The `fence` instruction is used to order device I/O and memory accesses as
+viewed by other RISC-V harts and external devices or coprocessors. Any
+combination of device input (I), device output (O), memory reads \(R),
+and memory writes (W) may be ordered with respect to any combination of
+the same. Informally, no other RISC-V hart or external device can
+observe any operation in the _successor_ set following a `fence` before
+any operation in the _predecessor_ set preceding the `fence`.
+
+The predecessor and successor fields have the same format to specify operation types:
+
+[%autowidth]
+|===
+4+| `pred` 4+| `succ`
+
+| 27 | 26 |25 | 24 | 23 | 22 | 21| 20
+| PI | PO |PR | PW | SI | SO |SR | SW
+|===
+
+[%autowidth,align="center",cols="^1,^1,<3",options="header"]
+.Fence mode encoding
+|===
+|_fm_ field |Mnemonic |Meaning
+|0000 |_none_ |Normal Fence
+|1000 |TSO |With `FENCE RW,RW`: exclude write-to-read ordering; otherwise: _Reserved for future use._
+2+|_other_ |_Reserved for future use._
+|===
+
+When the mode field _fm_ is `0001` and both the predecessor and successor sets are 'RW',
+then the instruction acts as a special-case `fence.tso`. `fence.tso` orders all load operations
+in its predecessor set before all memory operations in its successor set, and all store operations
+in its predecessor set before all store operations in its successor set. This leaves non-AMO store
+operations in the 'fence.tso's predecessor set unordered with non-AMO loads in its successor set.
+
+When mode field _fm_ is not `0001`, or when mode field _fm_ is `0001` but the _pred_ and
+_succ_ fields are not both 'RW' (0x3), then the fence acts as a baseline fence (_e.g._, _fm_ is
+effectively `0000`). This is unaffected by the FIOM bits, described below (implicit promotion does
+not change how `fence.tso` is decoded).
+
+The `xs1` and `xd` fields are unused and ignored.
+
+In modes other than M-mode, `fence` is further affected by `menvcfg.FIOM`,
+`senvcfg.FIOM`{% if extensions.H %}, and/or `henvcfg.FIOM`{% endif %}
+as follows:
+
+.Effective PR/PW/SR/SW in (H)S-mode
+[%autowidth,cols=",,,",options="header",separator="!"]
+!===
+! [.rotate]#`menvcfg.FIOM`# ! `pred.PI` +
+`pred.PO` +
+`succ.SI` +
+`succ.SO`
+! -> +
+-> +
+-> +
+->
+! effective `PR` +
+effective `PW` +
+effective `SR` +
+effective `SW`
+
+! 0 ! - ! ! from encoding
+! 1 ! 0 ! ! from encoding
+! 1 ! 1 ! ! 1
+!===
+
+.Effective PR/PW/SR/SW in U-mode
+[%autowidth,options="header",separator="!",cols=",,,,"]
+!===
+! [.rotate]#`menvcfg.FIOM`# ! [.rotate]#`senvcfg.FIOM`# !  `pred.PI` +
+`pred.PO` +
+`succ.SI` +
+`succ.SO`
+! -> +
+-> +
+-> +
+->
+! effective `PR` +
+effective `PW` +
+effective `SR` +
+effective `SW`
+
+! 0 ! 0 ! - ! ! from encoding
+! 0 ! 1 ! 0 ! ! from encoding
+! 0 ! 1 ! 1 ! ! 1
+! 1 ! - ! 0 ! ! from encoding
+! 1 ! - ! 1 ! ! 1
+!===
+
+{%- if extensions.H -%}
+.Effective PR/PW/SR/SW in VS-mode and VU-mode
+[%autowidth,options="header",separator="!",cols=",,,,"]
+!===
+! [.rotate]#`menvcfg.FIOM`# ! [.rotate]#`henvcfg.FIOM`# !  `pred.PI` +
+`pred.PO` +
+`succ.SI` +
+`succ.SO`
+! -> +
+-> +
+-> +
+->
+! effective `PR` +
+effective `PW` +
+effective `SR` +
+effective `SW`
+
+! 0 ! 0 ! - ! ! from encoding
+! 0 ! 1 ! 0 ! ! from encoding
+! 0 ! 1 ! 1 ! ! 1
+! 1 ! - ! 0 ! ! from encoding
+! 1 ! - ! 1 ! ! 1
+!===
+{%- endif -%}'''
+zh = '''
+对内存操作排序。
+
+`fence` 指令用于对设备 I/O 和内存访问排序，所依据的是其他 RISC-V 硬件线程以及外部设备或协处理器观察到的顺序。设备输入（I）、设备输出（O）、内存读取 \(R) 和内存写入（W）的任意组合，均可相对于这些操作的任意组合进行排序。通俗地说，任何其他 RISC-V 硬件线程或外部设备观察到 `fence` 之后__后继__集合中任一操作的时间，都不可能早于其观察到 `fence` 之前__前驱__集合中任一操作的时间。
+
+前驱字段和后继字段采用相同的格式来指定操作类型：
+
+[%autowidth]
+|===
+4+| `pred` 4+| `succ`
+
+| 27 | 26 |25 | 24 | 23 | 22 | 21| 20
+| PI | PO |PR | PW | SI | SO |SR | SW
+|===
+
+[%autowidth,align="center",cols="^1,^1,<3",options="header"]
+.屏障模式编码
+|===
+|_fm_ 字段 |助记符 |含义
+|0000 |__无__ |普通屏障
+|1000 |TSO |与 `FENCE RW,RW` 联用：不包含写操作到读操作的排序；其他情况：__保留供将来使用__
+2+|__其他__ |__保留供将来使用__
+|===
+
+当模式字段 _fm_ 为 `0001`，且前驱集和后继集均为“RW”时，该指令按特例 `fence.tso` 执行。`fence.tso` 将其前驱集中的所有加载操作排在后继集中的所有内存操作之前，并将前驱集中的所有存储操作排在后继集中的所有存储操作之前。因此，fence.tso 前驱集中的非 AMO 存储操作与后继集中的非 AMO 加载操作之间不规定顺序。
+
+若模式字段 _fm_ 不为 `0001`，或者模式字段 _fm_ 为 `0001` 但 _pred_ 和 _succ_ 字段不都为“RW”（0x3），则该屏障按基本屏障执行（__例如__，_fm_ 实际上视为 `0000`）。这不受下述 FIOM 位影响（隐式提升不会改变 `fence.tso` 的译码方式）。
+
+不使用 `xs1` 和 `xd` 字段，硬件忽略这两个字段。
+
+在 M 模式以外的模式下，`fence` 还进一步受 `menvcfg.FIOM`、
+`senvcfg.FIOM`{% if extensions.H %} 和 `henvcfg.FIOM` 中的一个或多个{% endif %} 影响，具体如下：
+
+.(H)S 模式下的有效 PR/PW/SR/SW
+[%autowidth,cols=",,,",options="header",separator="!"]
+!===
+! [.rotate]#`menvcfg.FIOM`# ! `pred.PI` +
+`pred.PO` +
+`succ.SI` +
+`succ.SO`
+! -> +
+-> +
+-> +
+->
+! 有效的 `PR` +
+有效的 `PW` +
+有效的 `SR` +
+有效的 `SW`
+
+! 0 ! - ! ! 来自编码
+! 1 ! 0 ! ! 来自编码
+! 1 ! 1 ! ! 1
+!===
+
+.U 模式下的有效 PR/PW/SR/SW
+[%autowidth,options="header",separator="!",cols=",,,,"]
+!===
+! [.rotate]#`menvcfg.FIOM`# ! [.rotate]#`senvcfg.FIOM`# !  `pred.PI` +
+`pred.PO` +
+`succ.SI` +
+`succ.SO`
+! -> +
+-> +
+-> +
+->
+! 有效的 `PR` +
+有效的 `PW` +
+有效的 `SR` +
+有效的 `SW`
+
+! 0 ! 0 ! - ! ! 来自编码
+! 0 ! 1 ! 0 ! ! 来自编码
+! 0 ! 1 ! 1 ! ! 1
+! 1 ! - ! 0 ! ! 来自编码
+! 1 ! - ! 1 ! ! 1
+!===
+
+{%- if extensions.H -%}
+.VS 模式和 VU 模式下的有效 PR/PW/SR/SW
+[%autowidth,options="header",separator="!",cols=",,,,"]
+!===
+! [.rotate]#`menvcfg.FIOM`# ! [.rotate]#`henvcfg.FIOM`# !  `pred.PI` +
+`pred.PO` +
+`succ.SI` +
+`succ.SO`
+! -> +
+-> +
+-> +
+->
+! 有效的 `PR` +
+有效的 `PW` +
+有效的 `SR` +
+有效的 `SW`
+
+! 0 ! 0 ! - ! ! 来自编码
+! 0 ! 1 ! 0 ! ! 来自编码
+! 0 ! 1 ! 1 ! ! 1
+! 1 ! - ! 0 ! ! 来自编码
+! 1 ! - ! 1 ! ! 1
+!===
+{%- endif -%}'''

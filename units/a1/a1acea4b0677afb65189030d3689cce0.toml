@@ -1,0 +1,19 @@
+unit_id = "a1acea4b0677afb65189030d3689cce0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+M-Mode or HS-Mode (using `hcontext`) software can write a
+context number to this register, which can be used to set
+triggers that only fire in that specific context.
+
+An implementation may tie any number of upper bits in
+this field to 0. If the H extension is not implemented, it’s
+recommended to implement 6 bits on RV32 and 13 bits on
+RV64 (as visible through the `mcontext` register). If the H
+extension is implemented, it’s recommended to
+implement 7 bits on RV32 and 14 bits on RV64.'''
+zh = '''
+M 模式软件或 HS 模式软件（使用 `hcontext`）可向此寄存器写入上下文编号，该编号可用于设置仅在特定上下文中触发的触发器。
+
+实现可将此字段中任意数量的高位硬连线为 0。若未实现 H 扩展，宜在 RV32 上实现 6 位，在 RV64 上实现 13 位（通过 `mcontext` 寄存器可见）。若实现 H 扩展，宜在 RV32 上实现 7 位，在 RV64 上实现 14 位。'''

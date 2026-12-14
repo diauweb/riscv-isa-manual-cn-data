@@ -1,0 +1,14 @@
+unit_id = "26aa8869ee0004052584e14e51a65f90"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The IMSIC bit in `hstateen0h` controls access to the guest IMSIC state,
+including CSRs `stopei` (really `vstopei`), provided by the Ssaia extension.
+
+Setting the IMSIC bit in `hstateen0h` to zero prevents a virtual machine
+from accessing the hart’s IMSIC the same as setting `hstatus.`VGEIN = 0.'''
+zh = '''
+`hstateen0h` 中的 IMSIC 位控制对客户机 IMSIC 状态的访问，包括 Ssaia 扩展提供的 `stopei` CSR（实际为 `vstopei`）。
+
+将 `hstateen0h` 中的 IMSIC 位清零，与设置 `hstatus.`VGEIN = 0 的效果相同，都会阻止虚拟机访问该硬件线程的 IMSIC。'''

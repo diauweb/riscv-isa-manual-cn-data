@@ -1,0 +1,38 @@
+unit_id = "bab21787c4fed309a2d92a7275c01960"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a trap is taken into M-mode, `mepc.PC` is written with the virtual address of the
+instruction that was interrupted or that encountered the exception.
+Otherwise, `mepc.PC` is never written by the implementation, though it may be explicitly written
+by software.
+
+On an exception return from M-mode (from the MRET instruction),
+control transfers to the virtual address read out of `mepc.PC`.
+
+[when,"ext?(:C)"]
+Because PCs are always halfword-aligned, bit 0 of `mepc.PC` is always
+read-only 0.
+
+[when,"!ext?(:C)"]
+Because PCs are always word-aligned, bits 1:0 of `mepc.PC` are always
+read-only 0.
+
+[when,"ext?(:C) && MUTABLE_MISA_C == true"]
+When `misa.C` is clear, bit 1 is masked to zero. Writes to bit 1 are still captured, and
+may be visible on the next read with `misa.C` is set.'''
+zh = '''
+当发生陷入并进入 M 模式时，将被中断的指令或遇到异常的指令的虚拟地址写入 `mepc.PC`。
+在其他情况下，实现从不写入 `mepc.PC`，但软件可显式写入该字段。
+
+从 M 模式进行异常返回时（通过 MRET 指令），控制权转移至从 `mepc.PC` 读出的虚拟地址。
+
+[when,"ext?(:C)"]
+由于 PC 始终按半字对齐，`mepc.PC` 的位 0 始终为只读 0。
+
+[when,"!ext?(:C)"]
+由于 PC 始终按字对齐，`mepc.PC` 的位 1:0 始终为只读 0。
+
+[when,"ext?(:C) && MUTABLE_MISA_C == true"]
+当 `misa.C` 清零时，位 1 屏蔽为 0。对位 1 的写入仍会被捕获，在 `misa.C` 置位后的下一次读取中可能可见。'''

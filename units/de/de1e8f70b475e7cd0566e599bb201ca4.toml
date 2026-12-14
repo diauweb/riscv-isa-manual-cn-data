@@ -1,0 +1,23 @@
+unit_id = "de1e8f70b475e7cd0566e599bb201ca4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Holds the previous Expected Landing Pad (`ELP`) state when entering
+M-mode from a trap, and is restored to `ELP` on `MRET`.
+
+Defined by the Zicfilp extension.
+
+Encoded as:
+
+* 0 - `NO_LP_EXPECTED` - no landing pad instruction expected.
+* 1 - `LP_EXPECTED` - a landing pad instruction is expected.'''
+zh = '''
+发生陷阱并进入 M 模式时，保存先前的预期着陆垫（`ELP`）状态，并在执行 `MRET` 时将该状态恢复到 `ELP`。
+
+由 Zicfilp 扩展定义。
+
+编码如下：
+
+* 0 - `NO_LP_EXPECTED` - 不预期出现着陆垫指令。
+* 1 - `LP_EXPECTED` - 预期出现一条着陆垫指令。'''

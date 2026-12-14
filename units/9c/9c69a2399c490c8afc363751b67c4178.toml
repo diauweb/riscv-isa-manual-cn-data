@@ -1,0 +1,14 @@
+unit_id = "9c69a2399c490c8afc363751b67c4178"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Register hideleg is an HSXLEN-bit read/write register. By default, all traps at any privilege level are handled in M-mode, though M-mode usually uses the medeleg and mideleg CSRs to delegate some traps to HS-mode.
+The hedeleg and hideleg CSRs allow these traps to be further delegated to a VS-mode guest; their layout is the same as medeleg and mideleg.
+An interrupt that has been delegated to HS-mode (using mideleg) is further delegated to VS-mode if the corresponding hideleg bit is set.
+Among bits 15:0 of hideleg, bits 10, 6, and 2 (corresponding to the standard VS-level interrupts) are writable, and bits 12, 9, 5, and 1 (corresponding to the standard S-level interrupts) are read-only zeros.'''
+zh = '''
+hideleg 寄存器是一个 HSXLEN 位读写寄存器。默认情况下，在任何特权级发生的所有陷阱均由 M 模式处理，但 M 模式通常使用 medeleg 和 mideleg CSR 将某些陷阱委托给 HS 模式。
+hedeleg 和 hideleg CSR 允许将这些陷阱进一步委托给 VS 模式客户机；二者的布局与 medeleg 和 mideleg 相同。
+对于已（使用 mideleg）委托给 HS 模式的中断，若相应的 hideleg 位置位，则会进一步委托给 VS 模式。
+在 hideleg 的 15:0 位中，第 10、6 和 2 位（对应标准 VS 级中断）可写，第 12、9、5 和 1 位（对应标准 S 级中断）为只读 0。'''

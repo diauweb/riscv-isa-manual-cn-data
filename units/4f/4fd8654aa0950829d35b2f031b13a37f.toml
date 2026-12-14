@@ -1,0 +1,36 @@
+unit_id = "4fd8654aa0950829d35b2f031b13a37f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*M-mode NMI Enable*
+
+Written by hardware in two cases:
+
+* Written with the value 0 when entering M-mode NMI.
+* Written with the value 0 when entering M-mode double trap.
+
+Written by software in one case only:
+
+* The NMIE is 0 on reset for boot code to initialize system to service NMIs. Once SW writes NMIE to 1, it cannot be changed anymore by SW.
+
+Affects execution by:
+
+* When 0, all non-maskable interrupts and exceptions are disabled when the current privilege level is M.
+* When 1, NMI or double trap is possible.'''
+zh = '''
+**M 模式 NMI 使能**
+
+硬件在以下 2 种情况下写入：
+
+* 进入 M 模式 NMI 时，写入值 0。
+* 进入 M 模式双重陷阱时，写入值 0。
+
+软件仅在以下 1 种情况下写入：
+
+* 复位时 NMIE 为 0，以便引导代码初始化系统来处理 NMI。软件一旦将 NMIE 写为 1，就不能再更改该位。
+
+通过以下方式影响执行：
+
+* 为 0 时，若当前特权级为 M，则禁用所有不可屏蔽中断和异常。
+* 为 1 时，可能发生 NMI 或双重陷阱。'''

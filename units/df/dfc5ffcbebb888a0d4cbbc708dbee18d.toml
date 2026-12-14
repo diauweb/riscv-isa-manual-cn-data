@@ -1,0 +1,21 @@
+unit_id = "dfc5ffcbebb888a0d4cbbc708dbee18d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Load 64 bits of data from the address in `xs1` into register `xd`, sign-extending
+the result to XLEN bits.
+
+This instruction has both acquire and release semantics. No subsequent memory
+operations (in program order) from this hart can be observed to occur before
+this load completes, and no previous memory operations can be observed to occur
+after this load completes.
+
+The address must be naturally aligned (8-byte aligned); if not, an
+address-misaligned or access-fault exception will be raised.'''
+zh = '''
+将 `xs1` 中地址处的 64 位数据加载到寄存器 `xd` 中，并将结果符号扩展为 XLEN 位。
+
+该指令同时具有获取和释放语义。不会观察到本硬件线程后续的访存操作（按程序顺序）在此加载完成之前发生，也不会观察到先前的访存操作在此加载完成之后发生。
+
+地址应自然对齐（8 字节对齐）；否则将引发地址非对齐异常或访问故障异常。'''

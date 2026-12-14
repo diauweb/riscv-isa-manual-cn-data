@@ -1,0 +1,24 @@
+unit_id = "3ff57324d28ace4d2e732a7ab6de7f6e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware when a resumable NMI is taken into M-mode.
+
+When set, the last non-maskable exception was caused by an asynchronous Interrupt.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+If `mcause` is written with an undefined cause (combination of `mcause.INT` and `mcause.CODE`), an `Illegal Instruction` exception occurs.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+If `mcause` is written with an undefined cause (combination of `mcause.INT` and `mcause.CODE`), neither `mcause.INT` nor `mcause.CODE` are modified.'''
+zh = '''
+可恢复 NMI 陷入 M 模式时，由硬件写入。
+
+置位时，表示上一个不可屏蔽异常由异步中断引起。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+若以未定义的原因（`mcause.INT` 与 `mcause.CODE` 的组合）写入 `mcause`，则发生 `Illegal Instruction` 异常。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+若以未定义的原因（`mcause.INT` 与 `mcause.CODE` 的组合）写入 `mcause`，则既不修改 `mcause.INT`，也不修改 `mcause.CODE`。'''

@@ -1,0 +1,40 @@
+unit_id = "8f858fc273f893b7f03daeb00c35f1c0"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Supervisor Software Interrupt Pending*
+
+Reports the current pending state of an (H)S-mode software interrupt.
+
+When Supervisor Software Interrupts are not delegated to (H)S-mode (`mideleg.SSI` is clear), `sip.SSIP` is read-only 0.
+
+Otherwise, `sip.SSIP` is an alias of `mip.SSIP`.
+
+{%- if extensions.Smaia -%}
+When using AIA/IMSIC, IPIs are expected to be delivered as external interrupts
+and SSIP is not backed by any hardware update (aside from any aliasing effects).
+
+However, SSIP is still writable by S-mode software and, when written, can be used to
+generate an S-mode Software Interrupt.
+{%- endif -%}
+
+Since it is an alias, writes to `sip.SSIP` are also be reflected in `mip.SSIP`{% if extensions.Smaia %} and `mvip.SSIP`{% endif %}.
+
+{% if extensions.Smaia %}_Aliases_{% else %}_Alias_{% endif %}:
+
+* `mip.SSIP` when `mideleg.SSI` is set
+{%- if extensions.Smaia -%}
+* `mvip.SSIP` when `mideleg.SSI` is set
+{%- endif -%}
+
+To summarize:
+[separator="!",%autowidth]
+!===
+! `mideleg.SSI` ! `sip.SSIP` behavior
+
+! 0 ! read-only 0
+! 1 ! writable alias of `mip.SSIP` {% if extensions.Smaia %}and `mvip.SSIP`{% endif %}
+!==='''
+zh = '''
+'''

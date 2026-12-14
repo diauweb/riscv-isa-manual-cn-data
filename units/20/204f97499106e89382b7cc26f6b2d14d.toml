@@ -1,0 +1,19 @@
+unit_id = "204f97499106e89382b7cc26f6b2d14d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Moves the half-precision value in floating-point register fs1 represented in IEEE 754-2008
+encoding to the lower 16 bits of integer register xd.
+
+The bits are not modified in the transfer, and in particular, the payloads of non-canonical
+NaNs are preserved.
+
+The highest XLEN-16 bits of the destination register are filled with copies of the
+floating-point number's sign bit.'''
+zh = '''
+将浮点寄存器 fs1 中以 IEEE 754-2008 编码表示的半精度值传送到整数寄存器 xd 的低 16 位。
+
+传送过程中不修改这些位，尤其是保留非规范 NaN 的有效载荷。
+
+目标寄存器的最高 XLEN-16 位均用该浮点数符号位的副本填充。'''

@@ -1,0 +1,19 @@
+unit_id = "1c199be1317f2b61d21702a1b5d03864"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+vstval must be written with the faulting virtual address
+for load, store, and instruction page-fault, access-fault, and
+misaligned exceptions, and for breakpoint exceptions other than
+those caused by execution of the `ebreak` or `c.ebreak` instructions.
+For virtual-instruction and illegal-instruction exceptions, vstval must be written with the
+faulting instruction.
+
+[NOTE]
+This extension was ratified with the RVA22 profiles.'''
+zh = '''
+对于加载、存储和指令的页错误、访问错误及非对齐异常，以及断点异常（执行 `ebreak` 或 `c.ebreak` 指令所导致的除外），均应将出错的虚拟地址写入 vstval。对于虚拟指令异常和非法指令异常，应将出错的指令写入 vstval。
+
+[NOTE]
+该扩展已随 RVA22 配置集获得批准。'''

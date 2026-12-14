@@ -1,0 +1,15 @@
+unit_id = "bf01159c9a61a8902bf69c5d36684c2d"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The FCSR bit controls access to `fcsr` for the case when floating-point instructions
+operate on `x` registers instead of `f` registers as specified by the Zfinx and related
+extensions (Zdinx, etc.). Whenever `misa.F` = 1, FCSR bit of `mstateen0` is read-only
+zero (and hence read-only zero in `hstateen0` and `sstateen0` too). For convenience,
+when the `stateen` CSRs are implemented and `misa.F` = 0, then if the FCSR bit of a
+controlling `stateen0` CSR is zero, all floating-point instructions cause an illegal
+instruction trap (or virtual instruction trap, if relevant), as though they all access
+`fcsr`, regardless of whether they really do.'''
+zh = '''
+'''

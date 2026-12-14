@@ -1,0 +1,37 @@
+unit_id = "5494339784a93c592b49460c964474c6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `PMLEN` values supported by the `Ssnpm` pointer masking facility
+for the next privilege mode below S-mode (U-mode, and VS-/VU-modes if
+the H extension is present), selected via the `PMM` field in
+`senvcfg`. `PMLEN` is the number of high-order bits of an address
+that are masked.
+
+Options:
+
+  0::
+    PMLEN=0 (pointer masking is disabled)
+  7::
+    PMLEN=XLEN-57 (i.e., PMLEN=7 on RV64)
+  16::
+    PMLEN=XLEN-48 (i.e., PMLEN=16 on RV64)
+
+The current standard only supports these values (`zpm.adoc`, tag
+`norm:pmlen_supported_values`). `PMM`=00 (pointer masking disabled,
+PMLEN=0) is mandatory and always available, so it is mandatory
+here.'''
+zh = '''
+`Ssnpm` 指针掩码机制针对 S 模式低一级的特权模式（U 模式，以及存在 H 扩展时的 VS/VU 模式）所支持的 `PMLEN` 值，通过 `senvcfg` 中的 `PMM` 字段进行选择。`PMLEN` 是地址中被屏蔽的高位数量。
+
+选项：
+
+  0::
+    PMLEN=0（禁用指针掩码）
+  7::
+    PMLEN=XLEN-57（即在 RV64 上 PMLEN=7）
+  16::
+    PMLEN=XLEN-48（即在 RV64 上 PMLEN=16）
+
+当前标准仅支持这些值（`zpm.adoc`，标签 `norm:pmlen_supported_values`）。`PMM`=00（禁用指针掩码，PMLEN=0）为强制要求且始终可用，因此此处同样是强制要求。'''

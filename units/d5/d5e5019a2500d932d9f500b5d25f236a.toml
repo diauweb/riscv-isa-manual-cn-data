@@ -1,0 +1,20 @@
+unit_id = "d5e5019a2500d932d9f500b5d25f236a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For RV64, load 64 bits of data into register `xd` from an
+address formed by adding `xs1` to a signed offset.
+
+{%- if extensions.Zilsd -%}
+For RV32, Loads a 64-bit value into registers xd and xd+1.
+The effective address is obtained by adding
+register xs1 to the sign-extended 12-bit offset.
+{%- endif -%}'''
+zh = '''
+对于 RV64，将 `xs1` 与有符号偏移量相加形成地址，从该地址将 64 位数据加载到寄存器 `xd` 中。
+
+{%- if extensions.Zilsd -%}
+对于 RV32，将 64 位值加载到寄存器 xd 和 xd+1 中。
+将寄存器 xs1 与符号扩展后的 12 位偏移量相加，得到有效地址。
+{%- endif -%}'''

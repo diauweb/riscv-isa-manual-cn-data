@@ -1,0 +1,60 @@
+unit_id = "d569573cd991d5051707b088fb6d0f7d"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Sha* comprises the following extensions:
+
+** *H* The hypervisor extension.
+
+** *Ssstateen* Supervisor-mode view of the state-enable extension.  The
+   supervisor-mode (`sstateen0-3`) and hypervisor-mode (`hstateen0-3`)
+   state-enable registers must be provided.
+
+** *Shcounterenw* For any `hpmcounter` that is not read-only zero, the corresponding bit in `hcounteren` must be writable.
+
+** *Shvstvala* `vstval` must be written in all cases described above for `stval`.
+
+** *Shtvala* `htval` must be written with the faulting guest physical
+   address in all circumstances permitted by the ISA.
+
+** *Shvstvecd* `vstvec.MODE` must be capable of holding the value 0 (Direct).
+  When `vstvec.MODE`=Direct, `vstvec.BASE` must be capable of holding
+  any valid four-byte-aligned address.
+
+** *Shvsatpa* All translation modes supported in `satp` must be supported in `vsatp`.
+
+** *Shgatpa* For each supported virtual memory scheme SvNN supported in
+  `satp`, the corresponding hgatp SvNNx4 mode must be supported.  The
+  `hgatp` mode Bare must also be supported.
+
+[NOTE]
+Sha is a new profile-defined extension that captures the
+full set of features that are mandated to be supported along with the
+H extension.  There is no change to the features added by including
+the hypervisor extension in a profile--the new name is solely to
+simplify the text of the profiles.  The definition has been added to
+the RVA22 profile text, where the hypervisor extension was first
+added, and will be added to the hypervisor section of the combined ISA
+manual.'''
+zh = '''
+*Sha* 由以下扩展组成：
+
+** *H* 虚拟机监控器扩展。
+
+** *Ssstateen* 状态使能扩展的监管模式视图。应提供监管模式（`sstateen0-3`）和虚拟机监控器模式（`hstateen0-3`）的状态使能寄存器。
+
+** *Shcounterenw* 对于任何并非只读为零的 `hpmcounter`，`hcounteren` 中的对应位应可写。
+
+** *Shvstvala* 在上述针对 `stval` 所述的所有情况下，均应写入 `vstval`。
+
+** *Shtvala* 在 ISA 允许的所有情况下，均应将出错的客户机物理地址写入 `htval`。
+
+** *Shvstvecd* `vstvec.MODE` 应能保存值 0（Direct）。当 `vstvec.MODE`=Direct 时，`vstvec.BASE` 应能保存任何有效的 4 字节对齐地址。
+
+** *Shvsatpa* `satp` 支持的所有地址转换模式，`vsatp` 均应支持。
+
+** *Shgatpa* 对于 `satp` 支持的每种虚拟内存方案 SvNN，均应支持对应的 hgatp SvNNx4 模式。还应支持 `hgatp` 的 Bare 模式。
+
+[NOTE]
+Sha 是由配置集新定义的一项扩展，涵盖了要求与 H 扩展一并支持的全部特性。在配置集中纳入虚拟机监控器扩展所增加的特性并无变化，新名称仅用于简化配置集文本。该定义已加入 RVA22 配置集文本（虚拟机监控器扩展最初便在此引入），并将加入合并版 ISA 手册的虚拟机监控器章节。'''

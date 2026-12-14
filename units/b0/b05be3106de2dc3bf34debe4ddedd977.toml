@@ -1,0 +1,25 @@
+unit_id = "b05be3106de2dc3bf34debe4ddedd977"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Smpmpdeleg extension provides the mpmpdeleg CSR, which controls how many
+PMP entries are delegated to SPMP.
+
+The mpmpdeleg CSR contains a pmpnum field in bits [6:0]. Let max_pmp be the
+implementation's total number of PMP entries. Entries 0 through pmpnum-1
+remain as PMP entries, while entries pmpnum through max_pmp-1 are delegated
+to SPMP.
+
+When pmpnum = 0, all entries are delegated to SPMP.
+When pmpnum = max_pmp, no entries are delegated to SPMP.
+
+Writes to SPMP CSRs are ignored when no entries are delegated to SPMP.'''
+zh = '''
+Smpmpdeleg 扩展提供 mpmpdeleg CSR，用于控制委托给 SPMP 的 PMP 表项数量。
+
+mpmpdeleg CSR 的 [6:0] 位构成 pmpnum 字段。设 max_pmp 为实现的 PMP 表项总数。表项 0 至 pmpnum-1 仍保留为 PMP 表项，表项 pmpnum 至 max_pmp-1 则委托给 SPMP。
+
+pmpnum = 0 时，所有表项均委托给 SPMP。pmpnum = max_pmp 时，没有表项委托给 SPMP。
+
+未向 SPMP 委托任何表项时，硬件忽略对 SPMP CSR 的写操作。'''

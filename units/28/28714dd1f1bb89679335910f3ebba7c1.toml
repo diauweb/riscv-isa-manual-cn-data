@@ -1,0 +1,38 @@
+unit_id = "28714dd1f1bb89679335910f3ebba7c1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Virtual Supervisor External Interrupt Pending*
+
+Reports the current pending state of a VS-mode external interrupt.
+
+This field is the logical OR of `hvip.VSEIP` and the wire coming from the interrupt controller.
+
+The field is not writable by software
+{%- if extensions.Smaia -%}
+(_i.e._, unlike the behavior of `mip.SEIP`/`mvip.SEIP`, attempted writes to `mip.VSEIP` do not propagate to `hvip.VSEIP`)
+{%- endif -%}
+.
+
+_Aliases_:
+
+* `hip.VSEIP`
+* `vsip.SEIP` when `hideleg.VSEI` is set'''
+zh = '''
+**虚拟监管外部中断挂起**
+
+报告 VS 模式外部中断的当前挂起状态。
+
+此字段是 `hvip.VSEIP` 与来自中断控制器的连线信号的逻辑或。
+
+软件不可写入此字段
+{%- if extensions.Smaia -%}
+（__即__，不同于 `mip.SEIP`/`mvip.SEIP` 的行为，对 `mip.VSEIP` 的写尝试不会传播到 `hvip.VSEIP`）
+{%- endif -%}
+。
+
+__别名__：
+
+* `hip.VSEIP`
+* `hideleg.VSEI` 置位时的 `vsip.SEIP`'''

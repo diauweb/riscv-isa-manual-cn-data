@@ -1,0 +1,13 @@
+unit_id = "9d291d68aa12a4f79657093fdf89edcb"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Bits [VSXLEN-1:2] of the virtual address of the exception vector for any trap taken into VS-mode.
+
+If the base address is written with a non-canonical address (_i.e._, bits [VSXLEN-1:{{ derived.va_size }}] do not match bit {{ derived.va_size - 1 }}),
+the write should be ignored.'''
+zh = '''
+保存任何陷入 VS 模式的陷阱所用异常向量虚拟地址的 [VSXLEN-1:2] 位。
+
+若写入的基址为非规范地址（__即__，位 [VSXLEN-1:{{ derived.va_size }}] 并非全部与第 {{ derived.va_size - 1 }} 位相同），宜忽略该写入。'''

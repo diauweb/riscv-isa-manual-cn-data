@@ -1,0 +1,111 @@
+unit_id = "7a754ce55b6721578e8bc0d878297cc4"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Controls exception delegation from M-mode to HS/S-mode
+
+By default, all traps at any privilege level are handled in machine
+mode, though a machine-mode handler can redirect traps back to the
+appropriate level with the `MRET` instruction. To increase performance,
+implementations can provide individual read/write bits within `mideleg`
+to indicate that certain exceptions and interrupts should
+be processed directly by a lower privilege level.
+
+In harts with S-mode, the `mideleg` register must
+exist, and setting a bit `mideleg` will delegate the
+corresponding trap, when occurring in S-mode or U-mode, to the S-mode
+trap handler
+{%- if extensions.H -%}
+(which could further be delegated to VS-mode through hideleg)
+{%- endif -%}
+.
+{%- if extension_queries.S_gt_1_9_1 -%}
+In harts without S-mode, the `mideleg` register should not exist.
+
+[NOTE]
+====
+In versions 1.9.1 and earlier , this register existed but was
+hardwired to zero in M-mode only, or M/U without N harts. There is no
+reason to require they return zero in those cases, as the `misa`
+register indicates whether they exist.
+====
+{%- else -%}
+In harts without S-mode, the `mideleg` register is read-only zero.
+{%- endif -%}
+
+An implementation can choose to subset the delegatable traps, with the
+supported delegatable bits found by writing one to every bit location,
+then reading back the value in `mideleg` to see which bit
+positions hold a one.
+
+[NOTE]
+====
+Version 1.11 and earlier prohibited having any bits of `mideleg` be
+read-only one. Platform standards may always add such restrictions.
+====
+
+Traps never transition from a more-privileged mode to a less-privileged
+mode. For example, if M-mode has delegated illegal-instruction
+exceptions to S-mode, and M-mode software later executes an illegal
+instruction, the trap is taken in M-mode, rather than being delegated to
+S-mode. By contrast, traps may be taken horizontally. Using the same
+example, if M-mode has delegated illegal-instruction exceptions to
+S-mode, and S-mode software later executes an illegal instruction, the
+trap is taken in S-mode.
+
+Delegated interrupts result in the interrupt being masked at the
+delegator privilege level. For example, if the supervisor timer
+interrupt (STI) is delegated to S-mode by setting `mideleg`[5], STIs
+will not be taken when executing in M-mode. By contrast, if `mideleg`[5]
+is clear, STIs can be taken in any mode and regardless of current mode
+will transfer control to M-mode.
+
+`mideleg` holds trap delegation bits for individual interrupts, with the
+layout of bits matching those in the `mip` register (i.e., STIP
+interrupt delegation control is located in bit 5).
+
+For exceptions that cannot occur in less privileged modes, the
+corresponding `medeleg` bits should be read-only zero. In particular,
+`medeleg`[11] is read-only zero.
+
+[when,"ext?(:Smdbltrp) || ext?(:Ssdbltrp)"]
+The `medeleg`[16] is read-only zero as double trap is not delegatable.'''
+zh = '''
+控制从 M 模式到 HS/S 模式的异常委托
+
+默认情况下，任何特权级发生的所有陷阱均在机器模式下处理，但机器模式处理程序可通过 `MRET` 指令将陷阱重定向回相应特权级。为提高性能，实现可在 `mideleg` 中提供独立的读/写位，以指示某些异常和中断由较低特权级直接处理。
+
+在具有 S 模式的硬件线程中，`mideleg` 寄存器应存在；置位 `mideleg` 中的位会将相应陷阱在 S 模式或 U 模式下发生时委托给 S 模式陷阱处理程序
+{%- if extensions.H -%}
+（该陷阱还可通过 hideleg 进一步委托给 VS 模式）
+{%- endif -%}
+。
+{%- if extension_queries.S_gt_1_9_1 -%}
+在不具有 S 模式的硬件线程中，`mideleg` 寄存器不应存在。
+
+[NOTE]
+====
+在 1.9.1 及更早版本中，该寄存器存在，但在仅含 M 模式，或支持 M/U 而不支持 N 的硬件线程中硬连线为零。在这些情况下，没有理由要求该寄存器返回零，因为 `misa` 寄存器会指示该寄存器是否存在。
+====
+{%- else -%}
+在不具有 S 模式的硬件线程中，`mideleg` 寄存器为只读零。
+{%- endif -%}
+
+实现可选择仅支持可委托陷阱的一个子集。可向每个位位置写入 1，然后读回 `mideleg` 中的值，查看哪些位位置保持为 1，以确定支持委托的位。
+
+[NOTE]
+====
+1.11 及更早版本禁止 `mideleg` 的任何位为只读 1。平台标准始终可增加此类限制。
+====
+
+陷阱处理永远不会从较高特权模式切换到较低特权模式。例如，若 M 模式已将非法指令异常委托给 S 模式，而随后 M 模式软件执行了一条非法指令，则该陷阱在 M 模式下处理，而不会委托给 S 模式。相反，陷阱可在同一特权级处理。沿用同一示例，若 M 模式已将非法指令异常委托给 S 模式，而随后 S 模式软件执行了一条非法指令，则该陷阱在 S 模式下处理。
+
+委托中断后，在委托方特权级将屏蔽该中断。例如，通过置位 `mideleg`[5] 将监管模式定时器中断（STI）委托给 S 模式后，在 M 模式下执行时不会响应 STI。相反，若 `mideleg`[5] 清零，则任何模式均可响应 STI，且无论当前处于何种模式，都会将控制权转交给 M 模式。
+
+`mideleg` 保存各个中断的陷阱委托位，其位布局与 `mip` 寄存器中的位布局一致（即 STIP 中断委托控制位于第 5 位）。
+
+对于无法在较低特权模式下发生的异常，相应的 `medeleg` 位宜为只读零。具体而言，`medeleg`[11] 为只读零。
+
+[when,"ext?(:Smdbltrp) || ext?(:Ssdbltrp)"]
+`medeleg`[16] 为只读零，因为双重陷阱不可委托。'''

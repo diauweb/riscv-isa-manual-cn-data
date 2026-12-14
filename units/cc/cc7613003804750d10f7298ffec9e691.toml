@@ -1,0 +1,30 @@
+unit_id = "cc7613003804750d10f7298ffec9e691"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Supervisor Timer Interrupt Pending*
+
+Reports the current pending state of an (H)S-mode timer interrupt.
+
+When Supervisor Timer Interrupts are not delegated to (H)S-mode (_i.e._, `mideleg.STI` is clear), `sip.STIP` is read-only 0.
+
+Otherwise, `sip.STIP` is a read-only view of `mip.STIP`.
+
+{% if extensions.Smaia %}_Aliases_{% else %}_Alias_{% endif %}:
+
+* `mip.STIP` when `mideleg.STI` is set
+{%- if extensions.Smaia -%}
+* `mvip.STIP` when `mideleg.SSI` is set and `menvcfg.STCE` is clear.
+{%- endif -%}
+
+To summarize:
+[separator="!",%autowidth]
+!===
+! `mideleg.STI` ! `sip.STIP` behavior
+
+! 0 ! read-only 0
+! 1 ! read-only alias of `mip.STIP` {% if extensions.Smaia %}(and `mvip.STIP` when `menvcfg.STCE` is clear){% endif %}
+!==='''
+zh = '''
+'''

@@ -1,0 +1,8 @@
+unit_id = "4212f49e8df3a64a65ab0c067da80c66"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This bit serves as a reset signal for the Debug Module itself. After changing the value of this bit, the debugger must poll {dm-dmcontrol} until {dmcontrol-dmactive} has taken the requested value before performing any action that assumes the requested {dmcontrol-dmactive} state change has completed. Hardware may take an arbitrarily long time to complete activation or deactivation and will indicate completion by setting {dmcontrol-dmactive} to the requested value. During this time, the DM may ignore any register writes. No other mechanism should exist that may result in resetting the Debug Module after power up. To place the Debug Module into a known state, a debugger should write 0 to {dmcontrol-dmactive}, poll until {dmcontrol-dmactive} is observed 0, write 1 to {dmcontrol-dmactive}, and poll until {dmcontrol-dmactive} is observed 1. Implementations may pay attention to this bit to further aid debugging, for example by preventing the Debug Module from being power gated while debugging is active.'''
+zh = '''
+此位用作调试模块自身的复位信号。更改此位的值后，调试器应轮询 {dm-dmcontrol}，直到 {dmcontrol-dmactive} 变为所请求的值，然后才能执行任何以所请求的 {dmcontrol-dmactive} 状态更改已完成为前提的操作。硬件完成激活或停用所需的时间可能任意长，并通过将 {dmcontrol-dmactive} 设置为所请求的值来指示完成。在此期间，DM 可忽略任何寄存器写入。上电后，不宜存在任何其他可能使调试模块复位的机制。要将调试模块置于已知状态，调试器宜向 {dmcontrol-dmactive} 写入 0，轮询直至观察到 {dmcontrol-dmactive} 为 0，再向 {dmcontrol-dmactive} 写入 1，并轮询直至观察到 {dmcontrol-dmactive} 为 1。实现可监测此位以进一步辅助调试，例如，在调试处于活动状态时，避免对调试模块进行电源门控。'''

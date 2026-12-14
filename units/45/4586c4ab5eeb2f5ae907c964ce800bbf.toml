@@ -1,0 +1,16 @@
+unit_id = "4586c4ab5eeb2f5ae907c964ce800bbf"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `feq.q` performs the specified comparison between floating-point registers `fs1` and `fs2`,
+and writes 1 to integer register `xd` if the conditon hold, and 0 otherwise.
+
+`feq.q` performs a quiet comparison:
+it only sets the invalid operation exception flag if either input is a signaling _NaN_.
+The result is 0 if either operand is _NaN_.'''
+zh = '''
+`feq.q` 对浮点寄存器 `fs1` 和 `fs2` 执行指定的比较；若条件成立，则向整数寄存器 `xd` 写入 1，否则写入 0。
+
+`feq.q` 执行静默比较：仅当任一输入为信号 __NaN__ 时，才设置无效操作异常标志。
+若任一操作数为 __NaN__，则结果为 0。'''

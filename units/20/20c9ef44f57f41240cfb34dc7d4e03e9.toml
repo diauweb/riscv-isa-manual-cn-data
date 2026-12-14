@@ -1,0 +1,52 @@
+unit_id = "20c9ef44f57f41240cfb34dc7d4e03e9"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `mcyclecfg` CSR is a 64-bit machine-level register that configures privilege
+mode filtering for the cycle counter. Each inhibit bit (xINH) suppresses
+counting of events in the corresponding privilege mode when set.
+
+| Field   | Description                                             |
+|---------|---------------------------------------------------------|
+| MINH    | If set, then counting of events in M-mode is inhibited.       |
+| SINH    | If set, then counting of events in S/HS-mode is inhibited.    |
+| UINH    | If set, then counting of events in U-mode is inhibited.       |
+| VSINH   | If set, then counting of events in VS-mode is inhibited.      |
+| VUINH   | If set, then counting of events in VU-mode is inhibited.      |
+
+When all xINH bits are zero, event counting is enabled in all modes.
+
+For each bit in 61:58, if the associated privilege mode is not implemented,
+the bit is read-only zero.
+
+Bit 63 is hardwired to 0, as these counters do not generate overflow interrupts.
+
+Bits [57:0] are reserved (WPRI) and read as zero.
+
+For RV32, the upper 32 bits of `mcyclecfg` are accessed via `mcyclecfgh` (CSR 0x721).
+
+Note: Although CSR address 0x320 would have been a more natural choice,
+it is already allocated to `mcountinhibit`.'''
+zh = '''
+`mcyclecfg` CSR 是一个 64 位机器级寄存器，用于配置周期计数器的特权模式过滤。每个禁止位（xINH）置位时，都会禁止在相应特权模式下对事件计数。
+
+| 字段 | 说明 |
+|---------|---------------------------------------------------------|
+| MINH | 若置位，则禁止在 M 模式下对事件计数。 |
+| SINH | 若置位，则禁止在 S/HS 模式下对事件计数。 |
+| UINH | 若置位，则禁止在 U 模式下对事件计数。 |
+| VSINH | 若置位，则禁止在 VS 模式下对事件计数。 |
+| VUINH | 若置位，则禁止在 VU 模式下对事件计数。 |
+
+当所有 xINH 位均为 0 时，所有模式下均使能事件计数。
+
+对于 61:58 中的每一位，若未实现相应的特权模式，则该位只读，读值为 0。
+
+位 63 硬连线为 0，因为这些计数器不产生溢出中断。
+
+位 [57:0] 保留（WPRI），读值为 0。
+
+对于 RV32，通过 `mcyclecfgh`（CSR 0x721）访问 `mcyclecfg` 的高 32 位。
+
+注：虽然 CSR 地址 0x320 本是更自然的选择，但它已分配给 `mcountinhibit`。'''

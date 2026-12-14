@@ -1,0 +1,99 @@
+unit_id = "922b232a2bfbffae214b40182b29af83"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Upper half of mhpmcounter14.
+
+The `hpmcounter14h` CSR is a read-only shadow of this CSR. Access to `hpmcounter14h`
+is controlled with `mcounteren.HPM14`
+{%- if extensions.S -%}
+, `scounteren.HPM14`
+{%- if extensions.H -%}
+, and `hcounteren.HPM14`
+{%- endif -%}
+{%- endif -%}
+as follows:
+
+{%- if extensions.H -%}
+[%autowidth,cols="1,1,1,1,1,1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.HPM14`# .2+h! [.rotate]#`scounteren.HPM14`# .2+h! [.rotate]#`hcounteren.HPM14`#
+4+^.>h! `hpmcounter14h` behavior
+.^h! S-mode .^h! U-mode .^h! VS-mode .^h! VU-mode
+
+! 0 ! - ! - ! `IllegalInstruction` ! `IllegalInstruction` ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 0 ! 0 ! read-only ! `IllegalInstruction` ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 1 ! 0 ! read-only ! read-only ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! 1 ! read-only ! `IllegalInstruction` ! read-only ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! read-only ! read-only ! read-only ! read-only
+!===
+{%- elif extensions.S -%}
+[%autowidth,cols="1,1,1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.HPM14`# .2+h! [.rotate]#`scounteren.HPM14`#
+2+^.>h! `hpmcounter14h` behavior
+.^h! S-mode .^h! U-mode
+
+! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 0 ! read-only ! `IllegalInstruction`
+! 1 ! 1 ! read-only ! read-only
+!===
+{%- else -%}
+[%autowidth,cols="1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.HPM14`#
+^.>h! `hpmcounter14h` behavior
+.^h! U-mode
+
+! 0 ! `IllegalInstruction`
+! 1 ! read-only
+!===
+{%- endif -%}'''
+zh = '''
+mhpmcounter14 的高半部。
+
+`hpmcounter14h` CSR 是该 CSR 的只读影子。对 `hpmcounter14h` 的访问由 `mcounteren.HPM14`
+{%- if extensions.S -%}
+、`scounteren.HPM14`
+{%- if extensions.H -%}
+和 `hcounteren.HPM14`
+{%- endif -%}
+{%- endif -%}
+控制，具体如下：
+
+{%- if extensions.H -%}
+[%autowidth,cols="1,1,1,1,1,1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.HPM14`# .2+h! [.rotate]#`scounteren.HPM14`# .2+h! [.rotate]#`hcounteren.HPM14`#
+4+^.>h! `hpmcounter14h` 行为
+.^h! S 模式 .^h! U 模式 .^h! VS 模式 .^h! VU 模式
+
+! 0 ! - ! - ! `IllegalInstruction` ! `IllegalInstruction` ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 0 ! 0 ! 只读 ! `IllegalInstruction` ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 1 ! 0 ! 只读 ! 只读 ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! 1 ! 只读 ! `IllegalInstruction` ! 只读 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 只读 ! 只读 ! 只读 ! 只读
+!===
+{%- elif extensions.S -%}
+[%autowidth,cols="1,1,1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.HPM14`# .2+h! [.rotate]#`scounteren.HPM14`#
+2+^.>h! `hpmcounter14h` 行为
+.^h! S 模式 .^h! U 模式
+
+! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 0 ! 只读 ! `IllegalInstruction`
+! 1 ! 1 ! 只读 ! 只读
+!===
+{%- else -%}
+[%autowidth,cols="1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.HPM14`#
+^.>h! `hpmcounter14h` 行为
+.^h! U 模式
+
+! 0 ! `IllegalInstruction`
+! 1 ! 只读
+!===
+{%- endif -%}'''

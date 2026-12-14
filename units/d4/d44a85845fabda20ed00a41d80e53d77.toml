@@ -1,0 +1,71 @@
+unit_id = "d44a85845fabda20ed00a41d80e53d77"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Loads a word from the address in xs1, places the value in xd,
+and registers a _reservation set_  -- a set of bytes that subsumes the bytes in the
+addressed word.
+
+{%- if params.MXLEN == 64 -%}
+The 32-bit load result is sign-extended to 64-bits.
+{%- endif -%}
+
+The address in xs1 must be 4-byte aligned.
+
+If the address is not naturally aligned, a `LoadAddressMisaligned` exception or an
+`LoadAccessFault` exception will be generated. The access-fault exception can be generated
+for a memory access that would otherwise be able to complete except for the misalignment,
+if the misaligned access should not be emulated.
+
+An implementation can register an arbitrarily large reservation set on each LR, provided the
+reservation set includes all bytes of the addressed data word or doubleword.
+An SC can only pair with the most recent LR in program order.
+An SC may succeed only if no store from another hart to the reservation set can be
+observed to have occurred between the LR and the SC, and if there is no other SC between the
+LR and itself in program order.
+An SC may succeed only if no write from a device other than a hart to the bytes accessed by
+the LR instruction can be observed to have occurred between the LR and SC. Note this LR
+might have had a different effective address and data size, but reserved the SC's
+address as part of the reservation set.
+
+[NOTE]
+----
+Following this model, in systems with memory translation, an SC is allowed to succeed if the
+earlier LR reserved the same location using an alias with a different virtual address, but is
+also allowed to fail if the virtual address is different.
+
+To accommodate legacy devices and buses, writes from devices other than RISC-V harts are only
+required to invalidate reservations when they overlap the bytes accessed by the LR.
+These writes are not required to invalidate the reservation when they access other bytes in
+the reservation set.
+----
+
+Software should not set the _rl_ bit on an LR instruction unless the _aq_ bit is also set.
+LR.rl and SC.aq instructions are not guaranteed to provide any stronger ordering than those
+with both bits clear, but may result in lower performance.'''
+zh = '''
+从 xs1 中的地址加载一个字，将该值放入 xd，并登记一个__保留集__——一组字节，其范围涵盖所寻址字中的字节。
+
+{%- if params.MXLEN == 64 -%}
+将 32 位加载结果符号扩展为 64 位。
+{%- endif -%}
+
+xs1 中的地址应按 4 字节对齐。
+
+如果地址未自然对齐，将产生 `LoadAddressMisaligned` 异常或 `LoadAccessFault` 异常。若不应模拟非对齐访问，则对于除未对齐之外本可完成的内存访问，可产生访问错误异常。
+
+实现可在每次执行 LR 时登记任意大小的保留集，只要保留集包含所寻址数据字或双字的全部字节。
+SC 只能与程序顺序中最近一次的 LR 配对。
+仅当在 LR 与 SC 之间观察不到其他硬件线程对保留集的存储已发生，并且程序顺序中该 LR 与该 SC 之间不存在其他 SC 时，SC 才可成功。
+仅当在 LR 与 SC 之间观察不到硬件线程以外的设备对 LR 指令所访问字节的写入已发生时，SC 才可成功。注意，此 LR 可能具有不同的有效地址和数据大小，但它已将 SC 的地址纳入保留集。
+
+[NOTE]
+----
+依据此模型，在具有内存地址转换功能的系统中，如果先前的 LR 通过具有不同虚拟地址的别名保留了同一位置，则 SC 可成功；但如果虚拟地址不同，SC 也可失败。
+
+为兼容传统设备和总线，对于来自 RISC-V 硬件线程以外设备的写操作，仅当其与 LR 所访问的字节重叠时，才要求这些写操作使保留失效。当这些写操作访问保留集中的其他字节时，不要求其使保留失效。
+----
+
+除非同时置位 __aq__ 位，否则软件不宜置位 LR 指令的 __rl__ 位。
+不能保证 LR.rl 和 SC.aq 指令提供比两位均清零的指令更强的排序，而且可能导致性能较低。'''

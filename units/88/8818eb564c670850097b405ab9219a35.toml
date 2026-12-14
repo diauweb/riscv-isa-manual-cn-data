@@ -1,0 +1,13 @@
+unit_id = "8818eb564c670850097b405ab9219a35"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fround.d` instruction rounds the double-precision floating-point number in floating-point register
+`fs1` to an integer, according to the rounding mode specified in the instruction's `rm` field. It then writes
+that integer, represented as a double-precision floating-point number, to floating-point register `fd`. Zero
+and infinite inputs are copied to `fd` unmodified. Signaling NaN inputs cause the invalid operation
+exception flag to be set; no other exception flags are set. `fround.d` is encoded like `fcvt.d.s`, but with
+`xs2` set to 4.'''
+zh = '''
+`fround.d` 指令根据指令 `rm` 字段指定的舍入模式，将浮点寄存器 `fs1` 中的双精度浮点数舍入为整数。随后，将该整数以双精度浮点数的形式表示，并写入浮点寄存器 `fd`。零和无穷大输入原样复制到 `fd`。信号 NaN 输入会将无效操作异常标志置位；其他异常标志均不置位。`fround.d` 的编码方式与 `fcvt.d.s` 相同，但 `xs2` 设为 4。'''

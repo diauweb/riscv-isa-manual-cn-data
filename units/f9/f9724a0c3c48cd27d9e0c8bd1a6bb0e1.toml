@@ -1,0 +1,26 @@
+unit_id = "f9724a0c3c48cd27d9e0c8bd1a6bb0e1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Number of implemented PMP entries that are actually usable.
+
+An implementation may implement PMP entries (NUM_PMP_ENTRIES) but hardwire
+some of them to zero (read-only zero). Such entries exist -- their
+`pmpaddrN`/`pmpNcfg` registers are accessible and will not cause an exception
+from M-mode -- but they cannot be configured to guard a region.
+
+NUM_USABLE_PMP_ENTRIES gives the number of low-numbered entries that are
+writable/usable. Entries `0` through `NUM_USABLE_PMP_ENTRIES-1` are usable;
+entries `NUM_USABLE_PMP_ENTRIES` through `NUM_PMP_ENTRIES-1` are read-only
+zero.
+
+Must be between 0 and NUM_PMP_ENTRIES, inclusive.'''
+zh = '''
+已实现且实际可用的 PMP 表项数量。
+
+实现可包含 PMP 表项（NUM_PMP_ENTRIES），但可将其中一些硬连线为零（只读零）。这类表项确实存在——在 M 模式下可访问其 `pmpaddrN`/`pmpNcfg` 寄存器，且不会引发异常——但不能将其配置为保护某个区域。
+
+NUM_USABLE_PMP_ENTRIES 给出编号较低的可写/可用表项数量。编号为 `0` 至 `NUM_USABLE_PMP_ENTRIES-1` 的表项可用；编号为 `NUM_USABLE_PMP_ENTRIES` 至 `NUM_PMP_ENTRIES-1` 的表项为只读零。
+
+其值应大于或等于 0，且小于或等于 NUM_PMP_ENTRIES。'''

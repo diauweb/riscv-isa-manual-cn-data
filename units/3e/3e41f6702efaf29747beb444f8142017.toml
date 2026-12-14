@@ -1,0 +1,18 @@
+unit_id = "3e41f6702efaf29747beb444f8142017"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This optional register may be implemented only if the H extension is implemented.
+If it is implemented, `mcontext` must also be implemented.
+
+This register is only accessible in HS-Mode, M-mode and Debug Mode. If Smstateen is implemented,
+then accessibility of in HS-Mode is controlled by `mstateen0[57]`.
+
+This register is an alias of the `mcontext` register, providing access to the HCONTEXT field from HS-Mode.'''
+zh = '''
+此可选寄存器仅在实现 H 扩展时才可实现。若实现此寄存器，则还应实现 `mcontext`。
+
+此寄存器仅可在 HS 模式、M 模式和调试模式下访问。若实现 Smstateen，则其在 HS 模式下的可访问性由 `mstateen0[57]` 控制。
+
+此寄存器是 `mcontext` 寄存器的别名，用于在 HS 模式下访问 HCONTEXT 字段。'''

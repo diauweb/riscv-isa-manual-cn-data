@@ -1,0 +1,24 @@
+unit_id = "c15e15c92f80a47d12a352b7666f2f9c"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zvkt extension requires all implemented instructions from the following list to be executed
+with data-independent execution latency.
+
+Data-independent execution latency (DIEL) applies to all data operands of an instruction, even
+those that are not a part of the body or that are inactive.
+However, DIEL does not apply to other values such as vl, vtype, and the mask (when used to control
+execution of a masked vector instruction).
+Also, DIEL does not apply to constant values specified in the instruction encoding such as the
+use of the zero register (x0), and, in the case of immediate forms of an instruction, the values
+in the immediate fields (i.e., imm, and uimm).
+
+In some cases --- which are explicitly specified in the lists below --- operands that are used as
+control rather than data are exempt from DIEL.'''
+zh = '''
+Zvkt 扩展要求以数据无关执行延迟来执行以下列表中所有已实现的指令。
+
+数据无关执行延迟（DIEL）适用于指令的所有数据操作数，即使这些操作数不属于主体或处于非活动状态也不例外。然而，DIEL 不适用于其他值，例如 vl、vtype，以及用于控制带掩码向量指令执行的掩码。此外，DIEL 不适用于指令编码中指定的常量值，例如零寄存器（x0）的使用；对于指令的立即数形式，立即数字段（即 imm 和 uimm）中的值也不适用 DIEL。
+
+在某些情况下（下列清单对此有明确规定），用作控制量而非数据的操作数不适用 DIEL。'''

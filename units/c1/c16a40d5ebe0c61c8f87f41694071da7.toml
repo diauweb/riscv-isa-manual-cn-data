@@ -1,0 +1,16 @@
+unit_id = "c16a40d5ebe0c61c8f87f41694071da7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Zhinx extension provides analogous half-precision floating-point instructions. The Zhinx extension
+depends upon the Zfinx extension.
+The Zhinx extension adds all of the instructions that the Zfh extension adds, except for the transfer
+instructions FLH, FSH, FMV.H.X, and FMV.X.H.
+The Zhinx variants of these Zfh-extension instructions have the same semantics, except that whenever
+such an instruction would have accessed an f register, it instead accesses the x register with the same
+number.'''
+zh = '''
+Zhinx 扩展提供类似的半精度浮点指令。Zhinx 扩展依赖于 Zfinx 扩展。
+Zhinx 扩展添加了 Zfh 扩展所添加的全部指令，但传送指令 FLH、FSH、FMV.H.X 和 FMV.X.H 除外。
+这些 Zfh 扩展指令的 Zhinx 变体具有相同的语义，唯一区别在于：每当这类指令原本会访问某个 f 寄存器时，改为访问编号相同的 x 寄存器。'''

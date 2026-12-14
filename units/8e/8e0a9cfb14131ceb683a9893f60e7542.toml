@@ -1,0 +1,26 @@
+unit_id = "8e0a9cfb14131ceb683a9893f60e7542"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For implementations that make `satp`.MODE read-only zero
+(always Bare, _i.e._, no virtual translation is implemented),
+attempts to execute an SFENCE.VMA instruction might raise an
+illegal-instruction exception.
+
+TRAP_ON_SFENCE_VMA_WHEN_SATP_MODE_IS_READ_ONLY indicates whether
+or not that exception occurs.
+
+TRAP_ON_SFENCE_VMA_WHEN_SATP_MODE_IS_READ_ONLY has no effect when
+some virtual translation mode is supported.'''
+zh = '''
+对于将 `satp`.MODE 设为只读 0 的实现
+（始终为 Bare，__即__未实现虚拟地址转换），
+尝试执行 SFENCE.VMA 指令可能引发
+非法指令异常。
+
+TRAP_ON_SFENCE_VMA_WHEN_SATP_MODE_IS_READ_ONLY 指示
+是否发生该异常。
+
+支持某种虚拟地址转换模式时，
+TRAP_ON_SFENCE_VMA_WHEN_SATP_MODE_IS_READ_ONLY 不起作用。'''

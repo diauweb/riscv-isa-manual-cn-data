@@ -1,0 +1,8 @@
+unit_id = "85f4b0bb54877ff074e96ab6ebef5ff2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Performs two rounds of SHA-2 compression (SHA-256 when SEW=32; SHA-512 when SEW=64, which requires Zvknhb). Two message schedule words from vs1 are processed with the eight words of current state held in vd and vs2 to produce four words of the next state, which are written to vd. `vsha2ch.vv` uses the two most significant message schedule words of the element group in vs1; `vsha2cl.vv` is identical except that it uses the two least significant.'''
+zh = '''
+执行 2 轮 SHA-2 压缩（SEW=32 时为 SHA-256；SEW=64 时为 SHA-512，后者需要 Zvknhb）。将 vs1 中的 2 个消息调度字与 vd 和 vs2 中保存的 8 个当前状态字一同处理，生成下一状态的 4 个字，并写入 vd。`vsha2ch.vv` 使用 vs1 中元素组的 2 个最高有效消息调度字；`vsha2cl.vv` 与之相同，只是使用 2 个最低有效消息调度字。'''

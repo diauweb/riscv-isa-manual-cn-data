@@ -1,0 +1,15 @@
+unit_id = "9d20b522747e76cf5fb90461871aa661"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+0 (normal):: time continues to reflect mtime.
+1 (freeze):: time is frozen at the time that Debug Mode was entered. When leaving Debug Mode,
+time will reflect the latest value of mtime again.
+While all harts have stoptime=1 and are in Debug Mode, mtime is allowed to stop incrementing.
+An implementation may hardwire this bit to 0 or 1.'''
+zh = '''
+0（正常）:: time 继续反映 mtime 的值。
+1（冻结）:: time 冻结为进入调试模式时的值。退出调试模式后，time 将再次反映 mtime 的最新值。
+当所有硬件线程的 stoptime 均为 1 且均处于调试模式时，mtime 可停止递增。
+实现可将此位硬连线为 0 或 1。'''

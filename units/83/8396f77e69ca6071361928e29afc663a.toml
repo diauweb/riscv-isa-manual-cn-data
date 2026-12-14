@@ -1,0 +1,20 @@
+unit_id = "8396f77e69ca6071361928e29afc663a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates which counters can be delegated via `mcounteren`.
+
+`MCOUNTENABLE_EN[n]` controls whether `mcounteren.HPM<n>` is writable. It does not
+depend on whether `hpmcounter<n>`/`mhpmcounter<n>` is read-only zero.
+
+MCOUNTENABLE_EN[0:2] must all be false if `Zicntr` is not implemented.
+MCOUNTENABLE_EN[3:31] must all be false if `Zihpm` is not implemented.'''
+zh = '''
+指示哪些计数器能通过 `mcounteren` 进行委派。
+
+`MCOUNTENABLE_EN[n]` 控制 `mcounteren.HPM<n>` 是否可写。`mcounteren.HPM<n>` 是否可写
+并不取决于 `hpmcounter<n>`/`mhpmcounter<n>` 是否为只读零。
+
+若未实现 `Zicntr`，MCOUNTENABLE_EN[0:2] 应全部为 false。
+若未实现 `Zihpm`，MCOUNTENABLE_EN[3:31] 应全部为 false。'''

@@ -1,0 +1,60 @@
+unit_id = "6168751c4366e34a47767d19cd8e4580"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware when a trap is taken into VS-mode.
+
+Holds the interrupt or exception code for the last taken trap.
+
+`vscause.CODE` is writable.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+If `vscause` is written with an undefined cause (combination of `vscause.INT` and `vscause.CODE`), an `Illegal Instruction` exception occurs.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+If `vscause` is written with an undefined cause (combination of `vscause.INT` and `vscause.CODE`), neither `vscause.INT` nor `vscause.CODE` are modified.
+
+Valid interrupt codes are:
+[separator="!"]
+!===
+{%- for row in interrupt_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!===
+
+Valid exception codes are:
+[separator="!"]
+!===
+{%- for row in exception_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!==='''
+zh = '''
+陷阱陷入 VS 模式时由硬件写入。
+
+保存最近一次所陷入陷阱的中断代码或异常代码。
+
+`vscause.CODE` 可写。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+若以未定义的原因（`vscause.INT` 与 `vscause.CODE` 的组合）写入 `vscause`，则引发 `Illegal Instruction` 异常。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+若以未定义的原因（`vscause.INT` 与 `vscause.CODE` 的组合）写入 `vscause`，则不修改 `vscause.INT`，也不修改 `vscause.CODE`。
+
+有效的中断代码为：
+[separator="!"]
+!===
+{%- for row in interrupt_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!===
+
+有效的异常代码为：
+[separator="!"]
+!===
+{%- for row in exception_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!==='''

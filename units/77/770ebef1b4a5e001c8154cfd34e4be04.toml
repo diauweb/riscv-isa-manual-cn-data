@@ -1,0 +1,33 @@
+unit_id = "770ebef1b4a5e001c8154cfd34e4be04"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `vsiselect` register will support the value range 0..0xFFF at a minimum.
+A future extension may define a value range outside of this minimum range.
+Only if such an extension is implemented will `vsiselect` be required to support larger values.
+
+Requiring a range of 0-0xFFF for `vsiselect`, even though most or all of the space may be reserved
+or inaccessible, permits a hypervisor to emulate indirectly accessed registers in this implemented
+range, including registers that may be standardized in the future.
+
+It is recommended that `vsiselect` and `siselect` be implemented with the same number of bits.
+This avoids the creation of a virtualization hole due to observable differences between their widths.
+
+Values of `vsiselect` with the most-significant bit set (bit XLEN - 1 = 1) are designated only for
+custom use, presumably for accessing custom registers through the alias CSRs.
+Values with the most-significant bit clear are designated only for standard use and are reserved
+until allocated to a standard architecture extension.
+
+If XLEN is changed, the most-significant bit of `vsiselect` moves to the new position,
+retaining its value from before.'''
+zh = '''
+`vsiselect` 寄存器至少应支持 0..0xFFF 的取值范围。未来的扩展可定义超出此最小范围的取值范围。只有实现了此类扩展，才要求 `vsiselect` 支持更大的值。
+
+将 `vsiselect` 的取值范围规定为 0-0xFFF，即使该空间的大部分或全部可能保留或无法访问，也允许虚拟机监控器模拟此已实现范围内通过间接方式访问的寄存器，包括未来可能标准化的寄存器。
+
+`vsiselect` 和 `siselect` 宜以相同的位数实现。这样可避免因二者位宽存在可观察差异而产生虚拟化漏洞。
+
+最高有效位置位（位 XLEN - 1 = 1）的 `vsiselect` 值仅指定用于自定义用途，预计用于通过别名 CSR 访问自定义寄存器。最高有效位清零的值仅指定用于标准用途，并在分配给标准架构扩展之前保持保留。
+
+若 XLEN 改变，`vsiselect` 的最高有效位移至新位置，该位的值保持不变。'''

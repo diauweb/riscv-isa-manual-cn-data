@@ -1,0 +1,33 @@
+unit_id = "c4cbc223ed0042eb8296f069e0ee54bf"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a trap is taken into VS-mode, `vsepc.PC` is written with the virtual address of the
+instruction that was interrupted or that encountered the exception.
+Otherwise, `vsepc.PC` is never written by the implementation, though it may be explicitly written
+by software.
+
+On an exception return from VS-mode (from the SRET instruction),
+control transfers to the virtual address read out of `vsepc.PC`.
+
+Because PCs are always {% if extensions.C %}halfword{% else %}word{% endif %}-aligned,
+{% if extensions.C %}bit 0{% else %}bits 1:0{% endif %} of `vsepc.PC` are always
+read-only 0.
+
+[when,"ext?(:C) && MUTABLE_MISA_C == true"]
+When `misa.C` is clear, bit 1 is masked to zero. Writes to bit 1 are still captured, and
+may be visible on the next read with `misa.C` is set.
+
+Holds bits [VSXLEN-1:{{ 2 if extensions.C else 1 }}] of the virtual address associated with an exception.'''
+zh = '''
+当陷阱陷入 VS 模式时，将被中断指令或遇到异常的指令的虚拟地址写入 `vsepc.PC`。否则，实现不会写入 `vsepc.PC`，但软件可显式写入。
+
+从 VS 模式异常返回（通过 SRET 指令）时，控制权转移到从 `vsepc.PC` 读出的虚拟地址。
+
+由于 PC 始终按{% if extensions.C %}半字{% else %}字{% endif %}对齐，`vsepc.PC` 的{% if extensions.C %}第 0 位{% else %}第 1:0 位{% endif %}始终为只读 0。
+
+[when,"ext?(:C) && MUTABLE_MISA_C == true"]
+`misa.C` 清零时，第 1 位被屏蔽为 0。仍会捕获对第 1 位的写入，并且在 `misa.C` 置位后，下一次读取可能看到所写入的值。
+
+保存与异常相关的虚拟地址的 [VSXLEN-1:{{ 2 if extensions.C else 1 }}] 位。'''

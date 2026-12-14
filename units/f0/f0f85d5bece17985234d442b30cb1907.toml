@@ -1,0 +1,14 @@
+unit_id = "f0f85d5bece17985234d442b30cb1907"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Adds a zero-extended non-zero immediate, scaled by 4, to the stack pointer, x2, and writes the result to xd'.
+This instruction is used to generate pointers to stack-allocated variables.
+It expands to `addi xd', x2, nzuimm[9:2]`.
+C.ADDI4SPN is only valid when nzuimm &ne; 0; the code points with nzuimm=0 are reserved.'''
+zh = '''
+将零扩展的非零立即数乘以 4，再与栈指针 x2 相加，并将结果写入 xd'。
+该指令用于生成指向栈上所分配变量的指针。
+它扩展为 `addi xd', x2, nzuimm[9:2]`。
+C.ADDI4SPN 仅当 nzuimm &ne; 0 时有效；nzuimm=0 的编码点为保留编码。'''

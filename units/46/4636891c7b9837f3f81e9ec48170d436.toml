@@ -1,0 +1,13 @@
+unit_id = "4636891c7b9837f3f81e9ec48170d436"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This bit is part of ((Smdbltrp)) and only exists when that extension is implemented. [NOTE] ==== When {dcsr-cetrig} is 1, resuming from Debug Mode following an entry due to a critical error will result in an immediate re-entry into Debug Mode due to the critical error. The debugger may resume with {dcsr-cetrig} set to 0 to allow the platform defined actions on critical-error signal to occur. Other possible actions include initiating a hart or platform reset using the Debug Module reset control. ===='''
+zh = '''
+该位属于 ((Smdbltrp)) 扩展，仅在实现该扩展时存在。
+
+[NOTE]
+====
+当 {dcsr-cetrig} 为 1 时，若因严重错误进入调试模式后又恢复运行，则会因该严重错误立即重新进入调试模式。调试器可在 {dcsr-cetrig} 置为 0 的情况下恢复运行，使平台能够执行其针对严重错误信号定义的操作。其他可能的操作包括通过调试模块的复位控制来发起硬件线程复位或平台复位。
+===='''

@@ -1,0 +1,19 @@
+unit_id = "154949bef0cf1c78d08a5df12e3861e6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Bits [MXLEN-1:2] of the exception vector physical address for any trap taken in M-mode.
+
+The implementation physical memory map may resitrict which values are legal in this field.
+
+The address must be aligned to `MTVEC_BASE_ALIGNMENT_DIRECT` bytes when `mtvec.MODE` is Direct,
+and to `MTVEC_BASE_ALIGNMENT_VECTORED` bytes when `mtvec.MODE` is Vectored.
+A write that does not meet the alignment for the new mode is illegal, and follows `MTVEC_ILLEGAL_WRITE_BEHAVIOR`.'''
+zh = '''
+该字段表示在 M 模式下发生任何陷阱时所用异常向量物理地址的 [MXLEN-1:2] 位。
+
+实现的物理内存映射可限制此字段中的合法值。
+
+当 `mtvec.MODE` 为 Direct 时，地址应按 `MTVEC_BASE_ALIGNMENT_DIRECT` 字节对齐；当 `mtvec.MODE` 为 Vectored 时，应按 `MTVEC_BASE_ALIGNMENT_VECTORED` 字节对齐。
+不满足新模式对齐要求的写入是非法的，并按 `MTVEC_ILLEGAL_WRITE_BEHAVIOR` 处理。'''

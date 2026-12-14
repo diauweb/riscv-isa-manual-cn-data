@@ -1,0 +1,16 @@
+unit_id = "a20fed2aa6b303d363fce9db257f5f2b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When true, `stval` is written with the virtual PC of the EBREAK instruction (same information as `mepc`).
+
+When false, `stval` is written with 0 on an EBREAK instruction.
+
+Regardless, `stval` is always written with a virtual PC when an external breakpoint is generated'''
+zh = '''
+为 true 时，将 EBREAK 指令的虚拟 PC 写入 `stval`（与 `mepc` 中的信息相同）。
+
+为 false 时，执行 EBREAK 指令时将 0 写入 `stval`。
+
+无论该参数取值如何，产生外部断点时，始终将虚拟 PC 写入 `stval`'''

@@ -1,0 +1,22 @@
+unit_id = "e2d9783353ea56cc54f61177f0db1f5b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register determines which trigger is accessible through the other Trigger Module registers.
+
+It is optional if no triggers are implemented. The set of accessible triggers must start at 0,
+and be contiguous. This register is WARL. Writes of values greater than or equal to the number of
+supported triggers may result in a different value in this register than what was written or may
+point to a trigger where type=0.
+
+To verify that what they wrote is a valid index, debuggers can
+read back the value and check that tselect holds what they wrote and read tdata1 to see that type
+is non-zero. Since triggers can be used both by Debug Mode and M-mode, the external debugger must
+restore this register if it modifies it.'''
+zh = '''
+此寄存器确定可通过触发模块的其他寄存器访问哪个触发器。
+
+若未实现任何触发器，则此寄存器为可选。可访问触发器的编号集合应从 0 开始且保持连续。此寄存器为 WARL。写入大于或等于所支持触发器数量的值，可能导致此寄存器中的值与写入值不同，也可能使其指向 type=0 的触发器。
+
+为验证写入的索引是否有效，调试器可读回该值，检查 tselect 中是否仍为所写入的值，并读取 tdata1，以确认 type 非零。由于调试模式和 M 模式均可使用触发器，外部调试器若修改此寄存器，应恢复其原值。'''

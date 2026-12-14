@@ -1,0 +1,34 @@
+unit_id = "b6225b90c53e99b6e1b370805b37c887"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The relative priority of a load/store/AMO exception vs. load/store/AMO page-fault
+or access-fault exceptions.
+
+May be one of:
+
+[separator="!"]
+!===
+! low  ! Misaligned load/store/AMO exceptions are always lower priority than load/store/AMO page-fault and access-fault exceptions.
+! high ! Misaligned load/store/AMO exceptions are always higher priority than load/store/AMO page-fault and access-fault exceptions.
+!===
+
+MISALIGNED_LDST_EXCEPTION_PRIORITY cannot be "high" when MISALIGNED_MAX_ATOMICITY_GRANULE_SIZE
+is non-zero, since the atomicity of an access cannot be determined in that case until after
+address translation.'''
+zh = '''
+加载/存储/AMO 异常与加载/存储/AMO 页错误
+或访问错误异常之间的相对优先级。
+
+可为下列值之一：
+
+[separator="!"]
+!===
+! low  ! 非对齐加载/存储/AMO 异常的优先级始终低于加载/存储/AMO 页错误和访问错误异常。
+! high ! 非对齐加载/存储/AMO 异常的优先级始终高于加载/存储/AMO 页错误和访问错误异常。
+!===
+
+当 MISALIGNED_MAX_ATOMICITY_GRANULE_SIZE 非零时，
+MISALIGNED_LDST_EXCEPTION_PRIORITY 不能为“high”，
+因为在这种情况下，只有在地址转换之后才能确定访问的原子性。'''

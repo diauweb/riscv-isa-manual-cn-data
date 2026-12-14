@@ -1,0 +1,11 @@
+unit_id = "9aaeb4ffcd3583b2474671f68b6b44ab"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When both `scounteren.HPM8` and `mcounteren.HPM8` are set, the `hpmcounter8` CSR (an alias of `mhpmcounter8`)
+is accessible to U-mode
+{% if extensions.H %}(delegation to VS/VU mode is further handled by `hcounteren.HPM8`){% endif %}.'''
+zh = '''
+当 `scounteren.HPM8` 和 `mcounteren.HPM8` 均置位时，U 模式可访问 `hpmcounter8` CSR（`mhpmcounter8` 的别名）
+{% if extensions.H %}（对 VS/VU 模式的委托进一步由 `hcounteren.HPM8` 控制）{% endif %}。'''

@@ -1,0 +1,22 @@
+unit_id = "2002504bf22a3b8c2df4c68ce03e9023"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+If type is 0, then this bit is hard-wired to 0.
+
+0 (both): Both Debug and M-mode can write the `tdata` registers at the selected `tselect`.
+1 (dmode): Only Debug Mode can write the `tdata` registers at the selected `tselect`. Writes from other modes are ignored.
+
+This bit is only writable from Debug Mode. In ordinary
+use, external debuggers will always set this bit when
+configuring a trigger. When clearing this bit, debuggers
+should also set the action field (whose location depends on
+type) to something other than 1.'''
+zh = '''
+若 type 为 0，则此位硬连线为 0。
+
+0 (both): 调试模式和 M 模式均可写入当前 `tselect` 对应的 `tdata` 寄存器。
+1 (dmode): 只有调试模式可写入当前 `tselect` 对应的 `tdata` 寄存器。硬件忽略来自其他模式的写操作。
+
+此位仅可在调试模式下写入。通常使用时，外部调试器在配置触发器时总会将此位置位。清除此位时，调试器还宜将 action 字段（其位置取决于 type）设置为 1 以外的值。'''

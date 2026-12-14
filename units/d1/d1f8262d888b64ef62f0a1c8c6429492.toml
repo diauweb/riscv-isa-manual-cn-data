@@ -1,0 +1,90 @@
+unit_id = "d1f8262d888b64ef62f0a1c8c6429492"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The "Zimop" extension introduces the concept of
+instructions that _may be operations_ (MOPs).  MOPs are initially defined to
+simply write zero to `x[rd]`, but are designed to be redefined by later
+extensions to perform some other action.
+The Zimop extension defines an encoding space for 40 MOPs.
+
+[NOTE]
+====
+It is sometimes desirable to define instruction-set extensions whose
+instructions, rather than raising illegal-instruction exceptions when the extension is
+not implemented, take no useful action (beyond writing `x[rd]`).
+For example, programs with control-flow integrity checks can
+execute correctly on implementations without the corresponding extension,
+provided the checks are simply ignored.  Implementing these checks as MOPs
+allows the same programs to run on implementations with or without the
+corresponding extension.
+
+Although similar in some respects to HINTs, MOPs cannot be encoded as HINTs,
+because unlike HINTs, MOPs are allowed to alter architectural state.
+
+Because MOPs may be redefined by later extensions, standard software should
+not execute a MOP unless it is deliberately targeting an extension that has
+redefined that MOP.
+====
+
+The Zimop extension defines 32 MOP instructions named MOP.R.__n__, where
+__n__ is an integer between 0 and 31, inclusive.
+Unless redefined by another extension, these instructions simply write 0 to
+`x[rd]`.  Their encoding allows future extensions to define them to read `x[rs1]`,
+as well as write `x[rd]`.
+
+The Zimop extension additionally defines 8 MOP instructions named
+MOP.RR.__n__, where __n__ is an integer between 0 and 7, inclusive.
+Unless redefined by another extension, these instructions simply
+write 0 to `x[rd]`.  Their encoding allows future extensions to define them to
+read `x[rs1]` and `x[rs2]`, as well as write `x[rd]`.
+
+NOTE: The recommended assembly syntax for MOP.R.__n__ is MOP.R.__n__ rd, rs1,
+with any `x`-register specifier being valid for either argument.  Similarly for
+MOP.RR.__n__, the recommended syntax is MOP.RR.__n__ rd, rs1, rs2.
+The extension that redefines a MOP may define an alternate assembly mnemonic.
+
+NOTE: These MOPs are encoded in the SYSTEM major opcode in part because it is
+expected their behavior will be modulated by privileged CSR state.
+
+NOTE: These MOPs are defined to write zero to `x[rd]`, rather than performing
+no operation, to simplify instruction decoding and to allow testing the
+presence of features by branching on the zeroness of the result.
+
+The MOPs defined in the Zimop extension do not carry a syntactic dependency
+from `x[rs1]` or `x[rs2]` to `x[rd]`, though an extension that redefines the
+MOP may impose such a requirement.
+
+NOTE: Not carrying a syntactic dependency relieves straightforward
+implementations of reading `x[rs1]` and `x[rs2]`.'''
+zh = '''
+“Zimop”扩展引入了__可能是操作__的指令（MOP）这一概念。MOP 最初定义为仅向 `x[rd]` 写入 0，但其设计允许后续扩展重新定义，使其执行其他操作。
+Zimop 扩展定义了用于 40 个 MOP 的编码空间。
+
+[NOTE]
+====
+有时希望定义一类指令集扩展：未实现该扩展时，其指令不会引发非法指令异常，而是除写入 `x[rd]` 外不执行任何有实际作用的操作。
+例如，只要直接忽略控制流完整性检查，包含此类检查的程序就能在未实现相应扩展的实现上正确执行。将这些检查实现为 MOP，可使同一程序在实现或未实现相应扩展的实现上运行。
+
+尽管 MOP 在某些方面与 HINT 相似，但不能将 MOP 编码为 HINT，因为与 HINT 不同，MOP 可改变架构状态。
+
+由于后续扩展可重新定义 MOP，建议标准软件不要执行 MOP，除非其有意面向已重新定义该 MOP 的扩展。
+====
+
+Zimop 扩展定义了 32 条名为 MOP.R.__n__ 的 MOP 指令，其中 __n__ 为 0～31 的整数（含 0 和 31）。
+除非另一扩展重新定义这些指令，否则这些指令仅向 `x[rd]` 写入 0。其编码允许后续扩展将其定义为既读取 `x[rs1]`，又写入 `x[rd]`。
+
+Zimop 扩展还定义了 8 条名为 MOP.RR.__n__ 的 MOP 指令，其中 __n__ 为 0～7 的整数（含 0 和 7）。
+除非另一扩展重新定义这些指令，否则这些指令仅向 `x[rd]` 写入 0。其编码允许后续扩展将其定义为既读取 `x[rs1]` 和 `x[rs2]`，又写入 `x[rd]`。
+
+NOTE: MOP.R.__n__ 的推荐汇编语法为 MOP.R.__n__ rd, rs1，两个参数均可使用任意 `x` 寄存器指定符。MOP.RR.__n__ 也类似，其推荐语法为 MOP.RR.__n__ rd, rs1, rs2。
+重新定义 MOP 的扩展可定义替代的汇编助记符。
+
+NOTE: 这些 MOP 使用 SYSTEM 主操作码编码，部分原因是预计其行为会受特权 CSR 状态调节。
+
+NOTE: 将这些 MOP 定义为向 `x[rd]` 写入 0，而非不执行任何操作，既可简化指令译码，又可依据结果是否为 0 进行分支，以测试特性是否存在。
+
+Zimop 扩展定义的 MOP 不具有从 `x[rs1]` 或 `x[rs2]` 到 `x[rd]` 的语法依赖关系，但重新定义 MOP 的扩展可提出此类要求。
+
+NOTE: 不具有语法依赖关系意味着简单实现无须读取 `x[rs1]` 和 `x[rs2]`。'''

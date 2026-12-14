@@ -1,0 +1,12 @@
+unit_id = "4b1959382fca562a9fcce9dddc0196d0"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+For fault-only-first segment loads, if an exception occurs partway
+through the zeroth segment, the trap is taken. If it occurs in a
+subsequent segment, `vl` may be reduced to the index of that segment.
+It is implementation-defined whether a partial subset of the segment
+is loaded before the trap.'''
+zh = '''
+对于仅首次故障分段加载，若在第 0 段处理到一半时发生异常，则触发陷阱。若异常发生在后续段中，则可将 `vl` 减小到该段的索引。是否在触发陷阱前加载该段的部分元素，由实现定义。'''

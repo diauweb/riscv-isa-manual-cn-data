@@ -1,0 +1,8 @@
+unit_id = "adbb4b2c1309a1351d55277f17fc1aa2"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register contains DM control and status bits that didn't easily fit in {dm-dmcontrol} and {dm-dmstatus}. All are optional. If halt groups are not implemented, then {dmcs2-group} will always be 0 when {dmcs2-grouptype} is 0. If resume groups are not implemented, then {dmcs2-grouptype} will remain 0 even after 1 is written there. The DM external triggers available to add to halt groups may be the same as or distinct from the DM external triggers available to add to resume groups.'''
+zh = '''
+此寄存器包含不便纳入 {dm-dmcontrol} 和 {dm-dmstatus} 的 DM 控制和状态位。所有这些位均为可选。若未实现暂停组，则当 {dmcs2-grouptype} 为 0 时，{dmcs2-group} 始终为 0。若未实现恢复组，则即使向 {dmcs2-grouptype} 写入 1，该字段仍保持为 0。可加入暂停组的 DM 外部触发器与可加入恢复组的 DM 外部触发器可相同，也可不同。'''

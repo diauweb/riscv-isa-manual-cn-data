@@ -1,0 +1,25 @@
+unit_id = "2558994a7b48d057d4979f821ef3d472"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Misaligned loads and stores to main memory regions with both the cacheability and coherence
+PMAs must be supported.
+
+[NOTE]
+This extension was ratified as part of the RVA20 profile.
+
+[NOTE]
+This requires misaligned support for all regular load and store instructions (including
+scalar and vector) but not AMOs or other specialized forms of memory access.
+Even though mandated, misaligned loads and stores might execute extremely slowly.
+Standard software distributions should assume their existence only for correctness,
+not for performance.'''
+zh = '''
+对同时具有可缓存性和一致性 PMA 的主内存区域，应支持非对齐加载和存储。
+
+[NOTE]
+本扩展作为 RVA20 配置集的一部分获批。
+
+[NOTE]
+这要求所有常规加载和存储指令（包括标量和向量指令）支持非对齐访问，但 AMO 或其他专用内存访问形式不在此列。尽管这是强制要求，非对齐加载和存储仍可能执行得极慢。标准软件发行版只能假定其存在以保证正确性，而不能指望其提升性能。'''

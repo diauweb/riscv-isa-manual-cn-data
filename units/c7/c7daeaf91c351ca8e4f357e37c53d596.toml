@@ -1,0 +1,24 @@
+unit_id = "c7daeaf91c351ca8e4f357e37c53d596"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `siselect` register will support the value range 0..0xFFF at a minimum. A future extension may
+define a value range outside of this minimum range. Only if such an extension is implemented will
+`siselect` be required to support larger values.
+
+Requiring a range of 0-0xFFF for `siselect`, even though most or all of the space may be reserved or
+inaccessible, permits M-mode to emulate indirectly accessed registers in this implemented range,
+including registers that may be standardized in the future.
+
+Values of `siselect` with the most-significant bit set (bit XLEN - 1 = 1) are designated only for
+custom use, presumably for accessing custom registers through the alias CSRs. Values of `siselect`
+with the most-significant bit clear are designated only for standard use and are reserved until
+allocated to a standard architecture extension. If XLEN is changed, the most-significant bit of
+`siselect` moves to the new position, retaining its value from before.'''
+zh = '''
+`siselect` 寄存器至少支持 0..0xFFF 的取值范围。未来的扩展可定义超出此最小范围的取值范围。只有实现了此类扩展，才要求 `siselect` 支持更大的值。
+
+将 `siselect` 的范围规定为 0-0xFFF，即使其中大部分或全部空间可能是保留的或不可访问的，也使 M 模式能模拟这一已实现范围内间接访问的寄存器，包括未来可能标准化的寄存器。
+
+`siselect` 中最高有效位置位（位 XLEN - 1 = 1）的值仅指定用于自定义用途，据推测用于通过别名 CSR 访问自定义寄存器。`siselect` 中最高有效位清零的值仅指定用于标准用途，并在分配给标准架构扩展前保持保留。若 XLEN 改变，`siselect` 的最高有效位移至新位置，并保留其原值。'''

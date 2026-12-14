@@ -1,0 +1,14 @@
+unit_id = "aca0d40891d727dccca8794aeb4d53e6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*stval* must be written with the faulting virtual address for load, store,
+and instruction page-fault, access-fault, and misaligned exceptions,
+and for breakpoint exceptions other than those caused by execution of
+the EBREAK or C.EBREAK instructions.
+For virtual-instruction and illegal instruction exceptions,
+*stval* must be written with the faulting instruction .'''
+zh = '''
+加载、存储和取指发生页错误、访问错误或非对齐异常时，以及发生断点异常（由执行 EBREAK 或 C.EBREAK 指令引起的除外）时，应向 **stval** 写入出错的虚拟地址。
+对于虚拟指令异常和非法指令异常，应向 **stval** 写入出错的指令。'''

@@ -1,0 +1,8 @@
+unit_id = "42c42421b80e7087469f53d9fd6b14b8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+{dm-progbuf0} through {dm-progbuf15} must provide write access to the optional program buffer. It may also be possible for the debugger to read from the program buffer through these registers. If reading is not supported, then all reads return 0. {abstractcs-progbufsize} indicates how many `progbuf` registers are implemented starting at {dm-progbuf0}, counting up. Accessing these registers while an abstract command is executing causes {abstractcs-cmderr} to be set to 1 (busy) if it is 0. Attempts to write them while {abstractcs-busy} is set does not change their value.'''
+zh = '''
+{dm-progbuf0} 至 {dm-progbuf15} 应提供对可选程序缓冲区的写访问。这些寄存器也可能支持调试器读取程序缓冲区。若不支持读取，则所有读取均返回 0。{abstractcs-progbufsize} 指示从 {dm-progbuf0} 开始向上计数，实现了多少个 `progbuf` 寄存器。在抽象命令执行期间访问这些寄存器时，若 {abstractcs-cmderr} 为 0，则将其置为 1（忙）。在 {abstractcs-busy} 置位时尝试写入这些寄存器，不会改变其值。'''

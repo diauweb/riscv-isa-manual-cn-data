@@ -1,0 +1,27 @@
+unit_id = "07db9119662c3a0312f4458afb4b0129"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Instructions to enable the efficient implementation of GHASHH which is used in Galois/Counter Mode
+(GCM) and Galois Message Authentication Code (GMAC).
+
+All of these instructions work on 128-bit element groups comprised of four 32-bit elements.
+
+To help avoid side-channel timing attacks, these instructions shall be implemented with data-independent timing.
+
+The number of element groups to be processed is vl/EGS.
+vl must be set to the number of SEW=32 elements to be processed and therefore must be a multiple of EGS=4.
+
+Likewise, vstart must be a multiple of EGS=4.'''
+zh = '''
+这些指令用于高效实现 GHASHH，GHASHH 用于伽罗瓦/计数器模式（GCM）和伽罗瓦消息认证码（GMAC）。
+
+所有这些指令都对由 4 个 32 位元素组成的 128 位元素组进行操作。
+
+为帮助防范侧信道时序攻击，实现这些指令时应采用数据无关的时序。
+
+待处理的元素组数为 vl/EGS。
+vl 应设置为待处理的 SEW=32 元素数量，因此必须是 EGS=4 的整数倍。
+
+同样，vstart 也应为 EGS=4 的整数倍。'''

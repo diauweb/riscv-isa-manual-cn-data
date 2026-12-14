@@ -1,0 +1,29 @@
+unit_id = "1de7bba4d82276741730b087324def79"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Cache Block Zero instruction Enable*
+
+Enables the execution of the cache block zero instruction, `CBO.ZERO`,
+{%- if extensions.S -%}
+in S-mode
+{%- elif extensions.U -%}
+in U-mode
+{% endif %}.
+
+  * `0`: The instruction raises an illegal instruction or virtual instruction exception
+  * `1`: The instruction is executed'''
+zh = '''
+**缓存块清零指令使能**
+
+使能缓存块清零指令 `CBO.ZERO` 在
+{%- if extensions.S -%}
+S 模式
+{%- elif extensions.U -%}
+U 模式
+{% endif %}
+中的执行。
+
+  * `0`：该指令引发非法指令异常或虚拟指令异常；
+  * `1`：执行该指令。'''

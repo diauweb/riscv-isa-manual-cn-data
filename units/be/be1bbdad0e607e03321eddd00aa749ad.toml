@@ -1,0 +1,24 @@
+unit_id = "be1bbdad0e607e03321eddd00aa749ad"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When 1, an `Illegal Instruction` trap occurs when
+
+* writing the `satp` CSR, executing an `sfence.vma`, or executing an `sinval.vma` while in (H)S-mode (but not VS-mode)
+* writing the `hgtap` CSR, executing an `hfence.gvma`, or executing an `hinval.gvma` while in HS-mode
+
+Notably, `mstatus.TVM` does *not* cause
+
+*`hfence.vvma`, `sfence.w.inval`, or `sfence.inval.ir` to trap.
+* Any additional traps in VS-mode (controlled via `hstatus.VTVM` instead).'''
+zh = '''
+为 1 时，在下列情况下会发生 `Illegal Instruction` 陷阱：
+
+* 在 (H)S 模式（但非 VS 模式）下写入 `satp` CSR、执行 `sfence.vma` 或执行 `sinval.vma`；
+* 在 HS 模式下写入 `hgtap` CSR、执行 `hfence.gvma` 或执行 `hinval.gvma`。
+
+值得注意的是，`mstatus.TVM` **不会**导致：
+
+*`hfence.vvma`、`sfence.w.inval` 或 `sfence.inval.ir` 发生陷入。
+* VS 模式下的任何额外陷阱（改由 `hstatus.VTVM` 控制）。'''

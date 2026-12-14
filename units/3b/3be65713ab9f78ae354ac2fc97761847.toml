@@ -1,0 +1,22 @@
+unit_id = "3be65713ab9f78ae354ac2fc97761847"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Reverses the order of the bytes in xs1.
+
+[NOTE]
+The rev8 mnemonic corresponds to different instruction encodings in RV32 and RV64.
+
+[NOTE]
+The byte-reverse operation is only available for the full register width. To emulate word-sized
+and halfword-sized byte-reversal, perform a `rev8 xd,xs1` followed by a `srai xd,xd,K`, where K
+is XLEN-32 and XLEN-16, respectively.'''
+zh = '''
+反转 xs1 中字节的顺序。
+
+[NOTE]
+在 RV32 和 RV64 中，rev8 助记符对应不同的指令编码。
+
+[NOTE]
+字节反转操作仅支持完整的寄存器宽度。要模拟字宽和半字宽的字节反转，可先执行 `rev8 xd,xs1`，再执行 `srai xd,xd,K`，其中 K 分别取 XLEN-32 和 XLEN-16。'''

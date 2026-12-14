@@ -1,0 +1,17 @@
+unit_id = "f770980f156ebc3f52de2656dd9b6a13"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Counts the number of clock cycles executed by the processor core on which
+the hart is running.
+The counter has 64-bit precision on all RV32 and RV64 harts.
+
+The `mcycle` CSR may be shared between harts on the same core, in which case
+writes to `mcycle` will be visible to those harts. The platform should provide
+a mechanism to indicate which harts share an `mcycle` CSR.'''
+zh = '''
+统计运行该硬件线程的处理器核所经历的时钟周期数。
+在所有 RV32 和 RV64 硬件线程上，该计数器均具有 64 位精度。
+
+同一核上的多个硬件线程可共用 `mcycle` CSR，此时，对 `mcycle` 的写入对这些硬件线程均可见。平台宜提供一种机制，用于指明哪些硬件线程共用 `mcycle` CSR。'''

@@ -1,0 +1,13 @@
+unit_id = "d2da1b29cb2c425baf269a3990214ad3"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fround.q` instruction rounds the quad-precision floating-point number in floating-point register
+`fs1` to an integer, according to the rounding mode specified in the instruction's `rm` field. It then writes
+that integer, represented as a quad-precision floating-point number, to floating-point register `fd`. Zero
+and infinite inputs are copied to `fd` unmodified. Signaling _NaN_ inputs cause the invalid operation
+exception flag to be set; no other exception flags are set. `fround.q` is encoded like `fcvt.q.s`, but with
+`rs2`=4.'''
+zh = '''
+`fround.q` 指令按照指令 `rm` 字段指定的舍入模式，将浮点寄存器 `fs1` 中的四倍精度浮点数舍入为整数。然后，将该整数以四倍精度浮点数的形式写入浮点寄存器 `fd`。输入为零或无穷大时，输入值原样复制到 `fd`。信号 __NaN__ 输入会使无效操作异常标志置位；不设置其他异常标志。`fround.q` 的编码与 `fcvt.q.s` 相同，但 `rs2`=4。'''

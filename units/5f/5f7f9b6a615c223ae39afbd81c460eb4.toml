@@ -1,0 +1,29 @@
+unit_id = "5f7f9b6a615c223ae39afbd81c460eb4"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+*Cache Block Invalidate instruction Enable*
+
+The legal values of this field do not depend on `menvcfg.CBIE`.
+When the reserved value `10` is written, it is ignored and the field remains unchanged.
+
+Execution of `cbo.inval` in U-mode is enabled only if it is also enabled in S-mode
+by `menvcfg.CBIE`. If `menvcfg.CBIE` is `01`, an enabled `cbo.inval` performs a
+flush operation in U-mode even if `senvcfg.CBIE` is `11`.
+
+Controls execution of the cache block invalidate instruction, `cbo.inval`,
+in U-mode
+{%- if extensions.H -%}
+and VU-mode (together with `henvcfg.CBIE`)
+{%- endif -%}
+.
+
+  * `00`: The instruction raises an illegal instruction or virtual instruction exception
+  * `01`: The instruction is executed and performs a flush operation
+  * `10`: _Reserved_
+  * `11`: The instruction is executed and performs an invalidate operation
+
+See `cbo.inval` for more details.'''
+zh = '''
+'''

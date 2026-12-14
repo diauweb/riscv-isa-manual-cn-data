@@ -1,0 +1,16 @@
+unit_id = "532203d73bd2a53aa3a298ce00601eef"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register provides access to the trigger selected by `tselect`.
+The reset values listed here apply to every underlying trigger.
+
+Trigger-specific data. It is optional if no implemented triggers use it.
+If the trigger is disabled, then this register can be written with any value
+supported by any of the trigger types supported by this trigger.
+If XLEN is less than DXLEN, writes to this register are sign-extended.'''
+zh = '''
+此寄存器用于访问由 `tselect` 选择的触发器。此处列出的复位值适用于每个底层触发器。
+
+触发器专用数据。若没有已实现的触发器使用此寄存器，则此寄存器为可选。若触发器已禁用，则可向此寄存器写入该触发器支持的任一触发器类型所支持的任意值。若 XLEN 小于 DXLEN，则写入此寄存器的值会进行符号扩展。'''

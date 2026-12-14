@@ -1,0 +1,436 @@
+unit_id = "e5bc2edecfffe9be24a0a25acb793eb6"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Complex atomic memory operations on a single memory word or doubleword
+are performed with the load-reserved (LR) and store-conditional (SC)
+instructions. `LR.W` loads a word from the address in _rs1_, places the
+sign-extended value in _rd_, and registers a _reservation set_--a set of
+bytes that subsumes the bytes in the addressed word. `SC.W` conditionally
+writes a word in _rs2_ to the address in _rs1_: the `SC.W` succeeds only
+if the reservation is still valid and the reservation set contains the
+bytes being written. If the `SC.W` succeeds, the instruction writes the
+word in _rs2_ to memory, and it writes zero to _rd_. If the `SC.W` fails,
+the instruction does not write to memory, and it writes a nonzero value
+to _rd_.  For the purposes of memory protection, a failed `SC.W` may be
+treated like a store.  Regardless of success or failure, executing an
+`SC.W` instruction invalidates any reservation held by this hart. `LR.D` and
+`SC.D` act analogously on doublewords and are only available on RV64. For
+RV64, `LR.W` and `SC.W` sign-extend the value placed in _rd_.
+
+[NOTE]
+====
+Both compare-and-swap (CAS) and LR/SC can be used to build lock-free
+data structures. After extensive discussion, we opted for LR/SC for
+several reasons: 1) CAS suffers from the ABA problem, which LR/SC avoids
+because it monitors all writes to the address rather than only checking
+for changes in the data value; 2) CAS would also require a new integer
+instruction format to support three source operands (address, compare
+value, swap value) as well as a different memory system message format,
+which would complicate microarchitectures; 3) Furthermore, to avoid the
+ABA problem, other systems provide a double-wide CAS (DW-CAS) to allow a
+counter to be tested and incremented along with a data word. This
+requires reading five registers and writing two in one instruction, and
+also a new larger memory system message type, further complicating
+implementations; 4) LR/SC provides a more efficient implementation of
+many primitives as it only requires one load as opposed to two with CAS
+(one load before the CAS instruction to obtain a value for speculative
+computation, then a second load as part of the CAS instruction to check
+if value is unchanged before updating).
+
+The main disadvantage of LR/SC over CAS is livelock, which we avoid,
+under certain circumstances, with an architected guarantee of eventual
+forward progress as described below. Another concern is whether the
+influence of the current x86 architecture, with its DW-CAS, will
+complicate porting of synchronization libraries and other software that
+assumes DW-CAS is the basic machine primitive. A possible mitigating
+factor is the recent addition of transactional memory instructions to
+x86, which might cause a move away from DW-CAS.
+
+More generally, a multi-word atomic primitive is desirable, but there is
+still considerable debate about what form this should take, and
+guaranteeing forward progress adds complexity to a system.
+====
+
+[NOTE]
+====
+Note on the above note -- RISC-V now has CAS (Zacas)!!
+====
+
+The failure code with value 1 encodes an unspecified failure. Other
+failure codes are reserved at this time. Portable software should only
+assume the failure code will be non-zero.
+
+[NOTE]
+====
+We reserve a failure code of 1 to mean ''unspecified'' so that simple
+implementations may return this value using the existing mux required
+for the `SLT`/`SLTU` instructions. More specific failure codes might be
+defined in future versions or extensions to the ISA.
+====
+
+For LR and SC, the `Zalrsc` extension requires that the address held in _rs1_
+be naturally aligned to the size of the operand (i.e., eight-byte
+aligned for _doublewords_ and four-byte aligned for _words_). If the
+address is not naturally aligned, an address-misaligned exception or an
+access-fault exception will be generated. The access-fault exception can
+be generated for a memory access that would otherwise be able to
+complete except for the misalignment, if the misaligned access should
+not be emulated.
+[NOTE]
+====
+Emulating misaligned LR/SC sequences is impractical in most systems.
+
+Misaligned LR/SC sequences also raise the possibility of accessing
+multiple reservation sets at once, which present definitions do not
+provide for.
+====
+
+An implementation can register an arbitrarily large reservation set on
+each LR, provided the reservation set includes all bytes of the
+addressed data word or doubleword. An SC can only pair with the most
+recent LR in program order. An SC may succeed only if no store from
+another hart to the reservation set can be observed to have occurred
+between the LR and the SC, and if there is no other SC between the LR
+and itself in program order. An SC may succeed only if no write from a
+device other than a hart to the bytes accessed by the LR instruction can
+be observed to have occurred between the LR and SC. Note this LR might
+have had a different effective address and data size, but reserved the
+SC's address as part of the reservation set.
+
+[NOTE]
+====
+Following this model, in systems with memory translation, an SC is
+allowed to succeed if the earlier LR reserved the same location using an
+alias with a different virtual address, but is also allowed to fail if
+the virtual address is different.
+
+To accommodate legacy devices and buses, writes from devices other than
+RISC-V harts are only required to invalidate reservations when they
+overlap the bytes accessed by the LR. These writes are not required to
+invalidate the reservation when they access other bytes in the
+reservation set.
+====
+
+The SC must fail if the address is not within the reservation set of the
+most recent LR in program order. The SC must fail if a store to the
+reservation set from another hart can be observed to occur between the
+LR and SC. The SC must fail if a write from some other device to the
+bytes accessed by the LR can be observed to occur between the LR and SC.
+(If such a device writes the reservation set but does not write the
+bytes accessed by the LR, the SC may or may not fail.) An SC must fail
+if there is another SC (to any address) between the LR and the SC in
+program order. The precise statement of the atomicity requirements for
+successful LR/SC sequences is defined by the Atomicity Axiom in
+<<rvwmo>>.
+
+[NOTE]
+====
+The platform should provide a means to determine the size and shape of
+the reservation set.
+
+A platform specification may constrain the size and shape of the
+reservation set.
+
+A store-conditional instruction to a scratch word of memory should be
+used to forcibly invalidate any existing load reservation:
+
+* during a preemptive context switch, and
+* if necessary when changing virtual to physical address mappings, such
+as when migrating pages that might contain an active reservation.
+
+The invalidation of a hart's reservation when it executes an LR or SC
+imply that a hart can only hold one reservation at a time, and that an
+SC can only pair with the most recent LR, and LR with the next following
+SC, in program order. This is a restriction to the Atomicity Axiom in
+<<rvwmo>> that ensures software runs correctly on
+expected common implementations that operate in this manner.
+====
+
+An SC instruction can never be observed by another RISC-V hart before
+the LR instruction that established the reservation.
+
+[NOTE]
+====
+The LR/SC sequence
+can be given acquire semantics by setting the _aq_ bit on the LR
+instruction. The LR/SC sequence can be given release semantics by
+by setting the _rl_ bit on the SC instruction.  Assuming
+suitable mappings for other atomic operations, setting the
+_aq_ bit on the LR instruction, and setting the
+_rl_ bit on the SC instruction makes the LR/SC
+sequence sequentially consistent in the C\++ `memory_order_seq_cst`
+sense. Such a sequence does not act as a fence for ordering ordinary
+load and store instructions before and after the sequence. Specific
+instruction mappings for other C++ atomic operations,
+or stronger notions of "sequential consistency", may require both
+bits to be set on either or both of the LR or SC instruction.
+
+If neither bit is set on either LR or SC, the LR/SC sequence can be
+observed to occur before or after surrounding memory operations from the
+same RISC-V hart. This can be appropriate when the LR/SC sequence is
+used to implement a parallel reduction operation.
+====
+
+Software should not set the _rl_ bit on an LR instruction unless the
+_aq_ bit is also set, nor should software set the _aq_ bit on an SC
+instruction unless the _rl_ bit is also set. LR._rl_ and SC._aq_
+instructions are not guaranteed to provide any stronger ordering than
+those with both bits clear, but may result in lower performance.
+
+<<<
+
+[[cas]]
+[source,asm]
+.Sample code for compare-and-swap function using LR/SC.
+        # a0 holds address of memory location
+        # a1 holds expected value
+        # a2 holds desired value
+        # a0 holds return value, 0 if successful, !0 otherwise
+    cas:
+        lr.w t0, (a0)        # Load original value.
+        bne t0, a1, fail     # Doesn't match, so fail.
+        sc.w t0, a2, (a0)    # Try to update.
+        bnez t0, cas         # Retry if store-conditional failed.
+        li a0, 0             # Set return to success.
+        jr ra                # Return.
+    fail:
+        li a0, 1             # Set return to failure.
+        jr ra                # Return.
+
+LR/SC can be used to construct lock-free data structures. An example
+using LR/SC to implement a compare-and-swap function is shown in
+<<cas>>. If inlined, compare-and-swap functionality need only take four instructions.
+
+[[sec:lrscseq]]
+=== Eventual Success of Store-Conditional Instructions
+
+The `Zalrsc` extension defines _constrained LR/SC loops_, which have
+the following properties:
+
+* The loop comprises only an LR/SC sequence and code to retry the
+sequence in the case of failure, and must comprise at most 16
+instructions placed sequentially in memory.
+* An LR/SC sequence begins with an LR instruction and ends with an SC
+instruction. The dynamic code executed between the LR and SC
+instructions can only contain instructions from the base ''I''
+instruction set, excluding loads, stores, backward jumps, taken backward
+branches, JALR, FENCE, and SYSTEM instructions. If the ''C'' extension
+is supported, then compressed forms of the aforementioned ''I''
+instructions are also permitted.
+* The code to retry a failing LR/SC sequence can contain backwards jumps
+and/or branches to repeat the LR/SC sequence, but otherwise has the same
+constraint as the code between the LR and SC.
+* The LR and SC addresses must lie within a memory region with the
+_LR/SC eventuality_ property. The execution environment is responsible
+for communicating which regions have this property.
+* The SC must be to the same effective address and of the same data size
+as the latest LR executed by the same hart.
+
+LR/SC sequences that do not lie within constrained LR/SC loops are
+_unconstrained_. Unconstrained LR/SC sequences might succeed on some
+attempts on some implementations, but might never succeed on other
+implementations.
+
+[NOTE]
+====
+We restricted the length of LR/SC loops to fit within 64 contiguous
+instruction bytes in the base ISA to avoid undue restrictions on
+instruction cache and TLB size and associativity. Similarly, we
+disallowed other loads and stores within the loops to avoid restrictions
+on data-cache associativity in simple implementations that track the
+reservation within a private cache. The restrictions on branches and
+jumps limit the time that can be spent in the sequence. Floating-point
+operations and integer multiply/divide were disallowed to simplify the
+operating system's emulation of these instructions on implementations
+lacking appropriate hardware support.
+
+Software is not forbidden from using unconstrained LR/SC sequences, but
+portable software must detect the case that the sequence repeatedly
+fails, then fall back to an alternate code sequence that does not rely
+on an unconstrained LR/SC sequence. Implementations are permitted to
+unconditionally fail any unconstrained LR/SC sequence.
+====
+
+If a hart _H_ enters a constrained LR/SC loop, the execution environment
+must guarantee that one of the following events eventually occurs:
+
+* _H_ or some other hart executes a successful SC to the reservation set
+of the LR instruction in _H_'s constrained LR/SC loops.
+* Some other hart executes an unconditional store or AMO instruction to
+the reservation set of the LR instruction in _H_'s constrained LR/SC
+loop, or some other device in the system writes to that reservation set.
+* _H_ executes a branch or jump that exits the constrained LR/SC loop.
+* _H_ traps.
+
+[NOTE]
+====
+Note that these definitions permit an implementation to fail an SC
+instruction occasionally for any reason, provided the aforementioned
+guarantee is not violated.
+
+As a consequence of the eventuality guarantee, if some harts in an
+execution environment are executing constrained LR/SC loops, and no
+other harts or devices in the execution environment execute an
+unconditional store or AMO to that reservation set, then at least one
+hart will eventually exit its constrained LR/SC loop. By contrast, if
+other harts or devices continue to write to that reservation set, it is
+not guaranteed that any hart will exit its LR/SC loop.
+
+Loads and load-reserved instructions do not by themselves impede the
+progress of other harts' LR/SC sequences. We note this constraint
+implies, among other things, that loads and load-reserved instructions
+executed by other harts (possibly within the same core) cannot impede
+LR/SC progress indefinitely. For example, cache evictions caused by
+another hart sharing the cache cannot impede LR/SC progress
+indefinitely. Typically, this implies reservations are tracked
+independently of evictions from any shared cache. Similarly, cache
+misses caused by speculative execution within a hart cannot impede LR/SC
+progress indefinitely.
+
+These definitions admit the possibility that SC instructions may
+spuriously fail for implementation reasons, provided progress is
+eventually made.
+
+One advantage of CAS is that it guarantees that some hart eventually
+makes progress, whereas an LR/SC atomic sequence could livelock
+indefinitely on some systems. To avoid this concern, we added an
+architectural guarantee of livelock freedom for certain LR/SC sequences.
+
+Earlier versions of this specification imposed a stronger
+starvation-freedom guarantee. However, the weaker livelock-freedom
+guarantee is sufficient to implement the C11 and C++11 languages, and is
+substantially easier to provide in some microarchitectural styles.
+===='''
+zh = '''
+对单个内存字或双字执行的复杂原子内存操作，通过加载保留（LR）和条件存储（SC）指令完成。`LR.W` 从 __rs1__ 中的地址加载一个字，将符号扩展后的值放入 __rd__，并登记一个__保留集__——一组字节，其范围涵盖所寻址字中的字节。`SC.W` 有条件地将 __rs2__ 中的字写入 __rs1__ 中的地址：仅当保留仍然有效且保留集包含正在写入的字节时，`SC.W` 才会成功。如果 `SC.W` 成功，该指令会将 __rs2__ 中的字写入内存，并向 __rd__ 写入零。如果 `SC.W` 失败，该指令不会写入内存，而会向 __rd__ 写入非零值。就内存保护而言，失败的 `SC.W` 可按存储指令处理。无论成功还是失败，执行 `SC.W` 指令都会使该硬件线程持有的任何保留失效。`LR.D` 和 `SC.D` 对双字执行类似操作，且仅可用于 RV64。对于 RV64，`LR.W` 和 `SC.W` 会对放入 __rd__ 的值进行符号扩展。
+
+[NOTE]
+====
+比较并交换（CAS）和 LR/SC 均可用于构建无锁数据结构。经过广泛讨论，我们选择 LR/SC 的原因如下：1) CAS 存在 ABA 问题，而 LR/SC 监视的是对该地址的所有写入，而非仅检查数据值是否发生变化，因此可避免此问题；2) CAS 还需要一种新的整数指令格式来支持 3 个源操作数（地址、比较值、交换值），并需要一种不同的内存系统消息格式，这会使微体系结构复杂化；3) 此外，为避免 ABA 问题，其他系统提供了双宽 CAS（DW-CAS），允许在测试并递增计数器的同时处理一个数据字。这需要一条指令读取 5 个寄存器并写入 2 个寄存器，还需要一种新的、更大的内存系统消息类型，从而进一步增加实现的复杂性；4) LR/SC 能更高效地实现许多原语，因为它只需一次加载，而 CAS 需要两次加载（一次在 CAS 指令之前加载，以获取用于推测计算的值；另一次作为 CAS 指令的一部分，用于在更新前检查该值是否未变）。
+
+与 CAS 相比，LR/SC 的主要缺点是活锁；在某些情况下，我们通过下文所述的架构保证最终取得进展来避免活锁。另一个顾虑是，当前 x86 架构采用 DW-CAS，其影响是否会使同步库及其他假定 DW-CAS 为基本机器原语的软件难以移植。一个可能的缓解因素是，x86 最近新增了事务内存指令，这可能会使业界不再使用 DW-CAS。
+
+更一般地说，多字原子原语是人们所期望的，但其应采取何种形式仍存在相当大的争议，而且保证取得进展会增加系统的复杂性。
+====
+
+[NOTE]
+====
+对上述注释的说明——RISC-V 现在已有 CAS（Zacas）！！
+====
+
+值为 1 的失败代码表示未指定的失败。其他失败代码目前保留。可移植软件宜仅假定失败代码为非零值。
+
+[NOTE]
+====
+我们将失败代码 1 保留为“未指定”之意，以便简单实现可利用 `SLT`/`SLTU` 指令所需的现有多路选择器返回此值。未来的 ISA 版本或扩展可能会定义更具体的失败代码。
+====
+
+对于 LR 和 SC，`Zalrsc` 扩展要求 __rs1__ 中保存的地址按操作数大小自然对齐（即双字按 8 字节对齐，字按 4 字节对齐）。如果地址未自然对齐，将产生地址非对齐异常或访问错误异常。若不应模拟非对齐访问，则对于除未对齐之外本可完成的内存访问，可产生访问错误异常。
+[NOTE]
+====
+在大多数系统中，模拟非对齐的 LR/SC 序列并不现实。
+
+非对齐的 LR/SC 序列还可能同时访问多个保留集，而目前的定义并未涵盖这种情况。
+====
+
+实现可在每次执行 LR 时登记任意大小的保留集，只要保留集包含所寻址数据字或双字的全部字节。SC 只能与程序顺序中最近一次的 LR 配对。仅当在 LR 与 SC 之间观察不到其他硬件线程对保留集的存储已发生，并且程序顺序中该 LR 与该 SC 之间不存在其他 SC 时，SC 才可成功。仅当在 LR 与 SC 之间观察不到硬件线程以外的设备对 LR 指令所访问字节的写入已发生时，SC 才可成功。注意，此 LR 可能具有不同的有效地址和数据大小，但它已将 SC 的地址纳入保留集。
+
+[NOTE]
+====
+依据此模型，在具有内存地址转换功能的系统中，如果先前的 LR 通过具有不同虚拟地址的别名保留了同一位置，则 SC 可成功；但如果虚拟地址不同，SC 也可失败。
+
+为兼容传统设备和总线，对于来自 RISC-V 硬件线程以外设备的写操作，仅当其与 LR 所访问的字节重叠时，才要求这些写操作使保留失效。当这些写操作访问保留集中的其他字节时，不要求其使保留失效。
+====
+
+如果地址不在程序顺序中最近一次 LR 的保留集内，SC 应失败。如果在 LR 与 SC 之间可观察到其他硬件线程对保留集的存储发生，SC 应失败。如果在 LR 与 SC 之间可观察到其他设备对 LR 所访问字节的写入发生，SC 应失败。（如果此类设备写入保留集，但未写入 LR 所访问的字节，则 SC 可能失败，也可能不失败。）如果程序顺序中该 LR 与该 SC 之间存在另一条 SC（可指向任何地址），SC 应失败。成功 LR/SC 序列原子性要求的精确表述，由 <<rvwmo>> 中的原子性公理定义。
+
+[NOTE]
+====
+平台应当提供确定保留集大小和形状的手段。
+
+平台规范可限制保留集的大小和形状。
+
+应当使用对内存临时字的条件存储指令，强制使任何现有加载保留失效：
+
+* 在抢占式上下文切换期间；以及
+* 必要时，在更改虚拟地址到物理地址的映射时，例如迁移可能包含有效保留的页。
+
+硬件线程执行 LR 或 SC 时其保留会失效，这意味着硬件线程一次只能持有一个保留；在程序顺序中，SC 只能与最近一次 LR 配对，LR 只能与其后紧随的下一个 SC 配对。这是对 <<rvwmo>> 中原子性公理的限制，可确保软件在预期按此方式运行的常见实现上正确运行。
+====
+
+其他 RISC-V 硬件线程绝不可能在建立该保留的 LR 指令之前观察到 SC 指令。
+
+[NOTE]
+====
+通过置位 LR 指令的 __aq__ 位，可赋予 LR/SC 序列获取语义。通过置位 SC 指令的 __rl__ 位，可赋予 LR/SC 序列释放语义。假设其他原子操作均有合适的映射，置位 LR 指令的 __aq__ 位和 SC 指令的 __rl__ 位，将使 LR/SC 序列在 C\++ `memory_order_seq_cst` 的意义上具有顺序一致性。这种序列并不充当对序列前后的普通加载和存储指令进行排序的屏障。对于其他 C++ 原子操作的具体指令映射，或更强的“顺序一致性”概念，可能需要在 LR 或 SC 指令之一或二者上同时置位这两个位。
+
+若 LR 和 SC 上这两位均未置位，则可观察到该 LR/SC 序列发生在同一 RISC-V 硬件线程周围内存操作之前或之后。当 LR/SC 序列用于实现并行归约操作时，这种做法可能适用。
+====
+
+除非同时置位 __aq__ 位，否则软件不宜置位 LR 指令的 __rl__ 位；同样，除非同时置位 __rl__ 位，否则软件不宜置位 SC 指令的 __aq__ 位。不能保证 LR.__rl__ 和 SC.__aq__ 指令提供比两位均清零的指令更强的排序，而且可能导致性能较低。
+
+<<<
+
+[[cas]]
+[source,asm]
+.使用 LR/SC 实现比较并交换函数的示例代码
+        # a0 保存内存位置的地址
+        # a1 保存预期值
+        # a2 保存所需值
+        # a0 保存返回值，成功为 0，否则为 !0
+    cas:
+        lr.w t0, (a0)        # 加载原值。
+        bne t0, a1, fail     # 不匹配，因此失败。
+        sc.w t0, a2, (a0)    # 尝试更新。
+        bnez t0, cas         # 若条件存储失败则重试。
+        li a0, 0             # 将返回值设为成功。
+        jr ra                # 返回。
+    fail:
+        li a0, 1             # 将返回值设为失败。
+        jr ra                # 返回。
+
+LR/SC 可用于构建无锁数据结构。<<cas>> 给出了使用 LR/SC 实现比较并交换函数的示例。若将比较并交换功能内联，则只需 4 条指令。
+
+[[sec:lrscseq]]
+=== 条件存储指令的最终成功
+
+`Zalrsc` 扩展定义了__受约束的 LR/SC 循环__，其具有以下属性：
+
+* 循环仅由 LR/SC 序列及在该序列失败时重试的代码组成，且应至多包含 16 条在内存中顺序放置的指令。
+* LR/SC 序列以 LR 指令开始，以 SC 指令结束。LR 与 SC 指令之间实际执行的动态代码只能包含基础 __I__ 指令集中的指令，但不包括加载、存储、向后跳转、向后且分支成立的分支、JALR、FENCE 和 SYSTEM 指令。若支持 __C__ 扩展，也允许使用上述 __I__ 指令的压缩形式。
+* 用于重试失败 LR/SC 序列的代码可包含向后跳转、向后分支或二者，以重复执行该 LR/SC 序列；除此之外，其约束与 LR 和 SC 之间代码的约束相同。
+* LR 和 SC 的地址应位于具有 __LR/SC 最终性__属性的内存区域内。执行环境负责说明哪些区域具有此属性。
+* SC 与同一硬件线程最近执行的 LR 应具有相同的有效地址和数据大小。
+
+不在受约束 LR/SC 循环内的 LR/SC 序列称为__不受约束的序列__。在某些实现上，不受约束的 LR/SC 序列可能在某些尝试中成功，但在其他实现上可能永远不会成功。
+
+[NOTE]
+====
+我们将基础 ISA 中 LR/SC 循环的长度限制为至多占 64 个连续指令字节，以避免对指令缓存和 TLB 的大小及相联度施加不必要的限制。同样，我们禁止循环内出现其他加载和存储，以避免对在私有缓存中跟踪保留的简单实现的数据缓存相联度造成限制。对分支和跳转的限制限定了可在该序列中耗费的时长。之所以禁止浮点运算和整数乘除运算，是为了简化操作系统在缺少相应硬件支持的实现上对这些指令的模拟。
+
+不禁止软件使用不受约束的 LR/SC 序列，但可移植软件需要检测序列反复失败的情况，随后回退到不依赖不受约束 LR/SC 序列的替代代码序列。实现可无条件使任何不受约束的 LR/SC 序列失败。
+====
+
+若硬件线程 __H__ 进入受约束的 LR/SC 循环，执行环境应保证最终发生以下事件之一：
+
+* __H__ 或其他硬件线程向 __H__ 的受约束 LR/SC 循环中 LR 指令的保留集成功执行 SC。
+* 其他硬件线程向 __H__ 的受约束 LR/SC 循环中 LR 指令的保留集执行无条件存储或 AMO 指令，或者系统中的其他设备写入该保留集。
+* __H__ 执行退出该受约束 LR/SC 循环的分支或跳转。
+* __H__ 陷入。
+
+[NOTE]
+====
+注意，这些定义允许实现偶尔因任何原因使 SC 指令失败，只要不违反上述保证。
+
+作为最终性保证的推论，若执行环境中的一些硬件线程正在执行受约束的 LR/SC 循环，且执行环境中的其他硬件线程或设备均未向该保留集执行无条件存储或 AMO，则至少有 1 个硬件线程最终会退出其受约束的 LR/SC 循环。反之，如果其他硬件线程或设备继续写入该保留集，则不能保证会有硬件线程退出其 LR/SC 循环。
+
+加载和加载保留指令本身不会妨碍其他硬件线程 LR/SC 序列的进展。需要注意，这一约束还意味着，其他硬件线程（可能位于同一个核内）执行的加载和加载保留指令不能无限期地阻碍 LR/SC 取得进展。例如，由共享缓存的另一硬件线程造成的缓存逐出，不能无限期地阻碍 LR/SC 取得进展。通常，这意味着保留的跟踪独立于任何共享缓存的逐出。同样，硬件线程内推测执行引起的缓存缺失也不能无限期地阻碍 LR/SC 取得进展。
+
+这些定义允许 SC 指令因实现方面的原因而虚假失败，只要最终能取得进展。
+
+CAS 的一个优点是能保证某个硬件线程最终取得进展，而 LR/SC 原子序列在某些系统上可能无限期地处于活锁状态。为消除这一顾虑，我们为某些 LR/SC 序列增加了无活锁的架构保证。
+
+本规范的早期版本规定了更强的无饥饿保证。然而，较弱的无活锁保证足以实现 C11 和 C++11 语言，而且在某些微体系结构风格下，提供该保证要容易得多。
+===='''

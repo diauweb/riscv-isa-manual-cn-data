@@ -1,0 +1,14 @@
+unit_id = "12ec77c3c9c36909f600fdd2f6533630"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+C.LUI loads the non-zero 6-bit immediate field into bits 17-12 of the destination register, clears the bottom 12 bits, and sign-extends bit 17 into all higher bits of the destination.
+C.LUI expands into `lui xd, imm`.
+C.LUI is only valid when xd&ne;x0 and xd&ne;x2, and when the immediate is not equal to zero.
+The code points with imm=0 are reserved; the remaining code points with xd=x0 are HINTs; and the remaining code points with xd=x2 correspond to the C.ADDI16SP instruction'''
+zh = '''
+C.LUI 将非零的 6 位立即数字段加载到目标寄存器的位 17-12，将低 12 位清零，并将第 17 位符号扩展到目标寄存器的所有更高位。
+C.LUI 扩展为 `lui xd, imm`。
+C.LUI 仅当 xd&ne;x0、xd&ne;x2 且立即数不为零时有效。
+imm=0 的编码点为保留编码；其余 xd=x0 的编码点为 HINT；其余 xd=x2 的编码点对应于 C.ADDI16SP 指令。'''

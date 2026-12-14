@@ -1,0 +1,8 @@
+unit_id = "bd8c4cf3d4420c53ca313698e833965e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+This register is optional. Including it allows more efficient burst accesses. A debugger can detect whether it is supported by setting bits and reading them back. If this register is implemented then bits corresponding to implemented progbuf and data registers must be writable. Other bits must be hard-wired to 0. If this register is written while an abstract command is executing then the write is ignored and {abstractcs-cmderr} becomes 1 (busy) once the command completes (busy becomes 0).'''
+zh = '''
+该寄存器可选。实现该寄存器可提高突发访问的效率。调试器可以通过将位置位再读回，检测是否支持该寄存器。若实现此寄存器，则与已实现的 progbuf 和 data 寄存器对应的位应可写。其他位应硬连线为 0。若在抽象命令执行期间写入此寄存器，则忽略该写入；该命令完成后（busy 变为 0），{abstractcs-cmderr} 变为 1（忙）。'''

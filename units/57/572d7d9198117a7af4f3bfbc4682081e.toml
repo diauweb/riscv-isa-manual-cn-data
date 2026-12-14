@@ -1,0 +1,51 @@
+unit_id = "572d7d9198117a7af4f3bfbc4682081e"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Performs a batched
+dot-product operation on FP32 vectors, accumulating into FP32. The
+instruction is reserved unless `SEW=32` and `LMUL=1`. The `vs1`, `vs2`, and
+`vd` operands all have `EEW=SEW`.
+
+The batched dot-product family treats `vs1` as an EMUL=1 vector register
+group and `vs2` as an EMUL=8 vector register group, computing eight
+independent dot products and accumulating the results into `vd`. `vl` sets
+the length of each dot product. Tail elements are substituted with the bit
+pattern of all zeros, then the computation is performed as though
+`vl=VLMAX`.
+
+For long-vector implementations with `VLEN > 8*EEW`, `ci` is a 3-bit
+scaled-by-8 immediate indicating which eight elements of `vd` are read and
+written. The `ci` field is encoded in `vs2[2:0]`; those bits are not needed
+for the register address because `vs2` addresses an EMUL=8 register group.
+The instruction is reserved if `ci >= VLEN/(8*EEW)`. Destination elements
+at or beyond `ci+8` are tail elements, elements below `ci` are prestart
+elements, and the remaining elements are body elements. The destination
+vector register group cannot overlap either source vector register group.
+Masked-off body elements follow the current mask agnostic or undisturbed
+policy, and the instruction is reserved when `vstart` is nonzero; exceptions
+are always reported with `vstart=0`.
+
+The FP32 products are first computed to full precision, setting the invalid
+operation exception flag as appropriate. The products are then optionally
+rounded to FP32 according to the dynamic rounding mode, setting the inexact,
+overflow, and underflow exception flags as appropriate. The sum of these
+products and the accumulator is then computed as though by `vfredusum.vs`
+with `SEW=32`, including the setting of exception flags.
+
+This formulation allows significant implementation flexibility while being
+sufficiently precise to implement SGEMM. The algorithm used by
+`vfredusum.vs` offers several implementation choices; implementations are
+not required to use the same algorithm configuration for `vfbdota.vv` as for
+`vfredusum.vs`.'''
+zh = '''
+对 FP32 向量执行批量点积运算，并累加到 FP32 中。除非 `SEW=32` 且 `LMUL=1`，否则该指令为保留指令。`vs1`、`vs2` 和 `vd` 操作数均满足 `EEW=SEW`。
+
+批量点积系列将 `vs1` 视为 EMUL=1 的向量寄存器组，将 `vs2` 视为 EMUL=8 的向量寄存器组，计算 8 个独立的点积，并将结果累加到 `vd` 中。`vl` 设定每个点积的长度。将尾部元素替换为全零位模式，然后按照 `vl=VLMAX` 的情形执行计算。
+
+对于满足 `VLEN > 8*EEW` 的长向量实现，`ci` 是按 8 缩放的 3 位立即数，用于指示读取和写入 `vd` 中的哪 8 个元素。`ci` 字段编码在 `vs2[2:0]` 中；由于 `vs2` 寻址的是 EMUL=8 寄存器组，因此寄存器地址不需要这些位。若 `ci >= VLEN/(8*EEW)`，该指令为保留指令。目的元素中，索引大于或等于 `ci+8` 的元素为尾部元素，索引小于 `ci` 的元素为起始前元素，其余元素为主体元素。目的向量寄存器组不能与任一源向量寄存器组重叠。被掩码屏蔽的主体元素遵循当前的掩码不可知或掩码不受干扰策略；`vstart` 非零时，该指令为保留指令；报告异常时始终设置 `vstart=0`。
+
+首先以全精度计算 FP32 乘积，并按需置位无效操作异常标志。随后，可选择按动态舍入模式将乘积舍入为 FP32，并按需置位不精确、上溢和下溢异常标志。然后，按照在 `SEW=32` 时使用 `vfredusum.vs` 的方式计算这些乘积与累加器的总和，包括异常标志的置位。
+
+这种定义方式为实现提供了很大的灵活性，同时具有足以实现 SGEMM 的精度。`vfredusum.vs` 所用的算法提供了多种实现选择；实现不必对 `vfbdota.vv` 和 `vfredusum.vs` 采用相同的算法配置。'''

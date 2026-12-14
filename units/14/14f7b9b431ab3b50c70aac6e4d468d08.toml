@@ -1,0 +1,47 @@
+unit_id = "14f7b9b431ab3b50c70aac6e4d468d08"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When all of `scounteren.HPM13`, `mcounteren.HPM13`, and `hcounteren.HPM13` are set,
+the `hpmcounter13` CSR (an alias of `mhpmcounter13`) is accessible to VU-mode.
+
+When `mcounteren.HPM13` and `hcounteren.HPM13` are set,
+the `hpmcounter13` CSR (an alias of `mhpmcounter13`) is accessible to VS-mode.
+
+When `hcounteren.HPM13` is clear and `mcounteren.HPM13` is set, then any access to `hpmcounter13` in
+VU-mode or VS-mode causes a VirtualInstruction exception.
+
+Summary:
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.HPM13`# .2+h! [.rotate]#`mcounteren.HPM13`# .2+h! [.rotate]#`scounteren.HPM13`# 2+^.>! `hpmcounter13` access behavior
+.>h! VS-mode .>h! VU-mode
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! allowed              ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! allowed              ! allowed
+!==='''
+zh = '''
+当 `scounteren.HPM13`、`mcounteren.HPM13` 和 `hcounteren.HPM13` 均置位时，VU 模式可访问 `hpmcounter13` CSR（`mhpmcounter13` 的别名）。
+
+当 `mcounteren.HPM13` 和 `hcounteren.HPM13` 均置位时，VS 模式可访问 `hpmcounter13` CSR（`mhpmcounter13` 的别名）。
+
+当 `hcounteren.HPM13` 清零且 `mcounteren.HPM13` 置位时，在 VU 模式或 VS 模式下对 `hpmcounter13` 的任何访问都会引发 VirtualInstruction 异常。
+
+汇总：
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.HPM13`# .2+h! [.rotate]#`mcounteren.HPM13`# .2+h! [.rotate]#`scounteren.HPM13`# 2+^.>! `hpmcounter13` 访问行为
+.>h! VS 模式 .>h! VU 模式
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! 允许 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 允许 ! 允许
+!==='''

@@ -1,0 +1,20 @@
+unit_id = "76bc17d31cfae24420d9d154c192c454"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `fcvtmod.w.d` instruction always rounds towards zero. Bits 31:0 are taken from the rounded, unbounded
+two's complement result, then sign-extended to XLEN bits and written to integer register `xd`. ±∞ and
+NaN are converted to zero.
+
+Floating-point exception flags are raised the same as they would be for `fcvt.w.d` with the same input
+operand.
+
+This instruction is only provided if the D extension is implemented. It is encoded like `fcvt.w.d`, but
+with the `xs2` field set to 8 and the `rm` field set to 1 (RTZ). Other `rm` values are reserved.'''
+zh = '''
+`fcvtmod.w.d` 指令始终向零舍入。从舍入后的无界补码结果中取出 31:0 位，将其符号扩展至 XLEN 位，然后写入整数寄存器 `xd`。±∞ 和 NaN 均转换为 0。
+
+对于相同的输入操作数，该指令置位浮点异常标志的方式与 `fcvt.w.d` 相同。
+
+仅当实现 `D` 扩展时才提供该指令。其编码方式与 `fcvt.w.d` 相同，但 `xs2` 字段设为 8，`rm` 字段设为 1（RTZ）。其他 `rm` 值保留。'''

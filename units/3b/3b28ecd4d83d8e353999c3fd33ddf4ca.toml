@@ -1,0 +1,24 @@
+unit_id = "3b28ecd4d83d8e353999c3fd33ddf4ca"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When a trap is taken into HS-mode, htval is written with additional exception-specific information, alongside stval, to assist software in handling the trap.
+
+When a guest-page-fault trap is taken into HS-mode, htval is written with either zero or the guest physical address that faulted, shifted right by 2 bits. For other traps, htval is set to zero, but a future standard or extension may redefine htval's setting for other traps.
+
+A guest-page fault may arise due to an implicit memory access during first-stage (VS-stage) address translation, in which case a guest physical address written to htval is that of the implicit memory access that faulted-for example, the address of a VS-level page table entry that could not be read. (The guest physical address corresponding to the original virtual address is unknown when VS-stage translation fails to complete.) Additional information is provided in CSR htinst to disambiguate such situations.
+
+Otherwise, for misaligned loads and stores that cause guest-page faults, a nonzero guest physical address in htval corresponds to the faulting portion of the access as indicated by the virtual address in stval. For instruction guest-page faults on systems with variable-length instructions, a nonzero htval corresponds to the faulting portion of the instruction as indicated by the virtual address in stval.
+
+htval is a WARL register that must be able to hold zero and may be capable of holding only an arbitrary subset of other 2-bit-shifted guest physical addresses, if any.'''
+zh = '''
+当陷阱陷入 HS 模式时，除 stval 外，还会向 htval 写入特定于异常的附加信息，以协助软件处理该陷阱。
+
+当客户机页错误陷阱陷入 HS 模式时，htval 写入的值为 0 或右移 2 位后的出错客户机物理地址。对于其他陷阱，htval 置为 0，但未来的标准或扩展可重新定义其他陷阱时 htval 的设置方式。
+
+客户机页错误可能由第一阶段（VS 阶段）地址转换期间的隐式访存引起。此时，写入 htval 的客户机物理地址是出错的隐式访存地址，例如无法读取的 VS 级页表项的地址。（VS 阶段转换未能完成时，原始虚拟地址对应的客户机物理地址未知。）CSR htinst 提供附加信息，以消除此类情况的歧义。
+
+在其他情况下，对于引起客户机页错误的非对齐加载和存储，htval 中非零的客户机物理地址对应于此次访问中出错的部分，该部分由 stval 中的虚拟地址指示。对于具有可变长指令的系统，发生指令客户机页错误时，非零的 htval 对应于指令中出错的部分，该部分由 stval 中的虚拟地址指示。
+
+htval 是 WARL 寄存器，应能保存 0；对于其他右移 2 位后的客户机物理地址（若有），可能只能保存其中的任意子集。'''

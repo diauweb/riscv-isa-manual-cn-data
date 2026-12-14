@@ -1,0 +1,41 @@
+unit_id = "bb515fc7e84c5f9239342c20e913aed8"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `Zvzip` extension provides vector instructions for reordering structured
+data in vector registers: interleaving and deinterleaving element sequences,
+and pairwise transposition of elements from two vector register groups.
+These operations support packing and unpacking structured data and
+transposing small matrices.
+
+NOTE: This extension is a draft. Its encodings are provisional, pending
+codepoint allocation.
+
+All operands of all `Zvzip` instructions have EEW=SEW. `vtype` and `vl`
+describe the destination: `vl` gives the number of destination elements, and
+the destination is a vector register group with EMUL=LMUL. The source
+operands of `vzip.vv` have EMUL=LMUL/2, the source operand of `vunzipe.v`
+and `vunzipo.v` has EMUL=2*LMUL, and the source operands of `vpaire.vv` and
+`vpairo.vv` have EMUL=LMUL. The vector register alignment rules apply to
+each operand according to its EMUL.
+
+Masking, prestart, body, and tail element handling follow the base
+specification, applied to the destination element indices. As in the base
+specification, a masked instruction whose destination overlaps `v0` is
+reserved. Unlike the base specification, unsupported SEW/LMUL settings and
+vector register group overlap violations raise an illegal-instruction
+exception.
+
+If the `Zvkt` extension is implemented, all `Zvzip` instructions are
+executed with data-independent execution latency.'''
+zh = '''
+`Zvzip` 扩展提供用于重排向量寄存器中结构化数据的向量指令：交织和解交织元素序列，以及对两个向量寄存器组中的元素进行成对转置。这些操作支持结构化数据的打包和解包，以及小矩阵的转置。
+
+NOTE: 本扩展为草案。其编码为临时编码，尚待分配码点。
+
+所有 `Zvzip` 指令的所有操作数均满足 EEW=SEW。`vtype` 和 `vl` 描述目的操作数：`vl` 给出目的元素的数量，目的操作数是 EMUL=LMUL 的向量寄存器组。`vzip.vv` 的源操作数满足 EMUL=LMUL/2；`vunzipe.v` 和 `vunzipo.v` 的源操作数满足 EMUL=2*LMUL；`vpaire.vv` 和 `vpairo.vv` 的源操作数满足 EMUL=LMUL。向量寄存器对齐规则按各操作数的 EMUL 分别适用于相应操作数。
+
+掩码处理以及起始前、主体和尾部元素的处理遵循基础规范，并应用于目的元素索引。与基础规范相同，使用掩码且目的操作数与 `v0` 重叠的指令为保留指令。与基础规范不同，不支持的 SEW/LMUL 设置和向量寄存器组的违规重叠会引发非法指令异常。
+
+若实现了 `Zvkt` 扩展，则所有 `Zvzip` 指令的执行延迟均与数据无关。'''

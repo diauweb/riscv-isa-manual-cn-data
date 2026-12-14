@@ -1,0 +1,36 @@
+unit_id = "4ff9458b136a7148c24a2faa44833b0a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+*Supervisor External Interrupt Pending*
+
+Reports the current pending state of an (H)S-mode external interrupt.
+
+This field has two parts: a software-writable shadow value and a wire from the interrupt controller.
+The value presented to software in the bit on a CSR read is the logical OR of the software-writable value and the interrupt controller value.
+When software writes this bit, only the shadow value is updated (the interrupt controller is not notified of the write).
+
+{%- if extensions.Smaia -%}
+The software-writable shadow value is aliased in `mvip.SEIP` (`Smaia` extension).
+{%- endif -%}
+
+_Alias_:
+
+* `sip.SEIP` when `mideleg.SEI` is set (though `sip.SEIP` is read-only)'''
+zh = '''
+**监管外部中断挂起**
+
+报告 (H)S 模式外部中断的当前挂起状态。
+
+此字段由两部分组成：软件可写的影子值和来自中断控制器的信号线。
+CSR 读取时，该位呈现给软件的值是软件可写值与中断控制器值的逻辑或。
+软件写入该位时，仅更新影子值（不会将该写入通知中断控制器）。
+
+{%- if extensions.Smaia -%}
+软件可写的影子值在 `mvip.SEIP` 中有别名（`Smaia` 扩展）。
+{%- endif -%}
+
+__别名__：
+
+* `mideleg.SEI` 置位时的 `sip.SEIP`（但 `sip.SEIP` 为只读）'''

@@ -1,0 +1,47 @@
+unit_id = "2f2736a74878b5b9b1863db24b44e640"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When `mstateen0.CTR`=1, the SCTRCLR instruction performs the following operations:
+
+* Zeroes all CTR Entry Registers, for all DEPTH values
+* Reset to Zero the optional CTR cycle counter where implemented
+** `ctrdata.CC` and `ctrdata.CCV` bit fields.
+
+Any read of `ctrsource`, `ctrtarget`, or `ctrdata` that follows SCTRCLR, such that it precedes the next
+qualified control transfer, will return the value 0.
+
+Further, the first recorded transfer following SCTRCLR will have `ctrdata.CCV`=0.
+
+SCTRCLR execution causes an `IllegalInstruction` exception if:
+
+* `Smctr` is not implemented
+* The instruction is executed in S/VS/VU-mode and `Ssctr` is not implemented, or `mstateen0.CTR`=0
+* The instruction is executed in U-mode
+
+SCTRCLR execution  causes a `VirtualInstruciton` exception if `mstateen0.CTR`=1 and:
+
+* The instruction is executed in VS-mode and `hstateen0.CTR`=0
+* The instruction is executed in VU-mode'''
+zh = '''
+当 `mstateen0.CTR`=1 时，SCTRCLR 指令执行以下操作：
+
+* 针对所有 DEPTH 值，将所有 CTR 表项寄存器清零；
+* 若实现了可选的 CTR 周期计数器，则将其复位为 0；
+** `ctrdata.CC` 和 `ctrdata.CCV` 位域。
+
+执行 SCTRCLR 之后，若在下一次符合条件的控制转移之前读取 `ctrsource`、`ctrtarget` 或 `ctrdata`，则返回值为 0。
+
+此外，SCTRCLR 之后第一条记录的转移将具有 `ctrdata.CCV`=0。
+
+满足下列任一条件时，执行 SCTRCLR 会触发 `IllegalInstruction` 异常：
+
+* 未实现 `Smctr`
+* 指令在 S/VS/VU 模式下执行，且未实现 `Ssctr` 或 `mstateen0.CTR`=0
+* 指令在 U 模式下执行
+
+若 `mstateen0.CTR`=1 且满足下列任一条件，执行 SCTRCLR 会触发 `VirtualInstruciton` 异常：
+
+* 指令在 VS 模式下执行，且 `hstateen0.CTR`=0
+* 指令在 VU 模式下执行'''

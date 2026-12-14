@@ -1,0 +1,60 @@
+unit_id = "7dab1de6cbc6a9bc7cb691c74c48dbae"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Written by hardware when a trap is taken into M-mode.
+
+Holds the interrupt or exception code for the last taken trap.
+
+`mcause.CODE` is writable.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+If `mcause` is written with an undefined cause (combination of `mcause.INT` and `mcause.CODE`), an `Illegal Instruction` exception occurs.
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+If `mcause` is written with an undefined cause (combination of `mcause.INT` and `mcause.CODE`), neither `mcause.INT` nor `mcause.CODE` are modified.
+
+Valid interrupt codes are:
+[separator="!"]
+!===
+{%- for row in interrupt_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!===
+
+Valid exception codes are:
+[separator="!"]
+!===
+{%- for row in exception_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!==='''
+zh = '''
+发生陷入并进入 M 模式时，由硬件写入。
+
+保存最近一次陷入所对应的中断或异常代码。
+
+`mcause.CODE` 可写。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+如果使用未定义的原因（`mcause.INT` 和 `mcause.CODE` 的组合）写入 `mcause`，则发生 `Illegal Instruction` 异常。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+如果使用未定义的原因（`mcause.INT` 和 `mcause.CODE` 的组合）写入 `mcause`，则既不修改 `mcause.INT`，也不修改 `mcause.CODE`。
+
+有效中断代码为：
+[separator="!"]
+!===
+{%- for row in interrupt_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!===
+
+有效异常代码为：
+[separator="!"]
+!===
+{%- for row in exception_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!==='''

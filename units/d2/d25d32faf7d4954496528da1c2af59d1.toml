@@ -1,0 +1,37 @@
+unit_id = "d25d32faf7d4954496528da1c2af59d1"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Machine Mode Lockdown.
+
+MML is a WARL field that changes the interpretation of the `pmpcfg.L` bit.
+It is a sticky bit: once set, it cannot be cleared until a PMP reset.
+
+When MML is set:
+
+. `pmpcfg.L` no longer marks a rule as locked and enforced in all modes.
+  Instead, it marks a rule as M-mode-only when set and S/U-mode-only when clear.
+  The formerly reserved encoding `pmpcfg.RW=01`, and the encoding `pmpcfg.LRWX=1111`,
+  now encode a Shared-Region.
+. Adding a rule with executable privileges that is either M-mode-only or a locked
+  Shared-Region is not possible, and such `pmpcfg` writes are ignored, unless `mseccfg.RLB` is set.
+. M-mode can only execute code from regions with a matching M-mode-only rule or a
+  locked Shared-Region rule with executable privileges.
+
+When MML is clear, the combination `pmpcfg.RW=01` remains reserved.'''
+zh = '''
+机器模式锁定。
+
+MML 为 WARL 字段，用于改变对 `pmpcfg.L` 位的解释。
+该位为粘滞位：一旦置位，在 PMP 复位前不能清零。
+
+MML 置位时：
+
+. `pmpcfg.L` 不再将规则标记为已锁定并在所有模式下强制执行。
+  相反，该位置位时将规则标记为仅限 M 模式，清零时则标记为仅限 S/U 模式。
+  原先保留的编码 `pmpcfg.RW=01` 和编码 `pmpcfg.LRWX=1111` 现在均用于编码共享区域。
+. 除非 `mseccfg.RLB` 置位，否则无法添加具有可执行权限且仅限 M 模式的规则，或具有可执行权限的已锁定共享区域规则；此类 `pmpcfg` 写入会被忽略。
+. M 模式只能从具有以下任一规则的区域执行代码：匹配的仅限 M 模式规则，或具有可执行权限的已锁定共享区域规则。
+
+MML 清零时，组合 `pmpcfg.RW=01` 仍为保留编码。'''

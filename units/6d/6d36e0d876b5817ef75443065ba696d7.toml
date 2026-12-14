@@ -1,0 +1,49 @@
+unit_id = "6d36e0d876b5817ef75443065ba696d7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When all of `scounteren.IR`, `mcounteren.IR`, and `hcounteren.IR` are set,
+the `instret` CSR (an alias of `minstret`) is accessible to VU-mode.
+
+When `mcounteren.IR` and `hcounteren.IR` are set,
+the `instret` CSR (an alias of `minstret`) is accessible to VS-mode.
+
+When `hcounteren.IR` is clear and `mcounteren.IR` is set, then any access to `instret` in
+VU-mode or VS-mode causes a VirtualInstruction exception.
+
+Summary:
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.IR`# .2+h! [.rotate]#`mcounteren.IR`# .2+h! [.rotate]#`scounteren.IR`# 2+^.>! `instret` access behavior
+.>h! VS-mode .>h! VU-mode
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! allowed              ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! allowed              ! allowed
+!==='''
+zh = '''
+当 `scounteren.IR`、`mcounteren.IR` 和 `hcounteren.IR` 均置位时，
+VU 模式可访问 `instret` CSR（`minstret` 的别名）。
+
+当 `mcounteren.IR` 和 `hcounteren.IR` 均置位时，
+VS 模式可访问 `instret` CSR（`minstret` 的别名）。
+
+当 `hcounteren.IR` 清零且 `mcounteren.IR` 置位时，在 VU 模式或 VS 模式下对 `instret` 的任何访问都会引发 VirtualInstruction 异常。
+
+汇总：
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.IR`# .2+h! [.rotate]#`mcounteren.IR`# .2+h! [.rotate]#`scounteren.IR`# 2+^.>! `instret` 的访问行为
+.>h! VS 模式 .>h! VU 模式
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! 允许 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 允许 ! 允许
+!==='''

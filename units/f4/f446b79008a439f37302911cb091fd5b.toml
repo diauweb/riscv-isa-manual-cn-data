@@ -1,0 +1,38 @@
+unit_id = "f446b79008a439f37302911cb091fd5b"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Indicates which interrupts can be delegated via `mideleg`.
+
+Entry _i_ corresponds to `mideleg` bit _i_, which uses the same bit layout as `mip`.
+When an entry is true, the corresponding interrupt can be delegated: the `mideleg` bit is writable,
+except for bits that are always delegated, which are read-only one.
+When an entry is false, the corresponding `mideleg` bit is read-only zero.
+
+An unimplemented interrupt cannot be delegated, i.e., if `STI_INTR_IMPL` is false,
+`MIDELEG_DELEGATABLE[5]` must be false.
+
+When the H extension is implemented, VSSI, VSTI, and VSEI are always delegated to HS-mode,
+so `MIDELEG_DELEGATABLE[2]`, `[6]`, and `[10]` must be true.
+SGEI is also always delegated when any guest external interrupts are implemented
+(`NUM_EXTERNAL_GUEST_INTERRUPTS` is nonzero), so `MIDELEG_DELEGATABLE[12]` must then be true;
+otherwise it must be false.
+When H is not implemented, all four must be false.'''
+zh = '''
+指示哪些中断可通过 `mideleg` 委托。
+
+表项 _i_ 对应 `mideleg` 的第 _i_ 位，其位布局与 `mip` 相同。
+表项为 true 时，可委托相应中断：`mideleg` 位可写，
+但始终委托的位除外，这些位为只读 1。
+表项为 false 时，相应的 `mideleg` 位为只读 0。
+
+未实现的中断不能委托，即若 `STI_INTR_IMPL` 为 false，
+则 `MIDELEG_DELEGATABLE[5]` 应为 false。
+
+实现 H 扩展时，VSSI、VSTI 和 VSEI 始终委托到 HS 模式，
+因此 `MIDELEG_DELEGATABLE[2]`、`[6]` 和 `[10]` 应为 true。
+只要实现了任何客户机外部中断
+（`NUM_EXTERNAL_GUEST_INTERRUPTS` 非零），SGEI 同样始终委托到 HS 模式，因此此时 `MIDELEG_DELEGATABLE[12]` 应为 true；
+否则应为 false。
+未实现 H 扩展时，这 4 项均应为 false。'''

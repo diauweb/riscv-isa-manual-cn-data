@@ -1,0 +1,18 @@
+unit_id = "620d74d6acc9b0e9d105e78da15dbaf5"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Atomically:
+
+  * Load the halfword at address _xs1_
+  * Write the sign-extended value into _xd_
+  * Compare the loaded value with the least-significant halfword of register _xs2_
+  * If equal, write the least-significant halfword of register _xs2+1_ to the address in _xs1_'''
+zh = '''
+以原子方式执行以下操作：
+
+  * 从 __xs1__ 指定的地址加载半字；
+  * 将符号扩展后的值写入 __xd__；
+  * 将加载值与寄存器 __xs2__ 的最低有效半字进行比较；
+  * 若相等，则将寄存器 __xs2+1__ 的最低有效半字写入 __xs1__ 指定的地址。'''

@@ -1,0 +1,22 @@
+unit_id = "756d4422466838f37747834283f685dc"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+Controls the endianness of U-mode (0 = little, 1 = big).
+Instructions are always little endian, regardless of the data setting.
+
+[when,"U_MODE_ENDIANNESS == 'little'"]
+Since the CPU does not support big endian in U-mode, this is hardwired to 0.
+
+[when,"U_MODE_ENDIANNESS == 'big'"]
+Since the CPU does not support little endian in U-mode, this is hardwired to 1.'''
+zh = '''
+控制 U 模式的字节序（0 = 小端，1 = 大端）。
+无论数据字节序如何设置，指令始终采用小端序。
+
+[when,"U_MODE_ENDIANNESS == 'little'"]
+由于 CPU 在 U 模式下不支持大端序，该字段硬连线为 0。
+
+[when,"U_MODE_ENDIANNESS == 'big'"]
+由于 CPU 在 U 模式下不支持小端序，该字段硬连线为 1。'''

@@ -1,0 +1,49 @@
+unit_id = "f81f89d2b03fcb9628e6b44ea928748f"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+When all of `scounteren.TM`, `mcounteren.TM`, and `hcounteren.TM` are set,
+the `time` CSR (an alias of `mtime` memory-mapped CSR) is accessible to VU-mode.
+
+When `mcounteren.TM` and `hcounteren.TM` are set,
+the `time` CSR (an alias of `mtime`) is accessible to VS-mode.
+
+When `hcounteren.TM` is clear and `mcounteren.TM` is set, then any access to `time` in
+VU-mode or VS-mode causes a VirtualInstruction exception.
+
+Summary:
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.TM`# .2+h! [.rotate]#`mcounteren.TM`# .2+h! [.rotate]#`scounteren.TM`# 2+^.>! `time` access behavior
+.>h! VS-mode .>h! VU-mode
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! allowed              ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! allowed              ! allowed
+!==='''
+zh = '''
+当 `scounteren.TM`、`mcounteren.TM` 和 `hcounteren.TM` 均置位时，
+VU 模式可访问 `time` CSR（内存映射 CSR `mtime` 的别名）。
+
+当 `mcounteren.TM` 和 `hcounteren.TM` 均置位时，
+VS 模式可访问 `time` CSR（`mtime` 的别名）。
+
+当 `hcounteren.TM` 清零且 `mcounteren.TM` 置位时，在 VU 模式或 VS 模式下对 `time` 的任何访问都会引发 VirtualInstruction 异常。
+
+汇总：
+
+[separator="!",%autowidth]
+!===
+.2+h! [.rotate]#`hcounteren.TM`# .2+h! [.rotate]#`mcounteren.TM`# .2+h! [.rotate]#`scounteren.TM`# 2+^.>! `time` 的访问行为
+.>h! VS 模式 .>h! VU 模式
+
+! 0 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 0 ! 1 ! - ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! - ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 1 ! 0 ! 允许 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 允许 ! 允许
+!==='''

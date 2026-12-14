@@ -1,0 +1,24 @@
+unit_id = "003db30cee238f17194eb5c0e794eb7a"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The Sspmpen extension adds the spmpen CSR, which provides per-entry enable bits
+for SPMP regions.
+
+Each bit spmpen[i] controls whether SPMP entry i is active. An entry is active
+only when both spmpen[i] is set and spmpcfg[i].A != 0 (address matching mode
+is not OFF).
+
+When spmpcfg[i].L (lock bit) is set, spmpen[i] becomes read-only.
+
+The spmpen CSR is a WARL register. Bits beyond the number of implemented SPMP
+entries are read-only zero.'''
+zh = '''
+Sspmpen 扩展添加了 spmpen CSR，为 SPMP 区域的各个表项提供使能位。
+
+每个 spmpen[i] 位控制 SPMP 表项 i 是否有效。仅当 spmpen[i] 已置位且 spmpcfg[i].A != 0（地址匹配模式不为 OFF）时，表项才有效。
+
+当 spmpcfg[i].L（锁定位）置位时，spmpen[i] 变为只读。
+
+spmpen CSR 是 WARL 寄存器。超出已实现 SPMP 表项数量的位均为只读零。'''

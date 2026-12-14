@@ -1,0 +1,19 @@
+unit_id = "550c34dda9711f027547a0ca87b5ebe7"
+kind = "paragraph"
+translatable = true
+status = "machine"
+en = '''
+The `htimedelta` CSR is a 64-bit read/write register that contains the delta
+between the value of the `time` CSR and the value returned in VS-mode or VU-mode.
+That is, reading the `time` CSR in VS or VU mode returns the sum of the contents
+of `htimedelta` and the actual value of `time`.
+
+[NOTE]
+Because overflow is ignored when summing `htimedelta` and `time`, large values of
+`htimedelta` may be used to represent negative time offsets.'''
+zh = '''
+`htimedelta` CSR 是一个 64 位读写寄存器，保存 `time` CSR 的值与在 VS 模式或 VU 模式下返回的值之间的差值。
+即在 VS 模式或 VU 模式下读取 `time` CSR 时，返回 `htimedelta` 的内容与 `time` 实际值之和。
+
+[NOTE]
+由于 `htimedelta` 与 `time` 求和时忽略溢出，因此可使用较大的 `htimedelta` 值表示负的时间偏移。'''
