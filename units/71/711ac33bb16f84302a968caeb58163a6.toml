@@ -1,7 +1,7 @@
 unit_id = "711ac33bb16f84302a968caeb58163a6"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Whether or not a real hardware `time` CSR exists. Implementations can either provide a real
 CSR or emulate access at M-mode.
@@ -17,4 +17,14 @@ false::
   depending on TRAP_ON_UNIMPLEMENTED_CSR.
   Privileged software may emulate the `time` CSR, or may pass the exception to a lower level.'''
 zh = '''
-'''
+是否存在真实的硬件 `time` CSR。实现可以提供真实的 CSR，也可以在 M 模式下模拟访问。
+
+可能的取值：
+
+true::
+  `time`/`timeh` 存在，访问它不会触发 IllegalInstruction 陷阱
+
+false::
+  `time`/`timeh` 不存在。
+  访问该 CSR 将触发 IllegalInstruction 陷阱或进入不可预测状态，具体取决于 TRAP_ON_UNIMPLEMENTED_CSR。
+  特权软件可模拟 `time` CSR，也可将异常传递给较低特权级。'''

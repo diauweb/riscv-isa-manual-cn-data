@@ -1,7 +1,7 @@
 unit_id = "cdea64d18a916bc3bcf317ca2334bf1d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Atomically swap values in the CSRs and integer registers.
 
@@ -11,4 +11,8 @@ The initial value in xs1 is written to the CSR.
 If `xd=x0`, then the instruction shall not read the CSR and shall not
 cause any of the side effects that might occur on a CSR read.'''
 zh = '''
-'''
+以原子方式交换 CSR 和整数寄存器中的值。
+
+读取 CSR 的旧值，将该值零扩展为 `XLEN` 位，然后写入整数寄存器 xd。
+将 xs1 的初始值写入 CSR。
+若 `xd=x0`，该指令不应读取 CSR，也不应引发读取 CSR 可能产生的任何副作用。'''

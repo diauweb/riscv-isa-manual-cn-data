@@ -1,7 +1,7 @@
 unit_id = "9b9974c92fba1d031b5105b911a5fb99"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Behavior of the `mstateen1.SE1`, which controls access to
 `hstateen1`, `hstateen1h`, and `sstateen1`:
@@ -15,4 +15,11 @@ implemented and `sstateen1` is all read-only zeros.
 No bits of `sstateen1` are currently defined, so only the hypervisor
 condition applies.'''
 zh = '''
-'''
+`mstateen1.SE1` 控制对 `hstateen1`、`hstateen1h` 和 `sstateen1` 的访问，其行为如下：
+
+  * 'rw'：读写
+  * 'read-only-0'：只读，固定为 0
+  * 'read-only-1'：只读，固定为 1
+
+仅当未实现虚拟机监控器扩展且 `sstateen1` 的所有位均为只读零时，`mstateen1.SE1` 才可为只读零。
+当前未定义 `sstateen1` 中的任何位，因此仅适用与虚拟机监控器扩展有关的条件。'''

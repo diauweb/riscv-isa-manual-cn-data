@@ -1,7 +1,7 @@
 unit_id = "9ffac64b1f9cc747aa911562c1cefdc0"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Shadow Stack Enable*
 
@@ -16,4 +16,12 @@ in VU/U-mode, and the following rules apply:
   - When menvcfg.SSE is one, SSAMOSWAP.W/D raises an illegal-instruction exception in U-mode
     and a virtual-instruction exception in VU-mode.'''
 zh = '''
-'''
+**影子栈使能**
+
+当 SSE 字段置为 1 时，在 VU/U 模式下激活 Zicfiss 扩展。当 SSE 字段为 0 时，Zicfiss 扩展在 VU/U 模式下保持未激活状态，并适用以下规则：
+
+  - 32 位 Zicfiss 指令恢复为 Zimop 定义的行为。
+
+  - 16 位 Zicfiss 指令恢复为 Zcmop 定义的行为。
+
+  - 当 menvcfg.SSE 为 1 时，SSAMOSWAP.W/D 在 U 模式下触发非法指令异常，在 VU 模式下触发虚拟指令异常。'''

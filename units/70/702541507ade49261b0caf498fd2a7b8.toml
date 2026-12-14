@@ -1,7 +1,7 @@
 unit_id = "702541507ade49261b0caf498fd2a7b8"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Supervisor External Interrupt Pending*
 
@@ -20,4 +20,19 @@ To summarize:
 ! 1 ! read-only alias of `mip.SEIP`
 !==='''
 zh = '''
-'''
+**监管外部中断待处理**
+
+报告 (H)S 模式外部中断当前的待处理状态。
+
+当监管外部中断未委托给 (H)S 模式（__即__ `mideleg.SEI` 清零）时，`sip.SEIP` 为只读 0。
+
+否则，`sip.SEIP` 是 `mip.SEIP` 的只读视图。
+
+汇总如下：
+[separator="!",%autowidth]
+!===
+! `mideleg.SEI` ! `sip.SEIP` 行为
+
+! 0 ! 只读 0
+! 1 ! `mip.SEIP` 的只读别名
+!==='''

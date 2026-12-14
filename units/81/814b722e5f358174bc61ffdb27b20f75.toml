@@ -1,7 +1,7 @@
 unit_id = "814b722e5f358174bc61ffdb27b20f75"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Fence of I/O implies Memory*
 
@@ -29,4 +29,23 @@ accesses both device I/O and memory.
 
 See `fence` for more details.'''
 zh = '''
-'''
+**I/O 屏障隐含内存屏障**
+
+当 `senvcfg.FIOM` 或 `menvcfg.FIOM` 置位时，在 U 模式下执行的 FENCE 指令若对 I/O 区域排序，也会按如下规则隐式对内存区域排序：
+
+[separator="!",%autowidth,float="center",align="center",cols="^,<",options="header"]
+!===
+!指令位 !置位时的含义
+!PI +
+PO
+!前驱设备输入和内存读（隐含 PR） +
+前驱设备输出和内存写（隐含 PW）
+!SI +
+SO
+!后继设备输入和内存读（隐含 SR） +
+后继设备输出和内存写（隐含 SW）
+!===
+
+同样，在 U 模式下，当 FIOM=1 时，若原子指令访问按设备 I/O 排序的区域，且其 _aq_ 位、_rl_ 位或二者置位，则该指令按同时访问设备 I/O 和内存的方式进行排序。
+
+更多详细信息见 `fence`。'''

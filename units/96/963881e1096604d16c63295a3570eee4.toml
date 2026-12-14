@@ -1,7 +1,7 @@
 unit_id = "963881e1096604d16c63295a3570eee4"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Indicates when hardware will write to `mstatus.FS`
 
@@ -12,4 +12,11 @@ h! precise  ! Hardware writes `mstatus.FS` to the Dirty (3) state precisely when
 h! imprecise ! Hardware writes `mstatus.FS` imprecisely. This will result in a call to unpredictable() on any attempt to read `mstatus` or write FP state.
 !==='''
 zh = '''
-'''
+指示硬件何时写入 `mstatus.FS`
+
+取值如下：
+[separator="!"]
+!===
+h! precise  ! 硬件恰在 F 寄存器发生修改时，将 `mstatus.FS` 更新为 Dirty（3）状态。
+h! imprecise ! 硬件在不精确的时机写入 `mstatus.FS`。任何读取 `mstatus` 或写入浮点状态的尝试都会导致调用 unpredictable()。
+!==='''

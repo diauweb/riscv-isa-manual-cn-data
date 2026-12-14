@@ -1,7 +1,7 @@
 unit_id = "bf01159c9a61a8902bf69c5d36684c2d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The FCSR bit controls access to `fcsr` for the case when floating-point instructions
 operate on `x` registers instead of `f` registers as specified by the Zfinx and related
@@ -12,4 +12,4 @@ controlling `stateen0` CSR is zero, all floating-point instructions cause an ill
 instruction trap (or virtual instruction trap, if relevant), as though they all access
 `fcsr`, regardless of whether they really do.'''
 zh = '''
-'''
+当浮点指令按照 Zfinx 及相关扩展（Zdinx 等）的规定对 `x` 寄存器而非 `f` 寄存器进行操作时，FCSR 位控制对 `fcsr` 的访问。当 `misa.F` = 1 时，`mstateen0` 的 FCSR 位为只读零（因此 `hstateen0` 和 `sstateen0` 中的 FCSR 位也为只读零）。为便于处理，若实现了 `stateen` CSR 且 `misa.F` = 0，则当起控制作用的 `stateen0` CSR 的 FCSR 位为零时，所有浮点指令均触发非法指令陷阱（如适用，则触发虚拟指令陷阱），就如同它们都访问 `fcsr` 一样，无论这些指令是否实际访问 `fcsr`。'''

@@ -1,7 +1,7 @@
 unit_id = "001594dc7830ad61919ba160cefdb9f0"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The FENCE.I instruction is used to synchronize the instruction and data
 streams. RISC-V does not guarantee that stores to instruction memory
@@ -31,4 +31,13 @@ provide mechanisms for efficient multiprocessor instruction-stream
 synchronization.
 ===='''
 zh = '''
-'''
+FENCE.I 指令用于同步指令流和数据流。在 RISC-V 硬件线程执行 FENCE.I 指令之前，RISC-V 不保证对指令存储器的存储操作会对该硬件线程的取指可见。FENCE.I 指令确保 RISC-V 硬件线程的后续取指能看到此前已对同一 RISC-V 硬件线程可见的任何数据存储操作。在多处理器系统中，FENCE.I 并__不__保证其他 RISC-V 硬件线程的取指能观察到本地硬件线程的存储操作。要使对指令存储器的存储操作对所有 RISC-V 硬件线程可见，执行写操作的硬件线程还应先执行一条数据 FENCE，再请求所有远程 RISC-V 硬件线程执行 FENCE.I。
+
+FENCE.I 指令中未使用的字段 _imm[11:0]_、_xs1_ 和 _xd_ 为未来扩展中更细粒度的屏障保留。为实现前向兼容，基本实现应忽略这些字段，标准软件应将这些字段清零。
+(((FENCE.I, 更细粒度)))
+(((FENCE.I, 前向兼容性)))
+
+[NOTE]
+====
+由于 FENCE.I 仅对存储操作与硬件线程自身的取指进行排序，因此只有在应用线程不会迁移到其他硬件线程时，应用程序代码才应当依赖 FENCE.I。EEI 能提供高效的多处理器指令流同步机制。
+===='''

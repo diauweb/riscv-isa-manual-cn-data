@@ -1,7 +1,7 @@
 unit_id = "e1a4bc8bd546a175d482686481ccbefc"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [when,"TIME_CSR_IMPLEMENTED == false"]
 This CSR does not exist, and access will cause an IllegalInstruction exception.
@@ -26,4 +26,25 @@ Privilege mode access is controlled with `mcounteren.TM`, `scounteren.TM`, and `
 !===
 --'''
 zh = '''
-'''
+[when,"TIME_CSR_IMPLEMENTED == false"]
+此 CSR 不存在，访问它会引发 IllegalInstruction 异常。
+
+[when,"TIME_CSR_IMPLEMENTED == true"]
+--
+此 CSR 是内存映射 M 模式 CSR `mtimeh` 的影子。
+
+对各特权模式的访问由 `mcounteren.TM`、`scounteren.TM` 和 `hcounteren.TM` 控制，具体如下：
+
+[%autowidth,cols="1,1,1,1,1,1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.TM`# .2+h! [.rotate]#`scounteren.TM`# .2+h! [.rotate]#`scounteren.TM`#
+4+^.>h! `time` 行为
+.^h! S 模式 .^h! U 模式 .^h! VS 模式 .^h! VU 模式
+
+! 0 ! - ! - ! `Illegal Instruction` ! `Illegal Instruction` ! `Illegal Instruction` ! `Illegal Instruction`
+! 1 ! 0 ! 0 ! 只读 ! `Illegal Instruction` ! `Illegal Instruction` ! `Illegal Instruction`
+! 1 ! 1 ! 0 ! 只读 ! 只读 ! `Illegal Instruction` ! `Illegal Instruction`
+! 1 ! 0 ! 1 ! 只读 ! `Illegal Instruction` ! 只读 ! `Illegal Instruction`
+! 1 ! 1 ! 1 ! 只读 ! 只读 ! 只读 ! 只读
+!===
+--'''

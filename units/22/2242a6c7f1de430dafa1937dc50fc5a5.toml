@@ -1,7 +1,7 @@
 unit_id = "2242a6c7f1de430dafa1937dc50fc5a5"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The CSRRC (Atomic Read and Clear Bits in CSR) instruction reads the value of the CSR, zero-extends
 the value to XLEN bits, and writes it to integer register `xd`. The initial value in integer register `xs1` is
@@ -16,4 +16,7 @@ Note that if `xs1` specifies a register other than `x0`, and that register holds
 the instruction will not action any attendant per-field side effects, but will action any
 side effects caused by writing to the entire CSR.'''
 zh = '''
-'''
+CSRRC（原子读取并清零 CSR 中的位）指令读取 CSR 的值，将该值零扩展为 XLEN 位，然后写入整数寄存器 `xd`。整数寄存器 `xs1` 的初始值用作位掩码，指定 CSR 中待清零的位。对于 `xs1` 中每个为 1 的位，若对应的 CSR 位可写，则对 CSR 中的该位进行清零。
+
+对于 CSRRC，若 `xs1=x0`，该指令完全不会写入 CSR，因此不应引发原本可能在写入 CSR 时产生的任何副作用，也不应在访问只读 CSR 时引发非法指令异常。无论 `xs1` 和 `xd` 字段的取值如何，CSRRC 始终读取目标 CSR，并产生所有读取副作用。
+注意，若 `xs1` 指定 `x0` 以外的寄存器，且该寄存器保存的值为零，则该指令不会引发任何附带的字段级副作用，但会引发写入整个 CSR 所产生的任何副作用。'''

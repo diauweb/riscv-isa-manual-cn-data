@@ -1,7 +1,7 @@
 unit_id = "ac04048d7903573682dea1b3dd71a7ee"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The accrued exception flags indicate the exception conditions that have arisen on any floating-point arithmetic
 instruction since the field was last reset by software.
@@ -13,4 +13,8 @@ extension, but instead require explicit checks of the flags in software. We cons
 adding branches controlled directly by the contents of the floating-point accrued
 exception flags, but ultimately chose to omit these instructions to keep the ISA simple.'''
 zh = '''
-'''
+累积异常标志指示自软件上次复位该字段以来，任意浮点算术指令引发的异常条件。
+
+基础 RISC-V ISA 不支持在浮点异常标志置位时产生陷阱。
+
+如标准所允许，F 扩展不支持浮点异常陷阱，而是要求软件显式检查这些标志。我们曾考虑增加由浮点累积异常标志的内容直接控制的分支指令，但为保持 ISA 简洁，最终决定不加入这些指令。'''

@@ -1,7 +1,7 @@
 unit_id = "c724f33f1aaa6b97ebb18ba529988936"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Written by hardware whenever a trap is taken into HS-mode:
 
@@ -10,4 +10,9 @@ Written by hardware whenever a trap is taken into HS-mode:
 
 Does not affect execution.'''
 zh = '''
-'''
+每当陷阱导致陷入 HS 模式时，由硬件写入：
+
+* 若陷阱导致将客户机虚拟地址写入 `stval`，则写入 1（`Breakpoint`、`* Address Misaligned`、`* Access Fault`、`* Page Fault` 或 `* Guest-Page Fault`）；
+* 否则写入 0。
+
+不影响执行。'''

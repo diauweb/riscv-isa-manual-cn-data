@@ -1,7 +1,7 @@
 unit_id = "b70af9162e664dfd9992ccbeba23ce92"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Rounding modes are encoded as follows:
 
@@ -31,4 +31,21 @@ rounding mode; software should set their _rm_ field to
 RNE (000) but implementations must treat the _rm_ field as usual (in
 particular, with regard to decoding legal vs. reserved encodings).'''
 zh = '''
-'''
+舍入模式的编码如下：
+
+[[rm]]
+.舍入模式编码
+[%autowidth,float="center",align="center",cols="^,^,<",options="header"]
+!===
+!舍入模式 |助记符 |含义
+!000 !RNE !就近舍入，等距时取偶数
+!001 !RTZ !向零舍入
+!010 !RDN !向下舍入（趋向 latexmath:[$-\infty$]）
+!011 !RUP !向上舍入（趋向 latexmath:[$+\infty$]）
+!100 !RMM !就近舍入，等距时取绝对值较大者
+!101 ! !__保留供将来使用__
+!110 ! !__保留供将来使用__
+!111 !DYN !在指令的 _rm_ 字段中，该编码选择动态舍入模式；在舍入模式寄存器中，该编码__保留__
+!===
+
+指令的 _rm_ 字段为 111 时，选择 `frm` 中保存的动态舍入模式。依赖舍入模式的浮点指令以保留舍入模式执行时，其行为__保留__，这既适用于静态保留舍入模式（101-110），也适用于动态保留舍入模式（101-111）。某些指令（包括加宽转换）虽然有 _rm_ 字段，但其数学运算仍不受舍入模式影响；软件宜将其 _rm_ 字段设置为 RNE（000），但实现仍应照常处理 _rm_ 字段（尤其是在译码时区分合法编码与保留编码）。'''

@@ -1,7 +1,7 @@
 unit_id = "68cbe8c9e94a37318cac91d560bd1d0d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The `srmcfg` register is used to configure a Resource Control ID (`RCID`) and a Monitoring Counter ID (`MCID`).
 Both `RCID` and `MCID` are WARL fields.
@@ -44,4 +44,30 @@ During context switches, the supervisor may choose to execute with the `srmcfg` 
 Prior to restoring the new context, it switches to the new VM’s `srmcfg`.
 The supervisor can also use a separate configuration for execution not to be attributed to either context.'''
 zh = '''
-'''
+`srmcfg` 寄存器用于配置资源控制 ID（`RCID`）和监控计数器 ID（`MCID`）。`RCID` 和 `MCID` 均为 WARL 字段。
+
+`RCID` 和 `MCID` 随硬件线程向共享资源控制器发出的每个请求一同传递。`RCID` 用于确定要实施的资源分配（例如缓存占用上限、内存带宽上限等）。`MCID` 用于标识对资源使用情况进行监控的计数器。
+
+默认情况下，`srmcfg` CSR 中配置的 `RCID` 和 `MCID` 适用于软件在该硬件线程上执行时的所有特权模式，但未来扩展可改变此行为。
+
+若同时实现 `Smstateen` 扩展和 `Ssqosid`，则 `Ssqosid` 还要求实现 `mstateen0` 中的 `SRMCFG` 位。若 `mstateen0.SRMCFG` 为 `0`，在特权级低于 M 模式的模式下访问 `srmcfg` 会引发非法指令异常。
+
+若 `mstateen0.SRMCFG` 为 `1`，或者未实现 `Smstateen` 扩展，则在 `V=1` 时访问 `srmcfg` 会引发虚拟指令异常。
+
+建议将 `RCID` 字段的复位值设为 `0`，这与资源控制器将全部容量关联到 `RCID=0` 的默认行为一致。
+
+`MCID` 的复位值不影响功能，可由实现定义。
+
+通常，`RCID` 的位数（例如用于支持数十个 `RCID`）少于 `MCID` 的位数（例如用于支持数百个 `MCID`）。
+
+通常为应用或 VM 组使用共同的 `RCID`，将其资源分配集中管理，以满足该组整体的 SLA。
+
+若发生 SLA 违约，各成员独有的 `MCID` 支持细粒度监控，有助于决定如何调整资源、如何为部分成员关联不同的 `RCID`，或是否将成员迁移到其他机器。数量较多的 `MCID` 可加快此项分析。
+
+`srmcfg` 中的 `RCID` 和 `MCID` 适用于该硬件线程上的所有特权级。通常，高特权级模式不会修改 `srmcfg`，因为它们往往服务于较低特权级的任务。若需要加以区分，高特权级代码可更新 `srmcfg`，并在返回较低特权级之前将其恢复。
+
+在 VM 环境中，资源分配通常由虚拟机监控器管理，客户机 OS 不参与 QoS 流程。如有需要，虚拟机监控器可利用客户机访问时触发的虚拟指令异常，为 VM 虚拟化 `srmcfg` CSR。
+
+若 VM 直接选择 `RCID` 和 `MCID` 的做法变得普遍，且模拟开销成为问题，未来扩展可允许 VS 模式使用选择器，从虚拟机监控器配置的一组 CSR 中选择；这些 CSR 保存指定供该客户机 OS 使用的 `RCID` 和 `MCID` 值。
+
+上下文切换期间，监管级软件可选择沿用切出上下文的 `srmcfg` 执行，以将这段执行计入该上下文。恢复新上下文之前，监管级软件切换到新 VM 的 `srmcfg`。对于不计入任一上下文的执行，监管级软件还可使用单独的配置。'''

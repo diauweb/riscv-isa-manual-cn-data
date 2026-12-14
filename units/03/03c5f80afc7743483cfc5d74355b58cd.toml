@@ -1,7 +1,7 @@
 unit_id = "03c5f80afc7743483cfc5d74355b58cd"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Translation Mode*
 
@@ -25,4 +25,24 @@ Controls the current translation mode according to the table below.
 
 Any other value shall be ignored on a write.'''
 zh = '''
-'''
+**转换模式**
+
+按下表控制当前转换模式。
+
+[separator="!",%autowidth]
+!===
+! 值 ! 名称 ! 描述
+
+! 0 ! Bare a! 无地址转换 -> 虚拟地址 == 物理地址
+{%- if extensions.Sv39 -%}
+! 8 ! Sv39 ! 39 位虚拟地址转换
+{%- endif -%}
+{%- if extensions.Sv48 -%}
+! 9 ! Sv48 ! 48 位虚拟地址转换
+{%- endif -%}
+{%- if extensions.Sv57 -%}
+! 10 ! Sv57 ! 57 位虚拟地址转换
+{%- endif -%}
+!===
+
+写入任何其他值时，硬件应忽略该写入。'''

@@ -1,7 +1,7 @@
 unit_id = "2aca1143cb5ee2751f1d702a55514e5a"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Whether or not machine-level software interrupts are implemented.
 
@@ -15,4 +15,14 @@ false::
   Machine-level software interrupts are not implemented.
   `mie.MSIE` and `mideleg.MSI` are read-only zero.'''
 zh = '''
-'''
+是否实现机器级软件中断。
+
+可能的取值：
+
+true::
+  实现机器级软件中断。
+  `mie.MSIE` 可写；若 `MIDELEG_DELEGATABLE[3]` 为 true，则 `mideleg.MSI` 可写。
+
+false::
+  未实现机器级软件中断。
+  `mie.MSIE` 和 `mideleg.MSI` 均为只读 0。'''

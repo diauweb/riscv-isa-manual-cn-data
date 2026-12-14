@@ -1,7 +1,7 @@
 unit_id = "cc7613003804750d10f7298ffec9e691"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Supervisor Timer Interrupt Pending*
 
@@ -27,4 +27,26 @@ To summarize:
 ! 1 ! read-only alias of `mip.STIP` {% if extensions.Smaia %}(and `mvip.STIP` when `menvcfg.STCE` is clear){% endif %}
 !==='''
 zh = '''
-'''
+**监管定时器中断待处理**
+
+报告 (H)S 模式定时器中断当前的待处理状态。
+
+当监管定时器中断未委托给 (H)S 模式（__即__ `mideleg.STI` 清零）时，`sip.STIP` 为只读 0。
+
+否则，`sip.STIP` 是 `mip.STIP` 的只读视图。
+
+{% if extensions.Smaia %}__别名__{% else %}__别名__{% endif %}：
+
+* 当 `mideleg.STI` 置位时，为 `mip.STIP`
+{%- if extensions.Smaia -%}
+* 当 `mideleg.SSI` 置位且 `menvcfg.STCE` 清零时，为 `mvip.STIP`。
+{%- endif -%}
+
+汇总如下：
+[separator="!",%autowidth]
+!===
+! `mideleg.STI` ! `sip.STIP` 行为
+
+! 0 ! 只读 0
+! 1 ! `mip.STIP` 的只读别名{% if extensions.Smaia %}（`menvcfg.STCE` 清零时也是 `mvip.STIP` 的只读别名）{% endif %}
+!==='''

@@ -1,7 +1,7 @@
 unit_id = "547ce543c7f45efeaddd87331193f9fb"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Alias for high bits of M-mode CSR `minstret`[63:32].
 
@@ -20,4 +20,19 @@ Privilege mode access is controlled with `mcounteren.IR`, `scounteren.IR`, and `
 ! 1 ! 1 ! 1 ! read-only ! read-only ! read-only ! read-only
 !==='''
 zh = '''
-'''
+M 模式 CSR `minstret`[63:32] 高位的别名。
+
+对各特权模式的访问由 `mcounteren.IR`、`scounteren.IR` 和 `hcounteren.IR` 控制，具体如下：
+
+[%autowidth,cols="1,1,1,1,1,1,1",separator="!"]
+!===
+.2+h![.rotate]#`mcounteren.IR`# .2+h! [.rotate]#`scounteren.IR`# .2+h! [.rotate]#`hcounteren.IR`#
+4+^.>h! `instret` 行为
+.^h! S 模式 .^h! U 模式 .^h! VS 模式 .^h! VU 模式
+
+! 0 ! - ! - ! `IllegalInstruction` ! `IllegalInstruction` ! `IllegalInstruction` ! `IllegalInstruction`
+! 1 ! 0 ! 0 ! 只读 ! `IllegalInstruction` ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 1 ! 0 ! 只读 ! 只读 ! `VirtualInstruction` ! `VirtualInstruction`
+! 1 ! 0 ! 1 ! 只读 ! `IllegalInstruction` ! 只读 ! `VirtualInstruction`
+! 1 ! 1 ! 1 ! 只读 ! 只读 ! 只读 ! 只读
+!==='''

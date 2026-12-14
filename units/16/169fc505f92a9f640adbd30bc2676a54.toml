@@ -1,7 +1,7 @@
 unit_id = "169fc505f92a9f640adbd30bc2676a54"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Whether or not machine-level timer interrupts are implemented.
 
@@ -15,4 +15,14 @@ false::
   Machine-level timer interrupts are not implemented.
   `mie.MTIE` and `mideleg.MTI` are read-only zero. `mtimecmp` is optional and may be read-only zero.'''
 zh = '''
-'''
+是否实现机器级定时器中断。
+
+可能的取值：
+
+true::
+  实现机器级定时器中断。
+  `mie.MTIE` 和 `mtimecmp` 可写；若 `MIDELEG_DELEGATABLE[7]` 为 true，则 `mideleg.MTI` 可写。
+
+false::
+  未实现机器级定时器中断。
+  `mie.MTIE` 和 `mideleg.MTI` 均为只读 0。`mtimecmp` 是可选的，可为只读 0。'''

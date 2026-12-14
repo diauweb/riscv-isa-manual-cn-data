@@ -1,7 +1,7 @@
 unit_id = "ce2775779ffbc3feeb96c52ff8f951c2"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The floating-point control and status register, `fcsr`, is a RISC-V
 control and status register (CSR). It is a 32-bit read/write register
@@ -88,4 +88,43 @@ by the contents of the floating-point accrued exception flags, but
 ultimately chose to omit these instructions to keep the ISA simple.
 ===='''
 zh = '''
-'''
+浮点控制和状态寄存器 `fcsr` 是一种 RISC-V 控制和状态寄存器（CSR）。它是 32 位读写寄存器，用于选择浮点算术运算的动态舍入模式，并保存累积异常标志，如 <<fcsr>> 所示。
+
+[[fcsr, 浮点控制和状态寄存器]]
+.浮点控制和状态寄存器
+include::images/wavedrom/float-csr.adoc[]
+
+FRCSR 和 FSCSR 指令可读写 `fcsr` 寄存器，这两条指令是基于底层 CSR 访问指令的汇编器伪指令。FRCSR 通过将 `fcsr` 复制到整数寄存器 _rd_ 来读取该寄存器。FSCSR 交换 `fcsr` 的值时，先将原值复制到整数寄存器 _rd_，再将从整数寄存器 _rs1_ 获取的新值写入 `fcsr`。
+
+还可通过不同的 CSR 地址分别访问 `fcsr` 中的字段，并针对这些访问定义了单独的汇编器伪指令。FRRM 指令读取舍入模式字段 `frm`（`fcsr` 的第 7--5 位），将其复制到整数寄存器 _rd_ 的最低 3 位，其余所有位均为零。FSRM 交换 `frm` 的值时，先将原值复制到整数寄存器 _rd_，再将从整数寄存器 _rs1_ 的最低 3 位获取的新值写入 `frm`。FRFLAGS 和 FSFLAGS 对累积异常标志字段 `fflags`（`fcsr` 的第 4--0 位）的定义与此类似。
+
+`fcsr` 的 31--8 位保留供其他标准扩展使用。若这些扩展不存在，实现应忽略对这些位的写入，并在读取时返回零值。标准软件宜保留这些位的内容。
+
+浮点运算使用指令中编码的静态舍入模式，或 `frm` 中保存的动态舍入模式。舍入模式的编码如 <<rm>> 所示。指令的 _rm_ 字段为 111 时，选择 `frm` 中保存的动态舍入模式。依赖舍入模式的浮点指令以保留舍入模式执行时，其行为__保留__，这既适用于静态保留舍入模式（101-110），也适用于动态保留舍入模式（101-111）。某些指令（包括加宽转换）虽然有 _rm_ 字段，但其数学运算仍不受舍入模式影响；软件宜将其 _rm_ 字段设置为 RNE（000），但实现仍应照常处理 _rm_ 字段（尤其是在译码时区分合法编码与保留编码）。
+
+[NOTE]
+====
+C99 语言标准实际上要求提供动态舍入模式寄存器。在典型实现中，写入动态舍入模式 CSR 状态会使流水线串行化。静态舍入模式用于实现专门的算术运算，这类运算往往需要在不同舍入模式之间频繁切换。
+
+F 规范的批准版本曾规定，以保留的动态舍入模式执行指令时应引发非法指令异常。此项要求现已放宽，改为保留行为，与静态舍入模式指令的行为一致。遇到保留编码时，引发非法指令异常仍是有效行为，因此，符合已批准规范的实现也符合放宽后的规范。
+====
+
+累积异常标志指示自软件上次复位该字段以来，任意浮点算术指令引发的异常条件，如 <<bitdef>> 所示。基础 RISC-V ISA 不支持在浮点异常标志置位时产生陷阱。
+(((floating-point, exception flag)))
+
+[[bitdef]]
+.累积异常标志编码
+[%autowidth,float="center",align="center",cols="^,<",options="header",]
+|===
+|标志助记符 |标志含义
+|NV |无效操作
+|DZ |除以零
+|OF |上溢
+|UF |下溢
+|NX |不精确
+|===
+
+[NOTE]
+====
+如标准所允许，F 扩展不支持浮点异常陷阱，而是要求软件显式检查这些标志。我们曾考虑增加由浮点累积异常标志的内容直接控制的分支指令，但为保持 ISA 简洁，最终决定不加入这些指令。
+===='''

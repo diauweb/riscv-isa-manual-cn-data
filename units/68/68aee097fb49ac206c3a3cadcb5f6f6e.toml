@@ -1,7 +1,7 @@
 unit_id = "68aee097fb49ac206c3a3cadcb5f6f6e"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The Svadu extension adds support and CSR controls for hardware updating of PTE
 A/D bits. The A and D bits are managed by these extensions as follows:
@@ -90,4 +90,39 @@ PTE A/D bits is enabled during VS-stage address translation. When `henvcfg.ADUE`
 is zero, the implementation behaves as though Svadu were not implemented for
 VS-stage address translation.'''
 zh = '''
-'''
+Svadu 扩展增加了对硬件更新 PTE A/D 位的支持和 CSR 控制。这些扩展按以下方式管理 A 位和 D 位：
+
+* 访问虚拟页时，若 A 位已清零，则更新 PTE，将 A 位置位。写入虚拟页时，若 D 位已清零，则更新 PTE，将 D 位置位。使用 G 阶段地址转换且其模式不是 Bare 时，对 VS 级内存管理数据结构（如页表）的隐式访问可访问或写入 G 阶段虚拟页。
+
+* 使用两阶段地址转换时，显式访问可同时触发 VS 阶段和 G 阶段 PTE 的更新。以下规则适用于显式或隐式访存导致的所有 PTE 更新。
++
+  PTE 更新相对于对该 PTE 的其他访问应保持原子性。有条件地更新 PTE 值时，应以原子方式执行针对该叶 PTE 的所有页表遍历检查，并将这些检查作为更新过程的一部分，在更新前完成。A 位可因推测而更新，即使相关访存最终未在架构上执行。但是，显式存储导致的 D 位更新应精确（即非推测），本地硬件线程应按程序顺序观察到该更新。启用两阶段地址转换时，G 阶段 PTE 中 D 位的更新可由 VS 阶段 PTE 中 A 位的推测更新引起。
++
+  在全局内存顺序中，PTE 更新应位于导致该更新的访存之前，并位于本地硬件线程随后对该虚拟页的任何显式访存之前。FENCE 指令和原子指令的获取/释放位为加载和存储提供的顺序约束，也约束远端硬件线程观察到的、与这些加载和存储相关联的 PTE 更新顺序。
++
+  PTE 更新与导致该更新的访存之间不必保持原子性，在 PTE 更新和导致该更新的访存之间可能发生陷阱。若发生陷阱，A 位、D 位或二者可能更新，而导致 PTE 更新的访存可能并未执行。在 PTE 更新全局可见之前，硬件线程不得执行导致该 PTE 更新的访存。
+
+[NOTE]
+====
+FENCE 不会对排序在其后的访存所导致的 PTE 更新本身进行排序。
+
+较简单的实现若无法精确地将 PTE 更新排序在本地硬件线程随后对相关虚拟页的显式访存之前，可将 PTE 更新一律排序在本地硬件线程随后对任何虚拟页的所有显式访存之前。
+====
+
+Svadu 扩展要求页表所在的内存支持硬件页表写访问，并具有 _RsrvEventual_ PMA。
+
+<<<
+
+虚拟地址（或客户机物理地址）到物理地址（或客户机物理地址）的转换，采用监管级 ISA 扩展（“虚拟地址转换过程”一节）规定的同一算法，并按虚拟机监控器扩展（“两阶段地址转换”一节）的规定进行修改，但转换过程的第 7 步有所不同：当 A 位、D 位或二者应为 1 却为 0 时，不再引发页错误异常，而按以下步骤继续：
+
+[start=7]
+. 若 `pte.a = 0`，或者原始访存为存储且 `pte.d = 0`：
+.. 若写入 `pte` 会违反 PMA 或 PMP 检查，则引发与原始访问类型对应的访问错误异常。
+.. 以原子方式执行以下步骤：
+... 将 `pte` 与地址 `a + va.vpn[i] * PTESIZE` 处 PTE 的值进行比较。
+... 若值相匹配，则将 `pte.a` 置为 1；若原始访存为存储，还将 `pte.d` 置为 1。
+... 若比较失败，则返回第 2 步。
+
+Svadu 扩展将 `ADUE` 位（第 61 位）添加到 `menvcfg`。当 `menvcfg.ADUE` 为 1 时，在单阶段地址转换期间启用硬件更新 PTE A/D 位的功能。实现虚拟机监控器扩展时，若 `menvcfg.ADUE` 为 1，则在 G 阶段地址转换期间启用硬件更新 PTE A/D 位的功能。当 `menvcfg.ADUE` 为 0 时，实现的行为与未实现 Svadu 时相同。若未实现 Svadu，`menvcfg.ADUE` 为只读零。此外，在具有虚拟机监控器扩展的实现中，若 `menvcfg.ADUE` 为 0，则 `henvcfg.ADUE` 为只读零。
+
+实现虚拟机监控器扩展时，Svadu 扩展将 `ADUE` 位（第 61 位）添加到 `henvcfg`。当 `henvcfg.ADUE` 为 1 时，在 VS 阶段地址转换期间启用硬件更新 PTE A/D 位的功能。当 `henvcfg.ADUE` 为 0 时，对于 VS 阶段地址转换，实现的行为与未实现 Svadu 时相同。'''

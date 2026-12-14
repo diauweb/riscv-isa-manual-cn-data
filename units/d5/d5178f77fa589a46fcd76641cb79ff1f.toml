@@ -1,7 +1,7 @@
 unit_id = "d5178f77fa589a46fcd76641cb79ff1f"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 `stval` must be written with the faulting virtual address for load, store,
 and instruction page-fault, access-fault, and misaligned exceptions,
@@ -14,4 +14,9 @@ For virtual-instruction and illegal-instruction exceptions,
 [NOTE]
 This extension was ratified with the RVA20 profiles.'''
 zh = '''
-'''
+对于加载、存储和取指的页错误、访问错误及非对齐异常，以及并非由执行 `ebreak` 或 `c.ebreak` 指令导致的断点异常，应向 `stval` 写入出错的虚拟地址。
+
+对于虚拟指令异常和非法指令异常，应向 `stval` 写入出错指令。
+
+[NOTE]
+该扩展已随 RVA20 配置集获得批准。'''

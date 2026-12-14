@@ -1,7 +1,7 @@
 unit_id = "c25573973c70453af9f005d3aa8416e8"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Written by hardware when a trap is taken into S-mode.
 
@@ -31,4 +31,30 @@ Valid exception codes are:
 {%- endfor -%}
 !==='''
 zh = '''
-'''
+陷阱陷入 S 模式时由硬件写入。
+
+保存最近一次陷阱的中断或异常代码。
+
+`scause.CODE` 可写。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+若向 `scause` 写入未定义的原因（`scause.INT` 和 `scause.CODE` 的组合），则发生 `Illegal Instruction` 异常。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+若向 `scause` 写入未定义的原因（`scause.INT` 和 `scause.CODE` 的组合），则既不修改 `scause.INT`，也不修改 `scause.CODE`。
+
+有效中断代码如下：
+[separator="!"]
+!===
+{%- for row in interrupt_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!===
+
+有效异常代码如下：
+[separator="!"]
+!===
+{%- for row in exception_code_rows -%}
+{{ row }}
+{%- endfor -%}
+!==='''

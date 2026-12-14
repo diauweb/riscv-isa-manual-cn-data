@@ -1,7 +1,7 @@
 unit_id = "bb2ae1833a902a694294ebc59e8a50c8"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The CSRRSI variant is similar to CSRRS, except this updates the CSR using an XLEN-bit value obtained
 by zero-extending a 5-bit unsigned immediate (imm[4:0]) field encoded in the `xs1` field instead of a
@@ -10,4 +10,4 @@ will not write to the CSR, and shall not cause any of the side effects that migh
 a CSR write, nor raise illegal-instruction exceptions on accesses to read-only CSRs. The CSRRSI will
 always read the CSR and cause any read side effects regardless of `xd` and `xs1` fields.'''
 zh = '''
-'''
+CSRRSI 变体与 CSRRS 类似，但它不是用整数寄存器中的值更新 CSR，而是将 `xs1` 字段中编码的 5 位无符号立即数（imm[4:0]）零扩展为 XLEN 位，再用所得值更新 CSR。对于 CSRRSI，若 `imm[4:0]` 字段为零，该指令不会写入 CSR，不应引发原本可能在写入 CSR 时产生的任何副作用，也不应在访问只读 CSR 时引发非法指令异常。无论 `xd` 和 `xs1` 字段的取值如何，CSRRSI 始终读取 CSR，并产生所有读取副作用。'''

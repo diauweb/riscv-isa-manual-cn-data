@@ -1,7 +1,7 @@
 unit_id = "8f858fc273f893b7f03daeb00c35f1c0"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Supervisor Software Interrupt Pending*
 
@@ -37,4 +37,34 @@ To summarize:
 ! 1 ! writable alias of `mip.SSIP` {% if extensions.Smaia %}and `mvip.SSIP`{% endif %}
 !==='''
 zh = '''
-'''
+**监管软件中断待处理**
+
+报告 (H)S 模式软件中断当前的待处理状态。
+
+当监管软件中断未委托给 (H)S 模式（`mideleg.SSI` 清零）时，`sip.SSIP` 为只读 0。
+
+否则，`sip.SSIP` 是 `mip.SSIP` 的别名。
+
+{%- if extensions.Smaia -%}
+使用 AIA/IMSIC 时，IPI 预期以外部中断的形式传递，且除别名效应外，SSIP 不会由硬件更新。
+
+但是，S 模式软件仍可写 SSIP，并可通过写入它产生 S 模式软件中断。
+{%- endif -%}
+
+由于 `sip.SSIP` 是别名，对 `sip.SSIP` 的写入也会反映在 `mip.SSIP`{% if extensions.Smaia %}和 `mvip.SSIP`{% endif %}中。
+
+{% if extensions.Smaia %}__别名__{% else %}__别名__{% endif %}：
+
+* 当 `mideleg.SSI` 置位时，为 `mip.SSIP`
+{%- if extensions.Smaia -%}
+* 当 `mideleg.SSI` 置位时，为 `mvip.SSIP`
+{%- endif -%}
+
+汇总如下：
+[separator="!",%autowidth]
+!===
+! `mideleg.SSI` ! `sip.SSIP` 行为
+
+! 0 ! 只读 0
+! 1 ! `mip.SSIP` 的可写别名{% if extensions.Smaia %}以及 `mvip.SSIP` 的可写别名{% endif %}
+!==='''

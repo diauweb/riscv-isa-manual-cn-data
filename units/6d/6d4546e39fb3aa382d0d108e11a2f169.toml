@@ -1,11 +1,13 @@
 unit_id = "6d4546e39fb3aa382d0d108e11a2f169"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 A restricted view of the interrupt pending bits in `mip`.
 
 Hypervisor-related interrupts (VS-mode interrupts and Supervisor Guest interrupts) are not reflected
 in `sip` even though those interrupts can be taken in HS-mode. Instead, they are reported through `hip`.'''
 zh = '''
-'''
+`mip` 中中断待处理位的受限视图。
+
+虚拟机监控器相关中断（VS 模式中断和监管客户机中断）即使可导致陷入 HS 模式，也不会反映在 `sip` 中，而是通过 `hip` 报告。'''

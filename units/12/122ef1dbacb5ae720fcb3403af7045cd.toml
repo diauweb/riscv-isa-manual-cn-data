@@ -1,7 +1,7 @@
 unit_id = "122ef1dbacb5ae720fcb3403af7045cd"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Landing Pad Enable*
 
@@ -12,4 +12,9 @@ in VU/U-mode and the following rules apply to VU/U-mode:
   * The hart does not update the `ELP` state; it remains as `NO_LP_EXPECTED`.
   * The `LPAD` instruction operates as a no-op.'''
 zh = '''
-'''
+**着陆垫使能**
+
+当 LPE 字段置为 1 时，在 VU/U 模式下使能 Zicfilp 扩展。当 LPE 字段为 0 时，VU/U 模式下不使能 Zicfilp 扩展，并适用以下规则：
+
+  * 硬件线程不更新 `ELP` 状态；该状态保持为 `NO_LP_EXPECTED`。
+  * `LPAD` 指令按空操作执行。'''

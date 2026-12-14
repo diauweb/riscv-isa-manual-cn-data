@@ -1,7 +1,7 @@
 unit_id = "5f7f9b6a615c223ae39afbd81c460eb4"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Cache Block Invalidate instruction Enable*
 
@@ -26,4 +26,22 @@ and VU-mode (together with `henvcfg.CBIE`)
 
 See `cbo.inval` for more details.'''
 zh = '''
-'''
+**缓存块使无效指令使能**
+
+该字段的合法值不取决于 `menvcfg.CBIE`。
+写入保留值 `10` 时，硬件忽略该写入，字段保持不变。
+
+仅当 `menvcfg.CBIE` 也使能在 S 模式下执行 `cbo.inval` 时，才使能在 U 模式下执行该指令。若 `menvcfg.CBIE` 为 `01`，即使 `senvcfg.CBIE` 为 `11`，已使能的 `cbo.inval` 在 U 模式下仍执行冲刷操作。
+
+控制缓存块使无效指令 `cbo.inval` 在 U 模式
+{%- if extensions.H -%}
+和 VU 模式（与 `henvcfg.CBIE` 共同控制）
+{%- endif -%}
+下的执行。
+
+  * `00`：该指令触发非法指令或虚拟指令异常
+  * `01`：执行该指令并进行冲刷操作
+  * `10`：__保留__
+  * `11`：执行该指令并进行使无效操作
+
+更多详细信息见 `cbo.inval`。'''

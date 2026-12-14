@@ -1,11 +1,13 @@
 unit_id = "1b12e84773998c078f37c4513d1e2109"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The `fmv.x.w` instruction moves the single-precision value in floating-point register `fs1`` represented in `IEEE 754-2008`
 encoding to the lower 32 bits of integer register `xd`. The bits are not modified in the transfer, and in particular, the
 payloads of non-canonical NaNs are preserved. For RV64, the higher 32 bits of the destination register are filled with copies
 of the floating-point number's sign bit.'''
 zh = '''
-'''
+`fmv.x.w` 指令将浮点寄存器 `fs1`` represented in `IEEE 754-2008`
+编码表示的单精度值传送到整数寄存器 `xd` 的低 32 位。传送过程不修改这些位；具体而言，
+非规范 NaN 的有效载荷会原样保留。对于 RV64，目标寄存器的高 32 位均填入该浮点数符号位的副本。'''

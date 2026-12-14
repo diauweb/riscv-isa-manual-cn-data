@@ -1,7 +1,7 @@
 unit_id = "4f2c2b4858a83e6f02e3e06eb1a79e66"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 If the Svukte extension is implemented, the UKTE field affects the behavior of
 instruction fetches and explicit memory accesses.
@@ -11,4 +11,7 @@ When UKTE=1, instruction fetches and explicit memory accesses with effective
 privilege mode U or VU are Svukte-qualified, as described in <<sec:svukte>>.
 If Svukte is not implemented, UKTE is read-only zero.'''
 zh = '''
-'''
+若实现了 Svukte 扩展，UKTE 字段会影响取指和显式内存访问的行为。
+当 UKTE=0 时，取指和显式内存访问按未实现 Svukte 扩展的方式进行。
+当 UKTE=1 时，有效特权模式为 U 或 VU 的取指和显式内存访问受 Svukte 限定，具体描述见 <<sec:svukte>>。
+若未实现 Svukte，则 UKTE 为只读 0。'''

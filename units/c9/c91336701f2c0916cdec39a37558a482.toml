@@ -1,7 +1,7 @@
 unit_id = "c91336701f2c0916cdec39a37558a482"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 No non-conforming extensions are present.  Attempts to
 execute unimplemented opcodes or access unimplemented CSRs in the
@@ -31,4 +31,13 @@ Ssstrict is a new RVA23/RVB23 profile-defined extension that restricts the
 behavior of reserved encoding spaces.  The extension will be added to
 the supervisor chapter of the privileged architecture.'''
 zh = '''
-'''
+不存在不符合规范的扩展。试图执行未实现的操作码，或访问标准编码空间或保留编码空间中未实现的 CSR，会引发非法指令异常，从而以受控方式陷入监管模式陷阱处理程序。
+
+[NOTE]
+Ssstrict 不规定自定义编码空间或 CSR 的行为。
+
+[NOTE]
+Ssstrict 的定义适用于声称兼容 RVA23/RVB23 的执行环境。若存在虚拟机监控器扩展，该执行环境将以受控方式陷入监管模式（无论该陷阱如何实现，包括但不限于在外层执行环境中进行模拟/委托）。Ssstrict（以及所有其他 RVA23/RVB23 强制要求和选项）均不适用于虚拟机监控器运行的任何客户机 VM。RVA23/RVB23 虚拟机监控器能提供同样兼容 RVA23/RVB23 的客户机 VM，但通过模拟支持更多标准指令。RVA23/RVB23 虚拟机监控器也可选择实现不兼容 RVA23/RVB23 的客户机 VM（例如，缺少 H，或仅支持 RVA20）。
+
+[NOTE]
+Ssstrict 是由 RVA23/RVB23 配置集新定义的扩展，用于限制保留编码空间的行为。该扩展将添加到特权架构的监管级章节中。'''

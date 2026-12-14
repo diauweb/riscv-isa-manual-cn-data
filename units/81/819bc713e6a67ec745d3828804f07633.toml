@@ -1,7 +1,7 @@
 unit_id = "819bc713e6a67ec745d3828804f07633"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Atomically read and set bits in a CSR.
 
@@ -12,4 +12,6 @@ to be set in the CSR. Any bit that is high in `xs1` will cause the
 corresponding bit to be set in the CSR, if that CSR bit is writable.
 Other bits in the CSR are not explicitly written.'''
 zh = '''
-'''
+原子读取并置位 CSR 中的位。
+
+读取 CSR 的值，将该值零扩展为 `XLEN` 位，然后写入整数寄存器 `xd`。整数寄存器 `xs1` 的初始值用作位掩码，指定要在 CSR 中置位的位。对于 `xs1` 中每个为 1 的位，若对应的 CSR 位可写，则对 CSR 中的该位进行置位。不会显式写入 CSR 中的其他位。'''

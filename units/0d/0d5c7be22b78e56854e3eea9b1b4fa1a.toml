@@ -1,7 +1,7 @@
 unit_id = "0d5c7be22b78e56854e3eea9b1b4fa1a"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Controls exception delegation from HS-mode to VS-mode.
 
@@ -28,4 +28,15 @@ When XLEN=32, `hedelegh` is a 32-bit read/write register
 that aliases bits 63:32 of `hedeleg`.
 Register `hedelegh` does not exist when XLEN=64.'''
 zh = '''
-'''
+控制异常从 HS 模式到 VS 模式的委托。
+
+默认情况下，在任何特权级发生的所有陷阱均在 M 模式下处理，但 M 模式软件通常使用 `medeleg` 和 `mideleg` CSR 将部分陷阱委托给 HS 模式。`hedeleg` 和 `hideleg` CSR 允许将这些陷阱进一步委托给 VS 模式客户机；其布局与 `medeleg` 和 `mideleg` 相同。
+
+对于已使用 `medeleg` 委托给 HS 模式的同步陷阱，若陷阱发生前 V=1，且相应的 `hedeleg` 位已置位，则将其进一步委托给 VS 模式。`hedeleg` 的每一位均应可写或为只读零。规范明确要求 `hedeleg` 的许多位可写或为零。若 IALIGN=32，对应指令地址非对齐异常的位 0 应可写。
+
+[NOTE]
+====
+要求 `hedeleg` 的某些位可写，可减轻虚拟机监控器处理实现差异时的部分负担。
+====
+
+当 XLEN=32 时，`hedelegh` 为 32 位读写寄存器，是 `hedeleg` 位 63:32 的别名。当 XLEN=64 时，不存在 `hedelegh` 寄存器。'''

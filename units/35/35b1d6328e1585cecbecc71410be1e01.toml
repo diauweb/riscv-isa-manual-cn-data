@@ -1,7 +1,7 @@
 unit_id = "35b1d6328e1585cecbecc71410be1e01"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Cache Block Clean and Flush instruction Enable*
 
@@ -28,4 +28,27 @@ a! writable, independent bit from `menvcfg.CBCFE`
 
 See `cbo.clean` and/or `cbo.flush` for a summary of the effect.'''
 zh = '''
-'''
+**缓存块清理与冲刷指令使能**
+
+使能在
+{%- if extensions.S -%}
+S 模式
+{%- elif extensions.U -%}
+U 模式
+{% endif %}
+下执行缓存块清理指令 `cbo.clean` 和缓存块冲刷指令 `cbo.flush`。
+
+  * `0`：该指令触发非法指令{% if extensions.H %}或虚拟指令{% endif %}异常
+  * `1`：执行该指令
+
+访问方式汇总如下：
+[separator="!",%autowidth]
+!===
+! `menvcfg.CBCFE` ! `senvcfg.CBCFE` 行为
+
+! 0 ! 只读 0
+! 1
+a! 可写，独立于 `menvcfg.CBCFE` 的位
+!===
+
+其作用概述见 `cbo.clean`、`cbo.flush` 或二者。'''

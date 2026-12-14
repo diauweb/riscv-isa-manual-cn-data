@@ -1,7 +1,7 @@
 unit_id = "709f77ef665dfb2bd4cc897fe6b26bf3"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Written by hardware when a trap is taken into S-mode.
 
@@ -15,4 +15,14 @@ If `scause` is written with an undefined cause (combination of `scause.INT` and 
 [when,"TRAP_ON_ILLEGAL_WLRL == false"]
 If `scause` is written with an undefined cause (combination of `scause.INT` and `scause.CODE`), neither `scause.INT` nor `scause.CODE` are modified.'''
 zh = '''
-'''
+陷阱陷入 S 模式时由硬件写入。
+
+置位时，表示最近一次异常由异步中断引起。
+
+`scause.INT` 可写。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == true"]
+若向 `scause` 写入未定义的原因（`scause.INT` 和 `scause.CODE` 的组合），则发生 `Illegal Instruction` 异常。
+
+[when,"TRAP_ON_ILLEGAL_WLRL == false"]
+若向 `scause` 写入未定义的原因（`scause.INT` 和 `scause.CODE` 的组合），则既不修改 `scause.INT`，也不修改 `scause.CODE`。'''

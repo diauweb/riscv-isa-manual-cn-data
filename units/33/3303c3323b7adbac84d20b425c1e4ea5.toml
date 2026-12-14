@@ -1,7 +1,7 @@
 unit_id = "3303c3323b7adbac84d20b425c1e4ea5"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 When `hstatus.VTW` is set, a `wfi` instruction executed in VS-mode raises
 a `Virtual Instruction` exception after waiting an implementation-defined
@@ -25,4 +25,21 @@ h! HS-mode h! U-mode h! VS-mode h! VU-mode
 Trap (V) - Trap with `Virtual Instruction` code
 !==='''
 zh = '''
-'''
+当 `hstatus.VTW` 置位时，在 VS 模式下执行 `wfi` 指令会先等待一段由实现定义的时间（可为 0），然后引发 `Virtual Instruction` 异常。
+
+当 `hstatus.VTW` 和 `mstatus.TW` 均清零时，`wfi` 指令在 VS 模式下执行时不设超时时间。
+
+`wfi` 指令还受 `mstatus.TW` 影响，如下所示：
+
+[separator="!",%autowidth,%footer]
+!===
+.2+! [.rotate]#`mstatus.TW`# .2+! [.rotate]#`hstatus.VTW`# 4+^.>! `wfi` 行为
+h! HS 模式 h! U 模式 h! VS 模式 h! VU 模式
+
+! 0 ! 0 ! 等待 ! 陷阱 (I) ! 等待 ! 陷阱 (V)
+! 0 ! 1 ! 等待 ! 陷阱 (I) ! 陷阱 (V) ! 陷阱 (V)
+! 1 ! - ! 陷阱 (I) ! 陷阱 (I) ! 陷阱 (I) ! 陷阱 (I)
+
+6+! 陷阱 (I)：带有 `Illegal Instruction` 代码的陷阱 +
+陷阱 (V)：带有 `Virtual Instruction` 代码的陷阱
+!==='''

@@ -1,7 +1,7 @@
 unit_id = "129f7b5073b43b912c354cc3facc8bbc"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Each bit of a `stateen` CSR controls less-privileged access to an extension’s state,
 or an extension that was not deemed "worthy" of a full XS field in `sstatus` like the
@@ -43,4 +43,16 @@ A bit in a supervisor-level `sstateen` CSR cannot be read-only one unless the sa
 the same bit is read-only one in the matching `mstateen` CSR. Bit 63 of each `mstateen` CSR may be read-only zero only if
 the hypervisor extension is not implemented and the matching supervisor-level `sstateen` CSR is all read-only zeros.'''
 zh = '''
-'''
+`stateen` CSR 的每一位控制较低特权级对某个扩展状态的访问；此类扩展未被认为“值得”像 F 和 V 扩展的 FS 和 VS 字段那样，在 `sstatus` 中拥有完整的 XS 字段。
+
+每一级提供 4 个寄存器，因为预计机器级和虚拟机监控器级各有 4 * 64 = 256 位、监管级有 4 * 32 = 128 位，足以满足未来多年的需求，甚至可能一直够用，直到 RISC-V ISA 不再使用为止。具体选定为 4 个，是试图在两方面之间取得折衷：一方面避免提供的位数过少，另一方面避免过多设置永远不会使用的 CSR。
+
+各级的 `stateen` 寄存器控制所有较低特权级对状态的访问，但不控制本级对状态的访问。
+
+当 `stateen` CSR 禁止某个特权模式访问状态时，在该特权模式下尝试执行一条隐式更新该状态而不读取该状态的指令，可能引发非法指令或虚拟指令异常，也可能不引发。应明确指定其中一种行为，以消除此类情况的歧义。在某些情况下，`stateen` CSR 的位还具有双重用途，兼作引入受控状态的 ISA 扩展的使能位。
+
+对于 `sstateen` CSR 中每个已定义用途的位，对应的 `mstateen` CSR 中均定义了同一位，用于控制机器级以下各级对相同状态的访问。`mstateen` CSR 的高 32 位（对于 RV32，为相应的高半部 CSR）控制对用户级本就不可访问的状态的访问，因此监管级 `sstateen` CSR 中没有适用的对应使能位。其意图是从最高有效端开始为此用途分配位，即从第 63 位分配到第 32 位，然后再继续分配到下一个编号更高的 `mstateen` CSR。如果为 `sstateen` CSR 从最低有效端分配位的速度足够慢，则可允许在转到下一个编号更高的 `mstateen` CSR 之前，让从 `mstateen` CSR 最高有效端开始的分配挤占低 32 位。在这种情况下，这些“挤占”位的位置在相应的 `sstateen` CSR 中将始终为只读零。
+
+对于 `mstateen` CSR 中每个为零的位（无论是只读零还是已清零），相应的 `hstateen` 和 `sstateen` CSR 中的同一位均表现为只读零。
+
+只有在对应的 `mstateen` CSR 中的同一位为只读一，且对应的 `hstateen` CSR（若存在）中的同一位也为只读一时，监管级 `sstateen` CSR 中的位才可为只读一。只有在对应的 `mstateen` CSR 中的同一位为只读一时，`hstateen` CSR 中的位才可为只读一。仅当未实现虚拟机监控器扩展且相应的监管级 `sstateen` CSR 的所有位均为只读零时，每个 `mstateen` CSR 的第 63 位才可为只读零。'''

@@ -1,7 +1,7 @@
 unit_id = "9c25425d456dfaa6117a88d900b0b458"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Supervisor-mode view of the state-enable extension.  The
 supervisor-mode (`sstateen0-3`) and hypervisor-mode (`hstateen0-3`)
@@ -19,4 +19,9 @@ absence of the hypervisor extension.
 [NOTE]
 This extension was ratified with the RVA22 profiles.'''
 zh = '''
-'''
+状态使能扩展的监管模式视图。应提供监管模式（`sstateen0-3`）和虚拟机监控模式（`hstateen0-3`）的状态使能寄存器。
+
+NOTE: Smstateen 扩展规范属于 M 模式扩展，因为它包含 M 模式特性，但该扩展中监管模式可见的组件命名为 Ssstateen 扩展。实现虚拟机监控器扩展时，RVA22S64 配置集仅强制要求 Ssstateen。未实现虚拟机监控器扩展时，这些寄存器既不作强制要求，也不属于受支持的选项，因为在没有虚拟机监控器扩展的情况下，RVA22S64 的受支持选项均不含需要控制的相关状态。
+
+[NOTE]
+该扩展已随 RVA22 配置集获得批准。'''

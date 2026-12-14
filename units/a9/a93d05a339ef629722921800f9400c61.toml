@@ -1,7 +1,7 @@
 unit_id = "a93d05a339ef629722921800f9400c61"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Local Counter Overflow Interrupt pending*
 
@@ -23,4 +23,22 @@ To summarize:
 a! writable alias of `mip.LCOFIP` (and `vsip.LCOFIP` when `hideleg.LCOFI` is set)
 !==='''
 zh = '''
-'''
+**本地计数器溢出中断待处理**
+
+报告本地计数器溢出中断当前的待处理状态。
+
+当本地计数器溢出中断未委托给 (H)S 模式（__即__ `mideleg.LCOFI` 清零）时，`sip.LCOFIP` 为只读 0。
+
+否则，`sip.LCOFIP` 是 `mip.LCOFIP` 的别名。
+
+软件向 `sip.LCOFIP` 写入 0，以清除该中断的待处理状态。
+
+汇总如下：
+[separator="!",%autowidth]
+!===
+! `mideleg.LCOFI` ! `sip.LCOFIP` 行为
+
+! 0 ! 只读 0
+! 1
+a! `mip.LCOFIP` 的可写别名（`hideleg.LCOFI` 置位时，也是 `vsip.LCOFIP` 的别名）
+!==='''

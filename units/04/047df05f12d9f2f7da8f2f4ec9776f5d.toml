@@ -1,7 +1,7 @@
 unit_id = "047df05f12d9f2f7da8f2f4ec9776f5d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 *Cache Block Zero instruction Enable*
 
@@ -25,4 +25,23 @@ a! writable, independent bit from `menvcfg.CBZE`
 
 See `cbo.zero` for a summary of the effect.'''
 zh = '''
-'''
+**缓存块清零指令使能**
+
+当 `menvcfg.CBZE` 清零时，该位为只读 0。
+
+使能在 U 模式{% if extensions.H %}以及 VU 模式（与 `henvcfg.CBZE` 共同控制）{% endif %}下执行缓存块清零指令 `cbo.zero`。
+
+  * `0`：该指令触发非法指令{% if extensions.H %}或虚拟指令{% endif %}异常
+  * `1`：执行该指令
+
+访问方式汇总如下：
+[separator="!",%autowidth]
+!===
+! `menvcfg.CBZE` ! `senvcfg.CBZE` 行为
+
+! 0 ! 只读 0
+! 1
+a! 可写，独立于 `menvcfg.CBZE` 的位
+!===
+
+其作用概述见 `cbo.zero`。'''

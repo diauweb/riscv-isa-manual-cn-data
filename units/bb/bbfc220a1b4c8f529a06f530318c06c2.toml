@@ -1,7 +1,7 @@
 unit_id = "bbfc220a1b4c8f529a06f530318c06c2"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Whether or not supervisor-level timer interrupts are implemented.
 If Sstc is implemented, then STI_INTR_IMPL must be true.
@@ -16,4 +16,15 @@ false::
   Supervisor-level timer interrupts are not implemented.
   `mie.STIE`, `mip.STIP`, and `mideleg.STI` are read-only zero.'''
 zh = '''
-'''
+是否实现监管级定时器中断。
+若实现 Sstc，则 STI_INTR_IMPL 应为 true。
+
+可能的取值：
+
+true::
+  实现监管级定时器中断。
+  `mie.STIE` 可写；若 `MIDELEG_DELEGATABLE[5]` 为 true，则 `mideleg.STI` 可写。
+
+false::
+  未实现监管级定时器中断。
+  `mie.STIE`、`mip.STIP` 和 `mideleg.STI` 均为只读 0。'''

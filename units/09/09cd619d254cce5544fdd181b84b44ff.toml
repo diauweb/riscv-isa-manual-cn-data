@@ -1,7 +1,7 @@
 unit_id = "09cd619d254cce5544fdd181b84b44ff"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Whether or not machine-level external interrupts are implemented.
 
@@ -15,4 +15,14 @@ false::
   Machine-level external interrupts are not implemented.
   `mie.MEIE` and `mideleg.MEI` are read-only zero.'''
 zh = '''
-'''
+是否实现机器级外部中断。
+
+可能的取值：
+
+true::
+  实现机器级外部中断。
+  `mie.MEIE` 可写；若 `MIDELEG_DELEGATABLE[11]` 为 true，则 `mideleg.MEI` 可写。
+
+false::
+  未实现机器级外部中断。
+  `mie.MEIE` 和 `mideleg.MEI` 均为只读 0。'''

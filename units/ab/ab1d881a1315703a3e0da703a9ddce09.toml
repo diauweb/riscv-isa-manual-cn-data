@@ -1,7 +1,7 @@
 unit_id = "ab1d881a1315703a3e0da703a9ddce09"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Quality of Service (QoS) is defined as the minimal end-to-end performance guaranteed in advance by a service level agreement (SLA) to a workload.
 Performance metrics might include measures such as instructions per cycle (IPC), latency of service, etc.
@@ -25,4 +25,14 @@ These identifiers are crucial for the RISC-V Capacity and Bandwidth Controller Q
 which provides methods for setting resource usage limits and monitoring resource consumption.
 The RCID controls resource allocations, while the MCID is used for tracking resource usage.'''
 zh = '''
-'''
+服务质量（QoS）定义为服务等级协议（SLA）预先向工作负载保证的最低端到端性能。性能指标可能包括每周期指令数（IPC）、服务延迟等度量。
+
+现代处理器配备大量核心、多套缓存层次结构和多个内存控制器。当多个工作负载在此类处理器上并发执行时，共享资源争用会使任一给定工作负载的性能确定性降低，甚至呈现非确定性。
+
+为管理性能波动，系统软件需要具备资源分配和监控能力。这些能力支持预留缓存和带宽等资源，从而满足各工作负载的性能目标，同时将干扰降至最低。对于资源管理，硬件宜提供监控功能，使系统软件能分析工作负载的资源消耗情况，并据此分配资源。
+
+为此，QoS 标识符扩展（Ssqosid）引入了 srmcfg 寄存器，用于为硬件线程配置两个标识符：资源控制 ID（RCID）和监控计数器 ID（MCID）。硬件线程向共享资源控制器发出的每个请求都携带这些标识符。
+
+其他元数据（如访存性质和发起方监管域的 ID）可随 RCID 和 MCID 一同携带。资源控制器可利用这些元数据提供差异化服务，例如为代码存储和数据存储分配不同的容量。资源控制器能利用这些数据实施安全策略，例如不向其他安全域暴露某一安全域的统计信息。
+
+这些标识符对于 RISC-V 容量和带宽控制器 QoS 寄存器接口（CBQRI）规范至关重要，该规范提供了设置资源使用上限和监控资源消耗的方法。RCID 控制资源分配，而 MCID 用于跟踪资源使用情况。'''
