@@ -1,0 +1,16 @@
+unit_id = "084b72a718171560628c7bbcdacf552c"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:hgatp_op_hfence_gvma]#Note that writing `hgatp` does not imply any ordering constraints
+between page-table updates and subsequent G-stage address translations.#
+If the new virtual machine’s guest physical page tables have been
+modified, or if a VMID is reused, it may be necessary to execute an
+HFENCE.GVMA instruction (see <<hfence.vma>>) before or
+after writing `hgatp`.
+If a VMID is reused, it may also be necessary to execute an HFENCE.VVMA
+instruction while `hgatp`.VMID holds the reused value, because HFENCE.GVMA
+need not flush separately cached VS-stage translations.'''
+zh = '''
+'''

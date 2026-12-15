@@ -1,0 +1,27 @@
+unit_id = "5277f9ce5e57b4273a1582c2fa3f4c39"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+ext:zfhmin[] does not include the insn:fsgnj.h[] instruction, because it suffices to
+instead use the insn:fsgnj.s[] instruction to move half-precision values
+between floating-point registers.
+
+Half-precision addition, subtraction, multiplication, division, and
+square-root operations can be faithfully emulated by converting the
+half-precision operands to single-precision, performing the operation
+using single-precision arithmetic, then converting back to
+half-precision. cite:[roux:hal-01091186] Performing half-precision fused multiply-addition using
+this method incurs a 1-ulp error on some inputs for the RNE and RMM
+rounding modes.
+
+Conversion from 8-, 16-, 32-, or 64-bit integers to half-precision can be
+emulated by first converting to single-precision, then converting to
+half-precision. This introduces no additional rounding error in any rounding
+mode. If the first conversion is inexact, its result has magnitude at least
+2^24^, so the second conversion overflows.
+===='''
+zh = '''
+'''

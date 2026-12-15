@@ -1,0 +1,32 @@
+unit_id = "43def23cf3f9c067a0c770c483a11c8b"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+The use of the compressed instruction insn:c.sspush[x1] to push on the shadow stack
+is most efficient when the ABI uses `x1` as the link register, as the link
+register may then be pushed without needing a register-to-register move in the
+function prologue. To use the compressed instruction insn:c.sspopchk[x5], the
+function should pop the return address from regular stack into the alternate
+link register `x5` and use the insn:c.sspopchk[x5] to compare the return address to
+the shadow copy stored on the shadow stack. The function then uses insn:c.jr[x5] to
+jump to the return address.
+
+[listing]
+----
+    function_entry:
+        c.addi sp,-16    # push link register x1
+        c.sdsp x1,8(sp)  # on regular stack
+        c.sspush x1      # push link register x1 on shadow stack
+         :
+        c.ldsp x5,8(sp)  # pop link register x5 from regular stack
+        c.addi sp,16
+        c.sspopchk x5    # fault if x5 not equal to shadow return address
+        c.jr x5
+----
+
+===='''
+zh = '''
+'''

@@ -1,0 +1,17 @@
+unit_id = "4d57d1a03034877d471cb20a4d7dea7d"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+In idempotent memory regions, vector store instructions may have
+updated elements in memory past the element causing a synchronous
+trap.
+[#norm:vec_store_nonidempotent_no_update]#Non-idempotent memory regions must
+not have been accessed for indices greater than the element that caused the
+trap.
+Furthermore, the element that caused the trap must not have accessed
+non-idempotent memory, except for segment memory accesses, misaligned element
+accesses, and elements wider than XLEN bits, which are permitted to have
+accessed non-idempotent memory.#'''
+zh = '''
+'''

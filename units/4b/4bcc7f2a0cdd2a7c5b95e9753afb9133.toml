@@ -1,0 +1,35 @@
+unit_id = "4bcc7f2a0cdd2a7c5b95e9753afb9133"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+Storing the return address on both stacks preserves the call stack layout and
+the ABI, while also allowing for the detection of corruption of the return
+address on the regular stack. The prologue and epilogue of a non-leaf function
+that uses shadow stacks is as follows:
+
+[listing]
+----
+    function_entry:
+        addi sp,sp,-16 # push link register x1
+        sd x1,8(sp)    # on regular stack
+        sspush x1      # push link register x1 on shadow stack
+         :
+        ld x1,8(sp)    # pop link register x1 from regular stack
+        addi sp,sp,16
+        sspopchk x1    # fault if x1 not equal to shadow
+                       # return address
+        ret
+----
+
+This example illustrates the use of `x1` register as the link register.
+Alternatively, the `x5` register may also be used as the link register.
+
+A leaf function, a function that does not itself make function calls, does
+not need to spill the link register. Consequently, the return value may be held
+in the link register itself for the duration of the leaf function's execution.
+===='''
+zh = '''
+'''
