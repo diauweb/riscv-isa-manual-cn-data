@@ -1,0 +1,83 @@
+unit_id = "42869fb2c5a991301ef7e049c8087f34"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[tdata1-type]][[norm:tdata1_type_acc]] `((type))`
+a|
+
+[#norm:tdata1_type_none]#0 (none): There is no trigger at this {csr-tselect}.#
+
+
+1 (legacy): The trigger is a legacy SiFive address match trigger. These
+should not be implemented and aren't further documented here.
+
+
+[#norm:tdata1_type_mcontrol]#2 (mcontrol): The trigger is an address/data match trigger. The remaining bits
+in this register act as described in {csr-mcontrol}.#
+
+
+[#norm:tdata1_type_icount]#3 (icount): The trigger is an instruction count trigger. The remaining bits
+in this register act as described in {csr-icount}.#
+
+
+[#norm:tdata1_type_itrigger]#4 (itrigger): The trigger is an interrupt trigger. The remaining bits
+in this register act as described in {csr-itrigger}.#
+
+
+[#norm:tdata1_type_etrigger]#5 (etrigger): The trigger is an exception trigger. The remaining bits
+in this register act as described in {csr-etrigger}.#
+
+
+[#norm:tdata1_type_mcontrol6]#6 (mcontrol6): The trigger is an address/data match trigger. The remaining bits
+in this register act as described in {csr-mcontrol6}.# This is similar
+to a type 2 trigger, but provides additional functionality and
+should be used instead of type 2 in newer implementations.
+
+
+[#norm:tdata1_type_tmexttrigger]#7 (tmexttrigger): The trigger is a trigger source external to the TM.  The
+remaining bits in this register act as described in {csr-tmexttrigger}.#
+
+
+[#norm:tdata1_type_custom]#12--14 (custom): These trigger types are available for non-standard use.#
+
+
+[#norm:tdata1_type_disabled]#15 (disabled): This trigger is disabled. In this state, {csr-tdata2} and
+{csr-tdata3} can be written with any value that is supported for
+any of the types this trigger implements.
+The remaining bits in this register, except for {tdata1-dmode},
+are ignored.#
+
+[#norm:tdata1_type_rsv]#Other values are reserved for future use.#
+a|*WARL*
+a|Preset
+|[[tdata1-dmode]][[norm:tdata1_dmode_acc_rst]] `((dmode))`
+a|[#norm:tdata1_dmode_rdonly0_type_none]#If {tdata1-type} is 0, then this bit is hard-wired to 0.#
+
+[#norm:tdata1_dmode_both]#0 (both): Both Debug and M-mode can write the `tdata` registers at the
+selected {csr-tselect}.#
+
+
+[#norm:tdata1_dmode_dmode]#1 (dmode): Only Debug Mode can write the `tdata` registers at the
+selected {csr-tselect}.  Writes from other modes are ignored.#
+
+[#norm:tdata1_dmode_mode]#This bit is only writable from Debug Mode.#
+In ordinary use, external debuggers will always set this bit when
+configuring a trigger.
+When clearing this bit, debuggers should also set the action field
+(whose location depends on {tdata1-type}) to something other
+than 1.
+a|*WARL*
+a|0
+|[[tdata1-data]][[norm:tdata1_data_acc]] `((data))`
+a|[#norm:tdata1_data_rdonly0_type_none]#If {tdata1-type} is 0, then this field is hard-wired to 0.#
+
+Trigger-specific data.
+a|*WARL*
+a|Preset
+|==='''
+zh = '''
+'''

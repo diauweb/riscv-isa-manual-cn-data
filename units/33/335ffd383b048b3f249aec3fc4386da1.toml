@@ -1,0 +1,41 @@
+unit_id = "335ffd383b048b3f249aec3fc4386da1"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[tinfo-version]][[norm:tinfo_version_acc]] `((version))`
+a|[#norm:tinfo_version_op]#Contains the version of the Sdtrig extension implemented.#
+
+[#norm:tinfo_version_0]#0 (0): Supports triggers as described in this spec at commit 5a5c078,
+made on February 2, 2023.#
+
+[[norm:tinfo_version_0_list]]
+--
+In these older versions:
+
+. {csr-mcontrol6} has a timing bit identical to {mcontrol-timing}.
+. {mcontrol6-hit0} behaves just as {mcontrol-hit}.
+. {mcontrol6-hit1} is read-only 0.
+. Encodings for {mcontrol6-size} for access sizes larger than 64 bits are different.
+--
+
+
+[#norm:tinfo_version_1]#1 (1): Supports triggers as described in the ratified version 1.0 of
+this document.#
+a|*R*
+a|Preset
+|[[tinfo-info]][[norm:tinfo_info_acc]] `((info))`
+a|[#norm:tinfo_info_op]#One bit for each possible {tdata1-type} enumerated in {csr-tdata1}. Bit N
+corresponds to type N. If the bit is set, then that type is
+supported by the currently selected trigger.#
+
+[#norm:tinfo_info_no_trigger]#If the currently selected trigger doesn't exist, this field
+contains 1.#
+a|*R*
+a|Preset
+|==='''
+zh = '''
+'''

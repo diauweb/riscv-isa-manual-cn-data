@@ -1,0 +1,62 @@
+unit_id = "ac3934c0e6f4625cf508abaec190953b"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[itrigger-hit]][[norm:itrigger_hit_acc_rst]] `((hit))`
+a|[#norm:itrigger_hit_op]#If this bit is implemented, the hardware sets it when this
+trigger matches. The trigger's user can set or clear it at any
+time.# It is used to determine which
+trigger(s) matched.  [#norm:itrigger_hit_unimp]#If the bit is not implemented, it is always 0
+and writing it has no effect.#
+a|*WARL*
+a|0
+|[[itrigger-vs]][[norm:itrigger_vs_acc_rst]] `((vs))`
+a|[#norm:itrigger_vs_op]#When set, enable this trigger for interrupts that are taken from VS
+mode.#
+[#norm:itrigger_vs_rdonly0_no_H]#This bit is hard-wired to 0 if the hart does not support
+virtualization mode.#
+a|*WARL*
+a|0
+|[[itrigger-vu]][[norm:itrigger_vu_acc_rst]] `((vu))`
+a|[#norm:itrigger_vu_op]#When set, enable this trigger for interrupts that are taken from VU
+mode.#
+[#norm:itrigger_vu_rdonly0_no_H]#This bit is hard-wired to 0 if the hart does not support
+virtualization mode.#
+a|*WARL*
+a|0
+|[[itrigger-nmi]][[norm:itrigger_nmi_acc_rst]] `((nmi))`
+a|[#norm:itrigger_nmi_op]#When set, non-maskable interrupts cause this
+trigger to fire if the trigger is enabled for the current mode.#
+a|*WARL*
+a|0
+|[[itrigger-m]][[norm:itrigger_m_acc_rst]] `((m))`
+a|[#norm:itrigger_m_op]#When set, enable this trigger for interrupts that are taken from M
+mode.#
+a|*WARL*
+a|0
+|[[itrigger-s]][[norm:itrigger_s_acc_rst]] `((s))`
+a|[#norm:itrigger_s_op]#When set, enable this trigger for interrupts that are taken from S/HS
+mode.#
+[#norm:itrigger_s_rdonly0_no_smode]#This bit is hard-wired to 0 if the hart does not support
+S-mode.#
+a|*WARL*
+a|0
+|[[itrigger-u]][[norm:itrigger_u_acc_rst]] `((u))`
+a|[#norm:itrigger_u_op]#When set, enable this trigger for interrupts that are taken from U
+mode.#
+[#norm:itrigger_u_rdonly0_no_umode]#This bit is hard-wired to 0 if the hart does not support
+U-mode.#
+a|*WARL*
+a|0
+|[[itrigger-action]][[norm:itrigger_action_acc_rst]] `((action))`
+a|The action to take when the trigger fires. The values are explained
+in xref:tab:action[].
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

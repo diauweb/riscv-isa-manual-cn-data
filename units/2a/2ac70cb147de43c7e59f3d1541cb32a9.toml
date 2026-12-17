@@ -1,0 +1,34 @@
+unit_id = "2ac70cb147de43c7e59f3d1541cb32a9"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[tmexttrigger-hit]][[norm:tmexttrigger_hit_acc_rst]] `((hit))`
+a|[#norm:tmexttrigger_hit_op]#If this bit is implemented, the hardware sets it when this
+trigger matches. The trigger's user can set or clear it at any
+time.# It is used to determine which
+trigger(s) matched.  [#norm:tmexttrigger_hit_unimp]#If the bit is not implemented, it is always 0
+and writing it has no effect.#
+a|*WARL*
+a|0
+|[[tmexttrigger-intctl]][[norm:tmexttrigger_intctl_acc_rst]] `((intctl))`
+a|[#norm:tmexttrigger_intctl_op]#This optional bit, when set, causes this trigger to fire whenever an attached
+interrupt controller signals a trigger.#
+a|*WARL*
+a|0
+|[[tmexttrigger-select]][[norm:tmexttrigger_select_acc_rst]] `((select))`
+a|[#norm:tmexttrigger_select_op]#Selects any combination of up to 16 TM external trigger inputs
+that cause this trigger to fire.#
+a|*WARL*
+a|0
+|[[tmexttrigger-action]][[norm:tmexttrigger_action_acc_rst]] `((action))`
+a|The action to take when the trigger fires. The values are explained
+in xref:tab:action[].
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

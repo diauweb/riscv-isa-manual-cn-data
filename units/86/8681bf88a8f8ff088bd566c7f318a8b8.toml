@@ -1,0 +1,24 @@
+unit_id = "8681bf88a8f8ff088bd566c7f318a8b8"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[mcontext-hcontext]][[norm:mcontext_hcontext_acc_rst]] `((hcontext))`
+a|M-Mode or HS-Mode (using {csr-hcontext}) software can write a context
+number to this register, which can be used to set triggers that only
+fire in that specific context.
+
+[#norm:mcontext_hcontext_sz]#An implementation may tie any number of upper bits in this field to
+0.# If the H extension is not implemented, it's recommended to implement
+6 bits on RV32 and 13 bits on RV64 (as visible through the
+{csr-mcontext} register).  If the H extension is implemented,
+it's recommended to implement 7 bits on RV32
+and 14 bits on RV64.
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

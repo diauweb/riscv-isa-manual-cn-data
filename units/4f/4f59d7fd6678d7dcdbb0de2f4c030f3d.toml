@@ -1,0 +1,16 @@
+unit_id = "4f59d7fd6678d7dcdbb0de2f4c030f3d"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+Almost all trigger functionality is optional. [#norm:tdata_warl]#All `tdata` registers
+follow write-any-read-legal semantics.# If a debugger writes an
+unsupported configuration, the register will read back a value that is
+supported (which may simply be a disabled trigger). This means that a
+debugger must always read back values it writes to `tdata` registers,
+unless it already knows what is supported. [#norm:tdata_write_isolation]#Writes to one `tdata`
+register must not modify the contents of other `tdata` registers, nor
+the configuration of any trigger besides the one that is currently
+selected.#'''
+zh = '''
+'''

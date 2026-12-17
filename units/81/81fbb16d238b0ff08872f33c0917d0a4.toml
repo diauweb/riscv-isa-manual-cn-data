@@ -1,0 +1,63 @@
+unit_id = "81fbb16d238b0ff08872f33c0917d0a4"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[icount-vs]][[norm:icount_vs_acc_rst]] `((vs))`
+a|[#norm:icount_vs_op]#When set, enable this trigger in VS-mode.#
+[#norm:icount_vs_rdonly0_no_H]#This bit is hard-wired to 0 if the hart does not support
+virtualization mode.#
+a|*WARL*
+a|0
+|[[icount-vu]][[norm:icount_vu_acc_rst]] `((vu))`
+a|[#norm:icount_vu_op]#When set, enable this trigger in VU-mode.#
+[#norm:icount_vu_rdonly0_no_H]#This bit is hard-wired to 0 if the hart does not support
+virtualization mode.#
+a|*WARL*
+a|0
+|[[icount-hit]][[norm:icount_hit_acc_rst]] `((hit))`
+a|[#norm:icount_hit_op]#If this bit is implemented, the hardware sets it when this
+trigger fires. The trigger's user can set or clear it at any
+time.# It is used to determine which
+trigger(s) fires.  [#norm:icount_hit_unimp]#If the bit is not implemented, it is always 0
+and writing it has no effect.#
+a|*WARL*
+a|0
+|[[icount-count]][[norm:icount_count_acc_rst]] `((count))`
+a|The trigger will generally fire after {icount-count} instructions
+in enabled modes have been executed. See above for the precise behavior.
+a|*WARL*
+a|1
+|[[icount-m]][[norm:icount_m_acc_rst]] `((m))`
+a|[#norm:icount_m_op]#When set, enable this trigger in M-mode.#
+a|*WARL*
+a|0
+|[[icount-pending]][[norm:icount_pending_acc_rst]] `((pending))`
+a|[#norm:icount_pending_op]#This bit becomes set when {icount-count} is decremented from 1
+to 0. It is cleared when the trigger fires, which will happen just
+before executing the next instruction in one of the enabled modes.#
+a|*R/W*
+a|0
+|[[icount-s]][[norm:icount_s_acc_rst]] `((s))`
+a|[#norm:icount_s_op]#When set, enable this trigger in S/HS-mode.#
+[#norm:icount_s_rdonly0_no_smode]#This bit is hard-wired to 0 if the hart does not support
+S-mode.#
+a|*WARL*
+a|0
+|[[icount-u]][[norm:icount_u_acc_rst]] `((u))`
+a|[#norm:icount_u_op]#When set, enable this trigger in U-mode.#
+[#norm:icount_u_rdonly0_no_umode]#This bit is hard-wired to 0 if the hart does not support
+U-mode.#
+a|*WARL*
+a|0
+|[[icount-action]][[norm:icount_action_acc_rst]] `((action))`
+a|The action to take when the trigger fires. The values are explained
+in xref:tab:action[].
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

@@ -1,0 +1,21 @@
+unit_id = "3215b61dd5abafbb17f202aa25df53fe"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+--
+The conversion of an Sv32x4, Sv39x4, Sv48x4, or Sv57x4 guest physical
+address is accomplished with the same algorithm used for Sv32, Sv39,
+Sv48, or Sv57, as presented in
+<<sv32algorithm>>, except that:
+
+* `hgatp` substitutes for the usual `satp`;
+* for the translation to begin, the effective privilege mode must be
+VS-mode or VU-mode;
+* when checking the U bit, the current privilege mode is always taken to
+be U-mode; and
+* guest-page-fault exceptions are raised instead of regular page-fault
+exceptions.
+--'''
+zh = '''
+'''

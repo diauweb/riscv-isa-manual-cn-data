@@ -1,0 +1,17 @@
+unit_id = "85b6b721369ac07a9e7f8d48808ff026"
+kind = "list"
+translatable = true
+status = "untranslated"
+en = '''
+. [#norm:Sdtrig_A_lr_load]#`lr` instructions are loads.#
+. [#norm:Sdtrig_A_sc_store]#Successful `sc` instructions are stores.#
+. [#norm:Sdtrig_A_sc_fail_store]#It is UNSPECIFIED whether failing `sc` instructions are stores or not.#
+. [#norm:Sdtrig_A_amo_load]#Each AMO instruction is a load for the read portion of the operation.
+The address is always available to trigger on, although the value loaded
+might not be, depending on the hardware implementation.#
+. [#norm:Sdtrig_A_amo_store]#Each AMO instruction is a store for the write portion of the operation.
+The address is always available to trigger on.# [#norm:Sdtrig_A_amo_data_store]#Whether data store triggers match on AMOs is UNSPECIFIED.#
+. [#norm:Sdtrig_A_zero_rd_data_load]#If the destination register of any load or AMO is `zero` then it is UNSPECIFIED whether a
+data load trigger will match.#'''
+zh = '''
+'''

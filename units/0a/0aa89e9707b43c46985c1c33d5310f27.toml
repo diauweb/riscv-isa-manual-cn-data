@@ -1,0 +1,23 @@
+unit_id = "0aa89e9707b43c46985c1c33d5310f27"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+[NOTE]
+====
+Note that mcontrol/mcontrol6 triggers which fire after the
+instruction which hit the trigger are considered
+to be high priority causes on the subsequent instruction.  Therefore,
+an execute trigger with timing=after on an ebreak instruction is lower
+priority than the ebreak itself because the trigger will fire after the
+ebreak instruction.  For the same reason, if a single instruction is
+stepped with both icount and {dcsr-step} then the {dcsr-step} has
+priority.  See <<norm:Sdtrig_priority_tbl>> for the relative priorities of
+triggers with respect to the ebreak instruction.
+
+Most multi-hart implementations will probably hardwire {dcsr-stoptime}
+to 0, as the implementation can get complicated and the benefit is
+small.
+===='''
+zh = '''
+'''

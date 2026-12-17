@@ -1,0 +1,20 @@
+unit_id = "9f1e2dff0ccfa43443b6ea6f0d45a924"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+--
+The Zicfiss extension adds the `SSE` field in `henvcfg`. If the `SSE` field is
+set to 1, the Zicfiss extension is activated in VS-mode. When the `SSE` field is
+0, the Zicfiss extension remains inactive in VS-mode, and the following rules
+apply when `V=1`:
+
+* 32-bit Zicfiss instructions will revert to their behavior as defined by Zimop.
+* 16-bit Zicfiss instructions will revert to their behavior as defined by Zcmop.
+* The `pte.xwr=0b010` encoding in VS-stage page tables becomes reserved.
+* The `senvcfg.SSE` field is read-only zero.
+* When `menvcfg.SSE` is one, `SSAMOSWAP.W/D` raises a virtual-instruction
+  exception.
+--'''
+zh = '''
+'''

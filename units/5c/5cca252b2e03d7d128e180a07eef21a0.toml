@@ -1,0 +1,24 @@
+unit_id = "5cca252b2e03d7d128e180a07eef21a0"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+.`action` encoding
+[align="center",float="center",cols=">1,<10",options="header"]
+|===
+^| Value | Description
+|0 | [#norm:Sdtrig_action_breakpoint]#Raise a breakpoint exception.# (Used when software wants to use the trigger module without an external debugger attached.) [#norm:Sdtrig_action_breakpoint_xepc]#`xepc` must contain the virtual address of the next instruction that must be executed to preserve the program flow.#
+|1 | [#norm:Sdtrig_action_debug_mode]#Enter Debug Mode. {csr-dpc} must contain the virtual address of the next instruction that must be executed to preserve the program flow.# +
+[#norm:Sdtrig_action_debug_mode_dmode]#This action is only legal when the trigger's {mcontrol-dmode} is 1.  Since
+{csr-tdata1} is WARL, hardware must prevent it from containing {tdata1-dmode}=0
+and action=1.# +
+[#norm:Sdtrig_action_debug_mode_Sdext]#This action can only be supported if `Sdext` is implemented on the hart.#
+| 2 | [#norm:Sdtrig_action_trace_on]#Trace on, described in the trace specification.#
+| 3 | [#norm:Sdtrig_action_trace_off]#Trace off, described in the trace specification.#
+| 4 | [#norm:Sdtrig_action_trace_notify]#Trace notify, described in the trace specification.#
+| 5 | [#norm:Sdtrig_action_trace_rsv]#Reserved for use by the trace specification.#
+| 8 - 9 | [#norm:Sdtrig_action_ext_trigger_out]#Send a signal to TM external trigger output 0 or 1 (respectively).#
+| other | [#norm:Sdtrig_action_rsv]#Reserved for future use.#
+|==='''
+zh = '''
+'''

@@ -1,0 +1,33 @@
+unit_id = "57c73a9e4d885ec5abb4a57766724ba7"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[tcontrol-mpte]][[norm:tcontrol_mpte_acc_rst]] `((mpte))`
+a|M-mode previous trigger enable field.
+
+{tcontrol-mpte} and {tcontrol-mte} provide one solution to a problem
+regarding triggers with action=0 firing in M-mode trap handlers. See
+xref:nativetrigger[] for more details.
+
+[#norm:tcontrol_mpte_op]#When any trap into M-mode is taken, {tcontrol-mpte} is set to the value of
+{tcontrol-mte}.#
+a|*WARL*
+a|0
+|[[tcontrol-mte]][[norm:tcontrol_mte_acc_rst]] `((mte))`
+a|M-mode trigger enable field.
+
+[#norm:tcontrol_mte_disabled]#0 (disabled): Triggers with action=0 do not match/fire while the hart is in M-mode.#
+
+
+[#norm:tcontrol_mte_enabled]#1 (enabled): Triggers do match/fire while the hart is in M-mode.#
+
+[#norm:tcontrol_mte_trap]#When any trap into M-mode is taken, {tcontrol-mte} is set to 0.# [#norm:tcontrol_mte_mret]#When `mret` is executed, {tcontrol-mte} is set to the value of {tcontrol-mpte}.#
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

@@ -1,0 +1,17 @@
+unit_id = "942d37415b685438b5115434244e81b6"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:satp_mode]#<<norm:satp_mode_enc>> shows the encodings of the MODE field when
+SXLEN=32 and SXLEN=64.# [#norm:satp_mode_bare_op]#When MODE=Bare, supervisor virtual addresses are
+equal to supervisor physical addresses, and there is no additional
+memory protection beyond the physical memory protection scheme described
+in <<pmp>>.# To select MODE=Bare, software must write
+zero to the remaining fields of `satp` (bits 30–0 when SXLEN=32, or bits
+59–0 when SXLEN=64). [#norm:satp_mode_bare_nonzero_unspec]#Attempting to select MODE=Bare with a nonzero
+pattern in the remaining fields has an UNSPECIFIED effect on the value that the
+remaining fields assume and an UNSPECIFIED effect on address translation and
+protection behavior.#'''
+zh = '''
+'''

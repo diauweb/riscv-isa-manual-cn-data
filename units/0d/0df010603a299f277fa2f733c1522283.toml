@@ -1,0 +1,14 @@
+unit_id = "0df010603a299f277fa2f733c1522283"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:tselect_warl_out_of_range]#This register is *WARL*.
+Writes of values greater than or equal to the number of supported
+triggers may result in a different value in this register than what was
+written or may point to a trigger where {tdata1-type}=0.#
+To verify that what they wrote is a valid index, debuggers can
+read back the value and check that {csr-tselect} holds what they wrote
+and read {csr-tdata1} to see that {tdata1-type} is non-zero.'''
+zh = '''
+'''

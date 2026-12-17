@@ -1,0 +1,57 @@
+unit_id = "bf6fdc7b26bfb2b9bc22de584f08172a"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[etrigger-hit]][[norm:etrigger_hit_acc_rst]] `((hit))`
+a|[#norm:etrigger_hit_op]#If this bit is implemented, the hardware sets it when this
+trigger matches. The trigger's user can set or clear it at any
+time.# It is used to determine which
+trigger(s) matched.  [#norm:etrigger_hit_unimp]#If the bit is not implemented, it is always 0
+and writing it has no effect.#
+a|*WARL*
+a|0
+|[[etrigger-vs]][[norm:etrigger_vs_acc_rst]] `((vs))`
+a|[#norm:etrigger_vs_op]#When set, enable this trigger for exceptions that are taken from VS
+mode.#
+[#norm:etrigger_vs_rdonly0_no_H]#This bit is hard-wired to 0 if the hart does not support
+virtualization mode.#
+a|*WARL*
+a|0
+|[[etrigger-vu]][[norm:etrigger_vu_acc_rst]] `((vu))`
+a|[#norm:etrigger_vu_op]#When set, enable this trigger for exceptions that are taken from VU
+mode.#
+[#norm:etrigger_vu_rdonly0_no_H]#This bit is hard-wired to 0 if the hart does not support
+virtualization mode.#
+a|*WARL*
+a|0
+|[[etrigger-m]][[norm:etrigger_m_acc_rst]] `((m))`
+a|[#norm:etrigger_m_op]#When set, enable this trigger for exceptions that are taken from M
+mode.#
+a|*WARL*
+a|0
+|[[etrigger-s]][[norm:etrigger_s_acc_rst]] `((s))`
+a|[#norm:etrigger_s_op]#When set, enable this trigger for exceptions that are taken from S/HS
+mode.#
+[#norm:etrigger_s_rdonly0_no_smode]#This bit is hard-wired to 0 if the hart does not support
+S-mode.#
+a|*WARL*
+a|0
+|[[etrigger-u]][[norm:etrigger_u_acc_rst]] `((u))`
+a|[#norm:etrigger_u_op]#When set, enable this trigger for exceptions that are taken from U
+mode.#
+[#norm:etrigger_u_rdonly0_no_umode]#This bit is hard-wired to 0 if the hart does not support
+U-mode.#
+a|*WARL*
+a|0
+|[[etrigger-action]][[norm:etrigger_action_acc_rst]] `((action))`
+a|The action to take when the trigger fires. The values are explained
+in xref:tab:action[].
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

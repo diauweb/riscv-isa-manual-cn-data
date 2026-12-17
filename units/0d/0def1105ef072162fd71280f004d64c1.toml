@@ -1,0 +1,76 @@
+unit_id = "0def1105ef072162fd71280f004d64c1"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[textra32-mhvalue]][[norm:textra32_mhvalue_acc_rst]] `((mhvalue))`
+a|Data used together with {textra32-mhselect}.
+a|*WARL*
+a|0
+|[[textra32-mhselect]][[norm:textra32_mhselect_acc_rst]] `((mhselect))`
+a|
+
+[#norm:textra32_mhselect_ignore]#0 (ignore): Ignore {textra32-mhvalue}.#
+
+
+[#norm:textra32_mhselect_mcontext]#4 (mcontext): This trigger will only match or fire if the low bits of
+{csr-mcontext}/{csr-hcontext} equal {textra32-mhvalue}.#
+
+[#norm:textra32_mhselect_mcx_select]#1, 5 (mcontext_select): This trigger will only match or fire if the
+low bits of
+{csr-mcontext}/{csr-hcontext} equal {{textra32-mhvalue}, mhselect[2]}.#
+
+[#norm:textra32_mhselect_vmid_select]#2, 6 (vmid_select): This trigger will only match or fire if VMID in
+hgatp equals the lower VMIDMAX
+(defined in the Privileged Spec) bits of {{textra32-mhvalue}, mhselect[2]}.#
+
+[#norm:textra32_mhselect_rsv]#3, 7 (reserved): Reserved.#
+
+[#norm:textra32_mhselect_no_H]#If the H extension is not supported, the only legal values are 0 and 4.#
+a|*WARL*
+a|0
+|[[textra32-sbytemask]][[norm:textra32_sbytemask_acc_rst]] `((sbytemask))`
+a|[#norm:textra32_sbytemask_op]#When the least significant bit of this field is 1, it causes bits 7:0
+in the comparison to be ignored, when {textra32-sselect}=1.
+When the next most significant bit of this field is 1, it causes bits 15:8
+to be ignored in the comparison, when {textra32-sselect}=1.#
+a|*WARL*
+a|0
+|[[textra32-svalue]][[norm:textra32_svalue_acc_rst]] `((svalue))`
+a|Data used together with {textra32-sselect}.
+
+This field should be tied to 0 when S-mode is not supported.
+a|*WARL*
+a|0
+|[[textra32-sselect]][[norm:textra32_sselect_acc_rst]] `((sselect))`
+a|
+
+[#norm:textra32_sselect_ignore]#0 (ignore): Ignore {textra32-svalue}.#
+
+
+[#norm:textra32_sselect_scontext]#1 (scontext): This trigger will only match or fire if the low bits of
+{csr-scontext} equal {textra32-svalue}.#
+
+
+[[norm:textra32_sselect_asid]]
+--
+2 (asid): This trigger will only match or fire if:
+
+* the mode is VS-mode or VU-mode and ASID in `vsatp`
+equals the lower ASIDMAX (defined in the Privileged Spec) bits
+of {textra32-svalue}.
+
+* in all other modes, ASID in `satp` equals the lower
+ASIDMAX (defined in the Privileged Spec) bits of
+{textra32-svalue}.
+--
+
+This field should be tied to 0 when S-mode is not supported.
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''
