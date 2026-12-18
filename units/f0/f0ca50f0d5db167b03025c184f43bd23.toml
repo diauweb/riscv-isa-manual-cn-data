@@ -1,0 +1,18 @@
+unit_id = "f0ca50f0d5db167b03025c184f43bd23"
+kind = "list"
+translatable = true
+status = "untranslated"
+en = '''
+. {dcsr-cause} is updated.
+. {dcsr-prv} and {dcsr-v} are set to reflect current privilege mode and virtualization mode.
+. [#norm:Sdext_halt_Zicfilp_pelp]#If the Zicfilp extension is implemented, {dcsr-pelp} is set to the current
+  `ELP` state and `ELP` is set to `NO_LP_EXPECTED`.#
+. {csr-dpc} is set to the next instruction that should be executed.
+. [#norm:Sdext_halt_partial_exec]#If the current instruction can be partially executed and should be
+restarted to complete, then the relevant state for that is updated.# E.g.
+if a halt occurs during a partially executed vector instruction, then
+`vstart` is updated, and {csr-dpc} is updated to the address of the partially
+executed instruction. This is analogous to how vector instructions behave for exceptions.
+. [#norm:Sdext_halt_enter_debug_mode]#The hart enters Debug Mode.#'''
+zh = '''
+'''

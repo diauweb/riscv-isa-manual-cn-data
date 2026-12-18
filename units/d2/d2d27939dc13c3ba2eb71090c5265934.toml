@@ -1,0 +1,20 @@
+unit_id = "d2d27939dc13c3ba2eb71090c5265934"
+kind = "list"
+translatable = true
+status = "untranslated"
+en = '''
+. `pc` changes to the value stored in {csr-dpc}.
+. [#norm:Sdext_resume_prv_v]#The current privilege mode and virtualization mode are changed to that
+specified by {dcsr-prv} and {dcsr-v}.#
+. [#norm:Sdext_resume_Zicfilp_elp]#If the Zicfilp extension is enabled at the new privilege mode, the current
+  `ELP` state is changed to that specified by {dcsr-pelp} else it is set to
+  `NO_LP_EXPECTED`. {dcsr-pelp} is set to `NO_LP_EXPECTED`.#
+. [#norm:Sdext_resume_mprv]#If the new privilege mode is less privileged than M-mode, `MPRV` in `mstatus` is cleared.#
+. [#norm:Sdext_resume_Smdbltrp_mdt]#If the Smdbltrp extension is implemented and the new privilege mode is not M,
+  then the `MDT` bit is set to 0.#
+. [#norm:Sdext_resume_Ssdbltrp_sdt]#If the Ssdbltrp extension is implemented and the new privilege mode is U, VS,
+  or VU, then `sstatus.SDT` is set to 0. Additionally, if it is VU, then
+  `vsstatus.SDT` is also set to 0.#
+. [#norm:Sdext_resume_exit_debug_mode]#The hart is no longer in debug mode.#'''
+zh = '''
+'''

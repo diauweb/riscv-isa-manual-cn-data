@@ -1,0 +1,26 @@
+unit_id = "7bb1c9b50062c3d379db580da279a8b8"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[priv-v]] `((v))`
+a|Contains the virtualization mode the hart was operating in when Debug
+Mode was entered. The encoding is described in <<norm:dcsr_prv_v_enc>>,
+and matches the virtualization mode encoding from the Privileged Spec.
+A user can write this value to change the hart's virtualization mode
+when exiting Debug Mode.
+a|*WARL*
+a|0
+|[[priv-prv]] `((prv))`
+a|Contains the privilege mode the hart was operating in when Debug
+Mode was entered. The encoding is described in <<norm:dcsr_prv_v_enc>>, and matches the privilege mode encoding from
+the Privileged Spec. A user can write this
+value to change the hart's privilege mode when exiting Debug Mode.
+a|*R/W*
+a|0
+|==='''
+zh = '''
+'''
