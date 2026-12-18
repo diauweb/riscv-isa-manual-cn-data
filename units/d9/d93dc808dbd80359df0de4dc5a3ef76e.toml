@@ -1,0 +1,19 @@
+unit_id = "d93dc808dbd80359df0de4dc5a3ef76e"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:dtm_jtag_ir_width]#JTAG TAPs used as a DTM must have an IR of at least 5 bits.# [#norm:dtm_jtag_ir_reset]#When the TAP
+is reset, IR must default to 00001, selecting the IDCODE instruction.# A
+full list of JTAG registers along with their encoding is in
+<<norm:dtm_jtag_ir_enc>>. [#norm:dtm_jtag_ir_extension_bypass_ones]#If the IR
+actually has more than 5 bits, then the encodings in
+<<norm:dtm_jtag_ir_enc>> should be
+extended with 0's in their most significant bits, except for the 0x1f
+encoding of BYPASS, which must be extended with 1's in the most
+significant bits.# The only regular JTAG registers a debugger might use
+are BYPASS and IDCODE, but this specification leaves IR space for many
+other standard JTAG instructions. [#norm:dtm_jtag_unimp_instr_bypass]#Unimplemented instructions must select
+the BYPASS register.#'''
+zh = '''
+'''

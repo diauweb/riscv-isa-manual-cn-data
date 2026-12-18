@@ -1,0 +1,50 @@
+unit_id = "71457195e498bea9a80dac7ce7779909"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+.JTAG Connector Pin Functions
+[%autowidth,align="center",float="center",cols="^,^,^"]
+|===
+.6+| Essential | GND | Connected to ground.
+|TCK | JTAG TCK signal, driven by the debug adapter.
+|TDI |JTAG TDI signal, driven by the debug adapter.
+|TDO | JTAG TDO signal, driven by the target.
+|TMS | JTAG TMS signal, driven by the debug adapter.
+|VREF DEBUG |Reference voltage for logic high.
+.2+|Recommended | nRESET | Open drain active low reset signal, usually
+driven by the debug adapter. The signal may be used bi-directional to
+drive or sense the target reset signal. +
+Asserting reset should reset any RISC-V cores as well as any other
+peripherals on the PCB. It should not reset the debug logic. This pin is
+optional but strongly encouraged. +
+nRESET should never be connected to the TAP reset, otherwise the
+debugger might not be able to debug through a reset to discover the
+cause of a crash or to maintain execution control after the reset.
+|KEY | This pin may be cut on the male and plugged on the female header
+to ensure the header is always plugged in correctly. It is, however,
+recommended to use this pin as an additional ground, to allow for
+fastest TCK speeds. A shrouded connector should be used to prevent the
+cable from being plugged in incorrectly.
+.3+|Advanced | EXT | Reserved for custom use. Could be an input or an
+output.
+| TRIGIN | Not used by this specification, to be driven by debug
+adapter. (Can be used for extended functions like UART or boot mode
+selection by some debug adapters).
+| TRIGOUT | Not used by this specification, driven by the target.
+|Specialized | nTRST | Test reset, driven by the debug adapter. [#norm:dtm_jtag_ntrst_async_reset]#Asserting
+nTRST initializes the JTAG DTM asynchronously.# It is used in systems
+where the JTAG DTM is not ready to be used after a normal power up. This
+signal is sometimes called TRST*.
+.2+|Legacy | RTCK | Return test clock, driven by the target. A target may
+relay the TCK signal here once it has processed it, allowing a debugger
+to adjust its TCK frequency in response. +
+This signal should only be used to support legacy components that rely
+on this functionality.
+| nTRST_PD | Test reset pull-down, driven by the debug adapter. Same
+function as nTRST, but with pull-down resistor on target. +
+This signal should only be used to support legacy components that rely
+on this functionality.
+|==='''
+zh = '''
+'''

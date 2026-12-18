@@ -1,0 +1,82 @@
+unit_id = "8fbbae33a9e809f687d8c50773f80779"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[dmi-address]][[norm:dtm_dmi_address_acc_rst]] `((address))`
+a|[#norm:dtm_dmi_address_op]#Address used for DMI access. In Update-DR this value is used
+to access the DM over the DMI.#
+{dmi-op} defines what this register contains after every possible
+operation.
+a|*R/W*
+a|0
+|[[dmi-data]][[norm:dtm_dmi_data_acc_rst]] `((data))`
+a|[#norm:dtm_dmi_data_op]#The data to send to the DM over the DMI during Update-DR, and
+the data returned from the DM as a result of the previous operation.#
+a|*R/W*
+a|0
+|[[dmi-op]][[norm:dtm_dmi_op_acc_rst]] `((op))`
+a|When the debugger writes this field, it has the following meaning:
+
+[#norm:dtm_dmi_op_wr_nop]#0 (nop): Ignore {dmi-data} and {dmi-address}.#
+
+[#norm:dtm_dmi_op_wr_nop_no_send]#Don't send anything over the DMI during Update-DR.#
+This operation should never affect DMI busy or error status.
+[#norm:dtm_dmi_op_wr_nop_capture_undefined]#The address and data reported in the following Capture-DR
+are undefined.#
+
+[#norm:dtm_dmi_op_wr_nop_unspecified]#This operation leaves the values in {dmi-address} and {dmi-data}
+UNSPECIFIED.#
+
+
+[#norm:dtm_dmi_op_wr_read]#1 (read): Read from {dmi-address}.#
+
+[#norm:dtm_dmi_op_wr_read_result]#When this operation succeeds, {dmi-address} contains the address
+that was read from, and {dmi-data} contains the value that was
+read.#
+
+
+[#norm:dtm_dmi_op_wr_write]#2 (write): Write {dmi-data} to {dmi-address}.#
+
+[#norm:dtm_dmi_op_wr_write_unspecified]#This operation leaves the values in {dmi-address} and {dmi-data}
+UNSPECIFIED.#
+
+
+[#norm:dtm_dmi_op_wr_rsv]#3 (reserved): Reserved.#
+
+When the debugger reads this field, it means the following:
+
+[#norm:dtm_dmi_op_rd_success]#0 (success): The previous operation completed successfully.#
+
+
+[#norm:dtm_dmi_op_rd_rsv]#1 (reserved): Reserved.#
+
+
+[#norm:dtm_dmi_op_rd_failed]#2 (failed): A previous operation failed.#  [#norm:dtm_dmi_op_rd_failed_ignore]#The data scanned into {dtm-dmi} in
+this access will be ignored.#  [#norm:dtm_dmi_op_rd_failed_sticky]#This status is sticky and can be
+cleared by writing {dtmcs-dmireset} in {dtm-dtmcs}.#
+
+[#norm:dtm_dmi_op_rd_failed_cause]#This indicates that the DM itself or the DMI responded with an error.#
+[#norm:dtm_dmi_errors_optional]#There are no specified cases in which the DM would
+respond with an error, and DMI is not required to support
+returning errors.#
+
+If a debugger sees this status, there might be additional
+information in {dtmcs-errinfo}.
+
+
+[#norm:dtm_dmi_op_rd_busy]#3 (busy): A DMI operation was attempted while a prior DMI operation was still in
+progress.# [#norm:dtm_dmi_op_rd_busy_ignore]#The data scanned into {dtm-dmi} in this access will be
+ignored.# [#norm:dtm_dmi_op_rd_busy_sticky]#This status is sticky and can be cleared by writing
+{dtmcs-dmireset} in {dtm-dtmcs}.# If a debugger sees this status, it
+needs to give the target more TCK edges between Update-DR and
+Capture-DR. The simplest way to do that is to add extra transitions
+in Run-Test/Idle.
+a|*R/W*
+a|0
+|==='''
+zh = '''
+'''

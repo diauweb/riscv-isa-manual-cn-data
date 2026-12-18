@@ -1,0 +1,89 @@
+unit_id = "af3bec82363501b82298db401654e979"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[dtmcs-errinfo]][[norm:dtm_dtmcs_errinfo_acc_rst]] `((errinfo))`
+a|[#norm:dtm_dtmcs_errinfo_op]#This optional field may provide additional detail about an error
+that occurred when communicating with a DM.# [#norm:dtm_dtmcs_errinfo_update]#It is updated whenever
+{dmi-op} is updated by the hardware or when 1 is written to
+{dtmcs-dmireset}.#
+
+[#norm:dtm_dtmcs_errinfo_not_implemented]#0 (not implemented): This field is not implemented.#
+
+
+[#norm:dtm_dtmcs_errinfo_dmi_error]#1 (dmi error): There was an error between the DTM and DMI.#
+
+
+[#norm:dtm_dtmcs_errinfo_communication_error]#2 (communication error): There was an error between the DMI and a DMI subordinate.#
+
+
+[#norm:dtm_dtmcs_errinfo_device_error]#3 (device error): The DMI subordinate reported an error.#
+
+
+[#norm:dtm_dtmcs_errinfo_unknown_rst]#4 (unknown): There is no error to report, or no further information available
+about the error. This is the reset value if the field is implemented.#
+
+[#norm:dtm_dtmcs_errinfo_rsv]#Other values are reserved for future use by this specification.#
+a|*R*
+a|4
+|[[dtmcs-dtmhardreset]][[norm:dtm_dtmcs_dtmhardreset_acc]] `((dtmhardreset))`
+a|[#norm:dtm_dtmcs_dtmhardreset_op]#Writing 1 to this bit does a hard reset of the DTM,
+causing the DTM to forget about any outstanding DMI transactions, and
+returning all registers and internal state to their reset value.#
+In general this should only be used when the Debugger has
+reason to expect that the outstanding DMI transaction will never
+complete (e.g. a reset condition caused an inflight DMI transaction to
+be cancelled).
+a|*W1*
+a|-
+|[[dtmcs-dmireset]][[norm:dtm_dtmcs_dmireset_acc]] `((dmireset))`
+a|[#norm:dtm_dtmcs_dmireset_op]#Writing 1 to this bit clears the sticky error state and resets
+{dtmcs-errinfo}, but does not affect outstanding DMI transactions.#
+a|*W1*
+a|-
+|[[dtmcs-idle]][[norm:dtm_dtmcs_idle_acc]] `((idle))`
+a|[#norm:dtm_dtmcs_idle_op]#This is a hint to the debugger of the minimum number of
+cycles a debugger should spend in
+Run-Test/Idle after every DMI scan to avoid a '`busy`'
+return code ({dtmcs-dmistat} of 3).# A debugger must still
+check {dtmcs-dmistat} when necessary.
+
+[[norm:dtm_dtmcs_idle_enc]]
+--
+0: It is not necessary to enter Run-Test/Idle at all.
+
+1: Enter Run-Test/Idle and leave it immediately.
+
+2: Enter Run-Test/Idle and stay there for 1 cycle before leaving.
+
+And so on.
+--
+a|*R*
+a|Preset
+|[[dtmcs-dmistat]][[norm:dtm_dtmcs_dmistat_acc_rst]] `((dmistat))`
+a|[#norm:dtm_dtmcs_dmistat_op]#Read-only alias of {dmi-op}.#
+a|*R*
+a|0
+|[[dtmcs-abits]][[norm:dtm_dtmcs_abits_acc]] `((abits))`
+a|[#norm:dtm_dtmcs_abits_op]#The size of {dmi-address} in {dtm-dmi}.#
+a|*R*
+a|Preset
+|[[dtmcs-version]][[norm:dtm_dtmcs_version_acc_rst]] `((version))`
+a|
+
+[#norm:dtm_dtmcs_version_0-11]#0 (0.11): Version described in spec version 0.11.#
+
+
+[#norm:dtm_dtmcs_version_1-0]#1 (1.0): Version described in spec versions 0.13 and 1.0.#
+
+
+[#norm:dtm_dtmcs_version_custom]#15 (custom): Version not described in any available version of this spec.#
+a|*R*
+a|1
+|==='''
+zh = '''
+'''
