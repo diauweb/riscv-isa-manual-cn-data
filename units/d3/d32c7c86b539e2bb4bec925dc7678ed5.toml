@@ -1,0 +1,20 @@
+unit_id = "d32c7c86b539e2bb4bec925dc7678ed5"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+--
+Perform the following sequence of operations:
+
+. If the hart is halted, the command  sets {abstractcs-cmderr} to ``halt/resume'' and does not continue.
+. Halt the hart. If the hart halts for some other reason (e.g. breakpoint), the command
+sets {abstractcs-cmderr} to ``halt/resume'' and does not continue.
+. Execute the Program Buffer.
+If an exception occurs, {abstractcs-cmderr} is set to
+``exception,'' the Program Buffer execution ends, and the hart is
+halted with {dcsr-cause} set to 3.
+. If the Program Buffer executed without an exception, then
+resume the hart.
+--'''
+zh = '''
+'''

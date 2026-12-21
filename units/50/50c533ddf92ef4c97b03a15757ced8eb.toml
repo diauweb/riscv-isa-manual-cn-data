@@ -1,0 +1,12 @@
+unit_id = "50c533ddf92ef4c97b03a15757ced8eb"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+When a debugger writes 1 to {dmcontrol-resumereq}, each selected hart's resume ack bit is
+cleared and each selected, halted hart is sent a resume request. [#norm:dm_resume_request_response]#Harts
+respond by resuming, clearing their halted signal, and asserting their
+running signal. At the end of this process the resume ack bit is set.#
+These status signals of all selected harts are reflected in {dmstatus-allresumeack}, {dmstatus-anyresumeack}, {dmstatus-allrunning}, and {dmstatus-anyrunning}. [#norm:dm_resume_request_ignored_running]#Resume requests are ignored by running harts.#'''
+zh = '''
+'''

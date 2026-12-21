@@ -1,0 +1,19 @@
+unit_id = "58200d0e9da0ab3197d2685351236aad"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+--
+When any hart in a halt group halts:
+
+. That hart halts normally, with {dcsr-cause} reflecting the original cause of the
+halt.
+. All the other harts in the halt group that are running will quickly
+halt. {dcsr-cause} for those harts should be set to 6, but may be set to 3. Other
+harts in the halt group that are halted but have started the process of
+resuming must also quickly become halted, even if they do resume
+briefly.
+. Any external triggers in that group are notified.
+--'''
+zh = '''
+'''

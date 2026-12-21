@@ -1,0 +1,15 @@
+unit_id = "a0350350cb6780e77d8ec447acccdec5"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+--
+If {sbcs-sberror} is 0, {sbcs-sbbusyerror} is 0, and {sbcs-sbreadonaddr} is set then writes to this register start the following:
+
+. Set {sbcs-sbbusy}.
+. Perform a bus read from the new value of `sbaddress`.
+. If the read succeeded and {sbcs-sbautoincrement} is set, increment `sbaddress`.
+. Clear {sbcs-sbbusy}.
+--'''
+zh = '''
+'''

@@ -1,0 +1,20 @@
+unit_id = "16e8801ed57751dcfd7b07a454523973"
+kind = "block"
+translatable = true
+status = "untranslated"
+en = '''
+--
+Reads from this register start the following:
+
+. "Return" the data.
+. Set {sbcs-sbbusy}.
+. If {sbcs-sbreadondata} is set:
+// TODO: This doesn't work right, but it does work in asciidoclive
+.. Perform a system bus read from the address contained in
+`sbaddress`, placing the result in `sbdata`.
+.. If {sbcs-sbautoincrement} is set and the read was
+successful, increment `sbaddress`.
+. Clear {sbcs-sbbusy}.
+--'''
+zh = '''
+'''

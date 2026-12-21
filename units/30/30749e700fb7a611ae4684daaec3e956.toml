@@ -1,0 +1,80 @@
+unit_id = "30749e700fb7a611ae4684daaec3e956"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|Field |Description
+|[[accessregister-cmdtype]] `((cmdtype))`
+a|[#norm:dm_access_register_cmdtype]#This is 0 to indicate Access Register Command.#
+|[[accessregister-aarsize]] `((aarsize))`
+a|
+
+[#norm:dm_access_register_aarsize_32bit]#2 (32bit): Access the lowest 32 bits of the register.#
+
+
+[#norm:dm_access_register_aarsize_64bit]#3 (64bit): Access the lowest 64 bits of the register.#
+
+
+[#norm:dm_access_register_aarsize_128bit]#4 (128bit): Access the lowest 128 bits of the register.#
+
+[#norm:dm_access_register_aarsize_too_large]#If {accessregister-aarsize} specifies a size larger than the register's actual size,
+then the access must fail.# [#norm:dm_access_register_aarsize_small_read]#If a register is accessible, then reads of
+{accessregister-aarsize} less than or equal to the register's actual size must be supported.#
+[#norm:dm_access_register_aarsize_small_write]#Writing less than the full register may be supported, but what
+happens to the high bits in that case is UNSPECIFIED.#
+
+[#norm:dm_access_register_aarsize_arg_width]#This field controls the Argument Width as referenced in
+xref:norm:dm_abstract_cmd_data_regs_tbl[].#
+|[[accessregister-aarpostincrement]] `((aarpostincrement))`
+a|
+
+[#norm:dm_access_register_aarpostincrement_disabled]#0 (disabled): No effect. This variant must be supported.#
+
+
+[#norm:dm_access_register_aarpostincrement_enabled]#1 (enabled): After a successful register access, {accessregister-regno} is
+incremented.# [#norm:dm_access_register_aarpostincrement_overflow]#Incrementing past the highest supported value
+causes {accessregister-regno} to become UNSPECIFIED.#  [#norm:dm_access_register_aarpostincrement_enabled_optional]#Supporting
+this variant is optional.# [#norm:dm_access_register_aarpostincrement_no_transfer]#It is undefined whether the increment
+happens when {accessregister-transfer} is 0.#
+|[[accessregister-postexec]] `((postexec))`
+a|
+
+[#norm:dm_access_register_postexec_disabled]#0 (disabled): No effect. This variant must be supported, and is the only
+supported one if {abstractcs-progbufsize} is 0.#
+
+
+[#norm:dm_access_register_postexec_enabled]#1 (enabled): Execute the program in the Program Buffer exactly once after
+performing the transfer, if any.# [#norm:dm_access_register_postexec_enabled_optional]#Supporting this variant is
+optional.#
+|[[accessregister-transfer]] `((transfer))`
+a|
+
+[#norm:dm_access_register_transfer_disabled]#0 (disabled): Don't do the operation specified by {accessregister-write}.#
+
+
+[#norm:dm_access_register_transfer_enabled]#1 (enabled): Do the operation specified by {accessregister-write}.#
+
+[#norm:dm_access_register_transfer_disabled_ignore_size_regno]#This bit can be used to just execute the Program Buffer without
+having to worry about placing valid values into {accessregister-aarsize} or {accessregister-regno}.#
+|[[accessregister-write]] `((write))`
+a|[[norm:dm_access_register_write_transfer_op]]
+--
+When {accessregister-transfer} is set:
+
+0 (arg0): Copy data from the specified register into `arg0` portion
+of `data`.
+
+
+1 (register): Copy data from `arg0` portion of `data` into the
+specified register.
+--
+|[[accessregister-regno]] `((regno))`
+a|[#norm:dm_access_register_regno]#Number of the register to access, as described in
+xref:norm:dm_access_register_regno_enc[].#
+[#norm:dm_access_register_regno_dpc_alias]#{csr-dpc} may be used as an alias for PC if this command is
+supported on a non-halted hart.#
+|==='''
+zh = '''
+'''

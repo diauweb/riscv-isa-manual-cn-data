@@ -1,0 +1,86 @@
+unit_id = "a79da3df83534ec48b9e841b97775d9d"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[abstractcs-progbufsize]][[norm:dm_abstractcs_progbufsize_acc]] `((progbufsize))`
+a|[#norm:dm_abstractcs_progbufsize_op]#Size of the Program Buffer, in 32-bit words. Valid sizes are 0 - 16.#
+a|*R*
+a|Preset
+|[[abstractcs-busy]][[norm:dm_abstractcs_busy_acc_rst]] `((busy))`
+a|
+
+[#norm:dm_abstractcs_busy_ready]#0 (ready): There is no abstract command currently being executed.#
+
+
+[#norm:dm_abstractcs_busy_busy]#1 (busy): An abstract command is currently being executed.#
+
+[#norm:dm_abstractcs_busy_set_clear]#This bit is set as soon as {dm-command} is written, and is
+not cleared until that command has completed.#
+a|*R*
+a|0
+|[[abstractcs-relaxedpriv]][[norm:dm_abstractcs_relaxedpriv_acc]] `((relaxedpriv))`
+a|[#norm:dm_abstractcs_relaxedpriv_op]#This optional bit controls whether program buffer and abstract
+memory accesses are performed with the exact and full set of
+permission checks that apply based on the current architectural
+state of the hart performing the access, or with a relaxed set of
+permission checks (e.g. PMP restrictions are ignored).  The
+details of the latter are implementation-specific.#
+
+[#norm:dm_abstractcs_relaxedpriv_full]#0 (full checks): Full permission checks apply.#
+
+
+[#norm:dm_abstractcs_relaxedpriv_relaxed]#1 (relaxed checks): Relaxed permission checks apply.#
+a|*WARL*
+a|Preset
+|[[abstractcs-cmderr]][[norm:dm_abstractcs_cmderr_acc_rst]] `((cmderr))`
+a|[#norm:dm_abstractcs_cmderr_set]#Gets set if an abstract command fails.# [#norm:dm_abstractcs_cmderr_w1c]#The bits in this field remain set until
+they are cleared by writing 1 to them.# [#norm:dm_abstractcs_cmderr_inhibit]#No abstract command is
+started until the value is reset to 0.#
+
+[#norm:dm_abstractcs_cmderr_valid]#This field only contains a valid value if {abstractcs-busy} is 0.#
+
+[#norm:dm_abstractcs_cmderr_none]#0 (none): No error.#
+
+
+[#norm:dm_abstractcs_cmderr_busy]#1 (busy): An abstract command was executing while {dm-command},
+{dm-abstractcs}, or {dm-abstractauto} was written, or when one
+of the `data` or `progbuf` registers was read or written.#
+[#norm:dm_abstractcs_cmderr_busy_only_if_none]#This status is only written if {abstractcs-cmderr} contains 0.#
+
+
+[#norm:dm_abstractcs_cmderr_not_supported]#2 (not supported): The command in {dm-command} is not supported.  It
+may be supported with different options set, but it will not be
+supported at a later time when the hart or system state are
+different.#
+
+
+[#norm:dm_abstractcs_cmderr_exception]#3 (exception): An exception occurred while executing the command
+(e.g. while executing the Program Buffer).#
+
+
+[#norm:dm_abstractcs_cmderr_halt_resume]#4 (halt/resume): The abstract command couldn't execute because the
+hart wasn't in the required state (running/halted), or unavailable.#
+
+
+[#norm:dm_abstractcs_cmderr_bus]#5 (bus): The abstract command failed due to a bus error (e.g.
+alignment, access size, or timeout).#
+
+
+[#norm:dm_abstractcs_cmderr_rsv]#6 (reserved): Reserved for future use.#
+
+
+[#norm:dm_abstractcs_cmderr_other]#7 (other): The command failed for another reason.#
+a|*R/W1C*
+a|0
+|[[abstractcs-datacount]][[norm:dm_abstractcs_datacount_acc]] `((datacount))`
+a|[#norm:dm_abstractcs_datacount_op]#Number of `data` registers that are implemented as part of the
+abstract command interface. Valid sizes are 1 -- 12.#
+a|*R*
+a|Preset
+|==='''
+zh = '''
+'''

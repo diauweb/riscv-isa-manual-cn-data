@@ -1,0 +1,51 @@
+unit_id = "355baac31a7e079e9eff34ede26f5494"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[hartinfo-nscratch]][[norm:dm_hartinfo_nscratch_acc]] `((nscratch))`
+a|[#norm:dm_hartinfo_nscratch_op]#Number of `dscratch` registers available for the debugger
+to use during program buffer execution, starting from {csr-dscratch0}.#
+The debugger can make no assumptions about the contents of these
+registers between commands.
+a|*R*
+a|Preset
+|[[hartinfo-dataaccess]][[norm:dm_hartinfo_dataaccess_acc]] `((dataaccess))`
+a|
+
+[#norm:dm_hartinfo_dataaccess_csr]#0 (csr): The `data` registers are shadowed in the hart by CSRs.
+Each CSR is DXLEN bits in size, and corresponds
+to a single argument, per <<norm:dm_abstract_cmd_data_regs_tbl>>.#
+
+
+[#norm:dm_hartinfo_dataaccess_memory]#1 (memory): The `data` registers are shadowed in the hart's memory map.
+Each register takes up 4 bytes in the memory map.#
+a|*R*
+a|Preset
+|[[hartinfo-datasize]][[norm:dm_hartinfo_datasize_acc]] `((datasize))`
+a|[#norm:dm_hartinfo_datasize_csr]#If {hartinfo-dataaccess} is 0: Number of CSRs dedicated to
+shadowing the `data` registers.#
+
+[#norm:dm_hartinfo_datasize_memory]#If {hartinfo-dataaccess} is 1: Number of 32-bit words in the memory map
+dedicated to shadowing the `data` registers.#
+
+[#norm:dm_hartinfo_datasize_max]#Since there are at most 12 `data` registers, the value in this
+register must be 12 or smaller.#
+a|*R*
+a|Preset
+|[[hartinfo-dataaddr]][[norm:dm_hartinfo_dataaddr_acc]] `((dataaddr))`
+a|[#norm:dm_hartinfo_dataaddr_csr]#If {hartinfo-dataaccess} is 0: The number of the first CSR dedicated to
+shadowing the `data` registers.#
+
+[#norm:dm_hartinfo_dataaddr_memory]#If {hartinfo-dataaccess} is 1: Address of RAM where the data
+registers are shadowed. This address is sign extended giving a
+range of -2048 to 2047#, easily addressed with a load or store using
+`x0` as the address register.
+a|*R*
+a|Preset
+|==='''
+zh = '''
+'''

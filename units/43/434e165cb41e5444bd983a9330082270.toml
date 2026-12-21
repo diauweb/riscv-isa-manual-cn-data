@@ -1,0 +1,132 @@
+unit_id = "434e165cb41e5444bd983a9330082270"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[sbcs-sbversion]][[norm:dm_sbcs_sbversion_acc_rst]] `((sbversion))`
+a|
+
+[#norm:dm_sbcs_sbversion_legacy]#0 (legacy): The System Bus interface conforms to mainline drafts of this
+spec older than 1 January, 2018.#
+
+
+[#norm:dm_sbcs_sbversion_1-0]#1 (1.0): The System Bus interface conforms to this version of the spec.#
+
+[#norm:dm_sbcs_sbversion_rsv]#Other values are reserved for future versions.#
+a|*R*
+a|1
+|[[sbcs-sbbusyerror]][[norm:dm_sbcs_sbbusyerror_acc_rst]] `((sbbusyerror))`
+a|[#norm:dm_sbcs_sbbusyerror_set]#Set when the debugger attempts to read data while a read is in
+progress, or when the debugger initiates a new access while one is
+already in progress (while {sbcs-sbbusy} is set).# [#norm:dm_sbcs_sbbusyerror_w1c]#It remains set until
+it's explicitly cleared by the debugger.#
+
+[#norm:dm_sbcs_sbbusyerror_block]#While this field is set, no more system bus accesses can be
+initiated by the Debug Module.#
+a|*R/W1C*
+a|0
+|[[sbcs-sbbusy]][[norm:dm_sbcs_sbbusy_acc_rst]] `((sbbusy))`
+a|[#norm:dm_sbcs_sbbusy_op]#When 1, indicates the system bus manager is busy.# (Whether the
+system bus itself is busy is related, but not the same thing.) [#norm:dm_sbcs_sbbusy_set_clear]#This
+bit goes high immediately when a read or write is requested for any
+reason, and does not go low until the access is fully completed.#
+
+[#norm:dm_sbcs_sbbusy_write_undefined]#Writes to {dm-sbcs} while {sbcs-sbbusy} is high result in undefined
+behavior.#  A debugger must not write to {dm-sbcs} until it reads
+{sbcs-sbbusy} as 0.
+a|*R*
+a|0
+|[[sbcs-sbreadonaddr]][[norm:dm_sbcs_sbreadonaddr_acc_rst]] `((sbreadonaddr))`
+a|[#norm:dm_sbcs_sbreadonaddr_op]#When 1, every write to {dm-sbaddress0} automatically triggers a
+system bus read at the new address.#
+a|*R/W*
+a|0
+|[[sbcs-sbaccess]][[norm:dm_sbcs_sbaccess_acc_rst]] `((sbaccess))`
+a|[#norm:dm_sbcs_sbaccess_op]#Select the access size to use for system bus accesses.#
+
+[#norm:dm_sbcs_sbaccess_8bit]#0 (8bit): 8-bit#
+
+
+[#norm:dm_sbcs_sbaccess_16bit]#1 (16bit): 16-bit#
+
+
+[#norm:dm_sbcs_sbaccess_32bit]#2 (32bit): 32-bit#
+
+
+[#norm:dm_sbcs_sbaccess_64bit]#3 (64bit): 64-bit#
+
+
+[#norm:dm_sbcs_sbaccess_128bit]#4 (128bit): 128-bit#
+
+[#norm:dm_sbcs_sbaccess_unsupported]#If {sbcs-sbaccess} has an unsupported value when the DM starts a bus
+access, the access is not performed and {sbcs-sberror} is set to 4.#
+a|*R/W*
+a|2
+|[[sbcs-sbautoincrement]][[norm:dm_sbcs_sbautoincrement_acc_rst]] `((sbautoincrement))`
+a|[#norm:dm_sbcs_sbautoincrement_op]#When 1, `sbaddress` is incremented by the access size (in
+bytes) selected in {sbcs-sbaccess} after every system bus access.#
+a|*R/W*
+a|0
+|[[sbcs-sbreadondata]][[norm:dm_sbcs_sbreadondata_acc_rst]] `((sbreadondata))`
+a|[#norm:dm_sbcs_sbreadondata_op]#When 1, every read from {dm-sbdata0} automatically triggers a
+system bus read at the (possibly auto-incremented) address.#
+a|*R/W*
+a|0
+|[[sbcs-sberror]][[norm:dm_sbcs_sberror_acc_rst]] `((sberror))`
+a|[#norm:dm_sbcs_sberror_set]#When the Debug Module's system bus
+manager encounters an error, this field gets set.# [#norm:dm_sbcs_sberror_w1c]#The bits in this
+field remain set until they are cleared by writing 1 to them.#
+[#norm:dm_sbcs_sberror_block]#While this field is non-zero, no more system bus accesses can be
+initiated by the Debug Module.#
+
+[#norm:dm_sbcs_sberror_other_any]#An implementation may report ``Other'' (7) for any error condition.#
+
+[#norm:dm_sbcs_sberror_none]#0 (none): There was no bus error.#
+
+
+[#norm:dm_sbcs_sberror_timeout]#1 (timeout): There was a timeout.#
+
+
+[#norm:dm_sbcs_sberror_address]#2 (address): A bad address was accessed.#
+
+
+[#norm:dm_sbcs_sberror_alignment]#3 (alignment): There was an alignment error.#
+
+
+[#norm:dm_sbcs_sberror_size]#4 (size): An access of unsupported size was requested.#
+
+
+[#norm:dm_sbcs_sberror_other]#7 (other): Other.#
+a|*R/W1C*
+a|0
+|[[sbcs-sbasize]][[norm:dm_sbcs_sbasize_acc]] `((sbasize))`
+a|[#norm:dm_sbcs_sbasize_op]#Width of system bus addresses in bits. (0 indicates there is no bus
+access support.)#
+a|*R*
+a|Preset
+|[[sbcs-sbaccess128]][[norm:dm_sbcs_sbaccess128_acc]] `((sbaccess128))`
+a|[#norm:dm_sbcs_sbaccess128_op]#1 when 128-bit system bus accesses are supported.#
+a|*R*
+a|Preset
+|[[sbcs-sbaccess64]][[norm:dm_sbcs_sbaccess64_acc]] `((sbaccess64))`
+a|[#norm:dm_sbcs_sbaccess64_op]#1 when 64-bit system bus accesses are supported.#
+a|*R*
+a|Preset
+|[[sbcs-sbaccess32]][[norm:dm_sbcs_sbaccess32_acc]] `((sbaccess32))`
+a|[#norm:dm_sbcs_sbaccess32_op]#1 when 32-bit system bus accesses are supported.#
+a|*R*
+a|Preset
+|[[sbcs-sbaccess16]][[norm:dm_sbcs_sbaccess16_acc]] `((sbaccess16))`
+a|[#norm:dm_sbcs_sbaccess16_op]#1 when 16-bit system bus accesses are supported.#
+a|*R*
+a|Preset
+|[[sbcs-sbaccess8]][[norm:dm_sbcs_sbaccess8_acc]] `((sbaccess8))`
+a|[#norm:dm_sbcs_sbaccess8_op]#1 when 8-bit system bus accesses are supported.#
+a|*R*
+a|Preset
+|==='''
+zh = '''
+'''

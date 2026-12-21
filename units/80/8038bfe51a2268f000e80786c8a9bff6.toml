@@ -1,0 +1,15 @@
+unit_id = "8038bfe51a2268f000e80786c8a9bff6"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+The DM supports a set of abstract commands, most of which are optional.
+[#norm:dm_abstract_cmd_not_halted]#Depending on the implementation, the debugger may be able to perform
+some abstract commands even when the selected hart is not halted.#
+Debuggers can only determine which abstract commands are supported by a
+given hart in a given state (running, halted, or held in reset) by
+attempting them and then looking at {abstractcs-cmderr} in {dm-abstractcs} to see if they were successful. [#norm:dm_abstract_cmd_partial_support]#Commands may be supported with some options set, but not with other
+options set.# [#norm:dm_abstract_cmd_unsupported_cmderr]#If a command has unsupported options set or if bits that
+are defined as 0 aren't 0, then the DM must set {abstractcs-cmderr} to 2 (not supported).#'''
+zh = '''
+'''

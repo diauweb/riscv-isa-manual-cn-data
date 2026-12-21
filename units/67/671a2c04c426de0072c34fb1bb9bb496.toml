@@ -1,0 +1,13 @@
+unit_id = "671a2c04c426de0072c34fb1bb9bb496"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+[#norm:dm_hart_ctrl_bits]#For every hart, the Debug Module tracks 4 conceptual bits of state: halt
+request, resume ack, halt-on-reset request, and hart reset. (The hart
+reset and halt-on-reset request bits are optional.)# [#norm:dm_hart_ctrl_bits_rst]#These 4 bits reset
+to 0, except for resume ack, which may reset to either 0 or 1.# [#norm:dm_hart_signals]#The DM
+receives halted, running, and havereset signals from each hart.# The
+debugger can observe the state of resume ack in {dmstatus-allresumeack} and {dmstatus-anyresumeack}, and the state of halted, running, and havereset signals in {dmstatus-allhalted}, {dmstatus-anyhalted}, {dmstatus-allrunning}, {dmstatus-anyrunning}, {dmstatus-allhavereset}, and {dmstatus-anyhavereset}. The state of the other bits cannot be observed directly.'''
+zh = '''
+'''

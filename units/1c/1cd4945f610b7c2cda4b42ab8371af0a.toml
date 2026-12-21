@@ -1,0 +1,62 @@
+unit_id = "1cd4945f610b7c2cda4b42ab8371af0a"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|Field |Description
+|[[accessmemory-cmdtype]] `((cmdtype))`
+a|[#norm:dm_access_memory_cmdtype]#This is 2 to indicate Access Memory Command.#
+|[[accessmemory-aamvirtual]] `((aamvirtual))`
+a|[#norm:dm_access_memory_aamvirtual_unsupported]#An implementation does not have to implement both virtual and
+physical accesses, but it must fail accesses that it doesn't
+support.#
+
+[#norm:dm_access_memory_aamvirtual_physical]#0 (physical): Addresses are physical (to the hart they are performed on).#
+
+
+[#norm:dm_access_memory_aamvirtual_virtual]#1 (virtual): Addresses are virtual, and translated the way they would be from
+M-mode, with `MPRV` set.#
+
+[#norm:dm_access_memory_aamvirtual_no_translation]#Debug Modules on systems without address translation (i.e. virtual addresses equal physical)
+may optionally allow {accessmemory-aamvirtual} set to 1, which would produce the same result as
+that same abstract command with {accessmemory-aamvirtual} cleared.#
+|[[accessmemory-aamsize]] `((aamsize))`
+a|
+
+[#norm:dm_access_memory_aamsize_8bit]#0 (8bit): Access the lowest 8 bits of the memory location.#
+
+
+[#norm:dm_access_memory_aamsize_16bit]#1 (16bit): Access the lowest 16 bits of the memory location.#
+
+
+[#norm:dm_access_memory_aamsize_32bit]#2 (32bit): Access the lowest 32 bits of the memory location.#
+
+
+[#norm:dm_access_memory_aamsize_64bit]#3 (64bit): Access the lowest 64 bits of the memory location.#
+
+
+[#norm:dm_access_memory_aamsize_128bit]#4 (128bit): Access the lowest 128 bits of the memory location.#
+|[[accessmemory-aampostincrement]] `((aampostincrement))`
+a|[#norm:dm_access_memory_aampostincrement_op]#After a memory access has completed, if this bit is 1, increment
+`arg1` (which contains the address used) by the number of bytes
+encoded in {accessmemory-aamsize}.#
+
+[#norm:dm_access_memory_aampostincrement_optional]#Supporting this variant is optional#, but highly recommended for
+performance reasons.
+|[[accessmemory-write]] `((write))`
+a|
+
+[#norm:dm_access_memory_write_arg0]#0 (arg0): Copy data from the memory location specified in `arg1` into
+the low bits of `arg0`.# [#norm:dm_access_memory_write_arg0_high_bits]#The value of the remaining bits of
+`arg0` is UNSPECIFIED.#
+
+
+[#norm:dm_access_memory_write_memory]#1 (memory): Copy data from the low bits of `arg0` into the memory
+location specified in `arg1`.#
+|[[accessmemory-target-specific]] `((target-specific))`
+a|[#norm:dm_access_memory_target_specific_custom]#These bits are reserved for target-specific uses.#
+|==='''
+zh = '''
+'''

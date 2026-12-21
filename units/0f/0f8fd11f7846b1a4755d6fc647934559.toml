@@ -1,0 +1,72 @@
+unit_id = "0f8fd11f7846b1a4755d6fc647934559"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[dmcs2-grouptype]][[norm:dm_dmcs2_grouptype_acc_rst]] `((grouptype))`
+a|
+
+[#norm:dm_dmcs2_grouptype_halt]#0 (halt): The remaining fields in this register configure halt groups.#
+
+
+[#norm:dm_dmcs2_grouptype_resume]#1 (resume): The remaining fields in this register configure resume groups.#
+a|*WARL*
+a|0
+|[[dmcs2-dmexttrigger]][[norm:dm_dmcs2_dmexttrigger_acc_rst]] `((dmexttrigger))`
+a|[#norm:dm_dmcs2_dmexttrigger_op]#This field contains the currently selected DM external trigger.#
+
+[#norm:dm_dmcs2_dmexttrigger_invalid]#If a non-existent trigger value is written here, the hardware will
+change it to a valid one or 0 if no DM external triggers exist.#
+a|*WARL*
+a|0
+|[[dmcs2-group]][[norm:dm_dmcs2_group_acc]] `((group))`
+a|[#norm:dm_dmcs2_group_harts]#When {dmcs2-hgselect} is 0, contains the group of the hart
+specified by {hartsel}.#
+
+[#norm:dm_dmcs2_group_triggers]#When {dmcs2-hgselect} is 1, contains the group of the DM external
+trigger selected by {dmcs2-dmexttrigger}.#
+
+[#norm:dm_dmcs2_group_hgwrite]#The value written to this field is ignored unless {dmcs2-hgwrite}
+is also written 1.#
+
+[#norm:dm_dmcs2_group_numbering]#Group numbers are contiguous starting at 0, with the highest number
+being implementation-dependent, and possibly different between
+different group types.# Debuggers should read back this field after
+writing to confirm they are using a hart group that is supported.
+
+[#norm:dm_dmcs2_group_unimp]#If groups aren't implemented, then this entire field is 0.#
+a|*WARL*
+a|Preset
+|[[dmcs2-hgwrite]][[norm:dm_dmcs2_hgwrite_acc]] `((hgwrite))`
+a|[#norm:dm_dmcs2_hgwrite_harts]#When 1 is written and {dmcs2-hgselect} is 0, for every selected
+hart the DM will change its group to the value written to {dmcs2-group},
+if the hardware supports that group for that hart.#
+[#norm:dm_dmcs2_hgwrite_unselected]#Implementations may also change the group of a minimal set of
+unselected harts in the same way, if that is necessary due to
+a hardware limitation.#
+
+[#norm:dm_dmcs2_hgwrite_triggers]#When 1 is written and {dmcs2-hgselect} is 1, the DM will change
+the group of the DM external trigger selected by {dmcs2-dmexttrigger}
+to the value written to {dmcs2-group}, if the hardware supports
+that group for that trigger.#
+
+[#norm:dm_dmcs2_hgwrite_write0]#Writing 0 has no effect.#
+a|*W1*
+a|-
+|[[dmcs2-hgselect]][[norm:dm_dmcs2_hgselect_acc_rst]] `((hgselect))`
+a|
+
+[#norm:dm_dmcs2_hgselect_harts]#0 (harts): Operate on harts.#
+
+
+[#norm:dm_dmcs2_hgselect_triggers]#1 (triggers): Operate on DM external triggers.#
+
+[#norm:dm_dmcs2_hgselect_no_triggers_rdonly0]#If there are no DM external triggers, this field must be tied to 0.#
+a|*WARL*
+a|0
+|==='''
+zh = '''
+'''

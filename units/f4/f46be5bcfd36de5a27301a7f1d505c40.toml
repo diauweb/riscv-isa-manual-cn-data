@@ -1,0 +1,16 @@
+unit_id = "f46be5bcfd36de5a27301a7f1d505c40"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+There are two methods that allow a debugger to reset harts. {dmcontrol-ndmreset} resets all
+the harts in the hardware platform, as well as all other parts of the
+hardware platform except for the Debug Modules, Debug Transport Modules,
+and Debug Module Interface. [#norm:dm_dmcontrol_ndmreset_first_instr]#Exactly what is affected by this reset is
+implementation dependent, but it must be possible to debug programs from
+the first instruction executed.# [#norm:dm_dmcontrol_hartreset_extra_harts]#{dmcontrol-hartreset} resets all the currently selected harts.
+In this case an implementation may reset more harts than just the ones
+that are selected.# The debugger can discover which other harts are reset
+(if any) by selecting them and checking {dmstatus-anyhavereset} and {dmstatus-allhavereset}.'''
+zh = '''
+'''

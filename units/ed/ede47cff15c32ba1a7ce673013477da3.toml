@@ -1,0 +1,163 @@
+unit_id = "ede47cff15c32ba1a7ce673013477da3"
+kind = "table"
+translatable = true
+status = "untranslated"
+en = '''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|Field |Description |Access |Reset
+|[[dmstatus-ndmresetpending]][[norm:dm_dmstatus_ndmresetpending_acc]] `((ndmresetpending))`
+a|
+
+[#norm:dm_dmstatus_ndmresetpending_false]#0 (false): Unimplemented, or {dmcontrol-ndmreset} is zero and no ndmreset is currently
+in progress.#
+
+
+[#norm:dm_dmstatus_ndmresetpending_true]#1 (true): {dmcontrol-ndmreset} is currently nonzero, or there is an ndmreset in progress.#
+a|*R*
+a|-
+|[[dmstatus-stickyunavail]][[norm:dm_dmstatus_stickyunavail_acc]] `((stickyunavail))`
+a|
+
+[#norm:dm_dmstatus_stickyunavail_current]#0 (current): The per-hart `unavail` bits reflect the current state of the hart.#
+
+
+[#norm:dm_dmstatus_stickyunavail_sticky]#1 (sticky): The per-hart `unavail` bits are sticky. Once they are set, they will
+not clear until the debugger acknowledges them using {dmcontrol-ackunavail}.#
+a|*R*
+a|Preset
+|[[dmstatus-impebreak]][[norm:dm_dmstatus_impebreak_acc]] `((impebreak))`
+a|[#norm:dm_dmstatus_impebreak_op]#If 1, then there is an implicit `ebreak` instruction at the
+non-existent word immediately after the Program Buffer.# This saves
+the debugger from having to write the `ebreak` itself, and
+allows the Program Buffer to be one word smaller.
+
+[#norm:dm_dmstatus_impebreak_progbufsize_one]#This must be 1 when {abstractcs-progbufsize} is 1.#
+a|*R*
+a|Preset
+|[[dmstatus-allhavereset]][[norm:dm_dmstatus_allhavereset_acc]] `((allhavereset))`
+a|[#norm:dm_dmstatus_allhavereset_op]#This field is 1 when all currently selected harts have been reset
+and reset has not been acknowledged for any of them.#
+a|*R*
+a|-
+|[[dmstatus-anyhavereset]][[norm:dm_dmstatus_anyhavereset_acc]] `((anyhavereset))`
+a|[#norm:dm_dmstatus_anyhavereset_op]#This field is 1 when at least one currently selected hart has been
+reset and reset has not been acknowledged for that hart.#
+a|*R*
+a|-
+|[[dmstatus-allresumeack]][[norm:dm_dmstatus_allresumeack_acc]] `((allresumeack))`
+a|[#norm:dm_dmstatus_allresumeack_op]#This field is 1 when all currently selected harts have their
+((resume ack bit)) set.#
+a|*R*
+a|-
+|[[dmstatus-anyresumeack]][[norm:dm_dmstatus_anyresumeack_acc]] `((anyresumeack))`
+a|[#norm:dm_dmstatus_anyresumeack_op]#This field is 1 when any currently selected hart has its
+((resume ack bit)) set.#
+a|*R*
+a|-
+|[[dmstatus-allnonexistent]][[norm:dm_dmstatus_allnonexistent_acc]] `((allnonexistent))`
+a|[#norm:dm_dmstatus_allnonexistent_op]#This field is 1 when all currently selected harts do not exist in
+this hardware platform.#
+a|*R*
+a|-
+|[[dmstatus-anynonexistent]][[norm:dm_dmstatus_anynonexistent_acc]] `((anynonexistent))`
+a|[#norm:dm_dmstatus_anynonexistent_op]#This field is 1 when any currently selected hart does not exist in
+this hardware platform.#
+a|*R*
+a|-
+|[[dmstatus-allunavail]][[norm:dm_dmstatus_allunavail_acc]] `((allunavail))`
+a|[#norm:dm_dmstatus_allunavail_op]#This field is 1 when all currently selected harts are
+unavailable, or (if {dmstatus-stickyunavail} is 1) were
+unavailable without that being acknowledged.#
+a|*R*
+a|-
+|[[dmstatus-anyunavail]][[norm:dm_dmstatus_anyunavail_acc]] `((anyunavail))`
+a|[#norm:dm_dmstatus_anyunavail_op]#This field is 1 when any currently selected hart is unavailable,
+or (if {dmstatus-stickyunavail} is 1) was unavailable without
+that being acknowledged.#
+a|*R*
+a|-
+|[[dmstatus-allrunning]][[norm:dm_dmstatus_allrunning_acc]] `((allrunning))`
+a|[#norm:dm_dmstatus_allrunning_op]#This field is 1 when all currently selected harts are running.#
+a|*R*
+a|-
+|[[dmstatus-anyrunning]][[norm:dm_dmstatus_anyrunning_acc]] `((anyrunning))`
+a|[#norm:dm_dmstatus_anyrunning_op]#This field is 1 when any currently selected hart is running.#
+a|*R*
+a|-
+|[[dmstatus-allhalted]][[norm:dm_dmstatus_allhalted_acc]] `((allhalted))`
+a|[#norm:dm_dmstatus_allhalted_op]#This field is 1 when all currently selected harts are halted.#
+a|*R*
+a|-
+|[[dmstatus-anyhalted]][[norm:dm_dmstatus_anyhalted_acc]] `((anyhalted))`
+a|[#norm:dm_dmstatus_anyhalted_op]#This field is 1 when any currently selected hart is halted.#
+a|*R*
+a|-
+|[[dmstatus-authenticated]][[norm:dm_dmstatus_authenticated_acc]] `((authenticated))`
+a|
+
+[#norm:dm_dmstatus_authenticated_false]#0 (false): Authentication is required before using the DM.#
+
+
+[#norm:dm_dmstatus_authenticated_true]#1 (true): The authentication check has passed.#
+
+[#norm:dm_dmstatus_authenticated_noauth]#On components that don't implement authentication, this bit must be
+preset as 1.#
+a|*R*
+a|Preset
+|[[dmstatus-authbusy]][[norm:dm_dmstatus_authbusy_acc_rst]] `((authbusy))`
+a|
+
+[#norm:dm_dmstatus_authbusy_ready]#0 (ready): The authentication module is ready to process the next
+read/write to {dm-authdata}.#
+
+
+[#norm:dm_dmstatus_authbusy_busy]#1 (busy): The authentication module is busy. Accessing {dm-authdata} results
+in unspecified behavior.#
+
+[#norm:dm_dmstatus_authbusy_set]#{dmstatus-authbusy} only becomes set in immediate response to an access to
+{dm-authdata}.#
+a|*R*
+a|0
+|[[dmstatus-hasresethaltreq]][[norm:dm_dmstatus_hasresethaltreq_acc]] `((hasresethaltreq))`
+a|[#norm:dm_dmstatus_hasresethaltreq_op]#1 if this Debug Module supports halt-on-reset functionality
+controllable by the {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq} bits.
+0 otherwise.#
+a|*R*
+a|Preset
+|[[dmstatus-confstrptrvalid]][[norm:dm_dmstatus_confstrptrvalid_acc]] `((confstrptrvalid))`
+a|
+
+[#norm:dm_dmstatus_confstrptrvalid_invalid]#0 (invalid): {dm-confstrptr0}--{dm-confstrptr3} hold information which
+is not relevant to the configuration structure.#
+
+
+[#norm:dm_dmstatus_confstrptrvalid_valid]#1 (valid): {dm-confstrptr0}--{dm-confstrptr3} hold the address of the
+configuration structure.#
+a|*R*
+a|Preset
+|[[dmstatus-version]][[norm:dm_dmstatus_version_acc_rst]] `((version))`
+a|
+
+[#norm:dm_dmstatus_version_none]#0 (none): There is no Debug Module present.#
+
+
+[#norm:dm_dmstatus_version_0-11]#1 (0.11): There is a Debug Module and it conforms to version 0.11 of this
+specification.#
+
+
+[#norm:dm_dmstatus_version_0-13]#2 (0.13): There is a Debug Module and it conforms to version 0.13 of this
+specification.#
+
+
+[#norm:dm_dmstatus_version_1-0]#3 (1.0): There is a Debug Module and it conforms to version 1.0 of this
+specification.#
+
+
+[#norm:dm_dmstatus_version_custom]#15 (custom): There is a Debug Module but it does not conform to any
+available version of this spec.#
+a|*R*
+a|3
+|==='''
+zh = '''
+'''

@@ -1,0 +1,15 @@
+unit_id = "cbc862062794e5bcc6f0cb30a92746cc"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+(((keepalive)))
+[#norm:dm_keepalive_state]#{keepalive} is an optional internal bit of per-hart state.# When it is
+set, it suggests that the hardware should attempt to keep the hart
+available for the debugger, e.g. by keeping it from entering a
+low-power state once powered on. Even if the bit is implemented,
+hardware might not be able to keep a hart available. [#norm:dm_keepalive_write]#The bit is
+written through {dmcontrol-setkeepalive} and
+{dmcontrol-clrkeepalive}.#'''
+zh = '''
+'''

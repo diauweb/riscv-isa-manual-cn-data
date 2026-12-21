@@ -1,0 +1,15 @@
+unit_id = "8a26e64787d843065bd5f636897df60b"
+kind = "paragraph"
+translatable = true
+status = "untranslated"
+en = '''
+If the command takes arguments, the debugger must write them to the
+`data` registers before writing to {dm-command}. [#norm:dm_abstract_cmd_results_before_busy]#If a command returns results, the
+Debug Module must ensure they are placed in the `data` registers before
+{abstractcs-busy} is cleared.# Which `data` registers are used for the arguments is
+described in <<norm:dm_abstract_cmd_data_regs_tbl>>. [#norm:dm_abstract_cmd_data_lsw]#In all cases the
+least-significant word is placed in the lowest-numbered `data` register.#
+[#norm:dm_abstract_cmd_arg_width]#The argument width depends on the command being executed, and is DXLEN
+where not explicitly specified.#'''
+zh = '''
+'''
