@@ -1,7 +1,7 @@
 unit_id = "434e165cb41e5444bd983a9330082270"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -129,4 +129,110 @@ a|*R*
 a|Preset
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[sbcs-sbversion]][[norm:dm_sbcs_sbversion_acc_rst]] `((sbversion))`
+a|
+
+[#norm:dm_sbcs_sbversion_legacy]##0（旧版）：系统总线接口符合本规范 2018 年 1 月 1 日之前的主线草案。##
+
+
+[#norm:dm_sbcs_sbversion_1-0]##1（1.0）：系统总线接口符合本规范的这一版本。##
+
+[#norm:dm_sbcs_sbversion_rsv]##其他值保留供未来版本使用。##
+a|*R*
+a|1
+|[[sbcs-sbbusyerror]][[norm:dm_sbcs_sbbusyerror_acc_rst]] `((sbbusyerror))`
+a|[#norm:dm_sbcs_sbbusyerror_set]##当调试器试图在读操作进行期间读取数据，或试图在另一次访问已在进行时（{sbcs-sbbusy} 置位时）发起新访问时，此位置位。## [#norm:dm_sbcs_sbbusyerror_w1c]##此位保持置位状态，直到调试器显式将其清零。##
+
+[#norm:dm_sbcs_sbbusyerror_block]##此字段置位期间，调试模块无法再发起系统总线访问。##
+a|*R/W1C*
+a|0
+|[[sbcs-sbbusy]][[norm:dm_sbcs_sbbusy_acc_rst]] `((sbbusy))`
+a|[#norm:dm_sbcs_sbbusy_op]##为 1 时，表示系统总线管理器忙。##（系统总线本身是否忙与此相关，但并不相同。） [#norm:dm_sbcs_sbbusy_set_clear]##无论出于何种原因，一旦请求读或写，此位都会立即变高，直到访问完全完成后才变低。##
+
+[#norm:dm_sbcs_sbbusy_write_undefined]##{sbcs-sbbusy} 为高时写入 {dm-sbcs} 会导致未定义行为。## 在读到 {sbcs-sbbusy} 为 0 之前，调试器不得写入 {dm-sbcs}。
+a|*R*
+a|0
+|[[sbcs-sbreadonaddr]][[norm:dm_sbcs_sbreadonaddr_acc_rst]] `((sbreadonaddr))`
+a|[#norm:dm_sbcs_sbreadonaddr_op]##为 1 时，每次写入 {dm-sbaddress0} 都会自动在新地址触发一次系统总线读取。##
+a|*R/W*
+a|0
+|[[sbcs-sbaccess]][[norm:dm_sbcs_sbaccess_acc_rst]] `((sbaccess))`
+a|[#norm:dm_sbcs_sbaccess_op]##选择系统总线访问所使用的访问大小。##
+
+[#norm:dm_sbcs_sbaccess_8bit]##0（8bit）：8 位##
+
+
+[#norm:dm_sbcs_sbaccess_16bit]##1（16bit）：16 位##
+
+
+[#norm:dm_sbcs_sbaccess_32bit]##2（32bit）：32 位##
+
+
+[#norm:dm_sbcs_sbaccess_64bit]##3（64bit）：64 位##
+
+
+[#norm:dm_sbcs_sbaccess_128bit]##4（128bit）：128 位##
+
+[#norm:dm_sbcs_sbaccess_unsupported]##若 DM 开始总线访问时 {sbcs-sbaccess} 含有不支持的值，则不执行该访问，并将 {sbcs-sberror} 置为 4。##
+a|*R/W*
+a|2
+|[[sbcs-sbautoincrement]][[norm:dm_sbcs_sbautoincrement_acc_rst]] `((sbautoincrement))`
+a|[#norm:dm_sbcs_sbautoincrement_op]##为 1 时，每次系统总线访问后，`sbaddress` 增加 {sbcs-sbaccess} 所选的访问大小（以字节计）。##
+a|*R/W*
+a|0
+|[[sbcs-sbreadondata]][[norm:dm_sbcs_sbreadondata_acc_rst]] `((sbreadondata))`
+a|[#norm:dm_sbcs_sbreadondata_op]##为 1 时，每次读取 {dm-sbdata0} 都会在（可能已自动递增的）地址处自动触发一次系统总线读取。##
+a|*R/W*
+a|0
+|[[sbcs-sberror]][[norm:dm_sbcs_sberror_acc_rst]] `((sberror))`
+a|[#norm:dm_sbcs_sberror_set]##调试模块的系统总线管理器遇到错误时，此字段置位。## [#norm:dm_sbcs_sberror_w1c]##此字段中的位保持置位状态，直到向其写入 1 将其清零。##
+[#norm:dm_sbcs_sberror_block]##当此字段非零时，调试模块无法再发起系统总线访问。##
+
+[#norm:dm_sbcs_sberror_other_any]##对于任何错误情况，实现均可报告“其他”（7）。##
+
+[#norm:dm_sbcs_sberror_none]##0（无）：无总线错误。##
+
+
+[#norm:dm_sbcs_sberror_timeout]##1（超时）：发生超时。##
+
+
+[#norm:dm_sbcs_sberror_address]##2（地址）：访问了无效地址。##
+
+
+[#norm:dm_sbcs_sberror_alignment]##3（对齐）：发生对齐错误。##
+
+
+[#norm:dm_sbcs_sberror_size]##4（大小）：请求了访问大小不受支持的访问。##
+
+
+[#norm:dm_sbcs_sberror_other]##7（其他）：其他。##
+a|*R/W1C*
+a|0
+|[[sbcs-sbasize]][[norm:dm_sbcs_sbasize_acc]] `((sbasize))`
+a|[#norm:dm_sbcs_sbasize_op]##系统总线地址的宽度，以位计。（0 表示不支持总线访问。）##
+a|*R*
+a|预置
+|[[sbcs-sbaccess128]][[norm:dm_sbcs_sbaccess128_acc]] `((sbaccess128))`
+a|[#norm:dm_sbcs_sbaccess128_op]##支持 128 位系统总线访问时为 1。##
+a|*R*
+a|预置
+|[[sbcs-sbaccess64]][[norm:dm_sbcs_sbaccess64_acc]] `((sbaccess64))`
+a|[#norm:dm_sbcs_sbaccess64_op]##支持 64 位系统总线访问时为 1。##
+a|*R*
+a|预置
+|[[sbcs-sbaccess32]][[norm:dm_sbcs_sbaccess32_acc]] `((sbaccess32))`
+a|[#norm:dm_sbcs_sbaccess32_op]##支持 32 位系统总线访问时为 1。##
+a|*R*
+a|预置
+|[[sbcs-sbaccess16]][[norm:dm_sbcs_sbaccess16_acc]] `((sbaccess16))`
+a|[#norm:dm_sbcs_sbaccess16_op]##支持 16 位系统总线访问时为 1。##
+a|*R*
+a|预置
+|[[sbcs-sbaccess8]][[norm:dm_sbcs_sbaccess8_acc]] `((sbaccess8))`
+a|[#norm:dm_sbcs_sbaccess8_op]##支持 8 位系统总线访问时为 1。##
+a|*R*
+a|预置
+|==='''

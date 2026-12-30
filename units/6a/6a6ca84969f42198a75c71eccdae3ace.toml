@@ -1,7 +1,7 @@
 unit_id = "6a6ca84969f42198a75c71eccdae3ace"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 Cache operations are infrequently performed, and code that uses them can
@@ -13,4 +13,11 @@ otherwise non-coherent implicit and explicit memory accesses.
 . Cache operations that perform block writes of constant data.
 --'''
 zh = '''
-'''
+--
+缓存操作执行频率较低，且使用这些操作的代码可能存在难以发现的
+错误。就调试触发器而言，以下两类缓存操作必须按存储进行匹配：
+
+. 使软件能够在原本不一致的隐式访存和显式访存之间
+维护一致性的缓存操作。
+. 对常量数据执行块写入的缓存操作。
+--'''

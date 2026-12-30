@@ -1,7 +1,7 @@
 unit_id = "c71aa76ade38b49ecd208efd919bf818"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -24,4 +24,19 @@ a|*R*
 a|Preset
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[idcode-version]][[norm:dtm_idcode_version_acc]] `((Version))`
+a|[#norm:dtm_idcode_version_op]##标识此器件的发布版本。##
+a|*R*
+a|预置
+|[[idcode-partnumber]][[norm:dtm_idcode_partnumber_acc]] `((PartNumber))`
+a|[#norm:dtm_idcode_partnumber_op]##标识设计者为此器件指定的部件编号。##
+a|*R*
+a|预置
+|[[idcode-manufid]][[norm:dtm_idcode_manufid_acc]] `((ManufId))`
+a|[#norm:dtm_idcode_manufid_op]##标识此器件的设计者/制造商。## [#norm:dtm_idcode_manufid_jep106]##位 6:0 必须为 JEDEC 标准 JEP106 所分配的设计者/制造商标识码的位 6:0。## [#norm:dtm_idcode_manufid_continuation]##位 10:7 包含同一标识码中续字符（0x7f）的数量对 16 取模的计数值。##
+a|*R*
+a|预置
+|==='''

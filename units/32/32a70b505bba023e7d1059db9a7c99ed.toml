@@ -1,7 +1,7 @@
 unit_id = "32a70b505bba023e7d1059db9a7c99ed"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -18,4 +18,13 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[scontext-data]][[norm:scontext_data_acc_rst]] `((data))`
+a|监管模式软件可向此寄存器写入上下文编号，该编号可用于设置仅在该特定上下文中触发的触发器。
+
+[#norm:scontext_data_sz]##实现可将此字段中任意数量的高位硬连线为 0。## 在 RV32 上宜实现 16 位，在 RV64 上宜实现 32 位。
+a|*WARL*
+a|0
+|==='''

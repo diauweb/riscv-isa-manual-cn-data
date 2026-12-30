@@ -1,7 +1,7 @@
 unit_id = "084b72a718171560628c7bbcdacf552c"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:hgatp_op_hfence_gvma]#Note that writing `hgatp` does not imply any ordering constraints
 between page-table updates and subsequent G-stage address translations.#
@@ -13,4 +13,6 @@ If a VMID is reused, it may also be necessary to execute an HFENCE.VVMA
 instruction while `hgatp`.VMID holds the reused value, because HFENCE.GVMA
 need not flush separately cached VS-stage translations.'''
 zh = '''
-'''
+[#norm:hgatp_op_hfence_gvma]##注意，写入 `hgatp` 并不意味着页表更新与后续 G 阶段地址转换之间存在任何排序约束。##
+若已修改新虚拟机的客户机物理页表，或复用了某个 VMID，则可能需要在写入 `hgatp` 之前或之后执行 HFENCE.GVMA 指令（见 <<hfence.vma>>）。
+若复用了某个 VMID，则在 `hgatp`.VMID 保存该复用值期间，可能还需要执行 HFENCE.VVMA 指令，因为 HFENCE.GVMA 不必冲刷单独缓存的 VS 阶段转换。'''

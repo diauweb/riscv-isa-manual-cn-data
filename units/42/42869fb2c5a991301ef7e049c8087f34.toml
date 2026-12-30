@@ -1,7 +1,7 @@
 unit_id = "42869fb2c5a991301ef7e049c8087f34"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -80,4 +80,61 @@ a|*WARL*
 a|Preset
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[tdata1-type]][[norm:tdata1_type_acc]] `((type))`
+a|
+
+[#norm:tdata1_type_none]##0（无）：此 {csr-tselect} 处没有触发器。##
+
+
+1（旧版）：该触发器是旧版 SiFive 地址匹配触发器。不宜实现此类触发器，本文不再对其作进一步说明。
+
+
+[#norm:tdata1_type_mcontrol]##2（mcontrol）：该触发器为地址/数据匹配触发器。此寄存器其余位的作用见 {csr-mcontrol} 中的描述。##
+
+
+[#norm:tdata1_type_icount]##3（icount）：该触发器为指令计数触发器。此寄存器其余位的作用见 {csr-icount} 中的描述。##
+
+
+[#norm:tdata1_type_itrigger]##4（itrigger）：该触发器为中断触发器。此寄存器其余位的作用见 {csr-itrigger} 中的描述。##
+
+
+[#norm:tdata1_type_etrigger]##5（etrigger）：该触发器为异常触发器。此寄存器其余位的作用见 {csr-etrigger} 中的描述。##
+
+
+[#norm:tdata1_type_mcontrol6]##6（mcontrol6）：该触发器为地址/数据匹配触发器。此寄存器其余位的作用见 {csr-mcontrol6} 中的描述。##此类触发器与类型 2 触发器类似，但提供了额外功能，较新的实现宜使用类型 6 取代类型 2。
+
+
+[#norm:tdata1_type_tmexttrigger]##7（tmexttrigger）：该触发器是 TM 外部的触发源。此寄存器其余位的作用见 {csr-tmexttrigger} 中的描述。##
+
+
+[#norm:tdata1_type_custom]##12--14（自定义）：这些触发器类型可用于非标准用途。##
+
+
+[#norm:tdata1_type_disabled]##15（禁用）：此触发器已禁用。在此状态下，可向 {csr-tdata2} 和 {csr-tdata3} 写入该触发器所实现的任一类型支持的任意值。硬件忽略此寄存器中除 {tdata1-dmode} 外的其余位。##
+
+[#norm:tdata1_type_rsv]##其他值保留供将来使用。##
+a|*WARL*
+a|预置
+|[[tdata1-dmode]][[norm:tdata1_dmode_acc_rst]] `((dmode))`
+a|[#norm:tdata1_dmode_rdonly0_type_none]##若 {tdata1-type} 为 0，则此位硬连线为 0。##
+
+[#norm:tdata1_dmode_both]##0（两者均可）：调试模式和 M 模式均可写入选定 {csr-tselect} 处的 `tdata` 寄存器。##
+
+
+[#norm:tdata1_dmode_dmode]##1（dmode）：只有调试模式可以写入选定 {csr-tselect} 处的 `tdata` 寄存器。硬件忽略来自其他模式的写操作。##
+
+[#norm:tdata1_dmode_mode]##只能在调试模式下写入此位。##
+通常使用时，外部调试器在配置触发器时总会将此位置位。
+清除此位时，调试器宜将动作字段（其位置取决于 {tdata1-type}）设置为 1 以外的值。
+a|*WARL*
+a|0
+|[[tdata1-data]][[norm:tdata1_data_acc]] `((data))`
+a|[#norm:tdata1_data_rdonly0_type_none]##若 {tdata1-type} 为 0，则此字段硬连线为 0。##
+
+特定于触发器的数据。
+a|*WARL*
+a|预置
+|==='''

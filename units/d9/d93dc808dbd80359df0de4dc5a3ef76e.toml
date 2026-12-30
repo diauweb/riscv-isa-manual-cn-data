@@ -1,7 +1,7 @@
 unit_id = "d93dc808dbd80359df0de4dc5a3ef76e"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dtm_jtag_ir_width]#JTAG TAPs used as a DTM must have an IR of at least 5 bits.# [#norm:dtm_jtag_ir_reset]#When the TAP
 is reset, IR must default to 00001, selecting the IDCODE instruction.# A
@@ -16,4 +16,4 @@ are BYPASS and IDCODE, but this specification leaves IR space for many
 other standard JTAG instructions. [#norm:dtm_jtag_unimp_instr_bypass]#Unimplemented instructions must select
 the BYPASS register.#'''
 zh = '''
-'''
+[#norm:dtm_jtag_ir_width]##用作 DTM 的 JTAG TAP 的 IR 应至少为 5 位。## [#norm:dtm_jtag_ir_reset]##TAP 复位时，IR 应默认为 00001，以选择 IDCODE 指令。## JTAG 寄存器及其编码的完整列表见 <<norm:dtm_jtag_ir_enc>>。[#norm:dtm_jtag_ir_extension_bypass_ones]##若 IR 实际超过 5 位，则 <<norm:dtm_jtag_ir_enc>> 中的编码宜在最高有效位用 0 扩展，但 BYPASS 的 0x1f 编码除外，该编码应在最高有效位用 1 扩展。## 调试器可能使用的常规 JTAG 寄存器只有 BYPASS 和 IDCODE，但本规范为许多其他标准 JTAG 指令保留 IR 空间。[#norm:dtm_jtag_unimp_instr_bypass]##未实现的指令应选择 BYPASS 寄存器。##'''

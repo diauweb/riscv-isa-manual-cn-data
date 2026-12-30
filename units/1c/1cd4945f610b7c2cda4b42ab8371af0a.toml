@@ -1,7 +1,7 @@
 unit_id = "1cd4945f610b7c2cda4b42ab8371af0a"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61",options="header"]
 |===
@@ -59,4 +59,47 @@ location specified in `arg1`.#
 a|[#norm:dm_access_memory_target_specific_custom]#These bits are reserved for target-specific uses.#
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61",options="header"]
+|===
+|字段 |描述
+|[[accessmemory-cmdtype]] `((cmdtype))`
+a|[#norm:dm_access_memory_cmdtype]#该值为 2，表示访问内存命令。#
+|[[accessmemory-aamvirtual]] `((aamvirtual))`
+a|[#norm:dm_access_memory_aamvirtual_unsupported]#实现不必同时实现虚拟访问和物理访问，但应使不支持的访问失败。#
+
+[#norm:dm_access_memory_aamvirtual_physical]#0（物理）：地址为物理地址（对于执行访问的硬件线程而言）。#
+
+
+[#norm:dm_access_memory_aamvirtual_virtual]#1（虚拟）：地址为虚拟地址，并按在 M 模式下且 `MPRV` 置位时的方式进行地址转换。#
+
+[#norm:dm_access_memory_aamvirtual_no_translation]#在没有地址转换的系统（即虚拟地址等于物理地址）中，调试模块可选择允许将 {accessmemory-aamvirtual} 设置为 1；此时，其执行结果与清零 {accessmemory-aamvirtual} 后执行同一抽象命令的结果相同。#
+|[[accessmemory-aamsize]] `((aamsize))`
+a|
+
+[#norm:dm_access_memory_aamsize_8bit]#0（8 位）：访问内存位置的最低 8 位。#
+
+
+[#norm:dm_access_memory_aamsize_16bit]#1（16 位）：访问内存位置的最低 16 位。#
+
+
+[#norm:dm_access_memory_aamsize_32bit]#2（32 位）：访问内存位置的最低 32 位。#
+
+
+[#norm:dm_access_memory_aamsize_64bit]#3（64 位）：访问内存位置的最低 64 位。#
+
+
+[#norm:dm_access_memory_aamsize_128bit]#4（128 位）：访问内存位置的最低 128 位。#
+|[[accessmemory-aampostincrement]] `((aampostincrement))`
+a|[#norm:dm_access_memory_aampostincrement_op]#内存访问完成后，若此位为 1，则将 `arg1`（其中包含所使用的地址）增加 {accessmemory-aamsize} 编码的字节数。#
+
+[#norm:dm_access_memory_aampostincrement_optional]#此变体为可选支持#，但出于性能原因，强烈建议支持。
+|[[accessmemory-write]] `((write))`
+a|
+
+[#norm:dm_access_memory_write_arg0]#0（arg0）：将 `arg1` 指定的内存位置中的数据复制到 `arg0` 的低位。# [#norm:dm_access_memory_write_arg0_high_bits]#`arg0` 其余位的值未作规定。#
+
+
+[#norm:dm_access_memory_write_memory]#1（内存）：将 `arg0` 低位中的数据复制到 `arg1` 指定的内存位置。#
+|[[accessmemory-target-specific]] `((target-specific))`
+a|[#norm:dm_access_memory_target_specific_custom]#这些位保留用于目标端特定用途。#
+|==='''

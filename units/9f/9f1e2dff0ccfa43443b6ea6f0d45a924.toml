@@ -1,7 +1,7 @@
 unit_id = "9f1e2dff0ccfa43443b6ea6f0d45a924"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 The Zicfiss extension adds the `SSE` field in `henvcfg`. If the `SSE` field is
@@ -17,4 +17,12 @@ apply when `V=1`:
   exception.
 --'''
 zh = '''
-'''
+--
+Zicfiss 扩展在 `henvcfg` 中添加 `SSE` 字段。若 `SSE` 字段置为 1，Zicfiss 扩展在 VS 模式下激活。当 `SSE` 字段为 0 时，Zicfiss 扩展在 VS 模式下保持未激活，且当 `V=1` 时以下规则适用：
+
+* 32 位 Zicfiss 指令将恢复为 Zimop 所定义的行为。
+* 16 位 Zicfiss 指令将恢复为 Zcmop 所定义的行为。
+* VS 阶段页表中的 `pte.xwr=0b010` 编码变为保留。
+* `senvcfg.SSE` 字段为只读零。
+* 当 `menvcfg.SSE` 为 1 时，`SSAMOSWAP.W/D` 引发虚拟指令异常。
+--'''

@@ -1,7 +1,7 @@
 unit_id = "355baac31a7e079e9eff34ede26f5494"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -48,4 +48,34 @@ a|*R*
 a|Preset
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[hartinfo-nscratch]][[norm:dm_hartinfo_nscratch_acc]] `((nscratch))`
+a|[#norm:dm_hartinfo_nscratch_op]##程序缓冲区执行期间，从 {csr-dscratch0} 开始可供调试器使用的 `dscratch` 寄存器数量。调试器不能对两次命令之间这些寄存器的内容作任何假设。##
+a|*R*
+a|预置
+|[[hartinfo-dataaccess]][[norm:dm_hartinfo_dataaccess_acc]] `((dataaccess))`
+a|
+
+[#norm:dm_hartinfo_dataaccess_csr]##0（CSR）：`data` 寄存器在硬件线程中由 CSR 提供影子副本。每个 CSR 均为 DXLEN 位，且按 <<norm:dm_abstract_cmd_data_regs_tbl>> 的规定，每个 CSR 对应一个参数。##
+
+
+[#norm:dm_hartinfo_dataaccess_memory]##1（内存）：`data` 寄存器在硬件线程的内存映射中具有影子副本。每个寄存器在内存映射中占用 4 字节。##
+a|*R*
+a|预置
+|[[hartinfo-datasize]][[norm:dm_hartinfo_datasize_acc]] `((datasize))`
+a|[#norm:dm_hartinfo_datasize_csr]##若 {hartinfo-dataaccess} 为 0：专用于保存 `data` 寄存器影子副本的 CSR 数量。##
+
+[#norm:dm_hartinfo_datasize_memory]##若 {hartinfo-dataaccess} 为 1：内存映射中专用于保存 `data` 寄存器影子副本的 32 位字数量。##
+
+[#norm:dm_hartinfo_datasize_max]##由于最多有 12 个 `data` 寄存器，此寄存器中的值应小于或等于 12。##
+a|*R*
+a|预置
+|[[hartinfo-dataaddr]][[norm:dm_hartinfo_dataaddr_acc]] `((dataaddr))`
+a|[#norm:dm_hartinfo_dataaddr_csr]##若 {hartinfo-dataaccess} 为 0：第一个专用于保存 `data` 寄存器影子副本的 CSR 编号。##
+
+[#norm:dm_hartinfo_dataaddr_memory]##若 {hartinfo-dataaccess} 为 1：`data` 寄存器影子副本所在的 RAM 地址。此地址经符号扩展后，范围为 -2048 至 2047。## 可方便地通过以 `x0` 作为地址寄存器的加载或存储指令进行寻址。
+a|*R*
+a|预置
+|==='''

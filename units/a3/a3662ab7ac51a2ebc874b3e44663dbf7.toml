@@ -1,7 +1,7 @@
 unit_id = "a3662ab7ac51a2ebc874b3e44663dbf7"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 [bytefield]
@@ -48,4 +48,47 @@ en = '''
 ----
 --'''
 zh = '''
-'''
+--
+[bytefield]
+----
+(def row-height 45)
+(def row-header-fn nil)
+(def boxes-per-row 29)
+(draw-column-headers {:font-size 15 :height 17 :labels ["" "31" "" "" "30" "" "" "29" "" "" "" "28" "" "" "" "" "27" "" "" "" "26" "" "25" "" "" "" "" "" "16"]})
+(draw-box (text "haltreq" {:font-size 20}) {:span 3})
+(draw-box (text "resumereq" {:font-size 20}) {:span 3})
+(draw-box (text "hartreset" {:font-size 20}) {:span 3})
+(draw-box (text "ackhavereset" {:font-size 20}) {:span 5})
+(draw-box (text "ackunavail" {:font-size 20}) {:span 5})
+(draw-box (text "hasel" {:font-size 20}) {:span 3})
+(draw-box (text "hartsello" {:font-size 20}) {:span 7})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 5 :borders {}})
+(draw-box "1" {:span 5 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "10" {:span 7 :borders {}})
+----
+[bytefield]
+----
+(def row-height 45)
+(def row-header-fn nil)
+(def boxes-per-row 33)
+(draw-column-headers {:font-size 15 :height 17 :labels ["15" "" "" "" "" "" "6" "" "" "5" "" "" "" "" "4" "" "" "" "" "3" "" "" "" "" "2" "" "" "" "1" "" "" "0" ""]})
+(draw-box (text "hartselhi" {:font-size 20}) {:span 7})
+(draw-box (text "setkeepalive" {:font-size 20}) {:span 5})
+(draw-box (text "clrkeepalive" {:font-size 20}) {:span 5})
+(draw-box (text "setresethaltreq" {:font-size 20}) {:span 5})
+(draw-box (text "clrresethaltreq" {:font-size 20}) {:span 5})
+(draw-box (text "ndmreset" {:font-size 20}) {:span 3})
+(draw-box (text "dmactive" {:font-size 20}) {:span 3})
+(draw-box "10" {:span 7 :borders {}})
+(draw-box "1" {:span 5 :borders {}})
+(draw-box "1" {:span 5 :borders {}})
+(draw-box "1" {:span 5 :borders {}})
+(draw-box "1" {:span 5 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+(draw-box "1" {:span 3 :borders {}})
+----
+--'''

@@ -1,7 +1,7 @@
 unit_id = "db8575c94677a234cc32a612a0586706"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_havereset_op]#When harts have been reset, they must set a sticky `havereset` state
 bit.# The conceptual `havereset` state bits can be read for selected
@@ -9,4 +9,4 @@ harts in {dmstatus-anyhavereset} and {dmstatus-allhavereset} in {dm-dmstatus}. [
 reset.# The `havereset` bits for the selected harts can be cleared by
 writing 1 to {dmcontrol-ackhavereset} in {dm-dmcontrol}. The `havereset` bits might or might not be cleared when {dmcontrol-dmactive} is low.'''
 zh = '''
-'''
+[#norm:dm_havereset_op]##硬件线程复位后，应置位粘滞的 `havereset` 状态位。## 对于选定的硬件线程，可在 {dm-dmstatus} 中的 {dmstatus-anyhavereset} 和 {dmstatus-allhavereset} 读取这些概念上的 `havereset` 状态位。[#norm:dm_havereset_any_cause]##无论复位原因如何，这些位都应置位。## 向 {dm-dmcontrol} 中的 {dmcontrol-ackhavereset} 写入 1，可清除所选硬件线程的 `havereset` 位。{dmcontrol-dmactive} 为低电平时，`havereset` 位可能清零，也可能不清零。'''

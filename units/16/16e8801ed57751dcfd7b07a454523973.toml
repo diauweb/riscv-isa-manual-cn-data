@@ -1,7 +1,7 @@
 unit_id = "16e8801ed57751dcfd7b07a454523973"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 Reads from this register start the following:
@@ -17,4 +17,14 @@ successful, increment `sbaddress`.
 . Clear {sbcs-sbbusy}.
 --'''
 zh = '''
-'''
+--
+读取此寄存器会启动以下操作：
+
+. “返回”数据。
+. 置位 {sbcs-sbbusy}。
+. 若 {sbcs-sbreadondata} 置位：
+// TODO: 这样不能正确工作，但在 asciidoclive 中可正常工作
+.. 从 `sbaddress` 中包含的地址执行一次系统总线读取，并将结果放入 `sbdata`。
+.. 若 {sbcs-sbautoincrement} 置位且读取成功，则递增 `sbaddress`。
+. 清零 {sbcs-sbbusy}。
+--'''

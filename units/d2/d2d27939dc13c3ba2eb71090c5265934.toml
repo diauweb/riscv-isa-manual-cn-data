@@ -1,7 +1,7 @@
 unit_id = "d2d27939dc13c3ba2eb71090c5265934"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 . `pc` changes to the value stored in {csr-dpc}.
 . [#norm:Sdext_resume_prv_v]#The current privilege mode and virtualization mode are changed to that
@@ -17,4 +17,15 @@ specified by {dcsr-prv} and {dcsr-v}.#
   `vsstatus.SDT` is also set to 0.#
 . [#norm:Sdext_resume_exit_debug_mode]#The hart is no longer in debug mode.#'''
 zh = '''
-'''
+. `pc` 改为 {csr-dpc} 中存储的值。
+. [#norm:Sdext_resume_prv_v]##当前特权模式和虚拟化模式改为由 {dcsr-prv} 和 {dcsr-v} 指定的模式。##
+. [#norm:Sdext_resume_Zicfilp_elp]##若在新的特权模式下使能了 Zicfilp 扩展，则将当前
+  `ELP` 状态改为 {dcsr-pelp} 指定的状态；否则将其设为
+  `NO_LP_EXPECTED`。将 {dcsr-pelp} 设为 `NO_LP_EXPECTED`。##
+. [#norm:Sdext_resume_mprv]##若新的特权模式权限低于 M 模式，则将 `mstatus` 中的 `MPRV` 清零。##
+. [#norm:Sdext_resume_Smdbltrp_mdt]##若实现了 Smdbltrp 扩展且新的特权模式不是 M，
+  则将 `MDT` 位设为 0。##
+. [#norm:Sdext_resume_Ssdbltrp_sdt]##若实现了 Ssdbltrp 扩展且新的特权模式为 U、VS
+  或 VU，则将 `sstatus.SDT` 设为 0。此外，若新的特权模式为 VU，还将
+  `vsstatus.SDT` 设为 0。##
+. [#norm:Sdext_resume_exit_debug_mode]##硬件线程不再处于调试模式。##'''

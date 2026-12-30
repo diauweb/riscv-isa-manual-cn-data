@@ -1,7 +1,7 @@
 unit_id = "81fbb16d238b0ff08872f33c0917d0a4"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -60,4 +60,47 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[icount-vs]][[norm:icount_vs_acc_rst]] `((vs))`
+a|[#norm:icount_vs_op]##置位时，在 VS 模式下使能此触发器。##
+[#norm:icount_vs_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[icount-vu]][[norm:icount_vu_acc_rst]] `((vu))`
+a|[#norm:icount_vu_op]##置位时，在 VU 模式下使能此触发器。##
+[#norm:icount_vu_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[icount-hit]][[norm:icount_hit_acc_rst]] `((hit))`
+a|[#norm:icount_hit_op]##若实现此位，硬件会在此触发器触发时将其置位。此触发器的用户可随时将其置位或清零。## 该位用于确定哪个或哪些触发器触发。[#norm:icount_hit_unimp]##若未实现此位，则其始终为 0，写入不起作用。##
+a|*WARL*
+a|0
+|[[icount-count]][[norm:icount_count_acc_rst]] `((count))`
+a|通常，在使能的模式下执行 {icount-count} 条指令后，触发器就会触发。精确行为见上文。
+a|*WARL*
+a|1
+|[[icount-m]][[norm:icount_m_acc_rst]] `((m))`
+a|[#norm:icount_m_op]##置位时，在 M 模式下使能此触发器。##
+a|*WARL*
+a|0
+|[[icount-pending]][[norm:icount_pending_acc_rst]] `((pending))`
+a|[#norm:icount_pending_op]##{icount-count} 从 1 递减到 0 时，此位置位。触发器触发时此位清零；触发器将在使能的模式之一中执行下一条指令之前触发。##
+a|*R/W*
+a|0
+|[[icount-s]][[norm:icount_s_acc_rst]] `((s))`
+a|[#norm:icount_s_op]##置位时，在 S/HS 模式下使能此触发器。##
+[#norm:icount_s_rdonly0_no_smode]##若硬件线程不支持 S 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[icount-u]][[norm:icount_u_acc_rst]] `((u))`
+a|[#norm:icount_u_op]##置位时，在 U 模式下使能此触发器。##
+[#norm:icount_u_rdonly0_no_umode]##若硬件线程不支持 U 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[icount-action]][[norm:icount_action_acc_rst]] `((action))`
+a|触发器触发时要执行的动作。各值的说明见 xref:tab:action[]。
+a|*WARL*
+a|0
+|==='''

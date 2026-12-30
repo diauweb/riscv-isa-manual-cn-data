@@ -1,7 +1,7 @@
 unit_id = "6a9f078a297f0b07164507f0671e820f"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 In order to be compatible with this specification an implementation
@@ -19,4 +19,13 @@ hart and listed in xref:norm:dm_access_register_regno_enc[].
 Specification", instead of the "RISC-V Debug Specification".
 --'''
 zh = '''
-'''
+--
+为符合本规范，实现应：
+
+. 实现上文列出的所有必需特性。
+. 实现程序缓冲区、系统总线访问或抽象访问内存命令机制中的至少一种。
+. 至少执行以下一项：
+.. 实现程序缓冲区。
+.. 实现对硬件线程上运行的软件可见的所有寄存器的抽象访问，包括硬件线程上存在且列于 xref:norm:dm_access_register_regno_enc[] 的所有寄存器。
+.. 至少实现对全部 GPR、{csr-dcsr} 和 {csr-dpc} 的抽象访问，并声明该实现符合“Minimal RISC-V Debug Specification”，而非“RISC-V Debug Specification”。
+--'''

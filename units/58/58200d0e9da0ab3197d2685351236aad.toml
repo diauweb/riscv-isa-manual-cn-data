@@ -1,7 +1,7 @@
 unit_id = "58200d0e9da0ab3197d2685351236aad"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 When any hart in a halt group halts:
@@ -16,4 +16,10 @@ briefly.
 . Any external triggers in that group are notified.
 --'''
 zh = '''
-'''
+--
+当暂停组中的任一硬件线程暂停时：
+
+. 该硬件线程正常暂停，{dcsr-cause} 反映暂停的原始原因。
+. 组内所有其他正在运行的硬件线程将迅速暂停。这些硬件线程的 {dcsr-cause} 宜设为 6，但也可设为 3。组内其他已暂停但已开始恢复运行过程的硬件线程也应迅速变为暂停状态，即使它们确实短暂恢复运行。
+. 该组中的任何外部触发器都会收到通知。
+--'''

@@ -1,7 +1,7 @@
 unit_id = "cbc862062794e5bcc6f0cb30a92746cc"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 (((keepalive)))
 [#norm:dm_keepalive_state]#{keepalive} is an optional internal bit of per-hart state.# When it is
@@ -12,4 +12,5 @@ hardware might not be able to keep a hart available. [#norm:dm_keepalive_write]#
 written through {dmcontrol-setkeepalive} and
 {dmcontrol-clrkeepalive}.#'''
 zh = '''
-'''
+(((keepalive)))
+[#norm:dm_keepalive_state]#{keepalive} 是每个硬件线程各自状态中的可选内部位。# 置位时，它建议硬件尝试使硬件线程保持对调试器可用，例如在上电后防止其进入低功耗状态。即使实现了该位，硬件也可能无法使硬件线程保持可用。[#norm:dm_keepalive_write]#该位通过 {dmcontrol-setkeepalive} 和 {dmcontrol-clrkeepalive} 写入。#'''

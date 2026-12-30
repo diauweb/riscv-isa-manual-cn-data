@@ -1,7 +1,7 @@
 unit_id = "71457195e498bea9a80dac7ce7779909"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 .JTAG Connector Pin Functions
 [%autowidth,align="center",float="center",cols="^,^,^"]
@@ -47,4 +47,25 @@ This signal should only be used to support legacy components that rely
 on this functionality.
 |==='''
 zh = '''
-'''
+.JTAG 连接器引脚功能
+[%autowidth,align="center",float="center",cols="^,^,^"]
+|===
+.6+| 必需 | GND | 连接到地。
+|TCK | JTAG TCK 信号，由调试适配器驱动。
+|TDI |JTAG TDI 信号，由调试适配器驱动。
+|TDO | JTAG TDO 信号，由目标端驱动。
+|TMS | JTAG TMS 信号，由调试适配器驱动。
+|VREF DEBUG |逻辑高电平的参考电压。
+.2+|推荐 | nRESET | 开漏低有效复位信号，通常由调试适配器驱动。该信号可用于双向驱动或检测目标端复位信号。 +
+将复位信号置有效时，宜复位所有 RISC-V 核以及 PCB 上的任何其他外设。不宜复位调试逻辑。此引脚为可选，但强烈建议使用。 +
+任何情况下均不宜将 nRESET 连接到 TAP 复位，否则调试器可能无法跨复位过程进行调试，以发现崩溃原因或在复位后保持执行控制。
+|KEY | 此引脚可在公头上切除，并在母排针上封堵，以确保排针始终正确插入。但建议将此引脚用作额外接地，以实现最快的 TCK 速率。宜采用带围罩的连接器，防止电缆插错。
+.3+|高级 | EXT | 保留供自定义使用。可用作输入或输出。
+| TRIGIN | 本规范不使用，由调试适配器驱动。（某些调试适配器可将其用于 UART 或启动模式选择等扩展功能。）
+| TRIGOUT | 本规范不使用，由目标端驱动。
+|专用 | nTRST | 测试复位，由调试适配器驱动。[#norm:dtm_jtag_ntrst_async_reset]##将 nTRST 置有效会异步初始化 JTAG DTM。## 该信号用于正常上电后 JTAG DTM 尚未就绪、无法使用的系统。此信号有时称为 TRST*。
+.2+|传统 | RTCK | 返回测试时钟，由目标端驱动。目标端处理 TCK 信号后可将其转发到此引脚，使调试器能够据此调整其 TCK 频率。 +
+此信号仅宜用于支持依赖此功能的传统组件。
+| nTRST_PD | 测试复位下拉，由调试适配器驱动。功能与 nTRST 相同，但目标端带有下拉电阻。 +
+此信号仅宜用于支持依赖此功能的传统组件。
+|==='''

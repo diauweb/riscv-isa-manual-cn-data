@@ -1,7 +1,7 @@
 unit_id = "8681bf88a8f8ff088bd566c7f318a8b8"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -21,4 +21,13 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[mcontext-hcontext]][[norm:mcontext_hcontext_acc_rst]] `((hcontext))`
+a|M 模式或 HS 模式（使用 {csr-hcontext}）软件可向此寄存器写入上下文编号，该编号可用于设置仅在该特定上下文中触发的触发器。
+
+[#norm:mcontext_hcontext_sz]##实现可将此字段中任意数量的高位硬连线为 0。## 若未实现 H 扩展，宜在 RV32 上实现 6 位、在 RV64 上实现 13 位（通过 {csr-mcontext} 寄存器可见）。若实现了 H 扩展，宜在 RV32 上实现 7 位、在 RV64 上实现 14 位。
+a|*WARL*
+a|0
+|==='''

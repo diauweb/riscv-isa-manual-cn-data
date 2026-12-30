@@ -1,7 +1,7 @@
 unit_id = "2ac70cb147de43c7e59f3d1541cb32a9"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -31,4 +31,23 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[tmexttrigger-hit]][[norm:tmexttrigger_hit_acc_rst]] `((hit))`
+a|[#norm:tmexttrigger_hit_op]##若实现此位，则当此触发器匹配时，硬件将其置位。此触发器的用户可随时将其置位或清零。## 该位用于确定哪个或哪些触发器匹配。[#norm:tmexttrigger_hit_unimp]##若未实现此位，则其始终为 0，写入不起作用。##
+a|*WARL*
+a|0
+|[[tmexttrigger-intctl]][[norm:tmexttrigger_intctl_acc_rst]] `((intctl))`
+a|[#norm:tmexttrigger_intctl_op]##此可选位置位时，只要所连接的中断控制器发出触发信号，此触发器就会触发。##
+a|*WARL*
+a|0
+|[[tmexttrigger-select]][[norm:tmexttrigger_select_acc_rst]] `((select))`
+a|[#norm:tmexttrigger_select_op]##选择最多 16 个 TM 外部触发器输入的任意组合，这些输入会使此触发器触发。##
+a|*WARL*
+a|0
+|[[tmexttrigger-action]][[norm:tmexttrigger_action_acc_rst]] `((action))`
+a|触发器触发时要执行的动作。各值说明见 xref:tab:action[]。
+a|*WARL*
+a|0
+|==='''

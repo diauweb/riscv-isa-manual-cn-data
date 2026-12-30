@@ -1,7 +1,7 @@
 unit_id = "4d57d1a03034877d471cb20a4d7dea7d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 In idempotent memory regions, vector store instructions may have
 updated elements in memory past the element causing a synchronous
@@ -14,4 +14,6 @@ non-idempotent memory, except for segment memory accesses, misaligned element
 accesses, and elements wider than XLEN bits, which are permitted to have
 accessed non-idempotent memory.#'''
 zh = '''
-'''
+在幂等内存区域中，向量存储指令可能已更新内存中位于导致同步陷阱的元素之后的元素。
+[#norm:vec_store_nonidempotent_no_update]##对于大于导致陷阱的元素的索引，不得访问非幂等内存区域。
+此外，导致陷阱的元素不得访问非幂等内存，但段内存访问、非对齐元素访问以及宽度大于 XLEN 位的元素除外，这些情形允许访问非幂等内存。##'''

@@ -1,7 +1,7 @@
 unit_id = "9e801b8f77a6e8cb415f0e648650e5a2"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 Writes to this register start the following:
@@ -13,4 +13,11 @@ increment `sbaddress`.
 . Clear {sbcs-sbbusy}.
 --'''
 zh = '''
-'''
+--
+写入此寄存器会启动以下操作：
+
+. 置位 {sbcs-sbbusy}。
+. 向 `sbaddress` 执行一次总线写操作，写入 `sbdata` 的新值。
+. 若写入成功且 {sbcs-sbautoincrement} 置位，则递增 `sbaddress`。
+. 清零 {sbcs-sbbusy}。
+--'''

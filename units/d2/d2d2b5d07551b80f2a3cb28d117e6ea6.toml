@@ -1,7 +1,7 @@
 unit_id = "d2d2b5d07551b80f2a3cb28d117e6ea6"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 . [#norm:dm_info_req]#Give the debugger necessary information about the implementation.
 (Required)#
@@ -25,4 +25,17 @@ time. (Optional)
 (Optional)
 . Signal an external trigger when a hart in a group halts. (Optional)'''
 zh = '''
-'''
+. [#norm:dm_info_req]##向调试器提供有关实现的必要信息。（必需）##
+. [#norm:dm_halt_resume_req]##允许暂停和恢复任一硬件线程。（必需）##
+. [#norm:dm_halt_status_req]##提供哪些硬件线程已暂停的状态。（必需）##
+. [#norm:dm_gpr_access_req]##提供对已暂停硬件线程 GPR 的抽象读写访问。（必需）##
+. [#norm:dm_reset_req]##提供对复位信号的访问，以便从复位后执行的第 1 条指令开始调试。（必需）##
+. 提供一种机制，允许硬件线程退出复位后立即对其进行调试（无论复位原因如何）。（可选）
+. 提供对非 GPR 硬件线程寄存器的抽象访问。（可选）
+. 提供程序缓冲区，以强制硬件线程执行任意指令。（可选）
+. 允许多个硬件线程同时暂停、恢复运行或复位，或执行这些操作的任意组合。（可选）
+. 允许从硬件线程的视角访问内存。（可选）
+. 允许直接进行系统总线访问。（可选）
+. 对硬件线程分组。组内任一硬件线程暂停时，所有硬件线程均暂停。（可选）
+. 通过暂停所配置组中的每个硬件线程来响应外部触发器。（可选）
+. 组内硬件线程暂停时，发出外部触发信号。（可选）'''

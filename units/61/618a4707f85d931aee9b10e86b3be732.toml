@@ -1,9 +1,9 @@
 unit_id = "618a4707f85d931aee9b10e86b3be732"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_self_reset_halted_hart_resume]#If the DM is reset while a hart is halted, it is UNSPECIFIED whether that hart
 resumes.# Debuggers should use {dmcontrol-resumereq} to explicitly resume harts before clearing {dmcontrol-dmactive} and disconnecting.'''
 zh = '''
-'''
+[#norm:dm_self_reset_halted_hart_resume]##若 DM 在硬件线程已暂停时复位，则该硬件线程是否恢复运行未作规定。## 调试器宜在清除 {dmcontrol-dmactive} 并断开连接之前，使用 {dmcontrol-resumereq} 显式恢复硬件线程运行。'''

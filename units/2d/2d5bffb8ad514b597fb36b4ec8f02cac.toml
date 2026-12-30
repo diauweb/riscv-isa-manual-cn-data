@@ -1,7 +1,7 @@
 unit_id = "2d5bffb8ad514b597fb36b4ec8f02cac"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -255,4 +255,243 @@ a|*WARL*
 a|3
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[dcsr-debugver]][[norm:dcsr_debugver_acc]] `((debugver))`
+a|
+
+[#norm:dcsr_debugver_none]##0（无）：不提供调试支持。##
+
+
+[#norm:dcsr_debugver_1-0]##4（1.0）：提供本文档所述的调试支持。##
+
+
+[#norm:dcsr_debugver_custom]##15（自定义）：提供调试支持，但不符合本规范的任何
+现有版本。##
+a|*R*
+a|预置
+|[[dcsr-extcause]][[norm:dcsr_extcause_acc_rst]] `((extcause))`
+a|[#norm:dcsr_extcause_op]##当 {dcsr-cause} 为 7 时，此可选字段包含比“其他”更具体的
+暂停原因值；否则为 0。##
+
+[#norm:dcsr_extcause_critical_error]##0（严重错误）：硬件线程进入 ((Smdbltrp)) 扩展所定义的
+严重错误状态。##
+
+[#norm:dcsr_extcause_rsv]##其余所有值均预留给本规范的未来版本，
+或供其他 RISC-V 扩展使用。##
+a|*R*
+a|0
+|[[dcsr-cetrig]][[norm:dcsr_cetrig_acc_rst]] `((cetrig))`
+a|[#norm:dcsr_cetrig_exists]##该位属于 ((Smdbltrp))，仅在实现该扩展时存在。##
+
+[#norm:dcsr_cetrig_disabled]##0（禁用）：处于严重错误状态的硬件线程不进入调试模式，
+而是将发往平台的 critical-error 信号置有效。##
+
+
+[#norm:dcsr_cetrig_enabled]##1（使能）：处于严重错误状态的硬件线程进入调试模式，
+而不将发往平台的 critical-error 信号置有效。以这种方式
+进入调试模式时，cause 字段设为 7，extcause 字段设为 0，
+表明严重错误触发了此次调试模式进入。##  该原因在进入调试模式的
+所有原因中优先级最高。[#norm:dcsr_cetrig_resume]##因严重错误状态进入调试模式后恢复运行，
+会使硬件线程返回严重错误状态。##
+
+[NOTE]
+====
+{dcsr-cetrig} 为 1 时，若因严重错误进入调试模式后恢复运行，
+将因该严重错误立即重新进入调试模式。
+调试器可在将 {dcsr-cetrig} 设为 0 后恢复运行，以便执行
+平台为 critical-error 信号定义的动作。
+其他可采取的动作包括使用调试模块的复位控制发起硬件线程复位
+或平台复位。
+====
+a|*WARL*
+a|0
+|[[dcsr-pelp]][[norm:dcsr_pelp_acc_rst]] `((pelp))`
+a|[#norm:dcsr_pelp_exists]##该位属于 ((Zicfilp))，仅在实现该扩展时存在。##
+
+[#norm:dcsr_pelp_no_lp_expected]##0（NO_LP_EXPECTED）：不预期出现着陆垫指令。##
+
+
+[#norm:dcsr_pelp_lp_expected]##1（LP_EXPECTED）：预期出现着陆垫指令。##
+a|*WARL*
+a|0
+|[[dcsr-ebreakvs]][[norm:dcsr_ebreakvs_acc_rst]] `((ebreakvs))`
+a|
+
+[#norm:dcsr_ebreakvs_exception]##0（异常）：VS 模式下的 `ebreak` 指令按
+特权规范所述运行。##
+
+
+[#norm:dcsr_ebreakvs_debug_mode]##1（调试模式）：VS 模式下的 `ebreak` 指令进入调试模式。##
+
+[#norm:dcsr_ebreakvs_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[dcsr-ebreakvu]][[norm:dcsr_ebreakvu_acc_rst]] `((ebreakvu))`
+a|
+
+[#norm:dcsr_ebreakvu_exception]##0（异常）：VU 模式下的 `ebreak` 指令按
+特权规范所述运行。##
+
+
+[#norm:dcsr_ebreakvu_debug_mode]##1（调试模式）：VU 模式下的 `ebreak` 指令进入调试模式。##
+
+[#norm:dcsr_ebreakvu_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[dcsr-ebreakm]][[norm:dcsr_ebreakm_acc_rst]] `((ebreakm))`
+a|
+
+[#norm:dcsr_ebreakm_exception]##0（异常）：M 模式下的 `ebreak` 指令按
+特权规范所述运行。##
+
+
+[#norm:dcsr_ebreakm_debug_mode]##1（调试模式）：M 模式下的 `ebreak` 指令进入调试模式。##
+a|*R/W*
+a|0
+|[[dcsr-ebreaks]][[norm:dcsr_ebreaks_acc_rst]] `((ebreaks))`
+a|
+
+[#norm:dcsr_ebreaks_exception]##0（异常）：S 模式下的 `ebreak` 指令按
+特权规范所述运行。##
+
+
+[#norm:dcsr_ebreaks_debug_mode]##1（调试模式）：S 模式下的 `ebreak` 指令进入调试模式。##
+
+[#norm:dcsr_ebreaks_rdonly0_no_smode]##若硬件线程不支持 S 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[dcsr-ebreaku]][[norm:dcsr_ebreaku_acc_rst]] `((ebreaku))`
+a|
+
+[#norm:dcsr_ebreaku_exception]##0（异常）：U 模式下的 `ebreak` 指令按
+特权规范所述运行。##
+
+
+[#norm:dcsr_ebreaku_debug_mode]##1（调试模式）：U 模式下的 `ebreak` 指令进入调试模式。##
+
+[#norm:dcsr_ebreaku_rdonly0_no_umode]##若硬件线程不支持 U 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[dcsr-stepie]][[norm:dcsr_stepie_acc_rst]] `((stepie))`
+a|
+
+[#norm:dcsr_stepie_interrupts_disabled]##0（禁用中断）：设置 {dcsr-step} 后进行单步执行期间，
+禁用中断（包括 NMI）。##
+宜支持此值。
+
+
+[#norm:dcsr_stepie_interrupts_enabled]##1（使能中断）：设置 {dcsr-step} 后进行单步执行期间，
+使能中断（包括 NMI）。##
+
+[#norm:dcsr_stepie_maybe_rdonly0]##实现可将此位硬连线为 0。##
+此时，调试器可模拟中断行为。
+
+硬件线程运行期间，调试器不得更改此位的值。
+a|*WARL*
+a|0
+|[[dcsr-stopcount]][[norm:dcsr_stopcount_acc]] `((stopcount))`
+a|
+
+[#norm:dcsr_stopcount_normal]##0（正常）：计数器照常递增。##
+
+
+[#norm:dcsr_stopcount_freeze]##1（冻结）：处于调试模式时，或执行导致进入调试模式的
+`ebreak` 指令时，不递增任何硬件线程本地计数器。
+这些计数器包括 `instret` CSR。## [#norm:dcsr_stopcount_cycle]##单硬件线程核心上的
+`cycle` 宜停止，而多硬件线程核心上的 `cycle` 应持续
+递增。##
+
+[#norm:dcsr_stopcount_maybe_rdonly]##实现可将此位硬连线为 0 或 1。##
+a|*WARL*
+a|预置
+|[[dcsr-stoptime]][[norm:dcsr_stoptime_acc]] `((stoptime))`
+a|
+
+[#norm:dcsr_stoptime_normal]##0（正常）：`time` 继续反映 `mtime` 的值。##
+
+
+[#norm:dcsr_stoptime_freeze]##1（冻结）：`time` 冻结在进入调试模式时的值。离开调试模式后，
+`time` 将再次反映 `mtime` 的最新值。##
+
+[#norm:dcsr_stoptime_mtime_stop]##当所有硬件线程的 {dcsr-stoptime}=1 且均处于调试模式时，
+`mtime` 可停止递增。##
+
+[#norm:dcsr_stoptime_maybe_rdonly]##实现可将此位硬连线为 0 或 1。##
+a|*WARL*
+a|预置
+|[[dcsr-cause]][[norm:dcsr_cause_acc_rst]] `((cause))`
+a|[#norm:dcsr_cause_op]##说明进入调试模式的原因。##
+
+若单个周期内存在多个进入调试模式的原因，硬件宜将 {dcsr-cause}
+设为优先级最高的原因。优先级见 <<tab:dcsrcausepriority>>。
+
+[#norm:dcsr_cause_ebreak]##1（ebreak）：执行了 `ebreak` 指令。##
+
+
+[#norm:dcsr_cause_trigger]##2（触发器）：触发器模块中的触发器以 action=1 触发。##
+
+
+[#norm:dcsr_cause_haltreq]##3（haltreq）：调试器通过 {dmcontrol-haltreq} 请求进入调试模式。##
+
+
+[#norm:dcsr_cause_step]##4（单步执行）：由于 {dcsr-step} 置位，硬件线程执行了单步。##
+
+
+[#norm:dcsr_cause_resethaltreq]##5（resethaltreq）：硬件线程因 {resethaltreq} 而在退出复位后直接暂停。
+此时也可报告 3。##
+
+
+[#norm:dcsr_cause_group]##6（暂停组）：硬件线程因属于暂停组而暂停。
+硬件线程也可针对此原因报告 3。##
+
+
+[#norm:dcsr_cause_other]##7（其他）：硬件线程因上述原因之外的原因而暂停。
+{dcsr-extcause} 可包含更具体的原因。##
+a|*R*
+a|0
+|[[dcsr-v]][[norm:dcsr_v_acc_rst]] `((v))`
+a|[#norm:dcsr_v_entry]##用进入调试模式时硬件线程所处的虚拟化模式扩展 prv 字段。
+编码见 <<norm:dcsr_prv_v_enc>>。##
+调试器可更改此值，以在退出调试模式时更改硬件线程的虚拟化模式。
+[#norm:dcsr_v_rdonly0_no_H]##在不支持虚拟化模式的硬件线程上，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[dcsr-mprven]][[norm:dcsr_mprven_acc]] `((mprven))`
+a|
+
+[#norm:dcsr_mprven_disabled]##0（禁用）：调试模式下忽略 `mstatus` 中的 `mprv`。##
+
+
+[#norm:dcsr_mprven_enabled]##1（使能）：`mstatus` 中的 `mprv` 在调试模式下生效。##
+
+[#norm:dcsr_mprven_maybe_rdonly]##此位为可选实现，可固定为 0 或 1。##
+a|*WARL*
+a|预置
+|[[dcsr-nmip]][[norm:dcsr_nmip_acc_rst]] `((nmip))`
+a|[#norm:dcsr_nmip_op]##此位置位时，表明该硬件线程有不可屏蔽中断（NMI）待处理。##
+
+由于 NMI 可能指示硬件错误状况，
+此位置位后可能无法再进行可靠调试。
+这取决于具体实现。
+a|*R*
+a|0
+|[[dcsr-step]][[norm:dcsr_step_acc_rst]] `((step))`
+a|[#norm:dcsr_step_op]##此位置位且不处于调试模式时，硬件线程只执行一条
+指令，随后进入调试模式。## 详见 xref:stepbit[]。
+
+硬件线程运行期间，调试器不得更改此位的值。
+a|*R/W*
+a|0
+|[[dcsr-prv]][[norm:dcsr_prv_acc_rst]] `((prv))`
+a|[#norm:dcsr_prv_entry]##包含进入调试模式时硬件线程所处的特权模式。
+编码见 <<norm:dcsr_prv_v_enc>>。##  调试器可更改此值，
+以在退出调试模式时更改硬件线程的特权模式。
+
+并非所有硬件线程都支持所有特权模式。[#norm:dcsr_prv_unsupported]##若写入的
+编码不受支持，或不允许调试器切换到该模式，硬件线程可切换到任何
+受支持的特权模式。##
+a|*WARL*
+a|3
+|==='''

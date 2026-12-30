@@ -1,7 +1,7 @@
 unit_id = "a2bc2dc82019ad2277cefd3ae0222ed5"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:etrigger_fire]#This trigger may fire on up to XLEN of the Exception Codes defined in
 `mcause` (described in the Privileged Spec, with Interrupt=0). Those
@@ -9,4 +9,5 @@ causes are configured by writing the corresponding bit in {csr-tdata2}.#
 (E.g.  to trap on an illegal instruction, the debugger sets bit 2 in
 {csr-tdata2}.)'''
 zh = '''
-'''
+[#norm:etrigger_fire]##此触发器可针对 `mcause` 中定义的至多 XLEN 个异常代码触发（`mcause` 在特权规范中说明，其中 Interrupt=0）。这些异常原因通过写入 {csr-tdata2} 中的相应位来配置。##
+（例如，要在发生非法指令异常时陷入，调试器将 {csr-tdata2} 的第 2 位置位。）'''

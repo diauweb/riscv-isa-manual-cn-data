@@ -1,7 +1,7 @@
 unit_id = "a0350350cb6780e77d8ec447acccdec5"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 If {sbcs-sberror} is 0, {sbcs-sbbusyerror} is 0, and {sbcs-sbreadonaddr} is set then writes to this register start the following:
@@ -12,4 +12,11 @@ If {sbcs-sberror} is 0, {sbcs-sbbusyerror} is 0, and {sbcs-sbreadonaddr} is set 
 . Clear {sbcs-sbbusy}.
 --'''
 zh = '''
-'''
+--
+若 {sbcs-sberror} 为 0、{sbcs-sbbusyerror} 为 0 且 {sbcs-sbreadonaddr} 置位，则写入此寄存器会启动以下操作：
+
+. 置位 {sbcs-sbbusy}。
+. 从 `sbaddress` 的新值执行一次总线读取。
+. 若读取成功且 {sbcs-sbautoincrement} 置位，则递增 `sbaddress`。
+. 清零 {sbcs-sbbusy}。
+--'''

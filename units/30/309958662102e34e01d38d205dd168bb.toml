@@ -1,7 +1,7 @@
 unit_id = "309958662102e34e01d38d205dd168bb"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:Sdtrig_simul_fire_hit]#When multiple triggers in the same priority fire at once, {mcontrol-hit} (if
 implemented) is set for all of them.# [#norm:Sdtrig_simul_fire_tval]#If more than one of these triggers
@@ -19,4 +19,18 @@ opportunity to handle this case.
 of the hart, they are not mentioned in the priority table. Such triggers fire
 independently from those that have an action of 0 or 1.#'''
 zh = '''
-'''
+[#norm:Sdtrig_simul_fire_hit]##当同一优先级的多个触发器同时触发时，所有触发器的 {mcontrol-hit}（若实现）
+均置位。## [#norm:Sdtrig_simul_fire_tval]##若其中多个触发器的
+{mcontrol-action}=0，则根据其中之一更新 `tval`，但具体根据哪一个并未规定。## [#norm:Sdtrig_simul_dbg_bp_both]##若其中一个触发器的动作为“进入调试模式”（1），
+另一个触发器的动作为“产生断点异常”（0），
+首选行为是让两种动作均发生。二者何者先发生
+由实现决定。## 这既可确保
+外部调试器的存在不影响执行，
+也可确保用户代码设置的触发器不影响
+外部调试器。[#norm:Sdtrig_simul_dbg_bp_fallback]##若未实现此行为，硬件线程应
+进入调试模式并忽略断点异常。在后一种情况下，动作为 0 的
+触发器的 {mcontrol-hit} 仍应置位##，使调试器有机会
+处理这种情况。
+[#norm:Sdtrig_other_actions_indep]##由于动作不为 0 或 1 的触发器不影响
+硬件线程的执行，优先级表中未列出此类触发器。此类触发器的触发
+独立于动作为 0 或 1 的触发器。##'''

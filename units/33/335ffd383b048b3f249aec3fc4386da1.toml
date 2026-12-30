@@ -1,7 +1,7 @@
 unit_id = "335ffd383b048b3f249aec3fc4386da1"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -38,4 +38,32 @@ a|*R*
 a|Preset
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[tinfo-version]][[norm:tinfo_version_acc]] `((version))`
+a|[#norm:tinfo_version_op]##包含所实现的 Sdtrig 扩展版本。##
+
+[#norm:tinfo_version_0]##0（0）：支持本规范在 2023 年 2 月 2 日创建的提交 5a5c078 中所述的触发器。##
+
+[[norm:tinfo_version_0_list]]
+--
+在这些较早版本中：
+
+. {csr-mcontrol6} 具有与 {mcontrol-timing} 相同的时序位。
+. {mcontrol6-hit0} 的行为与 {mcontrol-hit} 完全相同。
+. {mcontrol6-hit1} 只读为 0。
+. 对于大于 64 位的访问大小，{mcontrol6-size} 的编码不同。
+--
+
+
+[#norm:tinfo_version_1]##1（1）：支持本文档已批准的 1.0 版本中所述的触发器。##
+a|*R*
+a|预置
+|[[tinfo-info]][[norm:tinfo_info_acc]] `((info))`
+a|[#norm:tinfo_info_op]##针对 {csr-tdata1} 中枚举的每个可能的 {tdata1-type}，此字段各有一位对应。第 N 位对应类型 N。若该位置位，则当前选定的触发器支持该类型。##
+
+[#norm:tinfo_info_no_trigger]##若当前选定的触发器不存在，则此字段的值为 1。##
+a|*R*
+a|预置
+|==='''

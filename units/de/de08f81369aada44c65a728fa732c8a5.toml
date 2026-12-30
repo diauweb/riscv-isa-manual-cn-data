@@ -1,7 +1,7 @@
 unit_id = "de08f81369aada44c65a728fa732c8a5"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_hart_state_unavailable]#Harts are unavailable if they might exist/become available at a later
 time, or if there are other harts with higher indexes than this one.#
@@ -12,4 +12,4 @@ time, although these events should be rare in hardware platforms built
 to be easily debugged. There are no guarantees about the state of the
 hart when it becomes available.'''
 zh = '''
-'''
+[#norm:dm_hart_state_unavailable]##若硬件线程可能稍后存在或变为可用，或者存在索引高于该硬件线程的其他硬件线程，则该硬件线程不可用。## 硬件线程可能因多种原因而不可用，包括处于复位状态、暂时断电以及未接入硬件平台。这意味着硬件线程可能随时变为可用或不可用，不过在为便于调试而构建的硬件平台中，此类事件应当很少发生。硬件线程变为可用时，其状态不作任何保证。'''

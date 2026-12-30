@@ -1,7 +1,7 @@
 unit_id = "8a26e64787d843065bd5f636897df60b"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 If the command takes arguments, the debugger must write them to the
 `data` registers before writing to {dm-command}. [#norm:dm_abstract_cmd_results_before_busy]#If a command returns results, the
@@ -12,4 +12,4 @@ least-significant word is placed in the lowest-numbered `data` register.#
 [#norm:dm_abstract_cmd_arg_width]#The argument width depends on the command being executed, and is DXLEN
 where not explicitly specified.#'''
 zh = '''
-'''
+若命令带参数，调试器应在写入 {dm-command} 之前将参数写入 `data` 寄存器。[#norm:dm_abstract_cmd_results_before_busy]##若命令返回结果，调试模块应确保在清除 {abstractcs-busy} 之前将结果放入 `data` 寄存器。## 参数使用哪些 `data` 寄存器由 <<norm:dm_abstract_cmd_data_regs_tbl>> 说明。[#norm:dm_abstract_cmd_data_lsw]##在所有情况下，最低有效字放在编号最小的 `data` 寄存器中。## [#norm:dm_abstract_cmd_arg_width]##参数宽度取决于所执行的命令，未明确指定时为 DXLEN。##'''

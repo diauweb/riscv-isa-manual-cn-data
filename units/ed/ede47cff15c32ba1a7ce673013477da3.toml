@@ -1,7 +1,7 @@
 unit_id = "ede47cff15c32ba1a7ce673013477da3"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -160,4 +160,132 @@ a|*R*
 a|3
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[dmstatus-ndmresetpending]][[norm:dm_dmstatus_ndmresetpending_acc]] `((ndmresetpending))`
+a|
+
+[#norm:dm_dmstatus_ndmresetpending_false]#0（假）：未实现，或 {dmcontrol-ndmreset} 为 0，且当前未进行 ndmreset。#
+
+
+[#norm:dm_dmstatus_ndmresetpending_true]#1（真）：{dmcontrol-ndmreset} 当前非 0，或正在执行 ndmreset。#
+a|*R*
+a|-
+|[[dmstatus-stickyunavail]][[norm:dm_dmstatus_stickyunavail_acc]] `((stickyunavail))`
+a|
+
+[#norm:dm_dmstatus_stickyunavail_current]#0（当前）：每个硬件线程的 `unavail` 位反映该硬件线程的当前状态。#
+
+
+[#norm:dm_dmstatus_stickyunavail_sticky]#1（粘滞）：每个硬件线程的 `unavail` 位具有粘滞性。置位后，在调试器使用 {dmcontrol-ackunavail} 确认之前不会清零。#
+a|*R*
+a|预置
+|[[dmstatus-impebreak]][[norm:dm_dmstatus_impebreak_acc]] `((impebreak))`
+a|[#norm:dm_dmstatus_impebreak_op]#若为 1，则在程序缓冲区之后紧邻的一个不存在的字处，有一条隐式 `ebreak` 指令。# 这使调试器无须自行写入 `ebreak`，并可使程序缓冲区减少一个字。
+
+[#norm:dm_dmstatus_impebreak_progbufsize_one]#当 {abstractcs-progbufsize} 为 1 时，此位应为 1。#
+a|*R*
+a|预置
+|[[dmstatus-allhavereset]][[norm:dm_dmstatus_allhavereset_acc]] `((allhavereset))`
+a|[#norm:dm_dmstatus_allhavereset_op]#当所有当前选定的硬件线程均已复位，且尚未对其中任何一个确认复位时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-anyhavereset]][[norm:dm_dmstatus_anyhavereset_acc]] `((anyhavereset))`
+a|[#norm:dm_dmstatus_anyhavereset_op]#当至少一个当前选定的硬件线程已复位，且该硬件线程的复位尚未得到确认时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-allresumeack]][[norm:dm_dmstatus_allresumeack_acc]] `((allresumeack))`
+a|[#norm:dm_dmstatus_allresumeack_op]#当所有当前选定硬件线程的 ((resume ack bit)) 均已置位时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-anyresumeack]][[norm:dm_dmstatus_anyresumeack_acc]] `((anyresumeack))`
+a|[#norm:dm_dmstatus_anyresumeack_op]#当任一当前选定硬件线程的 ((resume ack bit)) 已置位时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-allnonexistent]][[norm:dm_dmstatus_allnonexistent_acc]] `((allnonexistent))`
+a|[#norm:dm_dmstatus_allnonexistent_op]#当所有当前选定的硬件线程在此硬件平台上均不存在时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-anynonexistent]][[norm:dm_dmstatus_anynonexistent_acc]] `((anynonexistent))`
+a|[#norm:dm_dmstatus_anynonexistent_op]#当任一当前选定的硬件线程在此硬件平台上不存在时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-allunavail]][[norm:dm_dmstatus_allunavail_acc]] `((allunavail))`
+a|[#norm:dm_dmstatus_allunavail_op]#当所有当前选定的硬件线程均不可用，或（若 {dmstatus-stickyunavail} 为 1）曾经不可用且该状态尚未得到确认时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-anyunavail]][[norm:dm_dmstatus_anyunavail_acc]] `((anyunavail))`
+a|[#norm:dm_dmstatus_anyunavail_op]#当任一当前选定的硬件线程不可用，或（若 {dmstatus-stickyunavail} 为 1）曾经不可用且该状态尚未得到确认时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-allrunning]][[norm:dm_dmstatus_allrunning_acc]] `((allrunning))`
+a|[#norm:dm_dmstatus_allrunning_op]#当所有当前选定的硬件线程均在运行时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-anyrunning]][[norm:dm_dmstatus_anyrunning_acc]] `((anyrunning))`
+a|[#norm:dm_dmstatus_anyrunning_op]#当任一当前选定的硬件线程正在运行时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-allhalted]][[norm:dm_dmstatus_allhalted_acc]] `((allhalted))`
+a|[#norm:dm_dmstatus_allhalted_op]#当所有当前选定的硬件线程均已暂停时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-anyhalted]][[norm:dm_dmstatus_anyhalted_acc]] `((anyhalted))`
+a|[#norm:dm_dmstatus_anyhalted_op]#当任一当前选定的硬件线程已暂停时，此字段为 1。#
+a|*R*
+a|-
+|[[dmstatus-authenticated]][[norm:dm_dmstatus_authenticated_acc]] `((authenticated))`
+a|
+
+[#norm:dm_dmstatus_authenticated_false]#0（假）：使用 DM 前需要进行认证。#
+
+
+[#norm:dm_dmstatus_authenticated_true]#1（真）：认证检查已通过。#
+
+[#norm:dm_dmstatus_authenticated_noauth]#在不实现认证的组件上，此位应预置为 1。#
+a|*R*
+a|预置
+|[[dmstatus-authbusy]][[norm:dm_dmstatus_authbusy_acc_rst]] `((authbusy))`
+a|
+
+[#norm:dm_dmstatus_authbusy_ready]#0（就绪）：认证模块已准备好处理对 {dm-authdata} 的下一次读/写。#
+
+
+[#norm:dm_dmstatus_authbusy_busy]#1（忙）：认证模块忙。访问 {dm-authdata} 会产生未规定的行为。#
+
+[#norm:dm_dmstatus_authbusy_set]#{dmstatus-authbusy} 仅会因为访问 {dm-authdata} 而立即置位。#
+a|*R*
+a|0
+|[[dmstatus-hasresethaltreq]][[norm:dm_dmstatus_hasresethaltreq_acc]] `((hasresethaltreq))`
+a|[#norm:dm_dmstatus_hasresethaltreq_op]#若此调试模块支持可由 {dmcontrol-setresethaltreq} 和 {dmcontrol-clrresethaltreq} 位控制的复位即暂停功能，则为 1；否则为 0。#
+a|*R*
+a|预置
+|[[dmstatus-confstrptrvalid]][[norm:dm_dmstatus_confstrptrvalid_acc]] `((confstrptrvalid))`
+a|
+
+[#norm:dm_dmstatus_confstrptrvalid_invalid]#0（无效）：{dm-confstrptr0}--{dm-confstrptr3} 中保存的信息与配置结构无关。#
+
+
+[#norm:dm_dmstatus_confstrptrvalid_valid]#1（有效）：{dm-confstrptr0}--{dm-confstrptr3} 中保存配置结构的地址。#
+a|*R*
+a|预置
+|[[dmstatus-version]][[norm:dm_dmstatus_version_acc_rst]] `((version))`
+a|
+
+[#norm:dm_dmstatus_version_none]#0（无）：不存在调试模块。#
+
+
+[#norm:dm_dmstatus_version_0-11]#1（0.11）：存在调试模块，且符合本规范 0.11 版。#
+
+
+[#norm:dm_dmstatus_version_0-13]#2（0.13）：存在调试模块，且符合本规范 0.13 版。#
+
+
+[#norm:dm_dmstatus_version_1-0]#3（1.0）：存在调试模块，且符合本规范 1.0 版。#
+
+
+[#norm:dm_dmstatus_version_custom]#15（自定义）：存在调试模块，但不符合本规范的任何可用版本。#
+a|*R*
+a|3
+|==='''

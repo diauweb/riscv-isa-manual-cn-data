@@ -1,7 +1,7 @@
 unit_id = "d32c7c86b539e2bb4bec925dc7678ed5"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 Perform the following sequence of operations:
@@ -17,4 +17,11 @@ halted with {dcsr-cause} set to 3.
 resume the hart.
 --'''
 zh = '''
-'''
+--
+执行以下操作序列：
+
+. 若硬件线程已暂停，则该命令将 {abstractcs-cmderr} 设置为“halt/resume”，并且不继续执行。
+. 暂停该硬件线程。若硬件线程因其他原因（例如断点）暂停，则该命令将 {abstractcs-cmderr} 设置为“halt/resume”，并且不继续执行。
+. 执行程序缓冲区。若发生异常，则将 {abstractcs-cmderr} 设置为“exception”，程序缓冲区执行结束，硬件线程暂停，且 {dcsr-cause} 设置为 3。
+. 若程序缓冲区执行期间未发生异常，则恢复该硬件线程运行。
+--'''

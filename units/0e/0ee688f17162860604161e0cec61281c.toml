@@ -1,7 +1,7 @@
 unit_id = "0ee688f17162860604161e0cec61281c"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The Privileged Spec says that breakpoint exceptions that occur on
 instruction fetches, loads, or stores update the `tval` CSR
@@ -12,4 +12,5 @@ address being accessed and which caused that trigger to fire.#
 virtual address is the address which caused any of the chained
 triggers to fire.#'''
 zh = '''
-'''
+特权规范规定，取指、加载或存储时发生的断点异常会将 `tval` CSR 更新为 0 或出错虚拟地址。[#norm:mcontrol6_tval]##对于 {mcontrol6-action}=0 的 mcontrol6 触发器，出错虚拟地址就是正在访问并导致该触发器触发的地址。##
+[#norm:mcontrol6_chain_tval]##若多个 mcontrol6 触发器链接在一起，则出错虚拟地址是导致任一链上触发器触发的地址。##'''

@@ -1,7 +1,7 @@
 unit_id = "85b6b721369ac07a9e7f8d48808ff026"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 . [#norm:Sdtrig_A_lr_load]#`lr` instructions are loads.#
 . [#norm:Sdtrig_A_sc_store]#Successful `sc` instructions are stores.#
@@ -14,4 +14,13 @@ The address is always available to trigger on.# [#norm:Sdtrig_A_amo_data_store]#
 . [#norm:Sdtrig_A_zero_rd_data_load]#If the destination register of any load or AMO is `zero` then it is UNSPECIFIED whether a
 data load trigger will match.#'''
 zh = '''
-'''
+. [#norm:Sdtrig_A_lr_load]##`lr` 指令属于加载。##
+. [#norm:Sdtrig_A_sc_store]##成功的 `sc` 指令属于存储。##
+. [#norm:Sdtrig_A_sc_fail_store]##失败的 `sc` 指令是否属于存储并未规定。##
+. [#norm:Sdtrig_A_amo_load]##对于操作的读取部分，每条 AMO 指令均属于加载。
+地址始终可供触发器匹配，但所加载的值是否可供匹配
+则取决于硬件实现。##
+. [#norm:Sdtrig_A_amo_store]##对于操作的写入部分，每条 AMO 指令均属于存储。
+地址始终可供触发器匹配。## [#norm:Sdtrig_A_amo_data_store]##数据存储触发器是否会在 AMO 上匹配并未规定。##
+. [#norm:Sdtrig_A_zero_rd_data_load]##若任何加载或 AMO 的目标寄存器为 `zero`，数据加载触发器
+是否会匹配并未规定。##'''

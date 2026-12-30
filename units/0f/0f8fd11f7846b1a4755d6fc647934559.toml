@@ -1,7 +1,7 @@
 unit_id = "0f8fd11f7846b1a4755d6fc647934559"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -69,4 +69,54 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[dmcs2-grouptype]][[norm:dm_dmcs2_grouptype_acc_rst]] `((grouptype))`
+a|
+
+[#norm:dm_dmcs2_grouptype_halt]##0（暂停）：此寄存器中的其余字段配置暂停组。##
+
+
+[#norm:dm_dmcs2_grouptype_resume]##1（恢复）：此寄存器中的其余字段配置恢复组。##
+a|*WARL*
+a|0
+|[[dmcs2-dmexttrigger]][[norm:dm_dmcs2_dmexttrigger_acc_rst]] `((dmexttrigger))`
+a|[#norm:dm_dmcs2_dmexttrigger_op]##此字段包含当前选择的 DM 外部触发器。##
+
+[#norm:dm_dmcs2_dmexttrigger_invalid]##若向此字段写入不存在的触发器值，硬件会将其更改为有效值；若不存在 DM 外部触发器，则更改为 0。##
+a|*WARL*
+a|0
+|[[dmcs2-group]][[norm:dm_dmcs2_group_acc]] `((group))`
+a|[#norm:dm_dmcs2_group_harts]##当 {dmcs2-hgselect} 为 0 时，包含 {hartsel} 指定的硬件线程所属的组。##
+
+[#norm:dm_dmcs2_group_triggers]##当 {dmcs2-hgselect} 为 1 时，包含 {dmcs2-dmexttrigger} 选择的 DM 外部触发器所属的组。##
+
+[#norm:dm_dmcs2_group_hgwrite]##除非同时还向 {dmcs2-hgwrite} 写入 1，否则忽略写入此字段的值。##
+
+[#norm:dm_dmcs2_group_numbering]##组编号从 0 开始连续编号，最大编号由实现决定，并且不同组类型的最大编号可能不同。## 调试器宜在写入后读回此字段，以确认所用的硬件线程组受支持。
+
+[#norm:dm_dmcs2_group_unimp]##若未实现组，则整个字段为 0。##
+a|*WARL*
+a|预置
+|[[dmcs2-hgwrite]][[norm:dm_dmcs2_hgwrite_acc]] `((hgwrite))`
+a|[#norm:dm_dmcs2_hgwrite_harts]##当写入 1 且 {dmcs2-hgselect} 为 0 时，对于每个选定的硬件线程，若硬件支持该硬件线程使用所指定的组，DM 会将其组更改为写入 {dmcs2-group} 的值。##
+[#norm:dm_dmcs2_hgwrite_unselected]##若硬件限制使得有必要这样做，实现也可按同样方式更改数量最少的一组未选定硬件线程的组。##
+
+[#norm:dm_dmcs2_hgwrite_triggers]##当写入 1 且 {dmcs2-hgselect} 为 1 时，若硬件支持 {dmcs2-dmexttrigger} 选择的 DM 外部触发器使用所指定的组，DM 会将该触发器的组更改为写入 {dmcs2-group} 的值。##
+
+[#norm:dm_dmcs2_hgwrite_write0]##写入 0 无影响。##
+a|*W1*
+a|-
+|[[dmcs2-hgselect]][[norm:dm_dmcs2_hgselect_acc_rst]] `((hgselect))`
+a|
+
+[#norm:dm_dmcs2_hgselect_harts]##0（硬件线程）：对硬件线程进行操作。##
+
+
+[#norm:dm_dmcs2_hgselect_triggers]##1（触发器）：对 DM 外部触发器进行操作。##
+
+[#norm:dm_dmcs2_hgselect_no_triggers_rdonly0]##若不存在 DM 外部触发器，此字段应硬连线为 0。##
+a|*WARL*
+a|0
+|==='''

@@ -1,7 +1,7 @@
 unit_id = "829e7b9cd977a9da3b3303be6be149c1"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_access_memory_fail_stop]#If any of these operations fail, {abstractcs-cmderr} is set and none of the
 remaining steps are executed.# [#norm:dm_access_memory_fail_condition]#An access may only fail if the hart,
@@ -11,4 +11,5 @@ the same access.#
 failure early, and fail the overall command before it reaches the step
 that would cause failure.#'''
 zh = '''
-'''
+[#norm:dm_access_memory_fail_stop]#若其中任何操作失败，则设置 {abstractcs-cmderr}，且不再执行其余步骤。# [#norm:dm_access_memory_fail_condition]#只有当运行 M 模式代码的硬件线程在尝试相同访问时也可能遇到同样的失败，此次访问才可失败。#
+[#norm:dm_access_memory_fail_early]#实现可提前检测到即将发生的失败，并在执行到将导致失败的步骤之前使整个命令失败。#'''

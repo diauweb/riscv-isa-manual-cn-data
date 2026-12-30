@@ -1,7 +1,7 @@
 unit_id = "df9657f49368c7b362870b1ff78c6851"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 .Notes to software developers
 [NOTE,caption="SH"]
@@ -34,4 +34,25 @@ Note that this technique is also suitable for masking based
 side-channel countermeasures.
 ===='''
 zh = '''
-'''
+.软件开发人员注意事项
+[NOTE,caption="SH"]
+====
+这些指令可用于实现任意位置换操作。在密码学中，它们可加速位切片实现、分组密码的置换层、基于掩码的防护措施以及 SBox 运算。
+
+采用 4 位 SBox 的轻量级分组密码包括：
+PRESENT cite:[block:present]、
+Rectangle cite:[block:rectangle]、
+GIFT cite:[block:gift]、
+Twine cite:[block:twine]、
+Skinny、MANTIS cite:[block:skinny]、
+Midori cite:[block:midori]。
+
+采用 8 位 SBox 的国家标准密码算法包括：
+Camellia cite:[block:camellia]（日本）、
+Aria cite:[block:aria]（韩国）、
+AES cite:[nist:fips:197]（美国、比利时）、
+SM4 cite:[gbt:sm4]（中国）、
+Kuznyechik（俄罗斯）。
+
+使用 insn:xperm8[] 指令，可以高效地以恒定时间实现所有这些 SBox footnote:l[link:https://github.com/riscv/riscv-crypto/blob/9cb90879050f68de8ba0b2f8bc34bec599ac8025/benchmarks/permutation/permutation.c[]]。请注意，该技术也适用于基于掩码的侧信道防护措施。
+===='''

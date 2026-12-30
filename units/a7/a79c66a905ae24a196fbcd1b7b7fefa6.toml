@@ -1,7 +1,7 @@
 unit_id = "a79c66a905ae24a196fbcd1b7b7fefa6"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 Only triggers with {mcontrol6-size}=0 and {mcontrol6-select}=0 will match. Since cache operations affect
@@ -17,4 +17,15 @@ is a compare value.
 . The effective address of the instruction is a compare value.
 --'''
 zh = '''
-'''
+--
+只有 {mcontrol6-size}=0 且 {mcontrol6-select}=0 的触发器才会发生匹配。由于缓存操作影响
+多个地址，因此有多个可能的值可供比较。实现应实现以下选项之一。
+这些选项按从最可取到最不可取的顺序排列如下：
+
+. 从有效地址向下舍入到最近的
+缓存块边界（含）起，至有效地址向上舍入到
+最近的缓存块边界（不含）止，其中每个地址均为一个比较值。
+. 将有效地址向下舍入到最近的缓存块边界后的值
+为一个比较值。
+. 指令的有效地址为一个比较值。
+--'''

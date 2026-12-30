@@ -1,7 +1,7 @@
 unit_id = "18587177a22ae84c92720fd64a7af48b"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 When any hart in a resume group resumes:
@@ -14,4 +14,9 @@ and stay halted.
 . Any external triggers in that group are notified.
 --'''
 zh = '''
-'''
+--
+当恢复运行组中的任一硬件线程恢复运行时：
+
+. 该组中所有其他已暂停的硬件线程将在当前正在执行的抽象命令完成后尽快恢复运行。组内每个硬件线程一恢复运行，即置位其恢复运行确认位。正在暂停过程中的硬件线程宜完成该过程并保持暂停。
+. 该组中的任何外部触发器都会收到通知。
+--'''

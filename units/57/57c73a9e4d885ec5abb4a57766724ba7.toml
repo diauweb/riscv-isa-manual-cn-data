@@ -1,7 +1,7 @@
 unit_id = "57c73a9e4d885ec5abb4a57766724ba7"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -30,4 +30,26 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[tcontrol-mpte]][[norm:tcontrol_mpte_acc_rst]] `((mpte))`
+a|M 模式先前触发器使能字段。
+
+{tcontrol-mpte} 和 {tcontrol-mte} 针对动作字段为 0 的触发器在 M 模式陷阱处理程序中触发的问题，提供了一种解决方案。详见 xref:nativetrigger[]。
+
+[#norm:tcontrol_mpte_op]##当任何陷阱陷入 M 模式时，将 {tcontrol-mpte} 设为 {tcontrol-mte} 的值。##
+a|*WARL*
+a|0
+|[[tcontrol-mte]][[norm:tcontrol_mte_acc_rst]] `((mte))`
+a|M 模式触发器使能字段。
+
+[#norm:tcontrol_mte_disabled]##0（禁用）：硬件线程处于 M 模式时，动作字段为 0 的触发器不匹配，也不触发。##
+
+
+[#norm:tcontrol_mte_enabled]##1（使能）：硬件线程处于 M 模式时，触发器能够匹配并触发。##
+
+[#norm:tcontrol_mte_trap]##当任何陷阱陷入 M 模式时，将 {tcontrol-mte} 设为 0。## [#norm:tcontrol_mte_mret]##执行 `mret` 时，将 {tcontrol-mte} 设为 {tcontrol-mpte} 的值。##
+a|*WARL*
+a|0
+|==='''

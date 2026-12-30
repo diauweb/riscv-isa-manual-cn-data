@@ -1,7 +1,7 @@
 unit_id = "ed83bc58704c03889b5a362611317516"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The DM can implement optional halt-on-reset bits for each hart, which it
 indicates by setting {dmstatus-hasresethaltreq} to 1. This means the DM implements the {dmcontrol-setresethaltreq} and {dmcontrol-clrresethaltreq} bits.  Writing 1 to {dmcontrol-setresethaltreq} sets the halt-on-reset request bit for each selected hart.
@@ -10,4 +10,4 @@ immediately enter debug mode on the next deassertion of its reset. This
 is true regardless of the reset's cause.# [#norm:dm_resethaltreq_clear]#The hart's halt-on-reset
 request bit remains set until cleared by the debugger writing 1 to {dmcontrol-clrresethaltreq} while the hart is selected, or by DM reset.#'''
 zh = '''
-'''
+DM 可为每个硬件线程实现可选的复位时暂停位，并通过将 {dmstatus-hasresethaltreq} 置为 1 来表明这一点。这意味着 DM 实现 {dmcontrol-setresethaltreq} 和 {dmcontrol-clrresethaltreq} 位。向 {dmcontrol-setresethaltreq} 写入 1 会置位每个选定硬件线程的复位时暂停请求位。[#norm:dm_resethaltreq_halt_on_reset]##当硬件线程的复位时暂停请求位置位时，该硬件线程会在下一次其复位置无效时立即进入调试模式。无论复位原因为何，都是如此。## [#norm:dm_resethaltreq_clear]##硬件线程的复位时暂停请求位保持置位，直到调试器在该硬件线程被选定时向 {dmcontrol-clrresethaltreq} 写入 1 将其清零，或由 DM 复位将其清零。##'''

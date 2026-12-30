@@ -1,7 +1,7 @@
 unit_id = "9c2f47fa8df36338db4679064675489a"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_progbuf_ram]#The Program Buffer may be implemented as RAM which is accessible to the
 hart.# A debugger can determine if this is the case by executing small
@@ -9,4 +9,4 @@ programs that attempt to write and read back relative to `pc` while executing
 from the Program Buffer. If so, the debugger has more flexibility in
 what it can do with the program buffer.'''
 zh = '''
-'''
+[#norm:dm_progbuf_ram]#程序缓冲区可实现为硬件线程可访问的 RAM。# 调试器可在从程序缓冲区执行程序时，执行一些尝试相对于 `pc` 进行写入并读回的小型程序，以确定是否属于这种情况。若是，调试器便可更灵活地使用程序缓冲区。'''

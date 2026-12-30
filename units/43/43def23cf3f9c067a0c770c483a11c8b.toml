@@ -1,7 +1,7 @@
 unit_id = "43def23cf3f9c067a0c770c483a11c8b"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -29,4 +29,21 @@ jump to the return address.
 
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+当 ABI 使用 `x1` 作为链接寄存器时，使用压缩指令 insn:c.sspush[x1] 压入影子栈的效率最高，因为此时无须在函数序言中进行寄存器间传送，即可压入链接寄存器。要使用压缩指令 insn:c.sspopchk[x5]，函数需将返回地址从常规栈弹出到备用链接寄存器 `x5`，并使用 insn:c.sspopchk[x5] 将返回地址与影子栈上存储的影子副本进行比较。随后，函数使用 insn:c.jr[x5] 跳转到返回地址。
+
+[listing]
+----
+    function_entry:
+        c.addi sp,-16    # 将链接寄存器 x1 压入
+        c.sdsp x1,8(sp)  # 常规栈
+        c.sspush x1      # 将链接寄存器 x1 压入影子栈
+         :
+        c.ldsp x5,8(sp)  # 从常规栈弹出链接寄存器 x5
+        c.addi sp,16
+        c.sspopchk x5    # 若 x5 不等于影子返回地址则出错
+        c.jr x5
+----
+
+===='''

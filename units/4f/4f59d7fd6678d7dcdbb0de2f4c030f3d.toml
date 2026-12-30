@@ -1,7 +1,7 @@
 unit_id = "4f59d7fd6678d7dcdbb0de2f4c030f3d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Almost all trigger functionality is optional. [#norm:tdata_warl]#All `tdata` registers
 follow write-any-read-legal semantics.# If a debugger writes an
@@ -13,4 +13,10 @@ register must not modify the contents of other `tdata` registers, nor
 the configuration of any trigger besides the one that is currently
 selected.#'''
 zh = '''
-'''
+几乎所有触发器功能均为可选。[#norm:tdata_warl]##所有 `tdata` 寄存器
+均遵循任意写入、合法读取语义。## 若调试器写入
+不支持的配置，读回的寄存器值将是受支持的值（也可能只是禁用了触发器）。这意味着
+除非调试器已经知晓支持哪些配置，否则每次写入 `tdata` 寄存器后都应读回所写入的值。
+[#norm:tdata_write_isolation]##写入一个 `tdata`
+寄存器时，不得修改其他 `tdata` 寄存器的内容，也不得
+修改当前所选触发器以外任何触发器的配置。##'''

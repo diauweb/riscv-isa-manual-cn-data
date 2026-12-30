@@ -1,7 +1,7 @@
 unit_id = "979dedd30eee0b4707ce1887b25ea97d"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -22,4 +22,15 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[abstractauto-autoexecprogbuf]][[norm:dm_abstractauto_autoexecprogbuf_acc_rst]] `((autoexecprogbuf))`
+a|[#norm:dm_abstractauto_autoexecprogbuf_op]##当此字段中的某位为 1 时，对相应 `progbuf` 字的读或写访问会使 DM 的行为等同于：在访问 `progbuf` 完成后，再次将 {dm-command} 的当前值写入 {dm-command}。##
+a|*WARL*
+a|0
+|[[abstractauto-autoexecdata]][[norm:dm_abstractauto_autoexecdata_acc_rst]] `((autoexecdata))`
+a|[#norm:dm_abstractauto_autoexecdata_op]##当此字段中的某位为 1 时，对相应 `data` 字的读或写访问会使 DM 的行为等同于：在访问 `data` 完成后，再次将 {dm-command} 的当前值写入 {dm-command}。##
+a|*WARL*
+a|0
+|==='''

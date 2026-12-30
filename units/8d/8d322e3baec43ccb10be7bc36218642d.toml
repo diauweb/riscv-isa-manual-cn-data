@@ -1,7 +1,7 @@
 unit_id = "8d322e3baec43ccb10be7bc36218642d"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_access_register_fail_stop]#If any of these operations fail, {abstractcs-cmderr} is set and none of the
 remaining steps are executed.# [#norm:dm_access_register_fail_early]#An implementation may detect an upcoming
@@ -9,4 +9,4 @@ failure early, and fail the overall command before it reaches the step
 that would cause failure.# [#norm:dm_access_register_nonexistent_reg]#If the failure is that the requested register
 does not exist in the hart, {abstractcs-cmderr} must be set to 3 (exception).#'''
 zh = '''
-'''
+[#norm:dm_access_register_fail_stop]##若其中任何操作失败，则设置 {abstractcs-cmderr}，且不执行其余任何步骤。## [#norm:dm_access_register_fail_early]##实现可提前检测到即将发生的失败，并在到达将导致失败的步骤之前使整个命令失败。## [#norm:dm_access_register_nonexistent_reg]##若失败原因是所请求的寄存器在硬件线程中不存在，则应将 {abstractcs-cmderr} 设置为 3（异常）。##'''

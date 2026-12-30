@@ -1,7 +1,7 @@
 unit_id = "665d8ef7f337cb6257f4ebde59977877"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 Debuggers execute abstract commands by writing them to {dm-command}. They can
 determine whether an abstract command is complete by reading {abstractcs-busy} in {dm-abstractcs}. [#norm:dm_abstract_cmd_busy_cmderr]#If the debugger starts a new command while {abstractcs-busy} is set, {abstractcs-cmderr} becomes 1 (busy), the
@@ -11,4 +11,4 @@ completion, {abstractcs-cmderr} indicates whether the command was successful or 
 [#norm:dm_abstract_cmd_failure_causes]#Commands may fail because a hart is not halted, not running,
 unavailable, or because they encounter an error during execution.#'''
 zh = '''
-'''
+调试器通过将抽象命令写入 {dm-command} 来执行这些命令。调试器可读取 {dm-abstractcs} 中的 {abstractcs-busy}，以确定抽象命令是否完成。[#norm:dm_abstract_cmd_busy_cmderr]##若调试器在 {abstractcs-busy} 置位时启动新命令，则 {abstractcs-cmderr} 变为 1（忙），当前正在执行的命令仍会运行至完成，但该命令产生的任何错误都会丢失。## 命令完成后，{abstractcs-cmderr} 指示命令是否成功。[#norm:dm_abstract_cmd_failure_causes]##命令可能因硬件线程未暂停、未处于运行中、不可用或在执行期间遇到错误而失败。##'''

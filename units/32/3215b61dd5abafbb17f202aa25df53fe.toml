@@ -1,7 +1,7 @@
 unit_id = "3215b61dd5abafbb17f202aa25df53fe"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 The conversion of an Sv32x4, Sv39x4, Sv48x4, or Sv57x4 guest physical
@@ -18,4 +18,11 @@ be U-mode; and
 exceptions.
 --'''
 zh = '''
-'''
+--
+Sv32x4、Sv39x4、Sv48x4 或 Sv57x4 客户机物理地址的转换，采用与 Sv32、Sv39、Sv48 或 Sv57 相同的算法完成，如 <<sv32algorithm>> 所示，但下列情况除外：
+
+* `hgatp` 取代通常的 `satp`；
+* 转换开始时，有效特权模式应为 VS 模式或 VU 模式；
+* 检查 U 位时，当前特权模式始终视为 U 模式；以及
+* 引发客户机页错误异常，而非常规页错误异常。
+--'''

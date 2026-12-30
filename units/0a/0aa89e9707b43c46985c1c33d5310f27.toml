@@ -1,7 +1,7 @@
 unit_id = "0aa89e9707b43c46985c1c33d5310f27"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [NOTE]
 ====
@@ -20,4 +20,15 @@ to 0, as the implementation can get complicated and the benefit is
 small.
 ===='''
 zh = '''
-'''
+[NOTE]
+====
+请注意，在命中触发器的指令之后触发的 mcontrol/mcontrol6 触发器，
+被视为下一条指令的高优先级原因。因此，
+设置在 `ebreak` 指令上且 timing=after 的执行触发器，其优先级
+低于 `ebreak` 本身，因为该触发器将在 `ebreak` 指令之后触发。同理，
+若通过 icount 和 {dcsr-step} 同时对一条指令进行单步执行，则 {dcsr-step}
+优先。触发器相对于 `ebreak` 指令的优先级见 <<norm:Sdtrig_priority_tbl>>。
+
+多数多硬件线程实现可能会将 {dcsr-stoptime}
+硬连线为 0，因为实现可能很复杂，而收益很小。
+===='''

@@ -1,7 +1,7 @@
 unit_id = "948bcaa7f7b0b4165b144f0df120a48b"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 The Zicfilp extension adds the `LPE` field in `henvcfg`. When the `LPE` field
@@ -13,4 +13,9 @@ apply to VS-mode:
 * The `LPAD` instruction operates as a no-op.
 --'''
 zh = '''
-'''
+--
+Zicfilp 扩展在 `henvcfg` 中添加 `LPE` 字段。当 `LPE` 字段置为 1 时，Zicfilp 扩展在 VS 模式下使能。当 `LPE` 字段为 0 时，Zicfilp 扩展在 VS 模式下未使能，以下规则适用于 VS 模式：
+
+* 硬件线程不更新 `ELP` 状态；该状态保持为 `NO_LP_EXPECTED`。
+* `LPAD` 指令按空操作执行。
+--'''

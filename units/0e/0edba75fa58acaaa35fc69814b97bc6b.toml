@@ -1,7 +1,7 @@
 unit_id = "0edba75fa58acaaa35fc69814b97bc6b"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 To perform either of these resets, the debugger first asserts the bit,
 and then clears it. The actual reset may start as soon as the bit is
@@ -17,4 +17,4 @@ Otherwise, if the hart was initially running it will execute normally
 (running state) and if the hart was initially halted it should now be
 running but may be halted.#'''
 zh = '''
-'''
+要执行其中任一种复位，调试器先将相应位置有效，再将其清零。实际复位可在该位置有效后立即开始，但在该位置无效后，也可能经过任意长的时间才开始。复位本身也可能持续任意长的时间。[#norm:dm_hart_reset_state]##复位进行期间，硬件线程处于运行状态或不可用状态：运行状态表示在此期间可执行某些抽象命令；不可用状态表示在此期间无法执行任何抽象命令。## 硬件线程复位完成后，`havereset` 置位。[#norm:dm_hart_reset_exit_state]##当硬件线程退出复位且 {dmcontrol-haltreq} 或 `resethaltreq` 已置位时，该硬件线程会立即进入调试模式（暂停状态）。否则，若该硬件线程最初正在运行，则正常执行（运行状态）；若最初已暂停，则此时应处于运行状态，但也可能处于暂停状态。##'''

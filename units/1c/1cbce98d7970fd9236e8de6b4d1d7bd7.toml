@@ -1,7 +1,7 @@
 unit_id = "1cbce98d7970fd9236e8de6b4d1d7bd7"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dm_progbuf_debug_mode]#While these programs are executed, the hart does not leave Debug Mode
 (see <<debugmode>>).# [#norm:dm_progbuf_exception]#If an exception is
@@ -11,4 +11,4 @@ are executed, the hart remains in Debug Mode, and {abstractcs-cmderr} is set to 
 terminate with an `ebreak` instruction, the hart will remain in Debug
 Mode and the debugger will lose control of the hart.'''
 zh = '''
-'''
+[#norm:dm_progbuf_debug_mode]#执行这些程序时，硬件线程不会退出调试模式（见 <<debugmode>>）。# [#norm:dm_progbuf_exception]#若执行程序缓冲区中的程序时发生异常，则不再执行后续指令，硬件线程保持调试模式，并将 {abstractcs-cmderr} 设为 3（`exception error`）。# 若调试器执行的程序未以 `ebreak` 指令终止，硬件线程将一直处于调试模式，调试器将失去对该硬件线程的控制。'''

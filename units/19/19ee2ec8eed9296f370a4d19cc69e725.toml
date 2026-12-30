@@ -1,7 +1,7 @@
 unit_id = "19ee2ec8eed9296f370a4d19cc69e725"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 The Zicfilp extension adds the `SPELP` field that holds the previous `ELP`, and
@@ -12,4 +12,9 @@ encoded as follows:
 * 1 - `LP_EXPECTED` - a landing pad instruction is expected.
 --'''
 zh = '''
-'''
+--
+Zicfilp 扩展添加 `SPELP` 字段，该字段保存前一 `ELP`，并按 <<ZICFILP_FORWARD_TRAPS>> 的规定更新。`SPELP` 字段编码如下：
+
+* 0 - `NO_LP_EXPECTED` - 不期望着陆垫指令。
+* 1 - `LP_EXPECTED` - 期望着陆垫指令。
+--'''

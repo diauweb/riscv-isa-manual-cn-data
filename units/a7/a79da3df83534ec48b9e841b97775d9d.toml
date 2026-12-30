@@ -1,7 +1,7 @@
 unit_id = "a79da3df83534ec48b9e841b97775d9d"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -83,4 +83,65 @@ a|*R*
 a|Preset
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[abstractcs-progbufsize]][[norm:dm_abstractcs_progbufsize_acc]] `((progbufsize))`
+a|[#norm:dm_abstractcs_progbufsize_op]##程序缓冲区的大小，以 32 位字计。有效大小为 0 至 16。##
+a|*R*
+a|预置
+|[[abstractcs-busy]][[norm:dm_abstractcs_busy_acc_rst]] `((busy))`
+a|
+
+[#norm:dm_abstractcs_busy_ready]##0（就绪）：当前没有正在执行的抽象命令。##
+
+
+[#norm:dm_abstractcs_busy_busy]##1（忙）：当前正在执行抽象命令。##
+
+[#norm:dm_abstractcs_busy_set_clear]##一旦写入 {dm-command}，此位即置位，直到该命令完成后才清零。##
+a|*R*
+a|0
+|[[abstractcs-relaxedpriv]][[norm:dm_abstractcs_relaxedpriv_acc]] `((relaxedpriv))`
+a|[#norm:dm_abstractcs_relaxedpriv_op]##此可选位控制程序缓冲区访问和抽象内存访问所执行的权限检查：是按执行访问的硬件线程的当前架构状态精确执行全套适用权限检查，还是执行一组较宽松的权限检查（例如忽略 PMP 限制）。后者的细节由实现定义。##
+
+[#norm:dm_abstractcs_relaxedpriv_full]##0（完整检查）：执行完整权限检查。##
+
+
+[#norm:dm_abstractcs_relaxedpriv_relaxed]##1（宽松检查）：执行宽松权限检查。##
+a|*WARL*
+a|预置
+|[[abstractcs-cmderr]][[norm:dm_abstractcs_cmderr_acc_rst]] `((cmderr))`
+a|[#norm:dm_abstractcs_cmderr_set]##抽象命令失败时置位。## [#norm:dm_abstractcs_cmderr_w1c]##此字段中的位保持置位状态，直到向其写入 1 将其清零。## [#norm:dm_abstractcs_cmderr_inhibit]##在此值复位为 0 之前，不启动任何抽象命令。##
+
+[#norm:dm_abstractcs_cmderr_valid]##仅当 {abstractcs-busy} 为 0 时，此字段才包含有效值。##
+
+[#norm:dm_abstractcs_cmderr_none]##0（无）：无错误。##
+
+
+[#norm:dm_abstractcs_cmderr_busy]##1（忙）：在抽象命令执行期间，写入了 {dm-command}、{dm-abstractcs} 或 {dm-abstractauto}，或者读取或写入了某个 `data` 或 `progbuf` 寄存器。##
+[#norm:dm_abstractcs_cmderr_busy_only_if_none]##仅当 {abstractcs-cmderr} 为 0 时才写入此状态。##
+
+
+[#norm:dm_abstractcs_cmderr_not_supported]##2（不支持）：{dm-command} 中的命令不受支持。设置不同的选项后，该命令可能受支持，但不会因以后硬件线程或系统状态不同而变为受支持。##
+
+
+[#norm:dm_abstractcs_cmderr_exception]##3（异常）：执行命令期间发生异常（例如在执行程序缓冲区中的代码时）。##
+
+
+[#norm:dm_abstractcs_cmderr_halt_resume]##4（暂停/恢复）：由于硬件线程未处于所需状态（运行/暂停）或不可用，抽象命令无法执行。##
+
+
+[#norm:dm_abstractcs_cmderr_bus]##5（总线）：抽象命令因总线错误（例如对齐、访问大小或超时）而失败。##
+
+
+[#norm:dm_abstractcs_cmderr_rsv]##6（保留）：保留供将来使用。##
+
+
+[#norm:dm_abstractcs_cmderr_other]##7（其他）：命令因其他原因失败。##
+a|*R/W1C*
+a|0
+|[[abstractcs-datacount]][[norm:dm_abstractcs_datacount_acc]] `((datacount))`
+a|[#norm:dm_abstractcs_datacount_op]##作为抽象命令接口一部分实现的 `data` 寄存器数量。有效大小为 1 至 12。##
+a|*R*
+a|预置
+|==='''

@@ -1,7 +1,7 @@
 unit_id = "bf6fdc7b26bfb2b9bc22de584f08172a"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -54,4 +54,39 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[etrigger-hit]][[norm:etrigger_hit_acc_rst]] `((hit))`
+a|[#norm:etrigger_hit_op]##若实现此位，则当此触发器匹配时，硬件将其置位。此触发器的用户可随时将其置位或清零。## 该位用于确定哪个或哪些触发器匹配。[#norm:etrigger_hit_unimp]##若未实现此位，则其始终为 0，写入不起作用。##
+a|*WARL*
+a|0
+|[[etrigger-vs]][[norm:etrigger_vs_acc_rst]] `((vs))`
+a|[#norm:etrigger_vs_op]##置位时，针对从 VS 模式陷入的异常使能此触发器。##
+[#norm:etrigger_vs_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[etrigger-vu]][[norm:etrigger_vu_acc_rst]] `((vu))`
+a|[#norm:etrigger_vu_op]##置位时，针对从 VU 模式陷入的异常使能此触发器。##
+[#norm:etrigger_vu_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[etrigger-m]][[norm:etrigger_m_acc_rst]] `((m))`
+a|[#norm:etrigger_m_op]##置位时，针对从 M 模式陷入的异常使能此触发器。##
+a|*WARL*
+a|0
+|[[etrigger-s]][[norm:etrigger_s_acc_rst]] `((s))`
+a|[#norm:etrigger_s_op]##置位时，针对从 S/HS 模式陷入的异常使能此触发器。##
+[#norm:etrigger_s_rdonly0_no_smode]##若硬件线程不支持 S 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[etrigger-u]][[norm:etrigger_u_acc_rst]] `((u))`
+a|[#norm:etrigger_u_op]##置位时，针对从 U 模式陷入的异常使能此触发器。##
+[#norm:etrigger_u_rdonly0_no_umode]##若硬件线程不支持 U 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[etrigger-action]][[norm:etrigger_action_acc_rst]] `((action))`
+a|触发器触发时要执行的动作。各值的说明见 xref:tab:action[]。
+a|*WARL*
+a|0
+|==='''

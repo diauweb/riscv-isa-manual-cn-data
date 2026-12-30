@@ -1,7 +1,7 @@
 unit_id = "8038bfe51a2268f000e80786c8a9bff6"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 The DM supports a set of abstract commands, most of which are optional.
 [#norm:dm_abstract_cmd_not_halted]#Depending on the implementation, the debugger may be able to perform
@@ -12,4 +12,4 @@ attempting them and then looking at {abstractcs-cmderr} in {dm-abstractcs} to se
 options set.# [#norm:dm_abstract_cmd_unsupported_cmderr]#If a command has unsupported options set or if bits that
 are defined as 0 aren't 0, then the DM must set {abstractcs-cmderr} to 2 (not supported).#'''
 zh = '''
-'''
+DM 支持一组抽象命令，其中大多数为可选。[#norm:dm_abstract_cmd_not_halted]##根据实现，即使选定的硬件线程未暂停，调试器也可能能够执行某些抽象命令。## 对于给定硬件线程在给定状态（运行中、已暂停或保持在复位状态）下支持哪些抽象命令，调试器只能通过尝试执行这些命令，然后查看 {dm-abstractcs} 中的 {abstractcs-cmderr} 来确定其是否成功。[#norm:dm_abstract_cmd_partial_support]##命令可在设置某些选项时受支持，而在设置其他选项时不受支持。## [#norm:dm_abstract_cmd_unsupported_cmderr]##若命令设置了不受支持的选项，或定义为 0 的位不是 0，则 DM 应将 {abstractcs-cmderr} 设置为 2（不支持）。##'''

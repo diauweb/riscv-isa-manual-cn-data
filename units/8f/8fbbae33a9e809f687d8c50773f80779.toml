@@ -1,7 +1,7 @@
 unit_id = "8fbbae33a9e809f687d8c50773f80779"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -79,4 +79,59 @@ a|*R/W*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[dmi-address]][[norm:dtm_dmi_address_acc_rst]] `((address))`
+a|[#norm:dtm_dmi_address_op]##用于 DMI 访问的地址。在 Update-DR 中，此值用于通过 DMI 访问 DM。##
+{dmi-op} 定义了每种可能的操作之后此寄存器所包含的内容。
+a|*R/W*
+a|0
+|[[dmi-data]][[norm:dtm_dmi_data_acc_rst]] `((data))`
+a|[#norm:dtm_dmi_data_op]##在 Update-DR 期间通过 DMI 发送给 DM 的数据，以及上一操作从 DM 返回的数据。##
+a|*R/W*
+a|0
+|[[dmi-op]][[norm:dtm_dmi_op_acc_rst]] `((op))`
+a|调试器写入此字段时，其含义如下：
+
+[#norm:dtm_dmi_op_wr_nop]##0（nop）：忽略 {dmi-data} 和 {dmi-address}。##
+
+[#norm:dtm_dmi_op_wr_nop_no_send]##在 Update-DR 期间不通过 DMI 发送任何内容。##
+此操作不应影响 DMI 的忙或错误状态。
+[#norm:dtm_dmi_op_wr_nop_capture_undefined]##随后的 Capture-DR 中报告的地址和数据未定义。##
+
+[#norm:dtm_dmi_op_wr_nop_unspecified]##此操作使 {dmi-address} 和 {dmi-data} 中的值为 UNSPECIFIED。##
+
+
+[#norm:dtm_dmi_op_wr_read]##1（read）：从 {dmi-address} 读取。##
+
+[#norm:dtm_dmi_op_wr_read_result]##此操作成功时，{dmi-address} 包含所读取的地址，{dmi-data} 包含所读取的值。##
+
+
+[#norm:dtm_dmi_op_wr_write]##2（write）：将 {dmi-data} 写入 {dmi-address}。##
+
+[#norm:dtm_dmi_op_wr_write_unspecified]##此操作使 {dmi-address} 和 {dmi-data} 中的值为 UNSPECIFIED。##
+
+
+[#norm:dtm_dmi_op_wr_rsv]##3（reserved）：保留。##
+
+调试器读取此字段时，其含义如下：
+
+[#norm:dtm_dmi_op_rd_success]##0（success）：上一操作成功完成。##
+
+
+[#norm:dtm_dmi_op_rd_rsv]##1（reserved）：保留。##
+
+
+[#norm:dtm_dmi_op_rd_failed]##2（failed）：先前的操作失败。##  [#norm:dtm_dmi_op_rd_failed_ignore]##本次访问中扫描到 {dtm-dmi} 的数据会被忽略。##  [#norm:dtm_dmi_op_rd_failed_sticky]##此状态为粘滞状态，可通过向 {dtm-dtmcs} 中的 {dtmcs-dmireset} 写入来清除。##
+
+[#norm:dtm_dmi_op_rd_failed_cause]##这表明 DM 本身或 DMI 返回了错误。##
+[#norm:dtm_dmi_errors_optional]##规范未规定 DM 会返回错误的情形，且不要求 DMI 支持返回错误。##
+
+若调试器看到此状态，{dtmcs-errinfo} 中可能有额外信息。
+
+
+[#norm:dtm_dmi_op_rd_busy]##3（busy）：在前一个 DMI 操作仍在进行时尝试了 DMI 操作。## [#norm:dtm_dmi_op_rd_busy_ignore]##本次访问中扫描到 {dtm-dmi} 的数据会被忽略。## [#norm:dtm_dmi_op_rd_busy_sticky]##此状态为粘滞状态，可通过向 {dtm-dtmcs} 中的 {dtmcs-dmireset} 写入来清除。## 若调试器看到此状态，则需要在 Update-DR 与 Capture-DR 之间为目标端提供更多 TCK 边沿。最简单的方法是在 Run-Test/Idle 中添加额外的状态转换。
+a|*R/W*
+a|0
+|==='''

@@ -1,7 +1,7 @@
 unit_id = "e8531b74573612c7c7fc873cd42816b8"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 . {dcsr-stopcount} only applies to hart-local counters.
 https://github.com/riscv/riscv-debug-spec/pull/405[#405]
@@ -37,4 +37,34 @@ https://github.com/riscv/riscv-debug-spec/pull/722[#722]
 . Attempts to access an unimplemented CSR raise an illegal instruction
 exception. https://github.com/riscv/riscv-debug-spec/pull/791[#791]'''
 zh = '''
-'''
+. {dcsr-stopcount} 仅适用于硬件线程本地的计数器。
+https://github.com/riscv/riscv-debug-spec/pull/405[#405]
+. {dmcontrol-dmactive}=0 时，{dmstatus-version} 可能无效。
+https://github.com/riscv/riscv-debug-spec/pull/414[#414]
+. 地址触发器（{csr-mcontrol}）可在任意被访问地址上触发。
+https://github.com/riscv/riscv-debug-spec/pull/421[#421]
+. 所有触发器模块寄存器（<<norm:Sdtrig_csr_addr_tbl>>）均为可选。https://github.com/riscv/riscv-debug-spec/pull/431[#431]
+. 扩展 IR 时，{dtm-bypass} 仍全部为 1。
+https://github.com/riscv/riscv-debug-spec/pull/437[#437]
+. {dcsr-ebreaks} 和 {dcsr-ebreaku} 为 WARL。https://github.com/riscv/riscv-debug-spec/pull/458[#458]
+. {dcsr-stepie} 会禁用 NMI。
+https://github.com/riscv/riscv-debug-spec/pull/465[#465]
+. R/W1C 字段宜通过将所有对应位写为 1 来清零。
+https://github.com/riscv/riscv-debug-spec/pull/472[#472]
+. 在 <<norm:Sdtrig_priority_tbl>> 中规定触发器相对于异常的优先级。
+https://github.com/riscv/riscv-debug-spec/pull/478[#478]
+. 可能经过一段时间后 {dmcontrol-dmactive} 才变为高电平。
+https://github.com/riscv/riscv-debug-spec/pull/500[#500]
+. 恢复运行至较低特权模式时清除 MPRV。
+https://github.com/riscv/riscv-debug-spec/pull/503[#503]
+. 暂停状态可能无法在复位后保留。
+https://github.com/riscv/riscv-debug-spec/pull/504[#504]
+. 当 {tdata1-dmode} 清零且 action 为 1 时，硬件宜清除触发器动作。
+https://github.com/riscv/riscv-debug-spec/pull/501[#501]
+. 在 <<ac-quickaccess>> 中，将快速访问异常更改为使目标暂停。
+https://github.com/riscv/riscv-debug-spec/pull/585[#585]
+. 向 {csr-tdata1} 写入 0 会强制进入一种 {csr-tdata2} 和 {csr-tdata3} 可写的状态。
+https://github.com/riscv/riscv-debug-spec/pull/598[#598]
+. <<nativetrigger>> 中处理重入的解决方案会阻止触发器__匹配__，而不仅仅是阻止其__触发__。这主要影响 {csr-icount} 的行为。
+https://github.com/riscv/riscv-debug-spec/pull/722[#722]
+. 尝试访问未实现的 CSR 会引发非法指令异常。https://github.com/riscv/riscv-debug-spec/pull/791[#791]'''

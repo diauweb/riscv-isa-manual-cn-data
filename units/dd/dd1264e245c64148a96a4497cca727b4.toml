@@ -1,7 +1,7 @@
 unit_id = "dd1264e245c64148a96a4497cca727b4"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [#norm:dpc_progbuf_unspecified]#Executing the Program Buffer may cause the value of {csr-dpc} to become
 UNSPECIFIED. If that is the case, it must be possible to read/write
@@ -10,4 +10,8 @@ set.#  The debugger must attempt to save {csr-dpc} between halting and
 executing a Program Buffer, and then restore {csr-dpc} before leaving
 Debug Mode.'''
 zh = '''
-'''
+[#norm:dpc_progbuf_unspecified]##执行程序缓冲区可能使 {csr-dpc} 的值变为
+UNSPECIFIED。若如此，应能在未设置 {accessregister-postexec} 的情况下，
+使用抽象命令读写 {csr-dpc}。##  调试器应在暂停后、
+执行程序缓冲区前尝试保存 {csr-dpc}，并在离开调试模式前
+恢复 {csr-dpc}。'''

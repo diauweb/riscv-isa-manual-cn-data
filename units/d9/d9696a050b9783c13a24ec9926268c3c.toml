@@ -1,7 +1,7 @@
 unit_id = "d9696a050b9783c13a24ec9926268c3c"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -273,4 +273,182 @@ a|*WARL*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位值
+|[[mcontrol6-uncertain]][[norm:mcontrol6_uncertain_acc_rst]] `((uncertain))`
+a|[#norm:mcontrol6_uncertain_op]##若实现此字段，TM 会在该触发器每次触发时更新此字段。##
+
+[#norm:mcontrol6_uncertain_certain]##0（确定）：已触发的触发器满足所配置的条件，或者此位未实现。##
+
+
+[#norm:mcontrol6_uncertain_uncertain]##1（不确定）：已触发的触发器可能并未完全满足所配置的条件。## 由于实现方式所限，硬件无法确定。
+a|*WARL*
+a|0
+|[[mcontrol6-vs]][[norm:mcontrol6_vs_acc_rst]] `((vs))`
+a|[#norm:mcontrol6_vs_op]##置位时，在 VS 模式下使能此触发器。##
+[#norm:mcontrol6_vs_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[mcontrol6-vu]][[norm:mcontrol6_vu_acc_rst]] `((vu))`
+a|[#norm:mcontrol6_vu_op]##置位时，在 VU 模式下使能此触发器。##
+[#norm:mcontrol6_vu_rdonly0_no_H]##若硬件线程不支持虚拟化模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[mcontrol6-hit0]][[norm:mcontrol6_hit0_acc_rst]] `((hit0))`
+a|[#norm:mcontrol6_hit_op]##若实现这些位，{mcontrol6-hit1}（MSB）和 {mcontrol6-hit0}（LSB）组成一个 2 位字段。触发器触发时，TM 更新此字段。## 调试器看到更新后，通常会向此字段写入 0，以便观察后续变化。
+
+[#norm:mcontrol6_hit_unimp]##若任一位未实现，则未实现的位为只读 0。##
+
+[#norm:mcontrol6_hit_false]##0（未触发）：触发器未触发。##
+
+
+[#norm:mcontrol6_hit_before]##1（之前）：触发器在与其匹配的指令退休之前、但在所有先前指令退休之后触发。这明确允许指令部分执行，如 xref:multistate[] 所述。##
+
+[#norm:mcontrol6_hit_before_xepc]##应将 `xepc` 或 {csr-dpc}（具体取决于 {mcontrol6-action}）设置为匹配指令的虚拟地址。##
+
+
+[#norm:mcontrol6_hit_after]##2（之后）：触发器在触发它的指令和至少另外 1 条指令退休之后触发。应将 `xepc` 或 {csr-dpc}（具体取决于 {mcontrol6-action}）设置为下一条必须执行的指令的虚拟地址，以保持程序流。##
+
+
+[#norm:mcontrol6_hit_imm_after]##3（紧接着之后）：触发器在触发它的指令刚退休后、但在执行任何后续指令之前触发。应将 `xepc` 或 {csr-dpc}（具体取决于 {mcontrol6-action}）设置为下一条必须执行的指令的虚拟地址，以保持程序流。##
+
+[#norm:mcontrol6_hit_imm_after_done]##若该指令执行多次访存，则所有这些访问均已完成。##
+a|*WARL*
+a|0
+|[[mcontrol6-select]][[norm:mcontrol6_select_acc_rst]] `((select))`
+a|此位确定 XLEN 位比较值的内容。
+
+[#norm:mcontrol6_select_address]##0（地址）：至少有 1 个比较值，其中包含此次访问的最低虚拟地址。##
+此外，宜针对此次访问的其他虚拟地址提供额外的比较值。（例如，从 0x4000 进行 32 位读取时，最低地址为 0x4000，其他地址为 0x4001、0x4002 和 0x4003。）
+
+
+[#norm:mcontrol6_select_data]##1（数据）：恰有 1 个比较值，其中包含所加载或存储的数据值，或者所执行的指令。超出数据访问大小的所有位均为 0。##
+a|*WARL*
+a|0
+|[[mcontrol6-size]][[norm:mcontrol6_size_acc_rst]] `((size))`
+a|
+
+[#norm:mcontrol6_size_any]##0（任意）：触发器将尝试匹配任意大小的访问。仅当 {mcontrol6-select}=0 或访问大小为 XLEN 时，行为才有明确定义。##
+
+
+[#norm:mcontrol6_size_8bit]##1（8 位）：触发器仅匹配 8 位内存访问。##
+
+
+[#norm:mcontrol6_size_16bit]##2（16 位）：触发器仅匹配 16 位内存访问或 16 位指令的执行。##
+
+
+[#norm:mcontrol6_size_32bit]##3（32 位）：触发器仅匹配 32 位内存访问或 32 位指令的执行。##
+
+
+[#norm:mcontrol6_size_48bit]##4（48 位）：触发器仅匹配 48 位指令的执行。##
+
+
+[#norm:mcontrol6_size_64bit]##5（64 位）：触发器仅匹配 64 位内存访问或 64 位指令的执行。##
+
+
+[#norm:mcontrol6_size_128bit]##6（128 位）：触发器仅匹配 128 位内存访问或 128 位指令的执行。##
+
+[#norm:mcontrol6_size_support]##实现应支持值 0，其他所有值均为可选。## 当实现支持地址触发器（{mcontrol6-select}=0）时，这些触发器宜支持硬件线程所支持的所有访问大小，以及硬件线程所支持的所有指令大小。
+
+RV32D 或 RV64V 等实现能执行宽度大于 XLEN 的加载和存储。自定义扩展也可支持宽度大于 XLEN 的指令。[#norm:mcontrol6_select_data_xlen]##由于 {csr-tdata2} 的大小为 XLEN，存在一项已知限制：数据值触发器（{mcontrol6-select}=1）只能支持大小不超过 XLEN 位的访问。## 当实现支持数据值触发器（{mcontrol6-select}=1）时，这些触发器宜支持硬件线程所支持的不超过 XLEN 位的所有访问大小，以及硬件线程所支持的不超过 XLEN 位的所有指令长度。
+a|*WARL*
+a|0
+|[[mcontrol6-action]][[norm:mcontrol6_action_acc_rst]] `((action))`
+a|触发器触发时要执行的动作。各值的说明见 xref:tab:action[]。
+a|*WARL*
+a|0
+|[[mcontrol6-chain]][[norm:mcontrol6_chain_acc_rst]] `((chain))`
+a|
+
+[#norm:mcontrol6_chain_disabled]##0（禁用）：此触发器匹配时，执行配置的动作。##
+
+
+[#norm:mcontrol6_chain_enabled]##1（使能）：此触发器不匹配期间，阻止下一个索引对应的触发器匹配。##
+
+[#norm:mcontrol6_chain_start]##触发器链起始于某个 `chain`=0 的触发器之后第一个 `chain`=1 的触发器；若首个触发器的 `chain`=1，则触发器链直接起始于该触发器。链结束于其后第一个 `chain`=0 的触发器，该末尾触发器属于此链。硬件忽略除末尾触发器之外所有触发器的动作。当且仅当链中所有触发器同时匹配时，才执行该末尾触发器的动作。##
+
+调试器不宜以类型不同的触发器结束链。此类链的确切触发时机未定义。
+
+[#norm:mcontrol6_chain_next]##由于 {mcontrol6-chain} 会影响下一个触发器，若下一个触发器的 {tdata1-dmode} 为 1，则对于将 {tdata1-dmode} 设为 0 的 {csr-mcontrol6} 写操作，硬件应在其中将 {mcontrol6-chain} 清零。##
+此外，若前一个触发器的 {tdata1-dmode} 为 0 且 {mcontrol6-chain} 为 1，则硬件宜忽略将 {tdata1-dmode} 设为 1 的 {csr-mcontrol6} 写操作。调试器写 {csr-mcontrol6} 时，应检查前一个触发器的 {mcontrol6-chain}，以避免后一种情况。
+
+[#norm:mcontrol6_chain_len_limit]##希望限制触发器链最大长度（例如为满足时序要求）的实现，可在对 {csr-mcontrol6} 的写入会使链过长时，将该写入中的 {mcontrol6-chain} 清零。##
+a|*WARL*
+a|0
+|[[mcontrol6-match]][[norm:mcontrol6_match_acc_rst]] `((match))`
+a|
+
+[#norm:mcontrol6_match_equal]##0（相等）：任一比较值等于 {csr-tdata2} 时匹配。##
+
+
+[#norm:mcontrol6_match_napot]##1（NAPOT）：任一比较值的高 `M` 位与 {csr-tdata2} 的高 `M` 位相等时匹配。`M` 为 `XLEN-1` 减去 {csr-tdata2} 中最低一个 0 位的索引。##
+[#norm:mcontrol6_match_napot_mask]##{csr-tdata2} 为 *WARL*；若将 `maskmax6-1:0` 位全部写为 1，则 `maskmax6-1` 位会置为 0，而 `maskmax6-2:0` 位的值未规定。##
+[#norm:mcontrol6_match_napot_legal]##{csr-tdata2} 的合法值要求 M + `maskmax6` ≥ `XLEN` 且 `M` > 0。##
+确定 maskmax6 的方法见上文。
+
+
+[#norm:mcontrol6_match_ge]##2（大于或等于）：任一比较值按无符号数大于或等于 {csr-tdata2} 时匹配。##
+
+
+[#norm:mcontrol6_match_lt]##3（小于）：任一比较值按无符号数小于 {csr-tdata2} 时匹配。##
+
+
+[#norm:mcontrol6_match_mask_low]##4（低位掩码）：对比较值的 `XLEN/2-1:0` 与 {csr-tdata2} 的 `XLEN-1:XLEN/2` 进行按位与后，若任一比较值的 `XLEN/2-1:0` 等于 {csr-tdata2} 的 `XLEN/2-1:0`，则匹配。##
+
+
+[#norm:mcontrol6_match_mask_high]##5（高位掩码）：对比较值的 `XLEN-1:XLEN/2` 与 {csr-tdata2} 的 `XLEN-1:XLEN/2` 进行按位与后，若任一比较值的 `XLEN-1:XLEN/2` 等于 {csr-tdata2} 的 `XLEN/2-1:0`，则匹配。##
+
+
+[#norm:mcontrol6_match_not_equal]##8（不相等）：若按 {mcontrol6-match} `=0` 判定不会匹配，则匹配。##
+
+
+[#norm:mcontrol6_match_not_napot]##9（非 NAPOT）：若按 {mcontrol6-match} `=1` 判定不会匹配，则匹配。##
+
+
+[#norm:mcontrol6_match_not_mask_low]##12（非低位掩码）：若按 {mcontrol6-match} `=4` 判定不会匹配，则匹配。##
+
+
+[#norm:mcontrol6_match_not_mask_high]##13（非高位掩码）：若按 {mcontrol6-match} `=5` 判定不会匹配，则匹配。##
+
+[#norm:mcontrol6_match_rsv]##其他值保留供将来使用。##
+
+[#norm:mcontrol6_comparisons]##所有比较都只考察比较值和 {csr-tdata2} 在当前模式下的低 XLEN 位。当 {mcontrol6-select}=1 且访问大小为 N 位时，考察范围进一步缩小，只考察比较值和 {csr-tdata2} 的低 N 位。##
+a|*WARL*
+a|0
+|[[mcontrol6-m]][[norm:mcontrol6_m_acc_rst]] `((m))`
+a|[#norm:mcontrol6_m_op]##置位时，在 M 模式下使能此触发器。##
+a|*WARL*
+a|0
+|[[mcontrol6-uncertainen]][[norm:mcontrol6_uncertainen_acc_rst]] `((uncertainen))`
+a|
+
+[#norm:mcontrol6_uncertainen_disabled]##0（禁用）：只有硬件能够完全判定此触发器时，它才会匹配。##
+
+
+[#norm:mcontrol6_uncertainen_enabled]##1（使能）：只要触发模块在完整掌握所执行操作信息的情况下此触发器有可能匹配，此触发器就会匹配。##
+a|*WARL*
+a|0
+|[[mcontrol6-s]][[norm:mcontrol6_s_acc_rst]] `((s))`
+a|[#norm:mcontrol6_s_op]##置位时，在 S/HS 模式下使能此触发器。##
+[#norm:mcontrol6_s_rdonly0_no_smode]##若硬件线程不支持 S 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[mcontrol6-u]][[norm:mcontrol6_u_acc_rst]] `((u))`
+a|[#norm:mcontrol6_u_op]##置位时，在 U 模式下使能此触发器。##
+[#norm:mcontrol6_u_rdonly0_no_umode]##若硬件线程不支持 U 模式，此位硬连线为 0。##
+a|*WARL*
+a|0
+|[[mcontrol6-execute]][[norm:mcontrol6_execute_acc_rst]] `((execute))`
+a|[#norm:mcontrol6_execute_op]##置位时，触发器在所执行指令的虚拟地址或操作码上触发。##
+a|*WARL*
+a|0
+|[[mcontrol6-store]][[norm:mcontrol6_store_acc_rst]] `((store))`
+a|[#norm:mcontrol6_store_op]##置位时，触发器在任一存储操作的虚拟地址或数据上触发。##
+a|*WARL*
+a|0
+|[[mcontrol6-load]][[norm:mcontrol6_load_acc_rst]] `((load))`
+a|[#norm:mcontrol6_load_op]##置位时，触发器在任一加载操作的虚拟地址或数据上触发。##
+a|*WARL*
+a|0
+|==='''

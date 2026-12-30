@@ -1,7 +1,7 @@
 unit_id = "7bb1c9b50062c3d379db580da279a8b8"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -23,4 +23,18 @@ a|*R/W*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[priv-v]] `((v))`
+a|包含进入调试模式时硬件线程所处的虚拟化模式。编码见 <<norm:dcsr_prv_v_enc>>，
+与特权规范中的虚拟化模式编码一致。
+用户可写入此值，以在退出调试模式时更改硬件线程的虚拟化模式。
+a|*WARL*
+a|0
+|[[priv-prv]] `((prv))`
+a|包含进入调试模式时硬件线程所处的特权模式。编码见 <<norm:dcsr_prv_v_enc>>，与特权规范中的特权模式编码一致。
+用户可写入此值，以在退出调试模式时更改硬件线程的特权模式。
+a|*R/W*
+a|0
+|==='''

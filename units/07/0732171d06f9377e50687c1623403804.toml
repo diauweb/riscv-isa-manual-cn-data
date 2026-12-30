@@ -1,7 +1,7 @@
 unit_id = "0732171d06f9377e50687c1623403804"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 [float="center",align="center",cols="<23,<61,^10,^10",options="header"]
 |===
@@ -186,4 +186,133 @@ a|*R/W*
 a|0
 |==='''
 zh = '''
-'''
+[float="center",align="center",cols="<23,<61,^10,^10",options="header"]
+|===
+|字段 |描述 |访问 |复位
+|[[dmcontrol-haltreq]][[norm:dm_dmcontrol_haltreq_acc]] `((haltreq))`
+a|[#norm:dm_dmcontrol_haltreq_write0]#写入 0 会清零所有当前选定硬件线程的暂停请求位。这可能会取消这些硬件线程尚未处理的暂停请求。#
+
+[#norm:dm_dmcontrol_haltreq_write1]#写入 1 会置位所有当前选定硬件线程的暂停请求位。正在运行的硬件线程会在其暂停请求位置位时暂停。#
+
+[#norm:dm_dmcontrol_haltreq_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*WARZ*
+a|-
+|[[dmcontrol-resumereq]][[norm:dm_dmcontrol_resumereq_acc]] `((resumereq))`
+a|[#norm:dm_dmcontrol_resumereq_write1]#写入 1 时，如果当前选定的硬件线程在写入发生时处于暂停状态，则使其恢复运行一次。这还会清零这些硬件线程的恢复确认位。#
+
+[#norm:dm_dmcontrol_resumereq_haltreq_ignore]#若 {dmcontrol-haltreq} 已置位，则忽略 {dmcontrol-resumereq}。#
+
+[#norm:dm_dmcontrol_resumereq_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-hartreset]][[norm:dm_dmcontrol_hartreset_acc_rst]] `((hartreset))`
+a|[#norm:dm_dmcontrol_hartreset_op]#此可选字段用于写入所有当前选定硬件线程的复位位。# 要执行复位，调试器先写入 1，再写入 0 以将复位信号置无效。
+
+此位为 1 期间，调试器不得更改选定的硬件线程。
+
+[#norm:dm_dmcontrol_hartreset_unimp]#若未实现此特性，此位始终保持 0#，因此调试器可在写入 1 后读回该寄存器，以检查是否支持此特性。
+
+[#norm:dm_dmcontrol_hartreset_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+a|*WARL*
+a|0
+|[[dmcontrol-ackhavereset]][[norm:dm_dmcontrol_ackhavereset_acc]] `((ackhavereset))`
+a|
+
+[#norm:dm_dmcontrol_ackhavereset_nop]#0（无操作）：无影响。#
+
+
+[#norm:dm_dmcontrol_ackhavereset_ack]#1（确认）：将选定硬件线程的 `havereset` 清零。#
+
+[#norm:dm_dmcontrol_ackhavereset_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-ackunavail]][[norm:dm_dmcontrol_ackunavail_acc]] `((ackunavail))`
+a|
+
+[#norm:dm_dmcontrol_ackunavail_nop]#0（无操作）：无影响。#
+
+
+[#norm:dm_dmcontrol_ackunavail_ack]#1（确认）：将当前可用的选定硬件线程的 `unavail` 清零。#
+
+[#norm:dm_dmcontrol_ackunavail_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+a|*W1*
+a|-
+|[[dmcontrol-hasel]][[norm:dm_dmcontrol_hasel_acc_rst]] `((hasel))`
+a|[#norm:dm_dmcontrol_hasel_op]#选择“当前选定硬件线程”的定义。#
+
+[#norm:dm_dmcontrol_hasel_single]#0（单个）：只有一个当前选定的硬件线程，由 {hartsel} 选择。#
+
+
+[#norm:dm_dmcontrol_hasel_multiple]#1（多个）：当前选定的硬件线程可能有多个，即 {hartsel} 选择的硬件线程，加上硬件线程阵列掩码寄存器选择的硬件线程。#
+
+[#norm:dm_dmcontrol_hasel_no_mask_rdonly0]#若未实现硬件线程阵列掩码寄存器，则应将此字段固定为 0。# 希望使用硬件线程阵列掩码寄存器功能的调试器，宜将此位置位并读回，以检查是否支持该功能。
+a|*WARL*
+a|0
+|[[dmcontrol-hartsello]][[norm:dm_dmcontrol_hartsello_acc_rst]] `((hartsello))`
+a|[#norm:dm_dmcontrol_hartsello_op]#{hartsel} 的低 10 位：要选择的硬件线程的 DM 专用索引。此硬件线程始终包含在当前选定的硬件线程中。#
+a|*WARL*
+a|0
+|[[dmcontrol-hartselhi]][[norm:dm_dmcontrol_hartselhi_acc_rst]] `((hartselhi))`
+a|[#norm:dm_dmcontrol_hartselhi_op]#{hartsel} 的高 10 位：要选择的硬件线程的 DM 专用索引。此硬件线程始终包含在当前选定的硬件线程中。#
+a|*WARL*
+a|0
+|[[dmcontrol-setkeepalive]][[norm:dm_dmcontrol_setkeepalive_acc]] `((setkeepalive))`
+a|[#norm:dm_dmcontrol_setkeepalive_op]#此可选字段将所有当前选定硬件线程的 {keepalive} 置位，除非同时将 {dmcontrol-clrkeepalive} 置为 1。#
+
+[#norm:dm_dmcontrol_setkeepalive_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+a|*W1*
+a|-
+|[[dmcontrol-clrkeepalive]][[norm:dm_dmcontrol_clrkeepalive_acc]] `((clrkeepalive))`
+a|[#norm:dm_dmcontrol_clrkeepalive_op]#此可选字段将所有当前选定硬件线程的 {keepalive} 清零。#
+
+[#norm:dm_dmcontrol_clrkeepalive_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+a|*W1*
+a|-
+|[[dmcontrol-setresethaltreq]][[norm:dm_dmcontrol_setresethaltreq_acc]] `((setresethaltreq))`
+a|[#norm:dm_dmcontrol_setresethaltreq_op]#此可选字段写入所有当前选定硬件线程的复位即暂停请求位，除非同时将 {dmcontrol-clrresethaltreq} 置为 1。#
+[#norm:dm_dmcontrol_setresethaltreq_halt_on_reset]#置为 1 后，每个选定的硬件线程都将在其复位信号下一次置无效时暂停。# [#norm:dm_dmcontrol_setresethaltreq_not_auto_cleared]#复位即暂停请求位不会自动清零。# 调试器应通过写入 {dmcontrol-clrresethaltreq} 将其清零。
+
+[#norm:dm_dmcontrol_setresethaltreq_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+
+[#norm:dm_dmcontrol_setresethaltreq_unimp]#若 {dmstatus-hasresethaltreq} 为 0，则未实现此字段。#
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-clrresethaltreq]][[norm:dm_dmcontrol_clrresethaltreq_acc]] `((clrresethaltreq))`
+a|[#norm:dm_dmcontrol_clrresethaltreq_op]#此可选字段将所有当前选定硬件线程的复位即暂停请求位清零。#
+
+[#norm:dm_dmcontrol_clrresethaltreq_new_hartsel]#写入时使用 {hartsel} 和 {dmcontrol-hasel} 的新值。#
+
+抽象命令执行期间，宜忽略对此位的写入。
+a|*W1*
+a|-
+|[[dmcontrol-ndmreset]][[norm:dm_dmcontrol_ndmreset_acc_rst]] `((ndmreset))`
+a|[#norm:dm_dmcontrol_ndmreset_op]#此位控制从 DM 发往硬件平台其余部分的复位信号。# 除 DM 及访问 DM 所需的逻辑外，该信号宜使硬件平台的每个部分（包括每个硬件线程）复位。要对硬件平台复位，调试器先写入 1，再写入 0 以将复位置无效。
+a|*R/W*
+a|0
+|[[dmcontrol-dmactive]][[norm:dm_dmcontrol_dmactive_acc_rst]] `((dmactive))`
+a|[#norm:dm_dmcontrol_dmactive_op]#此位用作调试模块自身的复位信号。#
+更改此位的值后，调试器应轮询 {dm-dmcontrol}，直至 {dmcontrol-dmactive} 变为所请求的值，然后再执行任何以所请求的 {dmcontrol-dmactive} 状态更改已完成为前提的操作。[#norm:dm_dmcontrol_dmactive_completion]#硬件可能耗费任意长的时间完成激活或停用，并通过将 {dmcontrol-dmactive} 设置为所请求的值来指示完成。在此期间，DM 可忽略任何寄存器写入。#
+
+[#norm:dm_dmcontrol_dmactive_inactive]#0（非活动）：模块的状态（包括认证机制）采用复位值（{dmcontrol-dmactive} 位是唯一可写入非复位值的位）。# [#norm:dm_dmcontrol_dmactive_inactive_access_fail]#对模块的任何访问都可能失败。具体而言，{dmstatus-version} 可能不返回正确数据。#
+
+[#norm:dm_dmcontrol_dmactive_inactive_ignore_other]#写入此值时，DM 可忽略同一次写操作中对 {dmcontrol} 其他位的写入。#
+
+
+[#norm:dm_dmcontrol_dmactive_active]#1（活动）：模块正常工作。#
+
+上电后，不宜存在其他可能使调试模块复位的机制。
+
+要将调试模块置于已知状态，调试器宜向 {dmcontrol-dmactive} 写入 0，轮询直至观测到 {dmcontrol-dmactive} 为 0，再向 {dmcontrol-dmactive} 写入 1，并轮询直至观测到 {dmcontrol-dmactive} 为 1。
+
+实现可监测此位，以进一步辅助调试，例如在调试处于活动状态时防止调试模块进入电源门控状态。
+a|*R/W*
+a|0
+|==='''

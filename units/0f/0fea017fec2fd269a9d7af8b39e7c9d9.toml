@@ -1,7 +1,7 @@
 unit_id = "0fea017fec2fd269a9d7af8b39e7c9d9"
 kind = "block"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 --
 When an external trigger that's a member of the resume group fires:
@@ -13,4 +13,8 @@ that are in the process of halting should complete that process and stay
 halted.
 --'''
 zh = '''
-'''
+--
+当属于该恢复运行组的外部触发器触发时：
+
+. 该组中所有已暂停的硬件线程将在当前正在执行的抽象命令完成后尽快恢复运行。组内每个硬件线程一恢复运行，即置位其恢复运行确认位。正在暂停过程中的硬件线程宜完成该过程并保持暂停。
+--'''

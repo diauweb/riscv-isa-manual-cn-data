@@ -1,7 +1,7 @@
 unit_id = "5bd6f287692488b523334fd9b1793d1c"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 . [#norm:Sdext_debug_mode_inst_as_m]#All implemented instructions operate just as they do in M-mode, unless
 an exception is mentioned in this list.#
@@ -44,4 +44,19 @@ as illegal instructions.#
 . [#norm:Sdext_debug_mode_xlen]#Effective XLEN is DXLEN.#
 . [#norm:Sdext_debug_mode_forward_progress]#Forward progress is guaranteed.#'''
 zh = '''
-'''
+. [#norm:Sdext_debug_mode_inst_as_m]##除本列表提到的异常情形外，所有已实现指令的运行方式均与 M 模式下相同。##
+. [#norm:Sdext_debug_mode_m_priv]##所有操作均以机器模式权限执行，但可访问额外的调试模式 CSR；是否忽略 `mstatus` 中的 `mprv` 取决于 {dcsr-mprven}。## [#norm:Sdext_debug_mode_relaxedpriv]##将根据 {abstractcs-relaxedpriv} 执行完整权限检查或一组较宽松的权限检查。##
+. [#norm:Sdext_debug_mode_int_masked]##屏蔽所有中断（包括 NMI）。##
+. [#norm:Sdext_debug_mode_trap_ends_progbuf]##不会发生陷入，而是结束程序缓冲区的执行，硬件线程仍处于调试模式。由于没有陷入 M 模式，因此不会更新 `mstatus`、`mepc`、`mcause`、`mtval`、`mtval2` 和 `mtinst` 等寄存器。陷入其他模式时会更新的等价特权寄存器也同样如此。##
+[#norm:Sdext_debug_mode_trap_partial_update]##异常发生前，执行过程中可能更新的寄存器仍可更新。## 例如，引发异常的向量加载/存储指令可部分更新目标寄存器，并相应地设置 `vstart`。
+. [#norm:Sdext_debug_mode_no_triggers]##触发器不进行匹配，也不会触发。##
+. 若 {dcsr-stopcount} 为 0，计数器继续运行；若为 1，计数器停止。
+. 若 {dcsr-stoptime} 为 0，`time` 继续更新；若为 1，`time` 不更新。离开调试模式后，它将与 `time` 重新同步。
+. [#norm:Sdext_debug_mode_stall_nop]##使硬件线程进入停顿状态的指令按 `nop` 执行。这包括 `wfi`、`wrs.sto` 和 `wrs.nto`。##
+. [#norm:Sdext_debug_mode_priv_change_unspecified]##几乎所有更改特权模式的指令都具有 UNSPECIFIED 行为。这包括 `ecall`、`mret`、`sret` 和 `uret`。##（要更改特权模式，调试器可写入 {csr-dcsr} 中的 {dcsr-prv} 和 {dcsr-v}。） [#norm:Sdext_debug_mode_ebreak_ends_progbuf]##唯一例外是 `ebreak`，它在执行时结束程序缓冲区的执行。##
+. [#norm:Sdext_debug_mode_xfer_into_progbuf]##若所有控制转移指令的目标位于程序缓冲区内，则它们均可表现为非法指令。若其中一条这样的指令表现为非法指令，则所有此类指令都应表现为非法指令。##
+. [#norm:Sdext_debug_mode_xfer_out_of_progbuf]##若所有控制转移指令的目标位于程序缓冲区外，则它们均可表现为非法指令。若其中一条这样的指令表现为非法指令，则所有此类指令都应表现为非法指令。##
+. [#norm:Sdext_debug_mode_pc_dependent_illegal]##依赖于 PC 值的指令（例如 `auipc`）可表现为非法指令。##
+. [#norm:Sdext_debug_mode_Zicfilp_elp_lpad]##实现 Zicfilp 扩展时，`ELP` 状态为 `NO_LP_EXPECTED`，且任何指令都不会更新该状态。LPAD 指令按空操作执行。##
+. [#norm:Sdext_debug_mode_xlen]##有效 XLEN 为 DXLEN。##
+. [#norm:Sdext_debug_mode_forward_progress]##保证前向进展。##'''

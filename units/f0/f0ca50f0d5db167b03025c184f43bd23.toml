@@ -1,7 +1,7 @@
 unit_id = "f0ca50f0d5db167b03025c184f43bd23"
 kind = "list"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 . {dcsr-cause} is updated.
 . {dcsr-prv} and {dcsr-v} are set to reflect current privilege mode and virtualization mode.
@@ -15,4 +15,12 @@ if a halt occurs during a partially executed vector instruction, then
 executed instruction. This is analogous to how vector instructions behave for exceptions.
 . [#norm:Sdext_halt_enter_debug_mode]#The hart enters Debug Mode.#'''
 zh = '''
-'''
+. 更新 {dcsr-cause}。
+. 设置 {dcsr-prv} 和 {dcsr-v}，以反映当前特权模式和虚拟化模式。
+. [#norm:Sdext_halt_Zicfilp_pelp]##若实现了 Zicfilp 扩展，则将 {dcsr-pelp} 设为当前
+  `ELP` 状态，并将 `ELP` 设为 `NO_LP_EXPECTED`。##
+. 将 {csr-dpc} 设为下一条待执行指令的地址。
+. [#norm:Sdext_halt_partial_exec]##若当前指令可部分执行，且需重新启动才能完成，则更新与此相关的状态。## 例如，
+若在一条已部分执行的向量指令期间发生暂停，则更新 `vstart`，并将 {csr-dpc} 更新为该部分
+执行指令的地址。这与向量指令处理异常时的行为类似。
+. [#norm:Sdext_halt_enter_debug_mode]##硬件线程进入调试模式。##'''

@@ -1,7 +1,7 @@
 unit_id = "140c2203429ea5fc98e448cf631610b6"
 kind = "paragraph"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 When a debugger writes 1 to {dmcontrol-haltreq}, each selected hart's halt request bit is
 set. [#norm:dm_halt_request_response]#When a running hart, or a hart just coming out of reset, sees its
@@ -9,4 +9,4 @@ halt request bit high, it responds by halting, deasserting its running
 signal, and asserting its halted signal.# [#norm:dm_halt_request_ignored_halted]#Halted harts ignore their halt
 request bit.#'''
 zh = '''
-'''
+当调试器向 {dmcontrol-haltreq} 写入 1 时，每个选定硬件线程的暂停请求位均置位。[#norm:dm_halt_request_response]##当运行中的硬件线程或刚退出复位的硬件线程检测到其暂停请求位为高时，它通过暂停、将 running 信号置无效并置有效 halted 信号来响应。## [#norm:dm_halt_request_ignored_halted]##已暂停的硬件线程忽略其暂停请求位。##'''

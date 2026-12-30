@@ -1,7 +1,7 @@
 unit_id = "5cca252b2e03d7d128e180a07eef21a0"
 kind = "table"
 translatable = true
-status = "untranslated"
+status = "machine"
 en = '''
 .`action` encoding
 [align="center",float="center",cols=">1,<10",options="header"]
@@ -21,4 +21,20 @@ and action=1.# +
 | other | [#norm:Sdtrig_action_rsv]#Reserved for future use.#
 |==='''
 zh = '''
-'''
+.`action` 编码
+[align="center",float="center",cols=">1,<10",options="header"]
+|===
+^| 值 | 描述
+|0 | [#norm:Sdtrig_action_breakpoint]##产生断点异常。##（用于软件希望在不连接外部调试器的情况下使用触发器模块时。）[#norm:Sdtrig_action_breakpoint_xepc]##为保持程序流，`xepc` 应包含下一条必须执行的指令的虚拟地址。##
+|1 | [#norm:Sdtrig_action_debug_mode]##进入调试模式。为保持程序流，{csr-dpc} 应包含下一条必须执行的指令的虚拟地址。## +
+[#norm:Sdtrig_action_debug_mode_dmode]##仅当触发器的 {mcontrol-dmode} 为 1 时，此动作才合法。由于
+{csr-tdata1} 为 WARL，硬件应确保其中不会同时出现 {tdata1-dmode}=0
+和 action=1。## +
+[#norm:Sdtrig_action_debug_mode_Sdext]##只有硬件线程实现 `Sdext` 时，才能支持此动作。##
+| 2 | [#norm:Sdtrig_action_trace_on]##开启跟踪，见跟踪规范中的描述。##
+| 3 | [#norm:Sdtrig_action_trace_off]##关闭跟踪，见跟踪规范中的描述。##
+| 4 | [#norm:Sdtrig_action_trace_notify]##跟踪通知，见跟踪规范中的描述。##
+| 5 | [#norm:Sdtrig_action_trace_rsv]##保留给跟踪规范使用。##
+| 8 - 9 | [#norm:Sdtrig_action_ext_trigger_out]##分别向 TM 外部触发输出 0 或 1 发送信号。##
+| 其他 | [#norm:Sdtrig_action_rsv]##保留供将来使用。##
+|==='''
